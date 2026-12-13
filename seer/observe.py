@@ -23,7 +23,7 @@ COLOURS = {
 }
 # "loose" is for the legacy tbone_4 frames, where car A is a desaturated navy car with a grey roof.
 PROFILES = {
-    "default": {"A": COLOURS["A"], "B": COLOURS["B"], "close": 9},
+    "default": {"A": COLOURS["A"], "B": COLOURS["B"], "close": 15},
     "loose": {"A": [((105, 25, 40), (128, 255, 255))], "B": COLOURS["B"], "close": 9},
 }
 _profile = PROFILES["default"]
@@ -200,8 +200,13 @@ def distractor_mask(start_img, Hm, pre=None, aftermath_img=None, near_m=4.0):
     for car in ("A", "B"):
         cands = detect(start_img, car, Hm)
         if pre and pre.get(car):
+            # every same-colour component (car-shaped or not) away from the car's known start position
             ref = (pre[car]["x"], pre[car]["y"])
-            bad = [c for c in cands if math.dist(c["ground"], ref) > near_m]
+            n, lab, _, cents = cv2.connectedComponentsWithStats(colour_mask(start_img, car))
+            for i in range(1, n):
+                if math.dist(px_to_ground(Hm, *cents[i]), ref) > near_m:
+                    m[lab == i] = 255
+            bad = []
         elif aftermath_img is not None:
             after = detect(aftermath_img, car, Hm)
             bad = [c for c in cands if any(math.dist(c["px"], a["px"]) < 3 and
