@@ -48,9 +48,9 @@ export type Side = "A" | "B";
 
 /** Engine v1: the witness (FastPAN2) is corroborated by a physics sim and a VLM. */
 export interface Corroboration {
-  physics?: { P_A?: number | null; log10_LR?: number | null; pick?: Side | null } | null;
+  physics?: { P_A?: number | null; log10_LR?: number | null; pick?: Side | null; accepted?: { A?: number; B?: number }; n_per_story?: number } | null;
   vlm?: { pick?: Side | null; confidence?: number | null; reasoning?: string | null; model?: string | null } | null;
-  witness?: { votes_A?: number; votes_B?: number; pick_or_none?: Side | null } | null;
+  witness?: { votes_A?: number; votes_B?: number; pick_or_none?: Side | null; agrees_with_final?: boolean | null } | null;
   final?: Side | "refer" | null;
   rule?: string | null;
 }

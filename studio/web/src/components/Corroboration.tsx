@@ -3,6 +3,12 @@ import { pickOf, witnessRead } from "../lib/corroboration";
 import type { Corroboration, Side } from "../lib/types";
 import s from "./Corroboration.module.css";
 
+/** "gpt-6.3-astra" -> "GPT-6.3 Astra"; anything else is shown as written. */
+const modelName = (m?: string | null) => {
+  const g = (m || "").match(/^gpt-([\d.]+)-?(\w*)$/i);
+  return !m ? "GPT-6.3 Astra" : g ? `GPT-${g[1]}${g[2] ? " " + g[2][0].toUpperCase() + g[2].slice(1) : ""}` : m;
+};
+
 const Pick = ({ p }: { p: Side }) => <><i className={`sw ${p}`} />Story {p}</>;
 
 /** Slim A-to-B bar for one number: the mark sits at P(B), A on the left. */
@@ -45,11 +51,14 @@ export default function CorroborationRows({ c, done }: { c: Corroboration; done:
               <Lean pA={phys.P_A} />
             </>
           ) : <p className={s.wait}>{waiting}</p>}
+          {phys?.accepted && (phys.accepted.A != null || phys.accepted.B != null) && (
+            <p className={s.note}>Sims that end at the real wreck: story A {phys.accepted.A ?? 0}, story B {phys.accepted.B ?? 0}{phys.n_per_story ? ` of ${phys.n_per_story} each` : ""}.</p>
+          )}
           {agree(physPick) === false && <p className={s.note}>Disagrees with the verdict.</p>}
         </div>
       </div>
       <div className={s.row}>
-        <div className={s.who}><b>VLM</b><span>{vlm?.model || "GPT-6.3 Astra"}</span></div>
+        <div className={s.who}><b>VLM</b><span>{modelName(vlm?.model)}</span></div>
         <div className={s.what}>
           {vlmPick ? (
             <>
@@ -63,7 +72,11 @@ export default function CorroborationRows({ c, done }: { c: Corroboration; done:
         {final === "refer" ? <p className={s.big}>Refer to adjuster</p>
           : final ? <p className={s.big}><i className={`sw ${final}`} />Seer: story {final}</p>
           : <p className={`${s.big} ${s.pending}`}>Seer: waiting for both checks</p>}
-        <p className={s.rule}>{c.rule ? c.rule[0].toUpperCase() + c.rule.slice(1) + "." : final === "refer" ? "The checks disagree, so a person should look." : final ? "The physics sim and the VLM agree." : "The verdict needs the physics sim and the VLM; FastPAN2 alone never decides."}</p>
+        <p className={s.rule} title={c.rule || undefined}>
+          {final === "refer" ? "The physics sim and the VLM do not agree on a story, so a person should look."
+            : final ? `The physics sim and the VLM both pick story ${final}. The witness is shown but does not decide.`
+            : "Seer decides only when the physics sim and the VLM agree. FastPAN2 alone never decides."}
+        </p>
       </div>
     </div>
   );
