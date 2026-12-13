@@ -86,25 +86,48 @@ def load_pair_cases(pid, cases_dir=None):
     return out
 
 
-def load_clips(root, strategies=None):
-    """{pair_id: {strategy: [clip dict]}} from ending.json files (skips loop rounds)."""
+def load_clips(root, strategies=None, robust=False):
+    """{pair_id: {strategy: [clip dict]}} from ending.json files (skips loop rounds).
+    robust=True reads ending_robust.json (pan_judge.robust_track) where it exists, else ending.json."""
     out = defaultdict(lambda: defaultdict(list))
     for f in sorted(Path(root).glob("*/*/*/ending.json")):
         pid, strat, name = f.parts[-4], f.parts[-3], f.parts[-2]
         if "round" in name or (strategies and strat not in strategies):
             continue
         j = json.loads(f.read_text())
+        if robust and (f.parent / "ending_robust.json").exists():
+            j = {**json.loads((f.parent / "ending_robust.json").read_text()), "filters": j.get("filters"), "pick": j.get("pick")}
         e = j["ending"]
+        strict = False
+        if e.get("valid") and all((e.get(f"tail_move_m_{k}") or 0) <= 0.5 for k in "AB") and (f.parent / "track.json").exists():
+            fr = json.loads((f.parent / "track.json").read_text())["frames"][-5:]
+            strict = all(r.get("A") and r.get("B") for r in fr)
         out[pid][strat].append({"dir": str(f.parent), "story": j["story"], "seed": j["seed"], "valid": bool(e.get("valid")),
+                                "strict": strict, "extras": _extras(f.parent),
                                 "both": e.get("A") is not None and e.get("B") is not None,
                                 "A": e.get("A"), "B": e.get("B"), "contact": bool((j.get("physics") or {}).get("contact")),
                                 "pick": j.get("pick"), "filters": j.get("filters")})
     return out
 
 
+def _extras(d):
+    f = d / "extras.json"
+    if not f.exists():
+        return None
+    try:
+        j = json.loads(f.read_text())
+    except ValueError:
+        return None
+    return j.get("extra_vehicles", 1) == 0 and j.get("blue_same_throughout") and j.get("red_same_throughout")
+
+
 def clip_ok(c, mode):
     if mode == "valid":
         return c["valid"]
+    if mode == "strict":  # post-hoc (12:35, found by looking at a clip, aftermath-blind): both cars seen in the
+        return c["strict"]  # last 5 frames and neither moved more than 0.5 m over the tail (a car leaving frame fails)
+    if mode == "screen":  # prompt lab's screen: tracker-valid and no extra / morphing car per the video model
+        return c["valid"] and c.get("extras") is True
     if mode == "both":
         return c["both"]
     if mode == "valid_contact":
@@ -182,7 +205,7 @@ def wilson(k, n, z=1.96):
 def summarize(clips_by_pair, cases_by_pair, strategies, feature="full", agg="median", mode="valid", min_n=2):
     """One table row: clips, valid %, contact %, median end error true vs false (m), flips with Wilson 95%."""
     rows = []
-    n_clips = n_valid = n_contact = 0
+    n_clips = n_valid = n_contact = n_strict = 0
     errs_t, errs_f = [], []
     outcomes = []
     cases_correct = cases_n = 0
@@ -194,6 +217,7 @@ def summarize(clips_by_pair, cases_by_pair, strategies, feature="full", agg="med
         n_clips += len(clips)
         n_valid += sum(c["valid"] for c in clips)
         n_contact += sum(c["contact"] for c in clips)
+        n_strict += sum(c.get("strict", False) for c in clips)
         for cs in cases.values():
             for c in clips:
                 if not clip_ok(c, mode):
@@ -210,6 +234,7 @@ def summarize(clips_by_pair, cases_by_pair, strategies, feature="full", agg="med
     return {"strategies": strategies, "feature": feature, "agg": agg, "mode": mode, "clips": n_clips,
             "valid_pct": round(100 * n_valid / n_clips, 1) if n_clips else None,
             "contact_pct": round(100 * n_contact / n_clips, 1) if n_clips else None,
+            "strict_pct": round(100 * n_strict / n_clips, 1) if n_clips else None,
             "median_err_true_m": round(float(np.median(errs_t)), 2) if errs_t else None,
             "median_err_false_m": round(float(np.median(errs_f)), 2) if errs_f else None,
             "flips_correct": k, "pairs": n, "wilson95": wilson(k, n),

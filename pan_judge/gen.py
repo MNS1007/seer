@@ -25,6 +25,19 @@ def build_caption(case, strat, letter):
 RL.build_caption = build_caption
 
 
+def check_start_frames(pairs):
+    """Refuse to reuse clips made from a different start frame (a re-rendered case keeps its pair id)."""
+    import hashlib
+    P = RL.pairs()
+    for pid in pairs:
+        f = Path(RL.LAB) / pid / "start.json"
+        if not f.exists():
+            continue
+        cur = hashlib.sha256(Path(RL.load_case(sorted(P[pid])[0])["pre_crash"]).read_bytes()).hexdigest()
+        if json.loads(f.read_text())["sha256"] != cur:
+            raise SystemExit(f"{pid}: start frame changed since its clips were made; move {f.parent} aside first")
+
+
 def requeue(lab):
     """Drop spec.json of clips refused at create time with quota_exceeded (429, never started, not charged),
     so the next run submits them again. Any other error stays (it may already count)."""
@@ -43,10 +56,14 @@ def main():
     ap.add_argument("--k", type=int, default=6)
     ap.add_argument("--budget", type=int, default=680, help="cap on total submitted clips under runs/physics_lab")
     ap.add_argument("--dry", action="store_true")
+    ap.add_argument("--workers", type=int, default=3, help="parallel Reactor sessions (account limit is 5 in total)")
     a = ap.parse_args()
+    from concurrent.futures import ThreadPoolExecutor
+    RL.ThreadPoolExecutor = lambda max_workers=3: ThreadPoolExecutor(max_workers=a.workers)
     paths.apply()
     RL.log(f"requeued {requeue(RL.LAB)} quota-refused clips")
     RL.BUDGET = a.budget
+    check_start_frames(a.pairs)
     RL.cmd_gen(a)
 
 

@@ -15,4 +15,13 @@ def s1stop(case, letter, seconds=10):
     return c, S.validate(c, seconds)
 
 
-BUILDERS = {"S1stop": s1stop}
+def rich(case, letter, seconds=8, variant="rich"):
+    """Prompt lab's rich raw caption (pan_prompts/builder.py, ladder R3): layout in image terms, distances, models,
+    masses, km/h, physics wording; story JSON and start-frame facts only (pan_prompts.cases)."""
+    from pan_prompts import builder as PB
+    from pan_prompts import cases as PCases
+    c = PB.build_caption(PCases.story_from_case(case, letter, seconds), PCases.sfm_from_case(case), variant, seconds)
+    return c, S.validate(c, seconds)
+
+
+BUILDERS = {"S1stop": s1stop, "R3": rich}
