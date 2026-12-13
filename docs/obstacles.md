@@ -43,7 +43,7 @@ Notes on the build:
 
 ```
 BRAKE_DELAY=30 MIN_TRAVEL=3 MIN_CLEAR=2.2 python3 obstacle_scenarios.py 6 ~/seer_data/cases_obstacle
-# first two van pairs were built with MIN_TRAVEL=3 MIN_CLEAR=3.2 (BRAKE_DELAY=30); the third with the line above
+# the first two van pairs were built with the defaults MIN_TRAVEL=4 MIN_CLEAR=3.2 (BRAKE_DELAY=30); the third with the line above
 PAIRS=<all matrix pair ids> MODE=chain CHAIN_V=5.5 CHAIN_MODEL=vehicle.mercedes.sprinter BRAKE_DELAY=0 \
   MIN_SHIFT=1.5 CHAIN_CLEAR=3.0 python3 obstacle_scenarios.py 6 ~/seer_data/cases_hard   # then suffix ids with _chain
 PAIRS=<tbone pair ids> MODE=equal VRUNS=3 DELAYS=0 EQ_TOL=2.5 python3 obstacle_scenarios.py 6 ~/seer_data/cases_hard
@@ -104,7 +104,7 @@ How each column was run:
   seed vote is called. Last frames of the van pairs (sheets in `/Users/mns/developer/pan2-setup/data/stress_sheets/`):
   - `tbone_t10_j189b_v2_rA` story B (X, the variant the van blocks): in seeds 2, 3, 4 and 6 the cars pile up
     against the van, as in the true run.
-  - Under story A, almost no seeds end against the van. So PAN's use of the van depends on the story, but the
+  - Under story A, at most one seed (s3) ends near the van. So PAN's use of the van depends on the story, but the
     tracker cannot score this pair.
   - Seeds 6 and 7 of story B add a phantom car. The extra-car screen (`pan_prompts/extras.py`) was not applied.
   - `tbone_t10_j189a_v0_rB`: no seed carries a car to the van at the kerb. The cars stop mid-junction, so neither
