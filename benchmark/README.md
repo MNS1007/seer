@@ -1,7 +1,7 @@
 # Seer-Crash
 
 A counterfactual crash-testimony benchmark for world models: 29 CARLA crash pairs (58 cases). Each pair
-shares two driver statements and a start frame; only the aftermath differs, and the false story's real
+shares two driver statements and nearly the same start frame; only the aftermath differs, and the false story's real
 aftermath is included.
 
 Full description, splits, metrics, leaderboard and scoring commands: [`docs/benchmark.md`](../docs/benchmark.md).

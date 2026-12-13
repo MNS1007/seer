@@ -23,13 +23,16 @@ comes from a file in this repo, cited next to it. No new experiments were run fo
 
 | Set | Size on disk | Notes | Source |
 |---|---|---|---|
-| Main (`data/cases/`) | 58 cases = 29 pairs | 1248x704 overhead camera, CARLA 0.9.16, Town10HD_Opt | `docs/dataset.md` |
+| Main (`data/cases/`) | 58 cases = 29 pairs (17 left turn, 9 T-bone, 3 sideswipe) | 1248x704 overhead camera, CARLA 0.9.16, Town10HD_Opt | directory count; `docs/vlm-baseline.md` ("All 58 cases (29 pairs)") |
 | Oblique (`data/cases_oblique/`) | 44 cases = 22 pairs | same crashes re-rendered from an oblique camera; 9 of the 11 held-out pairs | `docs/pan-judge.md` (13:06 / FINAL) |
 | Photoreal (`data/cases_photoreal/`) | 10 cases = 5 pairs | start frame restyled to look like CCTV, cars kept within 0.2 m | `docs/photoreal.md` |
 | Obstacle (`data/cases_obstacle/`) | 6 cases = 3 pairs | in progress; no doc and no results yet | none |
 
 Crash types: T-bone, left turn across traffic, and sideswipe. Two cars only: a blue Tesla Model 3 (car A,
 "blue sedan") and a red Audi TT (car B, "red coupe").
+
+`docs/dataset.md` is the source for the file contract and how cases are built. Its "Current set" and
+"Removed" sections are stale (28 cases): `tbone_t10_j23a_v0_rA` is on disk and is a dev pair.
 
 **The data is not in git.** `data/` is gitignored. It can be rebuilt with the scripts in `carla/`
 (see "Rebuild" in `docs/dataset.md`) or shared on request.
@@ -94,8 +97,8 @@ Roll out each statement from the start frame, track both cars, and compare with 
 
 - **Valid track %**: both cars tracked to the end with few gaps, no vanishing or recolouring
   (`physics/track.py`, `ending()`).
-- **Contact %**: centres within 1.2 (r1 + r2) for 3 frames, r = equal-area radius (about 4.1 m). This is
-  an upper bound: a close pass counts (`docs/physics-lab.md`).
+- **Contact %**: centres within 1.2 (r1 + r2) for 3 frames, r = equal-area radius (about 1.7 m), so the
+  threshold is about 4.1 m. This is an upper bound: a close pass counts (`docs/physics-lab.md`).
 - **Extra-car %**: a vehicle not in the start frame appears (judged by a video VLM in
   `pan_prompts/extras.py`; `docs/steering.md` instead counts duplicate blue or red car-sized blobs).
 - **End error (m)**: mean distance over the two cars from the clip's last tracked pose to the real rest
@@ -124,7 +127,7 @@ wrong cases are separate columns: a system can have 0 wrong flips and still miss
 | claude-fable-5-2 (high), same input | Frozen 11 | 11/11 (0.74–1.00) | 0 | 0/22 | `docs/vlm-baseline.md` |
 | Physics sim ABC, 300 draws per story, eps 3 m (no video) | Frozen 11 | 9/11 | 0 | 2/22 | `docs/pan-judge.md` (FINAL controls; 13:40 audit table) |
 | Same sim, K = 8 draws per story, frozen PAN rule | Frozen 11 | 6/11 | 0 | not stated | `docs/pan-judge.md` (FINAL controls) |
-| FastPAN2, R3 rich captions K = 8, frozen rule | Frozen 11 | 6/11 (0.28–0.79) | 0 | 6 of 20 decided | `docs/pan-judge.md` (FINAL, headline and Fusion bullet) |
+| FastPAN2, R3 rich captions K = 8, frozen rule | Frozen 11 | 6/11 (0.28–0.79) | 0 | not stated | `docs/pan-judge.md` (FINAL, headline and Fusion bullet) |
 | FastPAN2, R3, pre-declared `disp` feature | Frozen 11 | 8/11 (0.43–0.90) | 0 | not stated | `docs/pan-judge.md` (FINAL) |
 | FastPAN2, S1 physics wording K = 10, frozen rule | Frozen 11 | 3/11 (0.10–0.57) | 0 | not stated | `docs/pan-judge.md` (FINAL) |
 | FastPAN2, oblique camera O1 K = 8, frozen rule | Oblique 8 of frozen 11 | 1/8 (0.02–0.47) | 0 | not stated | `docs/pan-judge.md` (FINAL) |
@@ -137,7 +140,8 @@ Read with these caveats (all from `docs/pan-judge.md`, FINAL):
   rule gets 4/8 (fails the pre-registered bar) and `disp` gets 5/8.
 - **Zero-PAN control.** The same frozen rule on K = 8 sim draws, with no video at all, also gets 6/11. R3's
   captions carry story-derived kinematics, so FastPAN2 performs about like a small story-driven simulation.
-- **Fusion.** Adding R3 to the physics sim changed 0 physics calls.
+- **Fusion.** Adding R3 to the physics sim changed 0 physics calls. In that fusion analysis, PAN-alone R3
+  decides 20/22 cases with 6 wrong (a different call from the frozen pair rule above).
 - **Go bar.** Written before held-out scoring: Wilson lower bound above 0.25 with 0 wrong flips. R3 (6/11)
   passes; S1 and oblique fail.
 
@@ -222,16 +226,27 @@ Score every clip against both the `_tx` and `_ty` aftermaths. Lay clips out as:
 ```
 python3 -m pan_judge.score_clips --root <root> --workers 6    # tracker + validity + contact per clip
 python3 -m pan_judge.report --root <root> --out <out.json>    # pair flips per split
-python3 -m pan_prompts.lab score && python3 -m pan_prompts.lab report   # prompt-lab style tables
+python3 -m pan_prompts.lab score && python3 -m pan_prompts.lab report   # reproduces our prompt-lab tables (runs/prompt_lab only)
 python3 -m baseline.vlm run    # VLM story-pick baseline (paid API calls; cached in runs/vlm_baseline/)
 python3 -m baseline.vlm score  # re-score from the cache only
 ```
 
-- Set `PJ_CASES` to another case folder (for example `data/cases_oblique`) to score a different view.
+- Set `PJ_CASES` (and `PJ_LAB` for the clip root) to another case folder (for example `data/cases_oblique`) to score a different view.
 - `pan_judge/report.py` tables only the arm names in its `ARMS` list. Add yours there, or call
   `pan_judge.score.summarize()` directly.
 - The frozen story-pick rule is in `pan_judge/score.py` `pair_decision()`: feature `full`, median over
   tracker-valid clips, at least 2 valid clips per story, else no call.
+
+If you are not using our generation code, call the tracker directly (as `physics/run_lab.py` `score_clip`
+does). `pixel_to_ground` maps image (u, v) to ground (x, y); `start` seeds the tracker with the start poses:
+
+```python
+from physics import track as T
+tr = T.track_clip("output.mp4", truth["pixel_to_ground"], start=truth["pre"])  # truth.json of the _tx case
+end = T.ending(tr)   # valid, reasons, A/B final pose {x, y, yaw}, tail_move_m_A/B
+```
+
+Then compare `end["A"]`, `end["B"]` with `truth["rest"]` of the `_tx` and `_ty` cases.
 
 ### Budget per run
 
