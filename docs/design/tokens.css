@@ -43,7 +43,7 @@
 
   /* ---- clip validity (status, never a role colour) ---- */
   --state-ok: var(--ink);                  /* valid: plain ink outline */
-  --state-warn: #8A6A1F;                   /* still moving, no contact: ochre text */
+  --state-warn: #745814;                   /* still moving, no contact: ochre text */
   --state-bad: #7A2E3A;                    /* car vanished, blocked: wine text + strike */
 
   /* ---- type ---- */
