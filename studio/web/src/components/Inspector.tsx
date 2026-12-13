@@ -156,9 +156,9 @@ export function ClipActions({ clip, dry }: { clip: Clip; dry?: boolean }) {
   return (
     <div className={s.actions}>
       <div className="row">
-        <button className="btn small secondary" title="Resubmit the identical spec" onClick={() => call("/api/clip/recreate", { clip: clip.id, start_frame: startFrame })}>Recreate</button>
-        <button className="btn small secondary" onClick={() => fork(clip)}>Fork</button>
-        <button className="btn small secondary" title="Chain a next clip from this last frame" onClick={() => {
+        <button className="btn small quiet" title="Resubmit the identical spec" onClick={() => call("/api/clip/recreate", { clip: clip.id, start_frame: startFrame })}>Recreate</button>
+        <button className="btn small quiet" onClick={() => fork(clip)}>Fork</button>
+        <button className="btn small quiet" title="Chain a next clip from this last frame" onClick={() => {
           const p = window.prompt("Prompt for the next clip, starting from this clip's last frame. Leave empty to reuse the parent caption:", "");
           if (p !== null) call("/api/clip/continue", { clip: clip.id, prompt: p || null });
         }}>Continue</button>
