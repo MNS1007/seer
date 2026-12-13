@@ -87,7 +87,7 @@ def cached_intake(text, teller, seconds, colours, provider):
     return story, out
 
 
-def run_case(case_dir, K=4, seconds=6, arms=ARMS, control_k=1, provider="claude", probe=True,
+def run_case(case_dir, K=4, seconds=6, arms=ARMS, control_k=1, provider="openai", probe=True,
              probe_extra=2, max_probe_rounds=1, blind=False, run_id=None, params=None, stories_json=None):
     case = load_case(case_dir)
     run_id = run_id or time.strftime("%Y%m%d-%H%M%S")
@@ -266,7 +266,7 @@ def run_case(case_dir, K=4, seconds=6, arms=ARMS, control_k=1, provider="claude"
     return run.dir, v
 
 
-def run_blind(run, endings, aftermath, providers=("claude", "openai")):
+def run_blind(run, endings, aftermath, providers=("openai", "gemini")):
     out = {}
     for prov in providers:
         scores = {"A": [], "B": []}

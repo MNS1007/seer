@@ -21,7 +21,7 @@ def main(argv=None):
     r.add_argument("--seconds", type=int, default=6)
     r.add_argument("--arms", nargs="+", default=list(engine.ARMS))
     r.add_argument("--control-k", type=int, default=1)
-    r.add_argument("--provider", default="claude")
+    r.add_argument("--provider", default="openai")
     r.add_argument("--no-probe", action="store_true")
     r.add_argument("--blind", action="store_true")
     r.add_argument("--run-id")

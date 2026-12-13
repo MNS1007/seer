@@ -235,7 +235,7 @@ Answer four yes/no questions, judging only what you see:
 Return JSON: {"same_zone": bool, "same_heading": bool, "same_contact": bool, "same_relative": bool, "why": str}"""
 
 
-def blind_judge(last_frame, aftermath, provider="gemini"):
+def blind_judge(last_frame, aftermath, provider="openai"):
     """Score 0-4 of yes answers. Never sees the stories."""
     from . import llm
     out = llm.json_call(BLIND_PROMPT, images=[last_frame, aftermath], provider=provider,

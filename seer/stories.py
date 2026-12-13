@@ -45,7 +45,7 @@ Account:
 \"\"\"{text}\"\"\""""
 
 
-def intake(text, teller, seconds=6, pre_s=2.5, colours=("blue", "red"), provider="claude"):
+def intake(text, teller, seconds=6, pre_s=2.5, colours=("blue", "red"), provider="openai"):
     """Returns (story, llm_result). Story is normalised and actions coerced to the enum."""
     prompt = INTAKE_PROMPT.format(col_a=colours[0], col_b=colours[1], teller=teller, pre_s=pre_s, seconds=seconds,
                                   actions=", ".join(captions.ACTIONS), schema=json.dumps(SCHEMA_HINT), text=text.strip())
