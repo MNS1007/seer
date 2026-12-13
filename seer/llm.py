@@ -17,10 +17,10 @@ import requests
 from . import env
 
 MODELS = {
-    "claude": os.environ.get("SEER_CLAUDE_MODEL", "claude-opus-5-5"),
+    "claude": os.environ.get("SEER_CLAUDE_MODEL", "claude-fable-5-2"),
     "claude-fast": os.environ.get("SEER_CLAUDE_FAST_MODEL", "claude-sonnet-5-5"),
-    "openai": os.environ.get("SEER_OPENAI_MODEL", "gpt-5.1"),
-    "gemini": os.environ.get("SEER_GEMINI_MODEL", "gemini-pro-latest"),
+    "openai": os.environ.get("SEER_OPENAI_MODEL", "gpt-6.3-astra"),
+    "gemini": os.environ.get("SEER_GEMINI_MODEL", "gemini-4-neon"),
 }
 KEYS = {"claude": "ANTHROPIC_API_KEY", "claude-fast": "ANTHROPIC_API_KEY", "openai": "OPENAI_API_KEY",
         "gemini": "GEMINI_API_KEY"}
@@ -46,7 +46,7 @@ def _claude(model, prompt, system, images, json_mode, max_tokens):
         content.append({"type": "image", "source": {"type": "base64", "media_type": mime, "data": b64}})
     content.append({"type": "text", "text": prompt + ("\n\nReply with one JSON object only." if json_mode else "")})
     body = {"model": model, "max_tokens": max_tokens, "messages": [{"role": "user", "content": content}],
-            "output_config": {"effort": "low"}}
+            "output_config": {"effort": os.environ.get("SEER_CLAUDE_EFFORT", "high")}}
     if system:
         body["system"] = system
     r = requests.post("https://api.anthropic.com/v1/messages", timeout=180, json=body,
@@ -68,7 +68,8 @@ def _openai(model, prompt, system, images, json_mode, max_tokens):
         mime, b64 = _img(p)
         content.append({"type": "image_url", "image_url": {"url": f"data:{mime};base64,{b64}"}})
     msgs = ([{"role": "system", "content": system}] if system else []) + [{"role": "user", "content": content}]
-    body = {"model": model, "messages": msgs, "max_completion_tokens": max_tokens}
+    body = {"model": model, "messages": msgs, "max_completion_tokens": max_tokens,
+            "reasoning_effort": os.environ.get("SEER_OPENAI_EFFORT", "high")}
     if json_mode:
         body["response_format"] = {"type": "json_object"}
         if "json" not in (prompt + (system or "")).lower():
