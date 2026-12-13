@@ -54,7 +54,22 @@ def score_one(d):
     try:
         if not (d / "ending.json").exists():
             P = RL.pairs()
-            RL.score_clip(d, P[d.parts[-3]], {})
+            if (d / "chain.json").exists():  # E5: clip 2 starts mid-clip, so track from the chain poses
+                poses = json.loads((d / "chain.json").read_text())["poses"]
+                base = RL.load_case
+
+                def load_case(cid, base=base, poses=poses):
+                    c = base(cid)
+                    c["truth"] = {**c["truth"], "pre": poses}
+                    c["pre_crash"] = d / "chain_start.png"
+                    return c
+                RL.load_case = load_case
+                try:
+                    RL.score_clip(d, P[d.parts[-3]], {})
+                finally:
+                    RL.load_case = base
+            else:
+                RL.score_clip(d, P[d.parts[-3]], {})
         return str(d), add_filters(d), None
     except Exception as ex:  # one bad clip must not stop the batch
         return str(d), None, repr(ex)[:200]
