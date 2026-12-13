@@ -364,6 +364,7 @@ def card_corroboration(run, out):
     conf = vlm.get("confidence")
     main = (f"Story {vpick}" + (f", {pct(conf)} sure" if conf is not None else "")) if vpick else "No pick"
     reason = (vlm.get("reasoning") or "").strip()
+    reason = re.split(r"(?<=[.!?])\s+", reason)[0] if reason else ""  # first sentence, one line
     row("VLM", vlm.get("model") or "vision-language model", vpick, main, f"“{reason}”" if reason else None)
     fin = c.get("final")
     d.line([(M, y - 26), (W - M, y - 26)], fill=INK, width=2)
@@ -375,11 +376,15 @@ def card_corroboration(run, out):
         d.text((x1, y - 6), "Refer to an adjuster", font=head(60), fill=INK)
     else:
         d.text((x1, y - 6), "Verdict pending", font=head(60), fill=SOFT)
-    rule = c.get("rule") or ("The checks disagree, so a person should look." if fin == "refer" else
-                             "The physics sim and the VLM agree." if side(fin) else "")
+    if side(fin):
+        rule = ("The physics sim and the VLM agree on this account." if ppick == vpick == fin else
+                "Verdict as recorded by Seer.")
+    elif fin == "refer":
+        rule = "The checks do not agree on one account, so a person should look."
+    else:
+        rule = ""
     if rule:
-        rule = rule[0].upper() + rule[1:]
-        d.text((x1, y + 76), ellipsize(rule.rstrip(".") + ".", notef, W - M - x1), font=notef, fill=SOFT)
+        d.text((x1, y + 76), rule, font=notef, fill=SOFT)
     footer(d, run["case_id"])
     im.save(out)
 
