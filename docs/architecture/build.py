@@ -86,7 +86,8 @@ class Fig:
     def text(self, x, y, s, cls="body", anchor="start", extra=""):
         self.add(f'<text x="{x}" y="{y}" class="{cls}" text-anchor="{anchor}"{extra}>{rich(s)}</text>')
 
-    def box(self, x, y, w, h, kind, title, tag=None, lines=(), lh=27, gid=None):
+    def box(self, x, y, w, h, kind, title, tag=None, lines=(), lh=27, gid=None,
+            tag_below=False, divider_after=None):
         """kind: model (ink outline), world (filled), code (dashed hairline)."""
         cls = {"model": "bx-model", "world": "bx-world", "code": "bx-code"}[kind]
         tcls = "on-fill" if kind == "world" else ""
@@ -95,10 +96,22 @@ class Fig:
         self.add("\n".join(g))
         ty = y + 34
         self.text(x + 18, ty, title, f"btitle {tcls}")
-        if tag:
+        base = ty + 32
+        if tag and tag_below:
+            self.text(x + 18, ty + 26, tag, f"btag {tcls}")
+            base += 26
+        elif tag:
             self.text(x + w - 16, ty, tag, f"btag {tcls}", anchor="end")
+        off = 0
         for i, ln in enumerate(lines):
-            self.text(x + 18, ty + 32 + i * lh, ln, f"bbody {tcls}")
+            cls = "bbody"
+            if ln.startswith("!"):  # bold sub-heading line
+                ln, cls = ln[1:], "bsub"
+            self.text(x + 18, base + i * lh + off, ln, f"{cls} {tcls}")
+            if divider_after is not None and i == divider_after:
+                yy = base + i * lh + 13
+                self.add(f'<path d="M{x+18},{yy} H{x+w-18}" class="rule"/>')
+                off = 14
         self.add("</g>")
 
     def path(self, d, color, label=None, lx=0, ly=0, anchor="middle", dash=False, head=True, lcls="alabel"):
@@ -123,6 +136,7 @@ text{{font-family:'Barlow',sans-serif;fill:{p['ink']}}}
 .btitle{{font-weight:600;font-size:22px}}
 .btag{{font-weight:500;font-size:18px;fill:{p['soft']}}}
 .bbody{{font-weight:400;font-size:19px}}
+.bsub{{font-weight:600;font-size:19px}}
 .on-fill{{fill:{p['filltext']}}}
 .alabel{{font-weight:500;font-size:19px}}
 .small{{font-weight:400;font-size:19px;fill:{p['soft']}}}
@@ -173,7 +187,7 @@ def build(p, fonts):
 
     # ---------------- panel (a)
     f.text(64, 134, "(a) Inference on one case", "panel")
-    cols = dict(inp=(64, 170), comp=(290, 250), img=(610, 230), obs=(916, 250), jud=(1240, 370), rep=(1666, 190))
+    cols = dict(inp=(64, 170), comp=(290, 250), img=(610, 230), obs=(916, 250), jud=(1236, 410), rep=(1676, 180))
     names = dict(comp="Compile", img="Imagine", obs="Observe", jud="Judge", rep="Report")
     for k, nm in names.items():
         x, w = cols[k]
@@ -190,14 +204,15 @@ def build(p, fonts):
 
     # compile
     cx, cw = cols["comp"]
-    f.box(cx, TOP, cw, 180, "model", "Intake, director", "Claude",
-          ["story JSON: cars, speeds,", "timed actions", "7-key caption per story", "neutral, wishful controls"])
-    f.box(cx + 50, 482, 200, 140, "code", "Pre-filter", "code",
+    f.box(cx, TOP, cw, 191, "model", "Intake, director", "GPT-6.3 Astra",
+          ["story JSON: cars, speeds,", "timed actions", "7-key caption per story", "neutral, wishful controls"],
+          tag_below=True)
+    f.box(cx + 50, 490, 200, 140, "code", "Pre-filter", None,
           ["decel ≤ μg, timing", "closes, else", "impossible as told"])
     f.path(f"M236,324 H{cx-2}", "a")
     f.path(f"M236,414 H{cx-2}", "b")
-    f.path(f"M{cx+150},452 V480", "ink")
-    f.path(f"M{cx+252},600 H{cols['jud'][0]-2}", "ink", "story JSON A, B", 760, 592)
+    f.path(f"M{cx+150},463 V488", "ink")
+    f.path(f"M{cx+150},632 V656 H{cols['jud'][0]-2}", "ink", "story JSON A, B", 760, 648)
 
     # imagine
     ix, iw = cols["img"]
@@ -211,9 +226,9 @@ def build(p, fonts):
 
     # observe
     ox, ow = cols["obs"]
-    f.box(ox, TOP, ow, 136, "model", "Video observer", "Gemini",
-          ["contact side, striker", "vanished or extra cars"])
-    f.box(ox, 426, ow, 140, "code", "Pose tracker", "code",
+    f.box(ox, TOP, ow, 137, "model", "Video observer", "Gemini 4 Carbon",
+          ["anomalies, end positions", "contact: GPT-6.3 Astra"], tag_below=True)
+    f.box(ox, 426, ow, 140, "code", "Pose tracker", None,
           ["colour masks, homography", "(*x*, *y*, *θ*) per car at rest", "validity flags"])
     rx = ix + iw + 40  # rail between imagine and observe
     f.path(f"M{ix+iw+2},312 H{rx}", "a", head=False)
@@ -225,40 +240,44 @@ def build(p, fonts):
 
     # judge
     jx, jw = cols["jud"]
-    f.box(jx, TOP, jw, 150, "code", "Story scoring", "code",
-          ["*D* = Σ[(Δpos/*σ*)^{2} + (Δ*θ*/*σ*_{*θ*})^{2}] + *λ*·side",
+    f.box(jx, TOP, jw, 236, "code", "Story scoring", None, divider_after=2, lines=[
+          "*D* = Σ[(Δpos/*σ*)^{2} + (Δ*θ*/*σ*_{*θ*})^{2}] + *λ*·side",
            "*w* = 1[*D* ≤ *δ*],  *p*_{*s*} ~ Beta(*a*_{*s*}+½, *n*_{*s*}−*a*_{*s*}+½)",
-           "P(*p*_{A} > *p*_{B}), permutation test"])
-    f.box(jx, 438, jw, 96, "model", "Blind visual judges", "Claude, GPT",
+           "P(*p*_{A} > *p*_{B}), permutation test",
+           "!Paired vote, K = 10 shared seeds",
+           "seed *k* votes A if *D*(*x*^{*k*}_{A}, *I*^{*}) < *D*(*x*^{*k*}_{B}, *I*^{*})",
+           "majority, one-sided sign test"])
+    f.box(jx, 518, jw, 84, "model", "Blind judges", "GPT-6.3 Astra, Gemini 4 Neon",
           ["ending vs *I*^{*}, stories hidden"])
-    f.box(jx, 550, jw, 96, "code", "Physics judge", "code",
-          ["simulates each story, ABC LR vs *I*^{*}"])
+    f.box(jx, 614, jw, 84, "code", "Physics judge", None,
+          ["2D impulse sim + ABC: 22/24 held-out"])
     r2 = ox + ow + 34
     f.path(f"M{ox+ow+2},338 H{r2}", "ink", head=False)
     f.path(f"M{ox+ow+2},490 H{r2}", "ink", head=False)
-    f.add(f'<path d="M{r2},330 V494" class="rail"/>')
+    f.add(f'<path d="M{r2},330 V560" class="rail"/>')
     f.path(f"M{r2},332 H{jx-2}", "a")
     f.path(f"M{r2},368 H{jx-2}", "b")
     f.path(f"M{r2},404 H{jx-2}", "soft")
-    f.path(f"M{r2},486 H{jx-2}", "ink")
+    f.path(f"M{r2},558 H{jx-2}", "ink")
     # aftermath photo to judges, from the top
     f.path(f"M236,206 H{jx+jw-40} V{TOP-2}", "ink")
 
     # report
     px, pw = cols["rep"]
-    f.box(px, TOP, pw, 376, "model", "Verdict", "Claude",
-          ["P(A | *e*)", "or can't tell", "", "can't-tell rules", "fixed in code", "", "evidence trail", "for the adjuster"])
-    for y in (345, 486, 598):
+    f.box(px, TOP, pw, 428, "model", "Verdict", "Claude Fable 5.2",
+          ["P(A | *e*)", "or can't tell", "", "can't-tell rules", "fixed in code", "", "evidence trail", "for the adjuster"],
+          tag_below=True)
+    for y in (388, 560, 656):
         f.path(f"M{jx+jw+2},{y} H{px-2}", "ink")
 
     # probe loop
-    f.path(f"M{px+pw/2},{TOP+378} V706 H{cx+25} V{452}", "ink")
-    f.box(600, 676, 560, 60, "model", "Probe", "Claude", [], gid="probe")
-    f.text(700, 716 - 6, "grey zone: next most discriminating rollout", "bbody")
+    f.path(f"M{px+pw/2},{TOP+430} V720 H{cx+25} V{463}", "ink")
+    f.box(560, 690, 640, 60, "model", "Probe", "Claude Fable 5.2", [], gid="probe")
+    f.text(650, 724, "grey zone: next most discriminating rollout", "bbody")
 
     # ---------------- panels (b) and (c)
-    f.add(f'<path d="M64,770 H1856" class="rule"/>')
-    f.text(64, 810, "(b) Physics lab: how the caption is written", "panel")
+    f.add(f'<path d="M64,776 H1856" class="rule"/>')
+    f.text(64, 810, "(b) Physics lab: caption and start-frame strategies", "panel")
     rows = [("S0", "plain story caption"), ("S1", "physics-explicit: contact, side, slide"),
             ("S2", "sim-written: sim decides, caption describes"),
             ("S3", "S2 + best-of-K by physics checks only"),
@@ -270,6 +289,8 @@ def build(p, fonts):
         y = 848 + r * 32
         f.text(x, y, k, "strong")
         f.text(x + 52, y, v, "body")
+    f.text(64, 944, "*s*_{0}", "strong")
+    f.text(116, 944, "start-frame variants: oblique CCTV view, photoreal restyle (Nano Banana 3)", "body")
 
     gx = 1060
     f.text(gx, 810, "(c) Evaluation only: CARLA ground truth", "panel")
@@ -283,8 +304,8 @@ def build(p, fonts):
     # ---------------- caption
     cap = [
         ("Figure 1. ", "(a) Each driver's statement is compiled into a 7-key caption; FastPAN2 rolls it forward from a shared start frame *s*_{0} for K seeds per story, plus neutral and wishful"),
-        ("", "control arms. Endings are scored against the aftermath photo *I*^{*} (rejection kernel on D, Jeffreys Beta per arm), cross-checked by a physics judge and two blind VLM judges, and"),
-        ("", "reported as P(A | *e*) or can't tell; in the grey zone the probe proposes the most discriminating extra rollout. (b) Caption strategies under test. (c) Ground truth, used only to score."),
+        ("", "control arms. Endings are scored against the aftermath photo *I*^{*} (rejection kernel on D, Jeffreys Beta per arm, paired sign test over shared seeds), cross-checked by a physics"),
+        ("", "judge and two blind VLM judges; in the grey zone the probe proposes the most discriminating extra rollout. (b) Strategies under test. (c) Ground truth, used only to score."),
     ]
     for i, (b, t) in enumerate(cap):
         y = 1000 + i * 27
