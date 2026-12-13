@@ -5,6 +5,7 @@ import { hygieneNotes, armClips, carName, isStory, tagOf } from "../lib/clips";
 import { useInspector } from "./Inspector";
 import RerollToggle from "./RerollToggle";
 import Tile from "./Tile";
+import { zoom } from "./Lightbox";
 import s from "./Fork.module.css";
 
 /** One start frame in the middle, story A's replays fanning left, story B's fanning right. */
@@ -105,13 +106,13 @@ export default function Fork() {
         <div className={s.spine}>
           <figure className="frame">
             <figcaption>Start frame <span>sent to every replay</span></figcaption>
-            <button className="img" ref={startRef} onClick={() => open(null)} title="See exactly what PAN was given">
+            <button className="img" ref={startRef} onClick={() => zoom({ src: run?.start_frame?.url || cs?.pre_crash || "", title: "Start frame", note: "sent to every replay" })} title="Click to enlarge">
               {run?.start_frame?.url || cs?.pre_crash ? <img src={run?.start_frame?.url || cs?.pre_crash || ""} alt="Start frame sent to FastPAN2" onLoad={drawFan} /> : null}
             </button>
           </figure>
           <figure className="frame truth">
             <figcaption><i className="sw truth" />Real wreck <span>where the cars stopped</span></figcaption>
-            <button className="img" onClick={() => nav({ pathname: "/evidence", search })} title="Compare on the evidence page">
+            <button className="img" onClick={() => cs?.aftermath && zoom({ src: cs.aftermath, title: "Real wreck", note: "where the cars stopped", truth: true })} title="Click to enlarge">
               {cs?.aftermath ? <img src={cs.aftermath} alt="Real aftermath" /> : null}
             </button>
           </figure>
