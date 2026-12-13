@@ -98,3 +98,55 @@ This is the dev finding at scale: PAN drives the runner at ~13 mph even when the
 both stories' clips look like X. The two sideswipe pairs get no calls (tracker-valid 38% / 50%; endings 6-19 m away).
 Fusion never changes the sim's call on any case (PAN-ABC LR is small and mostly agrees in sign). Extra-car rate not
 measured (Gemini 402).
+
+## 15:05 final: N = 24 per story on all 11 held-out pairs (528 clips, 0 failed, all raw)
+
+| Arm (held-out, 11 pairs, same eps 3 rule unless noted) | Clips / story | Pair flips | Cases decided | Right | Wrong |
+|---|---|---|---|---|---|
+| **PAN-ABC eps 3 (primary)** | 24 | **2/11** | 12/22 | 9 | 3 |
+| PAN-ABC eps 5 (secondary) | 24 | 3/11 | 16/22 | 12 | 4 |
+| PAN-ABC kernel 3 m (secondary, always calls) | 24 | 2/11 | 22/22 | 13 | 9 |
+| PAN-ABC eps 3, valid-only cells | 24 | 2/11 | 11/22 | 10 | 1 |
+| PAN fixed caption, same rule (R3 rich, K = 8) | 8 | 0/11 | 9/22 | 6 | 3 |
+| PAN fixed caption, same rule (S1, K = 10) | 10 | 1/11 | 8/22 | 3 | 5 |
+| PAN fixed caption, frozen median-D rule (docs/pan-judge.md) | 10 | 3/11 | | | 0 |
+| Physics sim ABC (n = 300) | 300 | 9/11 | 22/22 | 20 | 2 |
+| Fused: log LR_sim + log LR_PAN-ABC (w = 1, untuned) | | 9/11 | 22/22 | 20 | 2 |
+
+Doubling N from 12 to 24 changed no call. Per pair (eps 3, acceptances A/B of 24 each, call / truth):
+
+| Pair | Valid % | Contact % | _tx | _ty | PAN-ABC flip | Sim flip |
+|---|---|---|---|---|---|---|
+| tbone_t10_j189a_v0_rA | 100 | 98 | 0/7 B/B | 0/0 none/A | no | yes |
+| leftturn_t10_j532a_v0_rA | 94 | 100 | 4/11 B/B | 0/0 none/A | no | yes |
+| tbone_t10_j23c_v0_rA | 88 | 85 | 0/22 B/B | 2/0 A/A | **yes** | yes |
+| sideswipe_t10_j10_v1_rA | 33 | 94 | 0/0 none/B | 0/0 none/A | no | no |
+| leftturn_t10_j189a_v1_rA | 94 | 100 | 6/10 B/B | 0/3 **B/A** | no | yes |
+| leftturn_t10_j189a_v1_rB | 98 | 90 | 17/6 A/A | 4/5 B/B | **yes** | yes |
+| leftturn_t10_j189b_v0_rA | 100 | 90 | 12/14 B/B | 0/0 none/A | no | yes |
+| tbone_t10_j189a_v0_rB | 94 | 100 | 3/6 **B/A** | 0/0 none/B | no | yes |
+| tbone_t10_j189a_v2_rB | 71 | 81 | 1/4 **B/A** | 0/0 none/B | no | yes |
+| tbone_t10_j189b_v2_rA | 100 | 100 | 4/12 B/B | 0/0 none/A | no | yes |
+| sideswipe_t10_j10_v1_rB | 40 | 75 | 0/0 none/A | 0/0 none/B | no | no |
+
+Tracker-valid 83% of held-out clips (93% excluding the two sideswipe pairs), contact 92%. Extra-car rate: not measured
+(the Gemini screen returned 402, credits depleted); no clip was screened, so the screened row is empty.
+
+**Diagnosis.** Over the 9 non-sideswipe pairs: X-truth cases 7 right, 2 wrong, 0 no call; Y-truth cases 2 right, 1
+wrong, 6 no call (no clip of either story ends within 3 m of a Y aftermath; median end distance 5-13 m). Tracked runner
+speed in the Y story is 8.5-15.8 mph against a captioned 2.5-5 mph creep on all 9 pairs (`--sanity --split heldout`),
+while within a story the faster caption does give the faster car (sign test p < 0.05 on 5 of 11 pairs). PAN follows
+speed numbers a little but does not render "the runner creeps and the other car swerves", so both stories' clips look
+like the X story and the Y aftermath is unreachable. Sampling parameters did not fix this: PAN-ABC 2/11 vs fixed
+caption under the same rule 0-1/11, both far from the sim's 9/11. Fusion with the sim never changed a call.
+
+**Answer:** no. PAN cannot replace the hand-built simulator inside ABC on these pairs; its prior misses one of the two
+stories, which parameter sampling does not reach.
+
+Commands:
+```
+SEER_CLIP_BUDGET=3000 python3 -m pan_abc.gen --draws 6 --seeds 4 --workers 3 --pairs <11 held-out pairs>
+pan_judge/vm_score.sh pan_abc 24            # tracker on the Lambda VM, endings synced back
+python3 -m pan_abc.score --out docs/pan-abc.json
+python3 -m pan_abc.score --sanity --split heldout
+```
