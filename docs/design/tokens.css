@@ -34,10 +34,10 @@
   --A: #2F5D8C;
   --B: #A2401F;
   --truth: #5F7B3B;
-  --A-wash: rgba(47, 93, 140, .10);
+  --A-wash: rgba(47, 93, 140, .10);       /* row highlight for a hovered A seed */
   --B-wash: rgba(162, 64, 31, .10);
-  --truth-wash: rgba(95, 123, 59, .12);
-  --A-cloud: rgba(47, 93, 140, .16);       /* heatmap density fill */
+  --truth-wash: rgba(95, 123, 59, .12);   /* revealed ground-truth chip */
+  --A-cloud: rgba(47, 93, 140, .16);       /* heatmap clouds and meter end zones */
   --B-cloud: rgba(162, 64, 31, .16);
   --undecided: #C9CCC4;                    /* can't-tell band on the meter */
 
@@ -58,8 +58,8 @@
   --fs-h3: 20px;      /* Barlow 600 */
   --fs-h2: 26px;      /* Grenze */
   --fs-h1: 34px;      /* Grenze, wordmark */
-  --fs-verdict: 48px; /* Grenze, verdict sentence */
-  --fs-numeral: 72px; /* Barlow 500 tabular, P(A) */
+  --fs-verdict: 44px; /* Grenze, verdict sentence, one line at 500px */
+  --fs-numeral: 52px; /* Barlow 500 tabular, meter end numerals */
   --fs-raw: 12.5px;
 
   --lh-tight: 1.1;

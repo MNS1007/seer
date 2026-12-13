@@ -189,7 +189,7 @@ button { font: inherit; color: inherit; }
 .verdict .status { display: flex; align-items: center; gap: var(--s2); font-size: var(--fs-body); color: var(--text-soft); }
 .verdict .status .live { width: 8px; height: 8px; border-radius: 50%; background: var(--text); animation: pulse 1.6s var(--ease-out) infinite; }
 @keyframes pulse { 50% { opacity: .25; } }
-.verdict .big { font: 700 44px/1.02 var(--font-display); letter-spacing: var(--track-display); }
+.verdict .big { font: 700 var(--fs-verdict)/1.02 var(--font-display); letter-spacing: var(--track-display); }
 .verdict .sub { font-size: var(--fs-lead); line-height: 1.4; color: var(--text-soft); max-width: 36ch; margin-top: 6px; }
 
 /* belief meter: A end left, B end right, can't-tell band in the middle */
@@ -197,7 +197,7 @@ button { font: inherit; color: inherit; }
 .meter-ends { display: flex; justify-content: space-between; align-items: flex-end; }
 .meter-ends .end { display: flex; flex-direction: column; }
 .meter-ends .end.B { align-items: flex-end; }
-.meter-ends .num { font-size: 52px; font-weight: var(--w-medium); line-height: 1; letter-spacing: -.01em; }
+.meter-ends .num { font-size: var(--fs-numeral); font-weight: var(--w-medium); line-height: 1; letter-spacing: -.01em; }
 .meter-ends .who { font-size: var(--fs-body); font-weight: var(--w-semi); display: flex; align-items: center; gap: 6px; }
 .meter { position: relative; height: 30px; border-radius: var(--r-control); background: var(--well); }
 .meter .sideA, .meter .sideB { position: absolute; top: 0; bottom: 0; }
@@ -358,7 +358,7 @@ button { font: inherit; color: inherit; }
       <!-- lower row -->
       <section class="lower">
         <div>
-          <div class="panel-h"><h3>Where the cars stopped</h3><p>Top-down. Each mark is one replay's ending.</p></div>
+          <div class="panel-h"><h3>Where the cars stopped</h3><p>Top-down. Each mark is one car where it stopped in one replay.</p></div>
           <div class="heat">
             <svg class="map" viewBox="0 -10 680 216" role="img"
                  aria-label="Rest positions: story B replays end near where the real cars stopped; story A replays end about 10 metres short">
@@ -370,14 +370,15 @@ button { font: inherit; color: inherit; }
               <circle class="dotA" cx="118" cy="128" r="7"/>
               <path class="dotA" d="M178 112 l8 14 h-16z"/>
               <ellipse class="cloudB" cx="440" cy="100" rx="48" ry="24"/>
-              <circle class="dotB" cx="430" cy="106" r="7"/>
+              <circle class="dotB" cx="446" cy="112" r="7"/>
               <path class="dotB" d="M452 82 l8 14 h-16z"/>
               <line class="measure" x1="126" y1="127" x2="420" y2="103"/>
               <text class="soft halo" x="262" y="104">9.8 m</text>
               <path class="star" transform="translate(422 100) scale(1.1)" d="M0 -11 l3.1 6.6 7.2.9 -5.3 5 1.4 7.1 -6.4 -3.5 -6.4 3.5 1.4 -7.1 -5.3 -5 7.2 -.9z"/>
               <path class="star" transform="translate(436 46) scale(1.1)" d="M0 -11 l3.1 6.6 7.2.9 -5.3 5 1.4 7.1 -6.4 -3.5 -6.4 3.5 1.4 -7.1 -5.3 -5 7.2 -.9z"/>
-              <line class="measure" x1="450" y1="44" x2="500" y2="30" style="stroke-dasharray:none"/>
-              <text class="halo" x="506" y="34">Real rest, both cars</text>
+              <polyline class="measure" points="410,92 380,50 428,46" style="stroke-dasharray:none"/>
+              <line class="measure" x1="380" y1="50" x2="370" y2="38" style="stroke-dasharray:none"/>
+              <text class="halo" x="300" y="32">Real rest, both cars</text>
               <text class="halo" x="72" y="92">A replays</text>
               <text class="halo" x="498" y="140">B replays</text>
             </svg>
@@ -431,12 +432,12 @@ button { font: inherit; color: inherit; }
         <!-- x = 450 * P(B), so A stays on the left; one row per landed clip -->
         <rect class="bandfill" x="157.5" y="0" width="135" height="112"/>
         <line class="grid" x1="0" y1="0" x2="0" y2="112"/><line class="grid" x1="225" y1="0" x2="225" y2="112"/><line class="grid" x1="450" y1="0" x2="450" y2="112"/>
-        <polyline class="path" points="225,10 270,36 230,62 279,88 310,108"/>
+        <polyline class="path" points="225,10 270,36 230,62 279,88"/>
         <circle class="ptA" cx="225" cy="10" r="5.5"/><text x="8" y="15">A1</text>
         <circle class="ptB" cx="270" cy="36" r="5.5"/><text x="8" y="41">B1</text>
         <circle class="ptA" cx="230" cy="62" r="5.5"/><text x="8" y="67">A2</text>
         <circle class="ptB" cx="279" cy="88" r="5.5"/><text x="8" y="93">B2</text>
-        <circle cx="310" cy="108" r="4" fill="var(--text)"/><text x="322" y="113" style="fill:var(--text)">now</text>
+        <text x="292" y="93" style="fill:var(--text)">now</text>
         <text x="0" y="130">Needle after each clip</text>
       </svg>
 

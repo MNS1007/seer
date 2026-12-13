@@ -3,8 +3,9 @@
 The reference is `mock.html` (Case tab, mid-run) with `tokens.css`. Screenshots:
 `mock.png` (frost) and `mock-dark.png` (fjord). Component CSS sits in one sectioned
 `<style>` block in the mock, ready to lift into `studio/static/style.css`. Class names
-follow the ones `studio/static/app.js` already emits (`.tile .tag .badge`, `.lane.A`,
-`.meter .needle .interval`, `.verdict .big`, `.ev`, `.chip.truth`, `.notice`).
+reuse the main ones `studio/static/app.js` emits (`.tile .tag .badge`, `.lane.A`,
+`.meter .needle .interval`, `.verdict .big`, `.ev`, `.chip.truth`, `.notice`), but
+this is not a CSS-only swap. See "Changes needed in studio/" at the end.
 
 The feel is a calm instrument: one page tone, hairline rules, a single raised plate (the
 verdict), no shadows, no gradients, no card grid. Separation comes from rules and space.
@@ -34,7 +35,7 @@ verdict), no shadows, no gradients, no card grid. Separation comes from rules an
   12.5px. Sentence case. No all-caps, no letter-spaced eyebrows, no middle-dot meta strings
   and no arrows on buttons.
 - **Room legibility.** 16px floor for anything a judge reads; 14px only for tile tags,
-  badges and timeline meta. Verdict 44 to 48px, meter numerals 52px.
+  badges and timeline meta. Verdict 44px (`--fs-verdict`), meter numerals 52px (`--fs-numeral`).
 - **Motion.** Only three things move by themselves: the needle settling (700ms with a slight
   overshoot), a tile fading in when its clip lands (280ms, opacity only), and the running
   timeline step's crawling dash. Everything else answers a click. Respect
@@ -162,7 +163,7 @@ bottom:
 
 1. Status line, Barlow 16px ink-soft with a pulsing 8px ink dot while running: "4 of 12 clips
    in, still replaying". When done: "Settled after 9 clips, stopped early".
-2. **Verdict sentence**, Grenze 44 to 48px ink, one line at 500px: "Leaning toward story B",
+2. **Verdict sentence**, Grenze 44px ink, one line at 500px: "Leaning toward story B",
    then "The wreck supports story B", or "Seer can't tell" (see the banner). Never colour it.
 3. One plain sentence underneath, Barlow 18px ink-soft, saying why or what's next.
 4. Belief meter and trace.
@@ -254,3 +255,44 @@ on top use dashed hairline (measurement) with ink labels.
   Seer row in Barlow 600. The calibration plot uses ink for Seer and ink-soft for baselines,
   never role colours.
 - Failure atlas: groups headed in Grenze 20px with a count. Tiles carry the bad-state badge.
+
+## Changes needed in studio/ (not CSS-only)
+
+The current `app.js` and `index.html` need these JS and markup changes on top of the new
+stylesheet:
+
+1. **Meter direction.** Today `renderMeter()` sets `#mfill` width and `#mneedle` left to
+   P(A), so the needle sits toward A when A is likely. The design puts A-certain on the far
+   left, so the position is `(1 − P(A)) × 100%`, and the interval maps to `[1 − hi, 1 − lo]`.
+   Remove `.fillA` and `.mid`. Add the two end zones, the hatched band (from the engine's
+   thresholds), the end numerals and the trace. Label `#pA`/`#pB` as "31%" over "Story A",
+   not "A 31%".
+2. **Badge classes.** `badgeFor()` emits only `badge`, `badge bad`, `badge match` and
+   `badge valid`, and every `valid === false` clip gets `bad`, so "no contact" would render
+   struck through. Map flags to classes: `still moving` and `no contact` go to `warn`;
+   `car vanished`, `duplicated` and `guardrail` go to `bad`; a match goes to `match`;
+   observing gets no class.
+3. **Timeline grouping.** Today there is one `<details class="ev">` per event (each clip,
+   each judge). Group the events into the eight stage columns (Intake, Physics check,
+   Director, Simulate, Observe, Judge, Probe, Report). The column shows the latest summary,
+   and the expanded panel lists that stage's events with prompt, output, latency and cost.
+4. **Remove these:**
+   - the uppercase, letter-spaced `.eyebrow` and `h2` styles
+   - the "CAN'T TELL — " caps prefix
+   - the `◀ A` / `B ▶` arrows
+   - the middle dots in tile tags ("A · seed 2" becomes "A2") and in the header and
+     verdict sub line
+   - the "car A / car B" map legend (use blue car / red car)
+   - the pill tabs and the status pill
+   - the "FIXTURE —" string
+   - Story B orange `#d9600a`
+   - the system-ui font stack
+5. **Theme.** Set `data-theme` on `<html>` explicitly for the demo. Otherwise the OS
+   setting decides it.
+6. **Fonts.** Self-host the Grenze 700 and Barlow 400/500/600 woff2 files in
+   `studio/static` for the live demo, so a bad venue network can't drop back to Georgia.
+
+Not specced yet, to be done when this is applied to `studio/`: form controls (select,
+range, text inputs, checkbox), the clip scrub bar, the prior slider, and the ground-truth
+panel's layout. They follow the same rules: ink controls, 44px targets, hairline borders,
+4px radius.
