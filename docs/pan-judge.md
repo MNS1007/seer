@@ -2,6 +2,22 @@
 
 Status log (newest first). Final table and go/no-go at the end once runs finish.
 
+## 12:15 interim: self-consistency vote arm running (priority)
+
+- New arm (user request): S1 at K = 10 paired seeds (seed k used for story A and story B from the same start frame) on
+  3 dev + 11 held-out pairs. Each seed votes for the story whose ending is closer to the aftermath (frozen feature
+  `full`, valid-only; a seed abstains if either clip is invalid). Call only if the one-sided exact sign test on the
+  non-abstaining votes gives p < 0.1 (8/10 -> 0.055, 7/10 -> 0.17, 6/7 -> 0.063, 5/5 -> 0.031), else "can't tell".
+  Code: `pan_judge.score.vote_decision`, table from `python3 -m pan_judge.report`.
+- Early read (K = 6, partly scored): no pair called on dev (0/3, all can't tell); on held-out, cases do get called, but
+  e.g. tbone_t10_j189a_v0_rA votes A 5-1 when B is true and A 6-0 when A is true: high agreement there is PAN's story bias
+  (one story's endings sit nearer the wreck area whatever the truth), not evidence. Agreement vs correctness is
+  tracked per case for the calibration line.
+- Throughput: the laptop is at load average ~380, so clip scoring (not Reactor) is the bottleneck; scorer now runs
+  10 single-threaded workers with S1 first. The concurrent-session quota (5 across all agents) refused 6 clips;
+  they are requeued automatically (never charged).
+- Queue after S1 K = 10: E5 chain (dev), E4 fill (dev), S2 K = 6 (held-out), E3 oblique on the one oblique pair.
+
 ## 12:05 interim: oblique re-render fix ready for the VM
 
 `carla/rerender_oblique.py` (commit "fix(carla): rebuild oblique ...") now rebuilds each spec from
