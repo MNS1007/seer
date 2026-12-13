@@ -52,17 +52,30 @@ def contact(c):
     return bool(c["e"] and (c["e"].get("physics") or {}).get("contact"))
 
 
-def matched(clips, valid_only=False):
+def extras_ok(d):
+    """pan_judge.score's screen: the video model saw no extra vehicle and both cars stayed one car (None = unscreened)."""
+    f = d / "extras.json"
+    if not f.exists():
+        return None
+    try:
+        j = json.loads(f.read_text())
+    except ValueError:
+        return None
+    return bool(j.get("extra_vehicles", 1) == 0 and j.get("blue_same_throughout") and j.get("red_same_throughout"))
+
+
+def matched(clips, valid_only=False, screen=False):
     """Clips of (draw, seed) cells present for both stories, so n_A = n_B (as in physics/abc.py)."""
-    ok = lambda c: c["gen_ok"] and c["e"] and (c["e"]["ending"]["valid"] or not valid_only)
+    ok = lambda c: (c["gen_ok"] and c["e"] and (c["e"]["ending"]["valid"] or not valid_only)
+                    and (not screen or extras_ok(c["dir"]) is True))
     have = {L: {(c["draw"], c["seed"]): c for c in clips if c["story"] == L and ok(c)} for L in "AB"}
     cells = set(have["A"]) & set(have["B"])
     return {L: [have[L][k] for k in sorted(cells)] for L in "AB"}
 
 
-def case_lr(clips, cid, eps=3.0, kernel=False, valid_only=False):
+def case_lr(clips, cid, eps=3.0, kernel=False, valid_only=False, screen=False):
     acc, n = {}, {}
-    M = matched(clips, valid_only)
+    M = matched(clips, valid_only, screen)
     for L in "AB":
         S = M[L]
         n[L] = len(S)
@@ -97,7 +110,7 @@ def sim_log10(r, eps="3.0"):
 
 
 ARMS = {"eps3 (primary)": dict(eps=3.0), "eps5": dict(eps=5.0), "kernel3": dict(eps=3.0, kernel=True),
-        "eps3 valid-only": dict(eps=3.0, valid_only=True)}
+        "eps3 valid-only": dict(eps=3.0, valid_only=True), "eps3 extra-car screened": dict(eps=3.0, screen=True)}
 
 
 def pair_report(pid, sims):
@@ -108,6 +121,8 @@ def pair_report(pid, sims):
     row = {"pair": pid, "clips": len(clips), "gen_ok": len(ok), "scored": len(scored),
            "valid_rate": sum(c["e"]["ending"]["valid"] for c in scored) / max(1, len(scored)),
            "contact_rate": sum(contact(c) for c in scored) / max(1, len(scored)),
+           "extras_screened": sum(extras_ok(c["dir"]) is not None for c in scored),
+           "extras_fail": sum(extras_ok(c["dir"]) is False for c in scored),
            "per_story_n": {L: sum(c["story"] == L for c in scored) for L in "AB"}, "cases": {}, "arms": {}}
     for cid in cases:
         truth = json.loads((CASES / cid / "meta.json").read_text())["true_story"]
