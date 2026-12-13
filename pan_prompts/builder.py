@@ -41,6 +41,7 @@ VARIANTS = {
     "rich_fine": ("rich", "fine", "render"),       # P1+P2 with 1 s slices (ladder R4)
     "rich_cctv": ("rich", "physics", "cctv"),      # P3: real traffic-camera footage
     "rich_fine_cctv": ("rich", "fine", "cctv"),
+    "rich_nomeet": ("rich", "physics_nomeet", "render"),  # ablation: rich, but never says the cars meet
     "outcome": ("rich", "outcome", "render"),      # NOT a story arm: describes contact, never pool
 }
 
@@ -117,6 +118,14 @@ def geometry(sfm):
 
 
 # ---------------------------------------------------------------- story kinematics (story + start frame only)
+def _num(v, default):
+    """Null-safe float (LLM story JSON may carry explicit nulls)."""
+    try:
+        return float(v) if v is not None else float(default)
+    except (TypeError, ValueError):
+        return float(default)
+
+
 def _side_of(p, q):
     """'left'/'right': where q lies relative to p's heading (CARLA ground frame is left-handed, yaw clockwise)."""
     h = math.radians(p["yaw"])
@@ -125,9 +134,9 @@ def _side_of(p, q):
 
 
 def _speed_at(car, t):
-    v = car.get("speed_mph") or 0.0
+    v = _num(car.get("speed_mph"), 0.0)
     for a in car.get("actions", []):
-        if float(a.get("t0", 0)) <= t < float(a.get("t1", 1e9)):
+        if _num(a.get("t0"), 0.0) <= t < _num(a.get("t1"), 1e9):
             act, val = a.get("action"), a.get("value")
             if act in ("stop", "wait"):
                 return 0.0
@@ -141,7 +150,7 @@ def _speed_at(car, t):
 
 def _act_at(car, t):
     for a in car.get("actions", []):
-        if float(a.get("t0", 0)) <= t < float(a.get("t1", 1e9)):
+        if _num(a.get("t0"), 0.0) <= t < _num(a.get("t1"), 1e9):
             return a.get("action")
     return "hold"
 
@@ -161,7 +170,7 @@ def kinematics(story, sfm, seconds, dt=0.1):
         if meet is None and d < 3.5:
             meet = {"t": t, "x": (st["A"]["x"] + st["B"]["x"]) / 2, "y": (st["A"]["y"] + st["B"]["y"]) / 2}
         for k in "AB":
-            car = story["cars"].get(k, {})
+            car = story["cars"].get(k) or {}
             v = _speed_at(car, t) / 2.23694
             act = _act_at(car, t)
             o = st["B" if k == "A" else "A"]
@@ -286,11 +295,11 @@ def _main_action(car):
     acts = [a for a in car.get("actions") or [] if a.get("action") not in ("stop", "wait")]
     if not acts:
         return _first_action(car)
-    return max(acts, key=lambda a: float(a.get("t1", 1e3)) - float(a.get("t0", 0)))
+    return max(acts, key=lambda a: _num(a.get("t1"), 1e3) - _num(a.get("t0"), 0.0))
 
 
 def events_coarse(story, sfm, seconds):
-    cars = story["cars"]
+    cars = {k: (story.get("cars") or {}).get(k) or {} for k in "AB"}
     nm = {k: f"the {car_words(sfm, k)['colour']} car" for k in "AB"}
     a1, a2 = round(seconds * 0.3, 1), round(seconds * 0.6, 1)
     pa = {k: act_phrase(cars.get(k, {}), _main_action(cars.get(k, {})), units="mph") for k in "AB"}
@@ -317,10 +326,12 @@ def _traj(sfm, path, t0, t1, compact=False):
     return mv + (f", from the {r0} to the {r1}" if r0 != r1 else f", staying in the {r0}")
 
 
-def events_physics(story, sfm, seconds, fine=False, outcome=False, compact=False):
+def events_physics(story, sfm, seconds, fine=False, outcome=False, compact=False, nomeet=False):
     """Speeds in km/h, trajectories in image terms, mass/momentum language. Lint-clean unless outcome=True."""
-    cars = story["cars"]
+    cars = {k: (story.get("cars") or {}).get(k) or {} for k in "AB"}
     path, meet = kinematics(story, sfm, seconds)
+    if nomeet:
+        meet = None
     cw = {k: car_words(sfm, k) for k in "AB"}
     nm = {k: f"the {cw[k]['colour']} {cw[k]['model'].split()[-1]}" for k in "AB"}
     tm = meet["t"] if meet else seconds * 0.5
@@ -347,7 +358,7 @@ def events_physics(story, sfm, seconds, fine=False, outcome=False, compact=False
             for k in "AB":
                 act = None
                 for x in cars.get(k, {}).get("actions", []):
-                    if float(x.get("t0", 0)) <= (a + b) / 2 < float(x.get("t1", 1e9)):
+                    if _num(x.get("t0"), 0.0) <= (a + b) / 2 < _num(x.get("t1"), 1e9):
                         act = x
                 act = act or {"action": "hold"}
                 same = i > 0 and act is prev.get(k)
@@ -406,12 +417,13 @@ def build_caption(story_json, start_frame_meta, variant="rich", seconds=8):
     if evk == "coarse":
         events = events_coarse(story_json, start_frame_meta, seconds)
     else:
-        events = events_physics(story_json, start_frame_meta, seconds, fine=evk == "fine", outcome=evk == "outcome")
+        events = events_physics(story_json, start_frame_meta, seconds, fine=evk == "fine", outcome=evk == "outcome",
+                                nomeet=evk == "physics_nomeet")
     out = {k: (events if k == "events" else cap[k]) for k in KEYS}
     errs = validate(out, seconds, story_arm=variant != "outcome")
     if errs and evk != "coarse" and all(e.startswith("too long") for e in errs):
         events = events_physics(story_json, start_frame_meta, seconds, fine=evk == "fine", outcome=evk == "outcome",
-                                compact=True)
+                                compact=True, nomeet=evk == "physics_nomeet")
         out = {k: (events if k == "events" else cap[k]) for k in KEYS}
         errs = validate(out, seconds, story_arm=variant != "outcome")
     if errs:
@@ -425,7 +437,7 @@ def caption_tags(variant):
 
 def plain_prompt(story_json, sfm, level="medium", seconds=8):
     """Plain English for rewrite mode. short = one sentence per driver; medium = layout + speeds + inputs."""
-    cars = story_json["cars"]
+    cars = {k: (story_json.get("cars") or {}).get(k) or {} for k in "AB"}
     cw = {k: car_words(sfm, k) for k in "AB"}
     g = geometry(sfm)
     if level == "short":
@@ -446,8 +458,13 @@ def serialize(cap):
     return json.dumps(cap, separators=(",", ":"), ensure_ascii=False)
 
 
+LINT_OK = {"restaurant", "restaurants"}
+
+
 def lint(text):
-    return sorted({m.group(0).lower() for m in BANNED.finditer(text)})
+    """Full matched words (not stems) for the outcome-word rule; LINT_OK are known false hits."""
+    words = {m.group(0).lower() for m in re.finditer(BANNED.pattern + r"\w*", text, re.I)}
+    return sorted(words - LINT_OK)
 
 
 def rough_tokens(text):
