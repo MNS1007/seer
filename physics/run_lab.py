@@ -470,6 +470,8 @@ def cmd_report(a):
         if p.exists():
             j = json.loads(p.read_text())
             out[name] = j.get("summary") if name != "track_validation" else _track_summary(j)
+            if name == "abc":
+                out[name] = _abc_summary(j)
     p = LAB / "clip_scores.json"
     if p.exists():
         out["strategies"] = summarize(json.loads(p.read_text()))
@@ -477,6 +479,20 @@ def cmd_report(a):
     print(json.dumps({k: v for k, v in out.items() if k != "strategies"}, indent=1))
     for s, v in out.get("strategies", {}).items():
         print(s, {k: v[k] for k in v if k not in ("cases", "match_rate_3m")})
+
+
+def _abc_summary(j):
+    rows, summ = j["rows"], {"n_samples_per_story": j.get("n_samples_per_story")}
+    for split in ("dev", "heldout", "all"):
+        R = [r for r in rows if split == "all" or r.get("split") == split]
+        for eps in (rows[0]["lr"] if rows else []):
+            cs = [r["correct"][eps] for r in R]
+            k, w = sum(1 for x in cs if x), sum(1 for x in cs if x is False)
+            summ.setdefault(split, {})[eps] = {"correct": k, "wrong": w, "cant_tell": sum(1 for x in cs if x is None),
+                                               "n": len(cs), "wilson90_of_called": _wilson(k, k + w)}
+    summ["misses"] = {r["case"]: {e: v for e, v in r["correct"].items() if v is not True} for r in rows
+                      if any(v is not True for v in r["correct"].values())}
+    return summ
 
 
 def _track_summary(j):
