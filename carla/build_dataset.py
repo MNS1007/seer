@@ -72,13 +72,29 @@ def car_box(x, y, yaw, L=2.4, Wd=1.1):
     return [(x + c * a - s * b, y + s * a + c * b) for a in (-L, L) for b in (-Wd, Wd)]
 
 
-def choose_camera(c, z0, must):
+def choose_cameras(c, z0, must, n=4):
+    """Up to n framings (lowest height first, one per yaw) that keep `must` in frame."""
+    out, yaws = [], set()
     for z in (14.0, 16.0, 18.0, 21.0, 24.0, 28.0):
         for yaw in (0, 90, 180, 270, 45, 135, 225, 315):
+            if yaw in yaws:
+                continue
             tf = cam_transform(c, z, yaw)
             if inside(ground_to_pixel_H(tf, z0), must, 50):
-                return tf
-    return None
+                out.append(tf); yaws.add(yaw)
+    return out[:n]
+
+
+def colour_px(frame, Hg, x, y, L, r=70):
+    """Car-colour pixel count in a window around the projected car centre (occlusion check)."""
+    p = project(Hg, x, y)
+    if p is None:
+        return 0
+    u, v = int(p[0]), int(p[1])
+    win = frame[max(0, v - r):v + r, max(0, u - r):u + r].astype(int)
+    R, G, B = win[..., 0], win[..., 1], win[..., 2]
+    m = (B > 90) & (B > R + 50) & (B > G + 30) if L == "A" else (R > 110) & (R > G + 60) & (R > B + 40)
+    return int(m.sum())
 
 
 # ---------------------------------------------------------------- control
@@ -258,8 +274,8 @@ def plan(m, spec):
     pre_r = S.point_at(pr, (sR if spec["kind"] != "sideswipe" else s0 + 1.5) - (spec["v_run"] * PRE_T if spec["kind"] != "sideswipe" else -spec["v_run"] * SETTLE * DT))
     must = car_box(*pre_m) + car_box(*pre_r) + extra
     must += [(cx + dx, cy + dy) for dx in (-7, 7) for dy in (-7, 7)]
-    cam_tf = choose_camera((cx, cy, z0), z0, must)
-    return dict(spawns=spawns, cam_tf=cam_tf, center=(cx, cy, z0), z0=z0)
+    cams = choose_cameras((cx, cy, z0), z0, must)
+    return dict(spawns=spawns, cams=cams, cam_tf=cams[0] if cams else None, center=(cx, cy, z0), z0=z0)
 
 
 # ---------------------------------------------------------------- writing
@@ -327,14 +343,22 @@ def write_cases(out, spec, pl, runs, town, split):
     return ids
 
 
+MIN_PX = int(os.environ.get("MIN_PX", 400))
+
+
 def check(pl, run):
+    """None if usable, else (reason, camera_dependent)."""
     Hg = ground_to_pixel_H(pl["cam_tf"], pl["z0"])
     if run["flagged"]:
-        return "car rolled"
-    for key in ("pre", "rest"):
+        return "car rolled", False
+    for key, fr in (("pre", run["frames"][0]), ("rest", run["frames"][-1])):
         pts = [(run[key][L]["x"], run[key][L]["y"]) for L in "AB"]
         if not inside(Hg, pts, 40):
-            return f"{key} out of frame"
+            return f"{key} out of frame", True
+        px = {L: colour_px(fr, Hg, run[key][L]["x"], run[key][L]["y"], L) for L in "AB"}
+        run.setdefault("px", {})[key] = px
+        if min(px.values()) < MIN_PX:
+            return f"{key} car hidden {px}", True
     return None
 
 
@@ -373,15 +397,20 @@ def main():
             rec = dict(pair_id=spec["pair_id"], kind=spec["kind"])
             if pl is None or pl["cam_tf"] is None:
                 rec["why"] = "no plan/camera"; print(rec, flush=True); log.write(json.dumps(rec) + "\n"); continue
-            runs, why = {}, None
-            for v in ("X", "Y"):
-                r = run_episode(world, bp, spec, pl["spawns"], pl["cam_tf"], v)
-                if not r["ok"]:
-                    why = f"{v}: {r['why']}"; break
-                why = check(pl, r)
-                if why:
-                    why = f"{v}: {why}"; break
-                runs[v] = r
+            for cam_tf in pl["cams"]:
+                pl["cam_tf"] = cam_tf
+                runs, why, retry = {}, None, False
+                for v in ("X", "Y"):
+                    r = run_episode(world, bp, spec, pl["spawns"], cam_tf, v)
+                    if not r["ok"]:
+                        why = f"{v}: {r['why']}"; break
+                    bad = check(pl, r)
+                    if bad:
+                        why, retry = f"{v}: {bad[0]}", bad[1]; break
+                    runs[v] = r
+                if not retry:
+                    break
+                print(json.dumps(dict(pair_id=spec["pair_id"], retry_camera=why)), flush=True)
             if not why:
                 dpre = max(math.hypot(runs["X"]["pre"][L]["x"] - runs["Y"]["pre"][L]["x"],
                                       runs["X"]["pre"][L]["y"] - runs["Y"]["pre"][L]["y"]) for L in "AB")
@@ -392,7 +421,7 @@ def main():
             else:
                 split = "dev" if done < n_dev else "heldout"
                 ids = write_cases(out, spec, pl, runs, town, split)
-                rec.update(cases=[i[0] for i in ids], separable=ids[0][1]["separable"],
+                rec.update(cases=[i[0] for i in ids], px={v: runs[v]["px"] for v in runs}, separable=ids[0][1]["separable"],
                            shift=ids[0][1]["rest_shift_m"], sides_x=runs["X"]["sides"], sides_y=runs["Y"]["sides"])
                 done += 1
             rec["secs"] = round(time.time() - t0, 1)
