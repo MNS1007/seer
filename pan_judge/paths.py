@@ -33,6 +33,10 @@ def apply():
             return dict(sorted(by.items()))
         RL.pairs = pairs
         RL.list_cases = C.list_cases
+        if "oblique" in os.environ["PJ_CASES"]:
+            # oblique view: car bodies (1.4 m tall) project much wider onto the ground plane than from overhead
+            from physics import track as T
+            T.SIZE = {"len": (1.8, 11.0), "wid": (1.0, 7.5), "area": (2.0, 60.0)}
     if os.environ.get("PJ_LAB"):
         RL.LAB = Path(os.environ["PJ_LAB"])
     if os.environ.get("PJ_VIEW") == "oblique" and not getattr(S, "_pj_oblique", False):
