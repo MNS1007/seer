@@ -79,7 +79,7 @@ class Log:
     def __init__(self, d):
         self.d = Path(d)
         self.d.mkdir(parents=True, exist_ok=True)
-        self.f = (self.d / "events.jsonl").open("a")
+        self.f = (self.d / "events.jsonl").open("w")  # a chain is replayed from cache on resume: log it afresh
 
     def event(self, stage, summary, input=None, output=None, model=None, latency_s=None):
         rec = {"t": round(time.time(), 3), "stage": stage, "model": model, "summary": summary,
@@ -431,6 +431,12 @@ def run_chain(pair, letter, seed, variant, cut_s=2.5):
         target = sim.pose(t_story)
         base = template_caption(case, letter, poses, t_story, STEP_S)
         obs, notes = None, None
+        memo = sd / "steer.json"  # LLM outputs are memoised per step so a resumed chain replays the same captions
+        if memo.exists():
+            m = json.loads(memo.read_text())
+            cap, steered = m["caption"], steered + m["steered"]
+            log.event("director", f"(memo) {m['summary']}", output=m, model=RW_MODEL)
+            continue
         if llm_ok():
             try:
                 obs, lat = observe(sd / "kept.mp4")
@@ -455,6 +461,8 @@ def run_chain(pair, letter, seed, variant, cut_s=2.5):
         else:
             cap = base
             log.event("director", "LLM budget spent: deterministic re-timed template only")
+        jdump({"caption": cap, "steered": int(cap is not base), "obs": obs, "notes": notes,
+               "summary": (notes or {}).get("reason", "template")}, memo)
     # final unsteered clip
     fin = d / "final"
     last = {k: (now.get(k) or poses[k]) for k in "AB"}
