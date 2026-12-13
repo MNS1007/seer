@@ -75,10 +75,13 @@ def main() -> int:
     def copy_clip(name: str, with_ending: bool) -> None:
         s, d = clip_dirs[name], dst / "clips" / name
         if name not in copied:
-            tmp = dst / "clips" / f".{name}.tmp"
-            shutil.rmtree(tmp, ignore_errors=True)
-            shutil.copytree(s, tmp, ignore=shutil.ignore_patterns("ending.json"))
-            tmp.rename(d)  # appears atomically, so the watcher never sees half a clip
+            # media first, last_frame.png last: the watcher announces a clip once last_frame.png exists
+            d.mkdir(exist_ok=True)
+            for f in sorted(s.iterdir(), key=lambda f: f.name == "last_frame.png"):
+                if f.is_file() and f.name != "ending.json":
+                    tmpf = d / f".{f.name}.tmp"
+                    shutil.copy2(f, tmpf)
+                    tmpf.rename(d / f.name)
             copied.add(name)
         if with_ending and name not in endings and (s / "ending.json").exists():
             shutil.copy2(s / "ending.json", d / "ending.json")
@@ -94,7 +97,11 @@ def main() -> int:
                 prev_t = t
             name = clip_named(ev, names)
             stage = (ev.get("stage") or "").lower()
-            if name and "submit" not in stage:  # a clip lands when it is done, not when submitted
+            if name and "submit" in stage and name not in copied:  # the engine writes spec.json at submit
+                (dst / "clips" / name).mkdir(exist_ok=True)
+                if (clip_dirs[name] / "spec.json").exists():
+                    shutil.copy2(clip_dirs[name] / "spec.json", dst / "clips" / name / "spec.json")
+            elif name:  # the clip lands when it is done
                 copy_clip(name, with_ending=not stage.startswith(("simulate", "generate")))
             ev = dict(ev, replayed=True)
             out.write(json.dumps(ev) + "\n")
