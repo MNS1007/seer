@@ -24,6 +24,9 @@ BASE_CACHE = env.RUNS / "vlm_baseline"
 CLIPS = env.RUNS / "physics_lab"
 OBL_CLIPS = env.RUNS / "pan_judge_oblique"  # arm O1 (S1 wording, pole-mounted view), stored under S1/
 OBL_CASES = CASES.parent / "cases_oblique"
+OBST_CASES = CASES.parent / "cases_obstacle"
+OBST_CLIPS = env.RUNS / "vlm_pan_obstacle"  # vlm_pan.gen_obstacle: R3 + van sentence, K = 4, all seeds used
+OBST_PAIRS = ["tbone_t10_j189a_v0_rB", "tbone_t10_j189a_v2_rB", "tbone_t10_j189b_v2_rA"]
 OUT_JSON = Path(__file__).resolve().parents[1] / "docs" / "vlm-pan.json"
 
 HELDOUT_PAIRS = ["tbone_t10_j189a_v0_rA", "leftturn_t10_j532a_v0_rA", "tbone_t10_j23c_v0_rA",
@@ -76,6 +79,9 @@ Use them as one input when comparing each statement with where the cars actually
 def pan_frames(pair, root=None):
     """Frozen rule: the K lowest seeds whose A and B S1 clips are both tracker-valid."""
     seeds = {}
+    if root == OBST_CLIPS:  # no tracker validation on obstacle clips: all K seeds, same seeds for both stories
+        fr = {L: [last_frame(root / pair / "R3" / f"{L}_s{k}") for k in range(1, K + 1)] for L in "AB"}
+        return {"seeds": list(range(1, K + 1)), **fr}
     for f in ((root or CLIPS) / pair / "S1").glob("*/ending.json"):
         if "round" in f.parent.name:
             continue
@@ -87,10 +93,24 @@ def pan_frames(pair, root=None):
     return {"seeds": ok, "A": [seeds[s]["A"] for s in ok], "B": [seeds[s]["B"] for s in ok]}
 
 
-def degraded(case, w):
-    out = CACHE / "degraded" / f"{case}_w{w}.png"
+def last_frame(d):
+    out = d / "last_frame.png"
     if not out.exists():
-        im = Image.open(CASES / case / "aftermath.png").convert("RGB")
+        import cv2
+        cap = cv2.VideoCapture(str(d / "output.mp4"))
+        n = int(cap.get(cv2.CAP_PROP_FRAME_COUNT))
+        cap.set(cv2.CAP_PROP_POS_FRAMES, max(0, n - 1))
+        ok, fr = cap.read()
+        assert ok, d
+        cv2.imwrite(str(out), fr)
+    return out
+
+
+def degraded(case, w, src=None):
+    src = src or CASES / case / "aftermath.png"
+    out = CACHE / "degraded" / f"{case}{'' if src.parent.parent == CASES else '_' + src.parent.parent.name}_w{w}.png"
+    if not out.exists():
+        im = Image.open(src).convert("RGB")
         W, H = im.size
         small = im.resize((w, max(1, round(H * w / W))), Image.BOX)
         out.parent.mkdir(parents=True, exist_ok=True)
@@ -148,21 +168,24 @@ def build(case, mode="both", pan=None, w=None):
     """mode: both | after_only. pan: None | 'P' | 'shuf'. w (degradation): None (full) | 'w24' (aftermath 24 px)
     | 'nospeed' (speeds removed from statements) | 'crop' (aftermath cropped to the cars) | 'lo160' (both stills
     160 px) | 'obl' (oblique-camera stills and oblique PAN replays) | 'ns_crop' (nospeed + crop). Applied identically to V, P and shuf."""
-    d = (OBL_CASES if w == "obl" else CASES) / case
+    toks = set({"nospeed": "ns"}.get(t, t) for t in (w or "").split("_") if t)
+    d = (OBL_CASES if "obl" in toks else OBST_CASES if "obst" in toks else CASES) / case
     meta = json.loads((d / "meta.json").read_text())
     cols = {k: meta["cars"][k]["colour"] for k in ("A", "B")}
     stories = {k: (d / f"story_{k}.txt").read_text().strip() for k in ("A", "B")}
-    if w in ("nospeed", "ns_crop"):
+    if "ns" in toks:
         stories = {k: strip_speeds(v) for k, v in stories.items()}
     prompt = PROMPT.format(col_a=cols["A"], col_b=cols["B"], story_a=stories["A"], story_b=stories["B"])
-    if w == "obl":
+    if "obl" in toks:
         prompt = prompt.replace("fixed overhead camera", "fixed pole-mounted camera")
     pre, after = d / "pre_crash.png", d / "aftermath.png"
-    if w and w.startswith("w"):
-        after = degraded(case, int(w[1:]))
-    elif w in ("crop", "ns_crop"):
+    wt = [t for t in toks if t.startswith("w") and t[1:].isdigit()]
+    if wt:
+        after = degraded(case, int(wt[0][1:]), after)
+    if "crop" in toks:
+        assert d.parent == CASES
         after = cropped(case)
-    elif w == "lo160":
+    if "lo160" in toks:
         pre, after = lowres(d / "pre_crash.png", case + "_pre"), lowres(after, case + "_after")
     imgs = [pre, after]
     if mode == "after_only":
@@ -171,7 +194,7 @@ def build(case, mode="both", pan=None, w=None):
             ", same view in both images", "")
         imgs = [after]
     if pan:
-        fr = pan_frames(case.rsplit("_", 1)[0], OBL_CLIPS if w == "obl" else CLIPS)
+        fr = pan_frames(case.rsplit("_", 1)[0], OBL_CLIPS if "obl" in toks else OBST_CLIPS if "obst" in toks else CLIPS)
         sa, sb = ("A", "B") if pan == "P" else ("B", "A")
         n = len(imgs)
         block = PAN_BLOCK.format(start="image 1" if mode == "both" else "the scene 3 s before the crash (not shown)",
@@ -183,7 +206,9 @@ def build(case, mode="both", pan=None, w=None):
 
 
 def truth(case):
-    return json.loads((CASES / case / "meta.json").read_text())["true_story"]
+    for root in (CASES, OBST_CASES):  # scoring only
+        if (root / case).exists():
+            return json.loads((root / case / "meta.json").read_text())["true_story"]
 
 
 def tag(name, case, mode, pan, w):
@@ -267,6 +292,35 @@ def metrics(recs, cases):
             "verdicts": v}
 
 
+_PHYS = {}
+
+
+def physics(case, w):
+    """Physics ABC verdict at eps 3.0 m (pan-judge files): A / B / None."""
+    key = "abc_oblique" if "obl" in (w or "").split("_") else "abc_all"
+    if key not in _PHYS:
+        _PHYS[key] = {r["case"]: r for r in json.loads((env.RUNS / "pan_judge" / f"{key}.json").read_text())["rows"]}
+    r = _PHYS[key].get(case)
+    if not r:
+        return None
+    a, b = r["lr"]["3.0"]["acc_A"], r["lr"]["3.0"]["acc_B"]
+    return "A" if a > b else "B" if b > a else None
+
+
+def seer_row(verdicts, cases, w):
+    """Verdict only when VLM and physics agree, else refer."""
+    dec = right = 0
+    for c in cases:
+        ph = physics(c, w)
+        if ph and verdicts[c] == ph:
+            dec += 1
+            right += ph == truth(c)
+    n = len(cases)
+    return {"cases": n, "decided": dec, "decided_pct": round(100 * dec / n, 1), "correct": right, "wrong": dec - right,
+            "acc_on_decided": round(right / dec, 3) if dec else None, "acc_on_decided_wilson": wilson(right, dec),
+            "refer_pct": round(100 * (n - dec) / n, 1)}
+
+
 def discord(base, arm, cases):
     out = {"right_to_wrong": [], "right_to_abstain": [], "not_right_to_right": [], "changed": 0}
     for c in cases:
@@ -292,12 +346,13 @@ def load_all(name, cases, mode, pan, w):
     return out
 
 
-SCREEN = ["nospeed", "crop", "lo160", "obl", "ns_crop"]
+SCREEN = ["nospeed", "crop", "lo160", "obl", "ns_crop", "ns_w24", "obl_ns"]
+SCREEN2 = ["w24", "crop", "ns_crop", "ns_w24", "obl_ns"]  # second model (fable) screened on these only
 
 
 def cases_for(pairs, w):
     """Oblique: only pairs with oblique stills (and, for held-out, clips); others unchanged."""
-    if w != "obl":
+    if "obl" not in (w or "").split("_"):
         return cases_of(pairs)
     return [c for c in cases_of(pairs) if (OBL_CASES / c).exists()]
 
@@ -322,8 +377,9 @@ def calib():
     print("calibration acc_all", accs, "->", pick)
 
 
-def screen(models=("astra", "carbon")):
-    jobs = [(m, c, "both", None, w) for w in SCREEN for m in models for c in cases_for(CALIB_PAIRS, w)]
+def screen():
+    jobs = [("astra", c, "both", None, w) for w in SCREEN for c in cases_for(CALIB_PAIRS, w)]
+    jobs += [("fable", c, "both", None, w) for w in SCREEN2 for c in cases_for(CALIB_PAIRS, w)]
     run_jobs(jobs)
 
 
@@ -342,7 +398,7 @@ def conditions():
     return conds
 
 
-def heldout(models=("astra", "carbon"), only=None):
+def heldout(models=("astra", "fable"), only=None):
     jobs = []
     for cname, mode, w in conditions():
         if only and only not in (cname, mode, w, "lowres" if w and w.startswith("w") else None):
@@ -362,7 +418,7 @@ def score():
            "cost_usd": 0.0}
     calc = cases_of(CALIB_PAIRS)
     for m in ("astra", "carbon", "fable"):
-        for w in ["w%d" % x for x in LEVELS] + SCREEN:
+        for w in ["w%d" % x for x in LEVELS] + SCREEN + ["w24"]:
             cc = cases_for(CALIB_PAIRS, w)
             r = load_all(m, cc, "both", None, w)
             if all(r.values()):
@@ -382,7 +438,12 @@ def score():
             row["discord_P_vs_V"] = discord(ms["V"], ms["P"], cs)
             row["discord_shuf_vs_V"] = discord(ms["V"], ms["shuf"], cs)
             row["discord_shuf_vs_P"] = discord(ms["P"], ms["shuf"], cs)
-            row["per_case"] = {c: {"truth": truth(c), **{k: ms[k]["verdicts"][c] for k in ms}} for c in cs}
+            row["per_case"] = {c: {"truth": truth(c), "physics": physics(c, w), **{k: ms[k]["verdicts"][c] for k in ms}}
+                               for c in cs}
+            row["physics_alone"] = metrics({c: {"verdict": physics(c, w) or "cant_tell"} for c in cs}, cs)
+            row["physics_alone"].pop("verdicts")
+            row["seer_without_pan"] = seer_row(ms["V"]["verdicts"], cs, w)
+            row["seer_with_pan"] = seer_row(ms["P"]["verdicts"], cs, w)
             row["cost_usd"] = round(sum(r["cost_usd"] for k, a in arms.items() if k != "V" or w for r in a.values()), 3)
             out["cost_usd"] += row["cost_usd"]
             out["heldout"][f"{cname}/{m}"] = row
@@ -393,6 +454,8 @@ def score():
                       f"{t['acc_on_decided']} {t['acc_on_decided_wilson']} flips {t['pair_flips']}/{t['pairs']} "
                       f"{t['pair_flips_wilson']} wflips {t['wrong_flips']} conf {t['mean_conf']}")
             print("  P vs V", {k: v for k, v in row["discord_P_vs_V"].items()})
+            print("  seer w/o PAN", {k: row["seer_without_pan"][k] for k in ("decided", "correct", "wrong", "refer_pct")},
+                  "with PAN", {k: row["seer_with_pan"][k] for k in ("decided", "correct", "wrong", "refer_pct")})
             print("  shuf vs P", {k: v for k, v in row["discord_shuf_vs_P"].items()})
     out["cost_usd"] = round(out["cost_usd"], 3)
     OUT_JSON.write_text(json.dumps(out, indent=1))
@@ -406,6 +469,16 @@ if __name__ == "__main__":
         calib()
     elif cmd == "heldout":
         heldout(only=sys.argv[2] if len(sys.argv) > 2 else None)
+    elif cmd == "obst":
+        cs = cases_of(OBST_PAIRS)
+        pans = (None,) if len(sys.argv) < 3 else (None, "P", "shuf")
+        run_jobs([(m, c, "both", pan, "obst") for m in ("astra", "fable") for pan in pans for c in cs])
+        for m in ("astra", "fable"):
+            for pan in pans:
+                r = load_all(m, cs, "both", pan, "obst")
+                if all(r.values()):
+                    mm = metrics(r, cs)
+                    print("obst", m, pan or "V", {k: mm[k] for k in ("correct", "wrong", "decided", "pair_flips")}, mm["verdicts"])
     elif cmd == "screen":
         screen()
     elif cmd == "fable":
