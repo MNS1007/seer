@@ -53,7 +53,7 @@ def _pose(p):
     return {"x": p["x"], "y": p["y"], "yaw": p["yaw"], "speed": p.get("speed", 0.0)}
 
 
-def load_carla_out(name, pre_s=None):
+def load_carla_out(name, pre_s=2.0):
     """Adapt carla_out/<name>/ground_truth.json to the contract truth shape (in memory only)."""
     d = json.loads((CARLA_OUT / name / "ground_truth.json").read_text())
     gt, log = d["gt"], d["log"]
@@ -68,7 +68,11 @@ def load_carla_out(name, pre_s=None):
         "pre": {k: _pose(log[pre_i][k]) for k in "AB"}, "pre_index": pre_i,
         "pixel_to_ground": camera_homography(cam), "log": log,
     }
+    # stage_crash.py tbone: A comes out of the side street at speed, B holds the main road. Self-authored
+    # story roles for the lab: runner A, truth = X (runner moved in at speed), so story B (claims X) is true.
+    truth["spec"] = {"kind": gt["kind"], "runner": "A", "v_main": gt["vB"], "v_run": gt["vA"]}
     meta = {"case_id": f"carla_out/{name}", "crash_type": gt["kind"], "camera": cam, "source": "carla_out",
+            "claims": {"A": "Y", "B": "X"}, "true_story": "B", "runner": "A",
             "cars": {"A": {"model": "vehicle.tesla.model3", "colour": "blue"}, "B": {"model": "vehicle.audi.tt", "colour": "red"}}}
     return {"id": f"carla_out/{name}", "dir": CARLA_OUT / name, "truth": truth, "meta": meta,
             "pre_crash": CARLA_OUT / name / "pre_crash.png", "aftermath": CARLA_OUT / name / "at_rest.png"}
