@@ -3,6 +3,71 @@
 Status log (newest first). Numbers live in `docs/steering.json`; per-step logs are in
 `runs/steering/<pair>/<arm>/<story>_s<seed>/events.jsonl`.
 
+## 13:25 dev result at K = 10 (matched seeds 1-10, 2 dev pairs = 4 cases): steering does not help separation
+
+Votes are per case. Each seed votes for the story whose ending is closer to that case's aftermath (playbook D, valid
+clips only); a seed abstains if either story's clip is tracker-invalid. A case is decided when the one-sided sign test
+gives p < 0.1.
+
+| Arm | Videos | Steered steps | Re-rolls (A / B) | Seconds | Tracker-valid | Extra car | Vanished | Contact | Still moving at end | Adherence (m) | End err true / false (m) | Votes correct / wrong / abstain | Cases decided | Wrong calls |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| **V0** single 8 s | 40 | 0 | 0 / 0 | 8.0 | 39/40 | 5/40 | 1/40 | 39/40 | 2/40 | 1.83 | 4.98 / 6.98 | 33 / 5 / 2 | **3/4** | 0 |
+| **V0r** (V0 + validity re-roll) | 40 | 0 | 4 / 3 | 8.0 | **40/40** | **0/40** | 0/40 | 39/40 | 2/40 | 1.83 | 5.03 / 6.99 | **35 / 5 / 0** | **3/4** | 0 |
+| V1c1p0kr (steered, keep last, re-roll) | 40 | 1.02 | 3 / 5 | 6.0 | 40/40 | 8/40 | 0/40 | 38/40 | 5/40 | 1.59 | 5.54 / 7.18 | 24 / 16 / 0 | 1/4 | 0 |
+| V1c1p0krt (same, template only, no LLM) | 40 | 0 | 5 / 4 | 6.0 | 38/40 | 6/40 | 2/40 | 38/40 | 5/40 | 1.59 | 5.44 / 6.90 | 21 / 15 / 4 | 1/4 | 0 |
+| V1c1p0k (seeds 1-3) | 12 | 1.0 | 0 | 6.0 | 11/12 | 1/12 | 1/12 | 12/12 | 1/12 | 1.62 | 5.39 / 6.65 | 5 / 5 / 2 | 0/4 | 0 |
+| V1c1p0 (neutral final, seeds 1-3) | 12 | 1.0 | 0 | 8.5 | 3/12 | 7/12 | 9/12 | 10/12 | 7/12 | 1.60 | 18.5 / 17.1 | 0 / 0 / 12 | 0/4 | 0 |
+| V1c2p5 (spec'd cut, seeds 1-3) | 12 | 0 | 0 | 8.2 | 5/12 | 6/12 | 7/12 | 7/12 | 7/12 | 2.24 | 9.9 / 10.4 | 4 / 0 / 8 | 0/4 | 0 |
+| V2 (full steps, seeds 1-3) | 12 | 0 | 0 | 10.1 | 10/12 | 2/12 | 2/12 | 12/12 | 4/12 | 2.24 | 9.8 / 11.8 | 4 / 4 / 4 | 0/4 | 0 |
+
+Per case (true-story votes : false-story votes):
+
+| Case | V0 | V0r | kr |
+|---|---|---|---|
+| leftturn tx | 7:3 | 7:3 | 5:5 |
+| leftturn ty | 8:2, called | 8:2, called | 3:7 |
+| tbone tx | 9:0, called | 10:0, called | 10:0, called |
+| tbone ty | 9:0, called | 10:0, called | 6:4 |
+
+**The pre-registered held-out gate fails.** kr is valid 40/40 against V0's 39/40, but its votes are 24/40 correct
+against 33/38, and it decides 1/4 cases against 3/4. **Held-out runs V0 and V0r only; no steered held-out clips.**
+
+Why it fails (contact sheet `docs/steering.png`, bottom block: tbone seed 2, rows V0 A/B, kr A/B, krt A/B):
+
+- **V0's two stories end visibly differently.** For story A the red car ends above the blue one; for story B the blue
+  car ends above, turned the other way.
+- **In both chained arms the cars meet, stick and stop almost where they met, for both stories.** The ending
+  collapses to the meeting point, so the story information carried by the slide is lost. Re-timing a 5 s caption from a
+  mid-approach frame leaves PAN about 1-2 s of "after" text and little momentum to carry.
+- **A white extra car also drives in at the top in the chained clips.** The re-roll rule does not catch it, because
+  the tracker only checks blue and red blobs.
+- **Adherence before the gate does improve: 1.59 m against 1.83 m for V0.** The template-only control gets the same
+  1.59 m, so the gain comes from re-anchoring each step on tracked poses, not from Carbon or Astra. Compare V1c2p5 and
+  V2, which share the same step-0 clip and have no steered step: 2.24 m. Astra had 0 of 41 notes rejected by the lint.
+- **The neutral final clip (V1c1p0, V1c2p5) is the worst arm.** Told nothing about motion, PAN drives the cars through
+  each other and off the frame (top block of the sheet).
+
+**What does work: validity re-roll on the single shot (V0r).** It re-rolls a seed when the tracker loses a car or sees
+a duplicate. It costs 7 extra clips out of 40 and takes tracker-valid to 40/40 with 0 extra cars. Votes go 35/5 with no
+abstentions, against 33/5/2. Decided cases stay 3/4 with 0 wrong.
+
+Caveat on pairing: a re-rolled seed uses seed+1000r, so that story's clip is not strictly same-seed paired with the
+other story's.
+
+Budget so far: 301 of 450 Reactor clips (`runs/steering/ledger.jsonl`) and 147 of 200 LLM calls.
+
+Example videos:
+
+- V0, tbone seed 2: `runs/steering/tbone_t10_j23b_v0_rB/V0/A_s2/stitched.mp4` and `.../V0/B_s2/stitched.mp4`
+- kr, tbone seed 2: `runs/steering/tbone_t10_j23b_v0_rB/V1c1p0kr/A_s2/stitched.mp4` and `.../B_s2/stitched.mp4`
+- Steered loop with logs, leftturn seed 1: `runs/steering/leftturn_t10_j189a_v0_rA/V1c1p0kr/A_s1/`
+  (`events.jsonl` holds the frame used, the observer verdict and the rewritten caption for each step)
+- Neutral-final failure: `runs/steering/leftturn_t10_j189a_v0_rA/V1c1p0/A_s1/stitched.mp4`
+
+**Keep-last caveat.** In the k arms the footage after the gate runs under the step's story-arm builder caption. That
+caption has the same wording family as V0, and it carries Astra's pre-contact notes only in event 0. No LLM text is
+written after the gate. This is a deviation from "scene and subjects only after contact", and it is disclosed here.
+
 ## 13:05 decision rule (written before dev K = 10 is scored)
 
 At 1-3 matched dev seeds, the keep-last arms fix the rendering problem:
