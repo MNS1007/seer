@@ -75,9 +75,9 @@ async function openRun(key) {
   });
   es.addEventListener("clip", (m) => {
     const ci = JSON.parse(m.data);
-    const isNew = !S.clips.has(ci.name);
+    const prev = S.clips.get(ci.name);
     S.clips.set(ci.name, ci);
-    if (isNew) { renderFork(); renderOverlaySelect(); } else updateTile(ci);
+    if (!prev) { renderFork(); renderOverlaySelect(); } else updateTile(ci, prev);
     renderMap(); renderMeter(); renderReceipt();
   });
   es.addEventListener("verdict", (m) => { S.verdict = JSON.parse(m.data); renderVerdict(); setStatus("idle", "finished"); loadRunsQuiet(); });
@@ -119,6 +119,7 @@ $("#aftermath").addEventListener("click", () => S.run?.case?.aftermath && window
 
 function badgeFor(ci) {
   const e = ci.ending || {};
+  if (!ci.ready) return h("span", { class: "badge", text: "generating…" });
   if (!ci.has_ending) return h("span", { class: "badge", text: "observing…" });
   if (e.valid === false) return h("span", { class: "badge bad", text: e.flag });
   if (e.match) return h("span", { class: "badge match", text: "matches wreck" });
@@ -132,10 +133,11 @@ function tile(ci) {
     v, h("span", { class: "tag", text: `${ci.arm} · seed ${ci.seed ?? "?"}` }), badgeFor(ci));
   return el;
 }
-function updateTile(ci) {
+function updateTile(ci, prev) {
   const el = $(`.tile[data-clip="${CSS.escape(ci.name)}"]`);
   if (!el) return renderFork();
-  el.querySelector(".badge")?.replaceWith(badgeFor(ci));
+  if (!prev || prev.ready !== ci.ready || prev.video !== ci.video || prev.last_frame !== ci.last_frame) { el.replaceWith(tile(ci)); renderOverlaySelect(); }
+  else el.querySelector(".badge")?.replaceWith(badgeFor(ci));
 }
 function renderFork() {
   const lanes = { A: $("#laneA"), B: $("#laneB") };
@@ -219,7 +221,8 @@ function renderVerdict() {
   const big = $("#vbig");
   if (cant) { big.className = "big cant"; big.textContent = "Can't tell"; }
   else { const pick = p >= 0.5 ? "A" : "B"; big.className = "big " + pick; big.textContent = `Story ${pick}`; }
-  $("#vsub").textContent = cant ? `leans ${p >= 0.5 ? "A" : "B"} at ${pct(Math.max(p, 1 - p))}, not enough to call` : `the wreck supports driver ${p >= 0.5 ? "A" : "B"} · ${pct(Math.max(p, 1 - p))}`;
+  const thin = ["A", "B"].some((a) => (v.arms?.[a]?.valid ?? 3) < 3);
+  $("#vsub").textContent = cant ? (thin ? "too few valid replays to lean either way" : `leans ${p >= 0.5 ? "A" : "B"} at ${pct(Math.max(p, 1 - p))}, not enough to call`) : `the wreck supports driver ${p >= 0.5 ? "A" : "B"} · ${pct(Math.max(p, 1 - p))}`;
   if (cant) { $("#vcant").hidden = false; $("#vcant").textContent = "CAN'T TELL — " + (v.reasons?.[0] || "rule triggered"); }
   $("#vreasons").replaceChildren(...(v.reasons || []).map((r) => h("li", { text: r })));
   const arms = v.arms || {};
@@ -323,7 +326,7 @@ function addEventCard(ev, fresh) {
       h("div", {}, h("h2", { text: "input / prompt" }), h("pre", { class: "json", text: ev.input == null ? "–" : pretty(ev.input) })),
       h("div", {}, h("h2", { text: "output" }), h("pre", { class: "json", text: ev.output == null ? "–" : pretty(ev.output) }))));
   $("#timeline").append(card);
-  if (fresh) card.scrollIntoView({ block: "nearest", behavior: "smooth" });
+  if (fresh) { const tl = $("#timeline"); tl.scrollTop = tl.scrollHeight; }  // scroll the list, never the page
 }
 
 // ------------------------------------------------------------------ ground truth
@@ -552,7 +555,7 @@ async function loadAtlas() {
 async function loadSim() {
   const st = await api("/api/sim/status").catch(() => ({ up: false }));
   const img = $("#mjpeg");
-  if (st.up) { $("#simstatus").textContent = `CARLA live view at ${st.url}`; img.hidden = false; if (!img.src) img.src = st.url.replace(/\/$/, "") + "/"; }
+  if (st.up) { $("#simstatus").textContent = `CARLA live view at ${st.url}`; img.hidden = false; if (!img.src) img.src = st.stream || st.url.replace(/\/$/, "") + "/stream"; }
   else { $("#simstatus").textContent = `CARLA view not reachable at ${st.url || "localhost:8080"}. Start carla/live_view.py on the VM, then: ssh -L 8080:localhost:8080 <vm>`; img.hidden = true; }
   const health = await api("/api/health").catch(() => ({}));
   $("#gbudget").textContent = `Reactor key ${health.keys?.REACTOR_API_KEY ? "present" : "MISSING"} · client ${health.reactor_client} · studio budget ${health.clips_spent}/${health.clip_budget} clips this session`;
@@ -610,6 +613,19 @@ $$("button[data-sc]").forEach((b) => b.addEventListener("click", async () => {
   const r = await fetch("/api/sim/scenario", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ prompt: $("#scprompt").value, action: b.dataset.sc }) });
   $("#scout").textContent = pretty(await r.json().catch(() => ({ status: r.status })));
 }));
+
+setInterval(async () => {
+  try {
+    const runs = await api("/api/runs");
+    const sel = $("#runpick");
+    if (runs.length !== sel.options.length || runs.some((r, i) => sel.options[i]?.value !== `${r.case_id}/${r.run_id}`)) {
+      const cur = sel.value; S.runs = runs;
+      sel.replaceChildren(...runs.map((r) => h("option", { value: `${r.case_id}/${r.run_id}`, text:
+        `${r.fixture ? "FIXTURE · " : ""}${r.replay_of ? "replay · " : ""}${r.case_id} / ${r.run_id}${r.has_verdict ? "" : " (running)"}` })));
+      sel.value = cur;
+    }
+  } catch {}
+}, 5000);
 
 // ------------------------------------------------------------------ boot
 (async () => {
