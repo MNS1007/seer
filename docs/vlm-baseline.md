@@ -86,8 +86,9 @@ the best model gets 8/11 flips with 3 wrong cases.
 
 ## Comparison with PAN (docs/pan-judge.md on `stream/pan-judge`)
 
-On the same frozen 11 held-out pairs, PAN alone got 3/11 pair flips (0.10-0.57; strict post-hoc 5/11, 0.21-0.72)
-with 0 wrong flips and missed the go bar (Wilson lower bound > 0.25, zero wrong flips). Sim-only ABC got 9/11
+On the same frozen 11 held-out pairs, PAN alone with plain S1 captions got 3/11 pair flips (0.10-0.57; strict post-hoc 5/11, 0.21-0.72)
+with 0 wrong flips and missed the go bar. With the rich R3 captions it later got 6/11 (0.28-0.79), 0 wrong, which passes the bar
+(see the FINAL section of docs/pan-judge.md for the leakage caveat and the zero-PAN control). The S1 result (Wilson lower bound > 0.25, zero wrong flips). Sim-only ABC got 9/11
 with 2 wrong cases. Each frontier VLM given the same two stills gets 11/11 (0.74-1.00) with 0 wrong and clears
 the bar easily. On this dataset a single VLM call beats the video-model judge. Even the aftermath-only Carbon
 ablation (8/11) beats PAN, though it has 3 wrong cases.
