@@ -102,3 +102,19 @@ undegraded aftermath), so this leg is not degraded and is optimistic compared wi
 then PAN replays (prompt builder "rich", K = 4 per story, Reactor concurrency 2) and V+P plus shuffled on all pairs
 (not only V failures, so the comparison is not selected on V's errors; V-failure pairs reported as a subset).
 Reported separately from the degraded-evidence conditions.
+
+## Addendum 14:20 (Gemini outage; more calibration conditions; held-out V+P results not yet read)
+
+- gemini-4-carbon returns HTTP 402 (prepaid credits used up) since about 13:50; every Carbon call after that failed
+  (195 records, moved to runs/vlm_pan/failed_carbon_402/, never scored). **Second model is now claude-fable-5-2**
+  (effort high, same prompt and call path). Carbon is missing from every row after the outage; it is added back if
+  credits return.
+- Astra calibration screening (V only): w96 28/28, w48 28/28, w24 25/28 (3 abstain, 11/14 flips), nospeed 28/28,
+  crop 26/28 (2 abstain, 12/14), lo160 28/28, obl 26/26. Under the 14:05 rule only **w24** qualifies (flips 11/14 <= 80%).
+- More calibration conditions, same selection rule, screened before any held-out run of them: `ns_w24` (no speeds +
+  24 px aftermath), `obl_ns` (oblique + no speeds), plus `ns_crop`. Fable is screened on w24, crop, ns_crop, ns_w24,
+  obl_ns. A condition is selected if either model meets the rule.
+- Obstacle cases (3 pairs, data/cases_obstacle/): V run first (Astra 6/6, 3/3 flips). PAN replays from
+  `vlm_pan.gen_obstacle` (R3 + one sentence giving the parked van's colour, place in the frame and distance to the nearest
+  car, from its start-frame pose only), K = 4 per story, seeds 1-4, no tracker filter (the tracker is not validated with
+  a third vehicle), Reactor concurrency 2.
