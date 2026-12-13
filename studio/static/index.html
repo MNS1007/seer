@@ -1,0 +1,226 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Seer Studio</title>
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<header class="top">
+  <div class="brand">
+    <h1>Seer</h1>
+    <div>
+      <div class="eyebrow">Studio · which story does the wreck support?</div>
+      <div class="hint" id="runlabel">no run loaded</div>
+    </div>
+  </div>
+  <div class="controls">
+    <label for="runpick">Run</label>
+    <select id="runpick"></select>
+    <select id="speed" title="replay speed">
+      <option value="1">×1</option><option value="2" selected>×2</option><option value="4">×4</option><option value="10">×10</option>
+    </select>
+    <button id="replay" class="quiet" title="Replay this run with its original timing (no Reactor calls)">Replay</button>
+    <span class="status" id="status" data-state="idle">idle</span>
+  </div>
+</header>
+<nav class="tabs" role="tablist">
+  <button role="tab" data-tab="case" aria-selected="true">Case</button>
+  <button role="tab" data-tab="sim">Sim lab</button>
+  <button role="tab" data-tab="library">Clip library</button>
+  <button role="tab" data-tab="eval">Eval</button>
+  <button role="tab" data-tab="physics">Physics lab</button>
+  <button role="tab" data-tab="atlas">Failure atlas</button>
+</nav>
+<main>
+  <div class="notice fixture" id="fixture-bar"></div>
+  <div class="notice" id="notice"></div>
+
+  <!-- ================================================================ CASE -->
+  <section class="tab on" id="tab-case">
+    <div class="grid case-grid">
+      <div class="stack">
+        <div class="panel">
+          <h2>The wreck</h2>
+          <img class="fit thumb" id="aftermath" alt="aftermath">
+          <p class="hint" id="casenote"></p>
+        </div>
+        <div class="panel stack">
+          <h2>Two statements</h2>
+          <div class="story A"><b>Driver A · blue car</b><span id="storyA">–</span></div>
+          <div class="story B"><b>Driver B · red car</b><span id="storyB">–</span></div>
+        </div>
+        <div class="panel">
+          <h2>Start frame sent to PAN</h2>
+          <img class="fit thumb" id="startthumb" alt="start frame" title="open the input inspector">
+          <div class="mono hint" id="startsha"></div>
+        </div>
+      </div>
+
+      <div class="panel fork-panel">
+        <h2>The fork · one frame, each story's futures</h2>
+        <div class="fork">
+          <div class="lane A" id="laneA"><div class="lane-title">Story A</div></div>
+          <div class="fork-centre">
+            <img id="forkstart" alt="shared pre-crash frame">
+            <div class="arrows"><span class="A">◀ A</span><span class="B">B ▶</span></div>
+            <div class="eyebrow">shared pre-crash frame</div>
+          </div>
+          <div class="lane B" id="laneB"><div class="lane-title">Story B</div></div>
+        </div>
+        <div class="extra-lanes" id="laneX"></div>
+        <div class="scrub">
+          <button class="small" id="playall">Pause</button>
+          <input type="range" id="scrub" min="0" max="1000" value="0" aria-label="scrub all clips">
+          <span class="mono" id="scrubt">0.0 s</span>
+          <button class="small" id="lastframes" title="show every clip's last frame">Last frames</button>
+        </div>
+        <div class="grid two" style="margin-top:14px">
+          <div>
+            <h2>Where the cars stopped</h2>
+            <svg class="map" id="map" viewBox="0 0 400 300"></svg>
+            <div class="legend">
+              <span><i style="background:var(--A)"></i>story A seeds</span>
+              <span><i style="background:var(--B)"></i>story B seeds</span>
+              <span><i style="background:var(--truth)"></i>★ real rest</span>
+              <span class="hint">● car A &nbsp; ■ car B</span>
+            </div>
+          </div>
+          <div>
+            <h2>Imagined vs real</h2>
+            <div class="row" style="margin:0 0 8px"><select id="ovclip"></select></div>
+            <div class="overlay"><img id="ovbase" alt="real aftermath"><img class="top" id="ovtop" alt="generated last frame"></div>
+            <div class="row"><span class="hint">real wreck</span><input type="range" id="ovfade" min="0" max="100" value="50" style="flex:1"><span class="hint">PAN last frame</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="stack">
+        <div class="panel verdict" id="verdict">
+          <h2>Verdict</h2>
+          <div class="big" id="vbig">waiting</div>
+          <div class="sub" id="vsub">clips land here as they finish</div>
+          <div class="cant-banner" id="vcant" hidden>CAN'T TELL</div>
+          <div class="meter" id="meter"><div class="fillA" id="mfill" style="width:50%"></div><div class="interval" id="mint" hidden></div><div class="mid"></div><div class="needle" id="mneedle" style="left:50%"></div></div>
+          <div class="meter-labels"><span class="A" id="pA">A 50%</span><span class="B" id="pB">50% B</span></div>
+          <div class="row"><label for="prior">Prior P(A)</label><input type="range" id="prior" min="5" max="95" value="50" style="flex:1"><span class="mono" id="priorv">50%</span></div>
+          <ul class="reasons" id="vreasons"></ul>
+          <dl class="facts" id="vfacts"></dl>
+          <div class="reveal">
+            <label class="check"><input type="checkbox" id="reveal"> Reveal ground truth</label>
+            <div id="truthchip" hidden></div>
+          </div>
+          <div class="receipt">
+            <div><b id="rclips">0</b><span>clips</span></div>
+            <div><b id="rtime">0 s</b><span>time</span></div>
+            <div><b id="rcost">$0.00</b><span>spent</span></div>
+          </div>
+          <div class="receipt-vs">reconstruction expert: days, $150–595/hr</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="grid two" style="margin-top:14px">
+      <div class="panel">
+        <h2>Reasoning timeline</h2>
+        <div class="timeline" id="timeline"></div>
+      </div>
+      <div class="panel">
+        <h2>Ground truth (CARLA)</h2>
+        <div class="grid two">
+          <div><h3>Real crash</h3><video class="fit" id="gtclip" controls muted playsinline></video><p class="hint" id="gtclipnote"></p></div>
+          <div><h3>Real aftermath</h3><img class="fit" id="gtafter" alt=""></div>
+          <div><h3>False story, run in CARLA</h3><img class="fit" id="gtfalse" alt=""><p class="hint" id="gtfalsenote"></p></div>
+          <div><h3>Facts</h3><dl class="facts" id="gtfacts"></dl></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================================================================ SIM LAB -->
+  <section class="tab" id="tab-sim">
+    <div class="grid two">
+      <div class="panel">
+        <h2>CARLA live view</h2>
+        <div class="notice" id="simstatus">checking localhost:8080…</div>
+        <img class="mjpeg" id="mjpeg" alt="CARLA live view" hidden>
+        <h2 style="margin-top:14px">Scenario prompt</h2>
+        <textarea class="plain" id="scprompt" placeholder="blue sedan pulls out of the side street, red car going 30 mph on the main road"></textarea>
+        <div class="row">
+          <button data-sc="truth">Run truth</button>
+          <button data-sc="false">Run the false story</button>
+          <button data-sc="save">Save as case</button>
+        </div>
+        <pre class="json" id="scout" style="margin-top:10px">command output appears here (POST /api/sim/scenario → $SEER_SIM_CMD)</pre>
+      </div>
+      <div class="panel">
+        <h2>FastPAN2</h2>
+        <label for="gframe">Start frame (path under the data root)</label>
+        <div class="row" style="margin-top:4px"><select id="gframe" style="flex:1"></select></div>
+        <div class="row"><input type="text" id="gframepath" placeholder="or type a path, e.g. data/cases/x/pre_crash.png" style="flex:1"></div>
+        <div class="cropwrap" style="margin-top:8px"><img class="fit" id="gframeimg" alt=""></div>
+        <div class="row">
+          <label class="check"><input type="radio" name="gmode" value="plain" checked> plain prompt</label>
+          <label class="check"><input type="radio" name="gmode" value="raw"> raw 7-key caption</label>
+          <label class="check"><input type="checkbox" id="gwrite"> write the caption with Gemini first</label>
+        </div>
+        <textarea id="gprompt" class="plain" placeholder="The blue car drives out of the side street; the red car keeps going left."></textarea>
+        <div class="lintline" id="glint"></div>
+        <div class="row">
+          <label>seconds <input type="number" id="gsec" min="5" max="20" value="5" style="width:5em"></label>
+          <label>seeds <input type="text" id="gseeds" value="1 2 3" style="width:8em"></label>
+          <label class="check"><input type="checkbox" id="gdry"> dry run (show spec only)</label>
+          <span class="spacer"></span>
+          <button class="primary" id="ggo">Generate</button>
+        </div>
+        <p class="hint" id="gbudget"></p>
+        <pre class="json" id="gout" style="margin-top:10px">specs and results appear here</pre>
+        <div class="cards" id="gclips" style="margin-top:10px"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================================================================ LIBRARY -->
+  <section class="tab" id="tab-library">
+    <div class="panel">
+      <div class="row" style="margin:0">
+        <h2 style="margin:0">Every clip, with its exact spec</h2><span class="spacer"></span>
+        <label>run <select id="libfilter"><option value="">all</option></select></label>
+        <label class="check"><input type="checkbox" id="libdry" checked> dry run</label>
+      </div>
+      <p class="hint">Recreate = same caption + seed + frame (determinism check). Fork = edit one thing. Continue = chain from the last frame. Dry run returns the exact request without calling Reactor.</p>
+    </div>
+    <div class="cards" id="library"></div>
+  </section>
+
+  <!-- ================================================================ EVAL -->
+  <section class="tab" id="tab-eval">
+    <div class="bignums" id="evalnums"></div>
+    <div class="panel">
+      <div class="row" style="margin:0"><h2 style="margin:0">Cases</h2><span class="spacer"></span><label class="check"><input type="checkbox" id="evalfix"> include fixtures</label></div>
+      <table class="t" id="evaltable"></table>
+      <p class="hint">Latest non-replay run per case. Accuracy counts decided verdicts on separable cases; Wilson 95% interval.</p>
+    </div>
+  </section>
+
+  <!-- ================================================================ PHYSICS -->
+  <section class="tab" id="tab-physics">
+    <div class="panel" id="physics"><h2>Physics lab</h2><p class="hint">waiting for docs/physics-lab.json</p></div>
+  </section>
+
+  <!-- ================================================================ ATLAS -->
+  <section class="tab" id="tab-atlas">
+    <div class="panel"><h2>Where the world model breaks</h2><p class="hint">Every clip whose ending is not plainly valid, grouped by flag. Counts per crash type below each group.</p></div>
+    <div id="atlas"></div>
+  </section>
+</main>
+
+<dialog id="drawer">
+  <div class="drawer-head"><h3 id="dtitle" style="margin:0">clip</h3><span id="dchips"></span><span class="spacer"></span><button id="dclose">Close</button></div>
+  <div class="drawer-body" id="dbody"></div>
+</dialog>
+
+<script src="/static/app.js"></script>
+</body>
+</html>
