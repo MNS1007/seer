@@ -1,0 +1,93 @@
+"""Score new clips in parallel (tracker + physics checks, no motion IoU) and add the E2 physics filter.
+
+  python3 -m pan_judge.score_clips [--root runs/physics_lab] [--workers 6] [--watch]
+
+Writes track.json / ending.json per clip (same format as physics.run_lab score, minus motion IoU) and
+adds "filters" + "pick" to ending.json. The E2 picker never reads the aftermath: a clip is kept if it is
+tracker-valid, the cars meet (contact rule), and no car jumps more than JUMP_M between frames (teleport).
+"""
+import argparse
+import json
+import math
+import time
+from concurrent.futures import ProcessPoolExecutor
+from pathlib import Path
+
+JUMP_M = 3.0      # per frame at 24 fps (= 72 m/s): frozen on dev before held-out scoring
+
+
+def max_jump(track):
+    fr = track["frames"]
+    m = 0.0
+    for k in "AB":
+        prev = None
+        for f in fr:
+            p = f.get(k)
+            if p is None:
+                prev = None
+                continue
+            if prev is not None:
+                m = max(m, math.hypot(p["x"] - prev["x"], p["y"] - prev["y"]))
+            prev = p
+    return m
+
+
+def add_filters(d):
+    d = Path(d)
+    e = json.loads((d / "ending.json").read_text())
+    tr = json.loads((d / "track.json").read_text())
+    mj = max_jump(tr)
+    f = {"valid": bool(e["ending"]["valid"]), "contact": bool((e.get("physics") or {}).get("contact")),
+         "max_jump_m": round(mj, 2), "no_teleport": mj <= JUMP_M}
+    e["filters"] = f
+    e["pick"] = f["valid"] and f["contact"] and f["no_teleport"]
+    (d / "ending.json").write_text(json.dumps(e, indent=1))
+    return e["pick"]
+
+
+def score_one(d):
+    from physics import run_lab as RL
+    d = Path(d)
+    try:
+        if not (d / "ending.json").exists():
+            P = RL.pairs()
+            RL.score_clip(d, P[d.parts[-3]], {})
+        return str(d), add_filters(d), None
+    except Exception as ex:  # one bad clip must not stop the batch
+        return str(d), None, repr(ex)[:200]
+
+
+def todo(root):
+    out = []
+    for mp4 in Path(root).glob("*/*/*/output.mp4"):
+        d = mp4.parent
+        if "round" in d.name or "rewrite_status" not in json.loads((d / "spec.json").read_text()):
+            continue  # download not finished yet (run_clip writes rewrite_status after it)
+        if (d / "ending.json").exists():
+            j = json.loads((d / "ending.json").read_text())
+            if "filters" in j:
+                continue
+        out.append(str(d))
+    return sorted(out)
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--root", default="/Users/mns/developer/pan2-setup/runs/physics_lab")
+    ap.add_argument("--workers", type=int, default=6)
+    ap.add_argument("--watch", type=float, default=0, help="keep polling for new clips for this many minutes")
+    a = ap.parse_args()
+    t_end = time.time() + 60 * a.watch
+    with ProcessPoolExecutor(a.workers) as ex:
+        while True:
+            jobs = todo(a.root)
+            for d, pick, err in ex.map(score_one, jobs):
+                print(time.strftime("%H:%M:%S"), Path(d).relative_to(a.root), "pick" if pick else "-", err or "", flush=True)
+            if time.time() > t_end:
+                break
+            if not jobs:
+                time.sleep(20)
+
+
+if __name__ == "__main__":
+    main()
