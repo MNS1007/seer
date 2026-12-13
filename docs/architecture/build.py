@@ -1,6 +1,6 @@
 """Build the Seer architecture figure (SVG + HTML) from one source.
 
-Usage: python3 build.py FONT_DIR
+Usage: python3 build.py [FONT_DIR]   (default: ./fonts next to this file)
 FONT_DIR holds the latin woff2 files for Barlow (400, 400 italic, 500, 600)
 and Grenze 700, plus Fira Sans greek woff2 used only as the Greek fallback
 for Barlow (Barlow has no Greek glyphs). Fonts are embedded as base64 so the
@@ -32,6 +32,8 @@ FONTS = [
     ("Barlow", "italic", 400, "FiraSans-italic-400-greek.woff2", "U+0370-03FF"),
     ("Barlow", "normal", 500, "FiraSans-normal-500-greek.woff2", "U+0370-03FF"),
     ("Barlow", "normal", 600, "FiraSans-normal-500-greek.woff2", "U+0370-03FF"),
+    # Barlow's own glyphs for these, declared last so they win over the Greek fallback
+    ("Barlow", "normal", 400, "Barlow-normal-400-symbols.woff2", "U+394,U+3BC,U+2264"),
 ]
 
 
@@ -137,7 +139,7 @@ text{{font-family:'Barlow',sans-serif;fill:{p['ink']}}}
 .ln{{fill:none;stroke-width:2.4;stroke-linejoin:round}}
 .ln-a{{stroke:{p['a']}}} .ln-b{{stroke:{p['b']}}} .ln-gt{{stroke:{p['gt']}}}
 .ln-soft{{stroke:{p['soft']}}} .ln-ink{{stroke:{p['ink']}}}
-.rail{{stroke:{p['soft']};stroke-width:2.4}}
+.rail{{stroke:{p['ink']};stroke-width:2.4}}
 .rule{{stroke:{p['hair']};stroke-width:1.2}}
 .dot-soft{{fill:{p['soft']}}}
 """
@@ -190,26 +192,22 @@ def build(p, fonts):
     cx, cw = cols["comp"]
     f.box(cx, TOP, cw, 180, "model", "Intake, director", "Claude",
           ["story JSON: cars, speeds,", "timed actions", "7-key caption per story", "neutral, wishful controls"])
-    f.box(cx, 482, 200, 140, "code", "Pre-filter", "code",
+    f.box(cx + 50, 482, 200, 140, "code", "Pre-filter", "code",
           ["decel ≤ μg, timing", "closes, else", "impossible as told"])
     f.path(f"M236,324 H{cx-2}", "a")
     f.path(f"M236,414 H{cx-2}", "b")
-    f.path(f"M{cx+100},452 V480", "soft")
+    f.path(f"M{cx+150},452 V480", "ink")
+    f.path(f"M{cx+252},600 H{cols['jud'][0]-2}", "ink", "story JSON A, B", 760, 592)
 
     # imagine
     ix, iw = cols["img"]
-    f.box(ix, TOP, iw, 296, "world", "FastPAN2", "Reactor",
+    f.box(ix, TOP, iw, 200, "world", "FastPAN2", "Reactor",
           ["*x* ~ *p*(*x* | *s*_{0}, *c*, seed)", "K seeds per arm", "5–20 s clip from *s*_{0}"])
-    for i in range(4):
-        fx = ix + 18 + i * 50
-        op = ' fill-opacity="0.22"' if i == 0 else ' fill-opacity="0"'
-        f.add(f'<rect x="{fx}" y="488" width="42" height="30" rx="2" fill="{p["filltext"]}"{op} '
-              f'stroke="{p["filltext"]}" stroke-width="1.4"/>')
-    f.path(f"M{cx+cw+2},330 H{ix-2}", "a", "*c*_{A}", (cx + cw + ix) / 2, 320)
-    f.path(f"M{cx+cw+2},410 H{ix-2}", "b", "*c*_{B}", (cx + cw + ix) / 2, 400)
-    f.path(f"M{cx+cw+2},520 H{ix-2}", "soft", "*c*_{0}, *c*_{W}", (cx + cw + ix) / 2 - 4, 508)
+    f.path(f"M{cx+cw+2},312 H{ix-2}", "a", "*c*_{A}", (cx + cw + ix) / 2, 302)
+    f.path(f"M{cx+cw+2},372 H{ix-2}", "b", "*c*_{B}", (cx + cw + ix) / 2, 362)
+    f.path(f"M{cx+cw+2},432 H{ix-2}", "soft", "*c*_{0}, *c*_{W}", (cx + cw + ix) / 2 - 4, 420)
     # conditioning lines from the top
-    f.path(f"M236,238 H{ix+iw/2} V{TOP-2}", "soft")
+    f.path(f"M236,238 H{ix+iw/2} V{TOP-2}", "ink")
 
     # observe
     ox, ow = cols["obs"]
@@ -218,43 +216,43 @@ def build(p, fonts):
     f.box(ox, 426, ow, 140, "code", "Pose tracker", "code",
           ["colour masks, homography", "(*x*, *y*, *θ*) per car at rest", "validity flags"])
     rx = ix + iw + 40  # rail between imagine and observe
-    f.path(f"M{ix+iw+2},330 H{rx}", "a", head=False)
-    f.path(f"M{ix+iw+2},410 H{rx}", "b", head=False)
-    f.path(f"M{ix+iw+2},520 H{rx}", "soft", head=False)
-    f.add(f'<path d="M{rx},320 V530" class="rail"/>')
-    f.path(f"M{rx},338 H{ox-2}", "soft")
-    f.path(f"M{rx},496 H{ox-2}", "soft")
+    f.path(f"M{ix+iw+2},312 H{rx}", "a", head=False)
+    f.path(f"M{ix+iw+2},372 H{rx}", "b", head=False)
+    f.path(f"M{ix+iw+2},432 H{rx}", "soft", head=False)
+    f.add(f'<path d="M{rx},304 V500" class="rail"/>')
+    f.path(f"M{rx},338 H{ox-2}", "ink")
+    f.path(f"M{rx},496 H{ox-2}", "ink")
 
     # judge
     jx, jw = cols["jud"]
     f.box(jx, TOP, jw, 150, "code", "Story scoring", "code",
-          ["*D* = Σ (Δpos/*σ*)^{2} + (Δ*θ*/*σ*_{*θ*})^{2} + *λ*·side",
+          ["*D* = Σ[(Δpos/*σ*)^{2} + (Δ*θ*/*σ*_{*θ*})^{2}] + *λ*·side",
            "*w* = 1[*D* ≤ *δ*],  *p*_{*s*} ~ Beta(*a*_{*s*}+½, *n*_{*s*}−*a*_{*s*}+½)",
            "P(*p*_{A} > *p*_{B}), permutation test"])
     f.box(jx, 438, jw, 96, "model", "Blind visual judges", "Claude, GPT",
           ["ending vs *I*^{*}, stories hidden"])
     f.box(jx, 550, jw, 96, "code", "Physics judge", "code",
-          ["sims each story JSON, ABC LR vs *I*^{*}"])
+          ["simulates each story, ABC LR vs *I*^{*}"])
     r2 = ox + ow + 34
-    f.path(f"M{ox+ow+2},338 H{r2}", "soft", head=False)
-    f.path(f"M{ox+ow+2},490 H{r2}", "soft", head=False)
+    f.path(f"M{ox+ow+2},338 H{r2}", "ink", head=False)
+    f.path(f"M{ox+ow+2},490 H{r2}", "ink", head=False)
     f.add(f'<path d="M{r2},330 V494" class="rail"/>')
     f.path(f"M{r2},332 H{jx-2}", "a")
     f.path(f"M{r2},368 H{jx-2}", "b")
     f.path(f"M{r2},404 H{jx-2}", "soft")
     f.path(f"M{r2},486 H{jx-2}", "ink")
     # aftermath photo to judges, from the top
-    f.path(f"M236,206 H{jx+jw-40} V{TOP-2}", "soft")
+    f.path(f"M236,206 H{jx+jw-40} V{TOP-2}", "ink")
 
     # report
     px, pw = cols["rep"]
     f.box(px, TOP, pw, 376, "model", "Verdict", "Claude",
-          ["*P*(A | *e*)", "or can't tell", "", "can't-tell rules", "fixed in code", "", "evidence trail", "for the adjuster"])
+          ["P(A | *e*)", "or can't tell", "", "can't-tell rules", "fixed in code", "", "evidence trail", "for the adjuster"])
     for y in (345, 486, 598):
         f.path(f"M{jx+jw+2},{y} H{px-2}", "ink")
 
     # probe loop
-    f.path(f"M{px+pw/2},{TOP+378} V706 H{cx+225} V{452}", "ink")
+    f.path(f"M{px+pw/2},{TOP+378} V706 H{cx+25} V{452}", "ink")
     f.box(600, 676, 560, 60, "model", "Probe", "Claude", [], gid="probe")
     f.text(700, 716 - 6, "grey zone: next most discriminating rollout", "bbody")
 
@@ -278,15 +276,15 @@ def build(p, fonts):
     f.box(gx, 832, 170, 96, "code", "CARLA", "", ["both stories"], gid="carla")
     f.path(f"M{gx+172},858 H{gx+226}", "gt")
     f.path(f"M{gx+172},904 H{gx+226}", "gt")
-    f.text(gx + 236, 864, "true story: *s*_{0}, *I*^{*}, true poses for (a)", "body c-gt")
-    f.text(gx + 236, 910, "false story: its aftermath, separable or not", "body c-gt")
-    f.text(gx + 236, 950, "scores verdicts and S0–S4; never seen by the judges", "small")
+    f.text(gx + 236, 864, "true run: start frame *s*_{0} and aftermath *I*^{*} for (a)", "body c-gt")
+    f.text(gx + 236, 910, "held out: true label, false-story aftermath", "body c-gt")
+    f.text(gx + 236, 950, "used only to score verdicts and S0–S4", "small")
 
     # ---------------- caption
     cap = [
         ("Figure 1. ", "(a) Each driver's statement is compiled into a 7-key caption; FastPAN2 rolls it forward from a shared start frame *s*_{0} for K seeds per story, plus neutral and wishful"),
         ("", "control arms. Endings are scored against the aftermath photo *I*^{*} (rejection kernel on D, Jeffreys Beta per arm), cross-checked by a physics judge and two blind VLM judges, and"),
-        ("", "reported as *P*(A | *e*) or can't tell; in the grey zone the probe proposes the most discriminating extra rollout. (b) Caption strategies under test. (c) Ground truth, used only to score."),
+        ("", "reported as P(A | *e*) or can't tell; in the grey zone the probe proposes the most discriminating extra rollout. (b) Caption strategies under test. (c) Ground truth, used only to score."),
     ]
     for i, (b, t) in enumerate(cap):
         y = 1000 + i * 27
@@ -322,7 +320,7 @@ svg{{display:block;width:100vw;height:auto;max-width:100%}}
 
 
 def main():
-    font_dir = sys.argv[1]
+    font_dir = sys.argv[1] if len(sys.argv) > 1 else os.path.join(HERE, "fonts")
     fonts = font_css(font_dir)
     for name, p in PALETTES.items():
         svg = build(p, fonts)
