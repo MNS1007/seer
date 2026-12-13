@@ -1,0 +1,11 @@
+.st { position: relative; padding-left: var(--s4); border-left: var(--bw-role) solid var(--c); min-width: 0; }
+.A { --c: var(--A); }
+.B { --c: var(--B); }
+.st h3 { font-size: var(--fs-body); font-weight: var(--w-semi); display: flex; align-items: center; gap: var(--s2); }
+.clamp { font-size: 19px; line-height: 1.42; margin-top: 4px; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; max-width: 64ch; }
+.more { height: 28px; padding: 0; margin-top: 2px; font-size: var(--fs-meta); }
+.pop { position: absolute; z-index: 20; top: -12px; left: -12px; right: -12px; background: var(--plate); border: var(--bw) solid var(--rule);
+  border-left: var(--bw-role) solid var(--c); border-radius: var(--r-plate); box-shadow: var(--shadow-dialog); padding: var(--s4) var(--s5);
+  animation: open var(--t-quick) var(--ease-out); }
+.pop p { font-size: 20px; line-height: 1.5; margin: 6px 0 var(--s2); max-width: 64ch; }
+@keyframes open { from { opacity: 0; } to { opacity: 1; } }
