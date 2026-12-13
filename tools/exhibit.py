@@ -242,7 +242,7 @@ def draw_cars(d, x0, y0, w, h, poses, outline, crop=(0, 0, SRC_W, SRC_H)):
             d.line(pts + pts[:1], fill=outline, width=6)
             d.line(pts + pts[:1], fill=COL[c], width=3)
         if p.get("px"):
-            marker(d, c, *tx(*p["px"]), 10, outline="#FFFFFF")
+            marker(d, c, *tx(*p["px"]), 13, outline="#FFFFFF")
 
 
 def rest_crop(pose_sets, aspect, pad=90, min_w=560):
