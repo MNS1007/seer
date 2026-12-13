@@ -353,6 +353,7 @@ def run_summary(case: str, run: str, d: Path) -> dict:
     return {"case_id": case, "run_id": run, "fixture": bool(rj.get("fixture") or (v or {}).get("fixture")),
             "label": rj.get("label"), "replay_of": rj.get("replay_of"), "clips": n,
             "has_verdict": v is not None, "P_A": (v or {}).get("P_A"), "cant_tell": (v or {}).get("cant_tell"),
+            "final": ((v or {}).get("corroboration") or {}).get("final"),
             "mtime": (d / "run.json").stat().st_mtime}
 
 

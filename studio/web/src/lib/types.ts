@@ -81,6 +81,8 @@ export interface RunSummary {
   has_verdict: boolean;
   P_A: number | null;
   cant_tell: boolean | null;
+  /** Corroborated verdict: "A", "B" or "refer"; absent on runs from before corroboration. */
+  final?: string | null;
   mtime: number;
 }
 
