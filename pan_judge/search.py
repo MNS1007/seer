@@ -74,6 +74,33 @@ def groups(split_pairs):
     return out
 
 
+def sim_groups(split_pairs, k=8):
+    """Zero-PAN control: same groups, but each story's 'clips' are k draws of the 2D sim from the story text
+    (physics/abc.py run_story; story priors only, never the aftermath). Draw i of A and of B share the index as 'seed'."""
+    from pan_judge import paths
+    from physics import abc as story_abc
+    from physics import cases as PCS
+    out = []
+    for view, cdir in (("overhead", R / "data/cases"), ("oblique", R / "data/cases_oblique")):
+        os.environ["PJ_CASES"] = str(cdir)
+        paths.apply()
+        for pid in split_pairs:
+            try:
+                cases = SC.load_pair_cases(pid, str(cdir))
+                c = PCS.load_case(f"{pid}_tx")
+            except (OSError, KeyError, FileNotFoundError):
+                continue
+            if not cases["tx"].get("separable", True):
+                continue
+            cl = []
+            for L in "AB":
+                for i, d in enumerate(story_abc.run_story(c, L, n=k, seed=1)):
+                    cl.append({"story": L, "seed": i + 1, "valid": True, "strict": True, "both": True, "contact": d["contact"],
+                               "pick": True, "A": d["rest"]["A"], "B": d["rest"]["B"]})
+            out.append({"arm": f"{view} sim-control", "pid": pid, "clips": cl, "cases": cases})
+    return out
+
+
 def stat(ds, how, scale):
     ds = np.asarray(ds)
     if how == "median":
@@ -155,9 +182,11 @@ def main():
     if a.apply:
         assert FROZEN, "freeze a rule first"
         gs = groups(HELD)
+        ctl = sim_groups(HELD)
         rows = {}
         for rule in [tuple(FROZEN), tuple(FROZEN_CF), ("full", "valid", "median", "none")]:
             rows[" / ".join(rule)] = evaluate(gs, rule)
+            rows[" / ".join(rule) + " [zero-PAN sim control, K=8]"] = evaluate(ctl, rule)
         p = Path(a.out).with_name("pan-judge-search-heldout.json")
         p.write_text(json.dumps(rows, indent=1, default=float))
         for k, v in rows.items():
