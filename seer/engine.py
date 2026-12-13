@@ -8,7 +8,7 @@ observe, hygiene, reroll, judge, probe, blind_judge, corroborate_physics, corrob
 The decision is corroborated (seer/corroborate.py): physics (ABC) and a VLM must agree, else "refer to adjuster".
 PAN's own replays stay in verdict.json as the witness (corroboration.witness) and never decide.
 
-Hygiene (validity re-roll, same rule for every arm): a clip that is tracker-invalid or where gemini-4-carbon sees an
+Hygiene (validity re-roll, same rule for every arm): a clip that is tracker-invalid or where gpt-6.3-astra (three stills) sees an
 extra vehicle is re-rolled once with seed + 1000; its ending.json gets "replaced_by" and the re-roll's "reroll_of".
 """
 import hashlib
@@ -21,7 +21,7 @@ from pathlib import Path
 
 import numpy as np
 
-from pan_prompts import builder, extras
+from pan_prompts import builder
 
 from . import captions, corroborate, env, judge, llm, observe, reactor, stories
 
@@ -31,19 +31,69 @@ CAPTION_VARIANT = "rich"
 REROLL_OFFSET = 1000
 
 
+EXTRA_CAR_MODEL = "gpt-6.3-astra"
+EXTRA_CAR_PROMPT = ("These are three frames (at 1/3, 2/3 and the end) of one generated clip from a fixed overhead "
+                    "traffic camera. The first frame of the clip showed a road junction where exactly two vehicles are on "
+                    "the road: one blue car and one red car. Is there any OTHER vehicle (car, van, truck, bus, motorbike) "
+                    "on the road in any of these frames, including one that appeared, split off, or was created when a "
+                    "car morphed or changed colour? Ignore vehicles that are parked off the road. Answer in JSON.")
+EXTRA_CAR_SCHEMA = {"type": "object", "additionalProperties": False,
+                    "properties": {"extra_vehicle": {"type": "boolean"}, "note": {"type": "string"}},
+                    "required": ["extra_vehicle", "note"]}
+
+
+def _frames_b64(mp4, fracs=(1 / 3, 2 / 3, 1.0)):
+    import base64
+    import cv2
+    cap = cv2.VideoCapture(str(mp4))
+    n = int(cap.get(cv2.CAP_PROP_FRAME_COUNT))
+    out = []
+    for f in fracs:
+        cap.set(cv2.CAP_PROP_POS_FRAMES, max(0, min(n - 1, int(round(f * (n - 1))))))
+        ok, img = cap.read()
+        if ok:
+            out.append(base64.b64encode(cv2.imencode(".png", img)[1].tobytes()).decode())
+    cap.release()
+    return out
+
+
+def astra_extra_car(mp4):
+    """gpt-6.3-astra on three stills of the clip (Responses API, strict json_schema)."""
+    import requests
+    imgs = _frames_b64(mp4)
+    content = [{"type": "input_text", "text": EXTRA_CAR_PROMPT}] + [
+        {"type": "input_image", "image_url": f"data:image/png;base64,{b}", "detail": "high"} for b in imgs]
+    body = {"model": EXTRA_CAR_MODEL, "input": [{"role": "user", "content": content}],
+            "text": {"format": {"type": "json_schema", "name": "extra_car", "strict": True, "schema": EXTRA_CAR_SCHEMA}}}
+    r = requests.post("https://api.openai.com/v1/responses", json=body, timeout=240,
+                      headers={"Authorization": f"Bearer {env.key('OPENAI_API_KEY')}"})
+    r.raise_for_status()
+    j = r.json()
+    txt = j.get("output_text") or "".join(c.get("text", "") for o in j.get("output", []) if o.get("type") == "message"
+                                           for c in o.get("content", []))
+    d = json.loads(txt)
+    u = j.get("usage") or {}
+    cost = (u.get("input_tokens") or 0) * 8.0 / 1e6 + (u.get("output_tokens") or 0) * 40.0 / 1e6
+    return {"extra_car": bool(d["extra_vehicle"]), "extra_vehicles": int(bool(d["extra_vehicle"])),
+            "extra_desc": d.get("note", ""), "model": EXTRA_CAR_MODEL, "frames": "1/3, 2/3, last",
+            "cost_usd": round(cost, 5)}
+
+
 def extra_car_check(cdir):
-    """gemini-4-carbon extra-vehicle check (pan_prompts.extras), cached next to the clip in the clip cache by spec
-    hash so reruns are free. Returns (result | None, cached, error)."""
+    """Extra-vehicle check, cached next to the clip in the clip cache by spec hash so reruns are free.
+    gemini-4-carbon (pan_prompts.extras) was the pick but its credits ran out; gpt-6.3-astra on three stills is used
+    for every clip of a run (same rule for both stories). Returns (result | None, cached, error)."""
     spec = json.loads((Path(cdir) / "spec.json").read_text())
-    cache_f = env.CACHE / spec["spec_hash"] / "extras.json"
+    cache_f = env.CACHE / spec["spec_hash"] / "extras_astra.json"
     if cache_f.exists():
         r = json.loads(cache_f.read_text())
         (Path(cdir) / "extras.json").write_text(json.dumps(r))
         return r, True, None
     try:
-        r = extras.run_dir(cdir, force=True)
+        r = astra_extra_car(Path(cdir) / "output.mp4")
     except Exception as e:  # noqa: BLE001 -- unchecked, never an extra car by default
         return None, False, f"{type(e).__name__}: {str(e)[:160]}"
+    (Path(cdir) / "extras.json").write_text(json.dumps(r))
     if cache_f.parent.exists():
         cache_f.write_text(json.dumps(r))
     return r, False, None
@@ -221,7 +271,7 @@ def run_case(case_dir, K=4, seconds=8, arms=ARMS, control_k=1, provider="openai"
                            "provider": provider, "model": reactor.MODEL, "prompt_mode": "raw", "seed_base": SEED_BASE,
                            "caption_variant": CAPTION_VARIANT,
                            "judge": {**judge.PARAMS, **(params or {})}, "probe": probe, "blind": blind,
-                           "hygiene": {"on": hygiene, "reroll_offset": REROLL_OFFSET, "extra_car_model": extras.MODEL}},
+                           "hygiene": {"on": hygiene, "reroll_offset": REROLL_OFFSET, "extra_car_model": EXTRA_CAR_MODEL}},
                 "reference_ending": ref, "truth_check_m": check}
     run.write("run.json", run_json)
 
@@ -268,7 +318,7 @@ def run_case(case_dir, K=4, seconds=8, arms=ARMS, control_k=1, provider="openai"
         return end, cdir
 
     def hygiene_check(arm, seed, end, cdir):
-        """Validity problems of one clip: tracker-invalid, or gemini-4-carbon sees an extra vehicle."""
+        """Validity problems of one clip: tracker-invalid, or gpt-6.3-astra sees an extra vehicle."""
         if not end.get("valid"):
             return [f"tracker: {end.get('bucket')}" + (f" ({end['error']})" if end.get("error") else "")]
         t1 = time.time()
@@ -276,12 +326,13 @@ def run_case(case_dir, K=4, seconds=8, arms=ARMS, control_k=1, provider="openai"
         end["extras"] = ex
         if err:
             run.event("hygiene", f"{arm}_s{seed}: extra-car check failed ({err}); clip kept unchecked",
-                      input={"clip": str(cdir)}, output={"error": err}, model=extras.MODEL,
+                      input={"clip": str(cdir)}, output={"error": err}, model=EXTRA_CAR_MODEL,
                       latency_s=round(time.time() - t1, 2))
             return []
         run.event("hygiene", f"{arm}_s{seed}: {ex['extra_vehicles']} extra vehicle(s)" + (", cached" if cached else ""),
-                  input={"clip": str(cdir), "prompt": extras.PROMPT}, output=ex, model=extras.MODEL,
-                  latency_s=0 if cached else round(time.time() - t1, 2))
+                  input={"clip": str(cdir), "prompt": EXTRA_CAR_PROMPT, "frames": "1/3, 2/3, last"}, output=ex,
+                  model=ex.get("model", EXTRA_CAR_MODEL), latency_s=0 if cached else round(time.time() - t1, 2),
+                  cost_usd=0 if cached else ex.get("cost_usd"))
         return [f"extra vehicle: {ex.get('extra_desc') or ex['extra_vehicles']}"] if ex.get("extra_car") else []
 
     def do_clip(arm, seed):
