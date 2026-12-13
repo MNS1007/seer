@@ -226,7 +226,9 @@ def one_call(name, case, mode="both", pan=None, w=None):
             return json.loads(p.read_text())
     path = CACHE / tag(name, case, mode, pan, w)
     if path.exists():
-        return json.loads(path.read_text())
+        rec = json.loads(path.read_text())
+        if not rec.get("failed"):  # failed calls (API outage, upload timeout) are retried, never scored
+            return rec
     prov, model = MODELS[name]
     prompt, images = build(case, mode, pan, w)
     rec = {"model": model, "case": case, "mode": mode, "pan": pan, "w": w, "attempts": [], "cost_usd": 0.0}
@@ -257,7 +259,7 @@ def cases_of(pairs):
     return [f"{p}_{s}" for p in pairs for s in ("tx", "ty")]
 
 
-def run_jobs(jobs, workers=24):
+def run_jobs(jobs, workers=int(os.environ.get("VLM_PAN_WORKERS", 10))):
     with ThreadPoolExecutor(workers) as ex:
         for r in ex.map(lambda j: one_call(*j), jobs):
             print(r["model"], r.get("mode"), r.get("pan"), r.get("w"), r["case"], r["verdict"], flush=True)
@@ -481,6 +483,19 @@ if __name__ == "__main__":
                     print("obst", m, pan or "V", {k: mm[k] for k in ("correct", "wrong", "decided", "pair_flips")}, mm["verdicts"])
     elif cmd == "screen":
         screen()
+    elif cmd == "all":  # one pool for everything left (keeps upload bandwidth sane)
+        jobs = []
+        for m in ("astra", "fable", "carbon"):
+            for cname, mode, w in conditions():
+                for pan in (None, "P", "shuf"):
+                    jobs += [(m, c, mode, pan, w) for c in cases_for(HELDOUT_PAIRS, w)]
+            jobs += [(m, c, "both", pan, "obst") for pan in (None, "P", "shuf") for c in cases_of(OBST_PAIRS)]
+        jobs += [("carbon", c, "both", None, w) for w in SCREEN2 for c in cases_for(CALIB_PAIRS, w)]
+        run_jobs(jobs)
+    elif cmd == "carbon":  # Gemini back after the 402 outage: calibration screen + held-out + obstacle for carbon
+        run_jobs([("carbon", c, "both", None, w) for w in SCREEN2 for c in cases_for(CALIB_PAIRS, w)]
+                 + [("carbon", c, "both", pan, "obst") for pan in (None, "P", "shuf") for c in cases_of(OBST_PAIRS)])
+        heldout(models=("carbon",))
     elif cmd == "fable":
         heldout(models=("fable",), only=sys.argv[2] if len(sys.argv) > 2 else None)
     score()
