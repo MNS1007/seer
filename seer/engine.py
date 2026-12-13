@@ -104,6 +104,11 @@ def run_case(case_dir, K=4, seconds=6, arms=ARMS, control_k=1, provider="claude"
     exclude = observe.distractor_mask(start_img, H, pre=case["truth"].get("pre"),
                                       aftermath_img=observe.load_image(case["aftermath"]))
 
+    st = observe.observe_image(start_img, H, exclude)
+    if not st["valid"]:
+        run.event("error", f"start frame does not show exactly one car of each colour (counts {st['counts']}); "
+                  "the case breaks the both-cars-visible contract", output=st["flags"])
+
     # reference ending: the real aftermath through the same extractor (bias cancels)
     t0 = time.time()
     ref = observe.observe_image(observe.load_image(case["aftermath"]), H, exclude)
