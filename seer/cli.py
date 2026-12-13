@@ -1,6 +1,6 @@
 """Seer CLI.
 
-  python3 -m seer.cli run <case_dir> --k 4 --seconds 6 [--arms A B neutral wishful] [--control-k 1] [--no-probe] [--blind]
+  python3 -m seer.cli run <case_dir> --k 4 --seconds 8 [--arms A B neutral wishful] [--control-k 1] [--no-probe] [--blind]
   python3 -m seer.cli judge <run_dir> [--reobserve]   # recompute verdict.json from clips on disk, no network
   python3 -m seer.cli observe <clip_dir> --case <case_dir>
   python3 -m seer.cli budget                   # Reactor clips spent / budget
@@ -18,7 +18,7 @@ def main(argv=None):
     r = sub.add_parser("run")
     r.add_argument("case_dir")
     r.add_argument("--k", type=int, default=4)
-    r.add_argument("--seconds", type=int, default=6)
+    r.add_argument("--seconds", type=int, default=8)
     r.add_argument("--arms", nargs="+", default=list(engine.ARMS))
     r.add_argument("--control-k", type=int, default=1)
     r.add_argument("--provider", default="openai")

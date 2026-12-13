@@ -15,10 +15,23 @@ from pathlib import Path
 
 import numpy as np
 
+from pan_prompts import builder
+
 from . import captions, env, judge, llm, observe, reactor, stories
 
 SEED_BASE = 1000
 ARMS = ("A", "B", "neutral", "wishful")
+CAPTION_VARIANT = "rich"
+
+
+def director_caption(arm, sfm, seconds, story=None):
+    """7-key raw caption. Story arms: builder.build_caption(story, sfm, "rich", seconds). Controls: the builder's
+    shared blocks with the neutral / wishful events from captions.py."""
+    if arm in ("A", "B"):
+        return builder.build_caption(story, sfm, CAPTION_VARIANT, seconds)
+    shared = builder._shared(sfm, "rich", "render")
+    events = {"neutral": captions.neutral_events, "wishful": captions.wishful_events}[arm](seconds)
+    return {k: (events if k == "events" else shared[k]) for k in builder.KEYS}
 
 
 class Run:
@@ -87,7 +100,7 @@ def cached_intake(text, teller, seconds, colours, provider):
     return story, out
 
 
-def run_case(case_dir, K=4, seconds=6, arms=ARMS, control_k=1, provider="openai", probe=True,
+def run_case(case_dir, K=4, seconds=8, arms=ARMS, control_k=1, provider="openai", probe=True,
              probe_extra=2, max_probe_rounds=1, blind=False, run_id=None, params=None, stories_json=None):
     case = load_case(case_dir)
     run_id = run_id or time.strftime("%Y%m%d-%H%M%S")
@@ -151,18 +164,24 @@ def run_case(case_dir, K=4, seconds=6, arms=ARMS, control_k=1, provider="openai"
     run.event("scene", "shared start frame and scene text", input={"start": str(case["start"])},
               output={**scene, "start_sha256": reactor.sha256_file(case["start"])})
 
-    # 4 director
+    # 4 director: story arms use the prompt-lab pick (builder "rich", raw mode, full start frame); controls reuse
+    # the same shared blocks with the neutral / no-collision events, so only `events` differs between arms.
+    sfm = builder.start_frame_meta_from_case(case["meta"], case["truth"])
     caps, specs_by_arm = {}, {}
     for arm in arms:
         if arm in ("A", "B") and not prefilters[arm]["ok"]:
             continue
-        cap = captions.caption_for(arm, scene, seconds, story.get(arm))
-        errs = captions.validate(cap, seconds, story_arm=arm in ("A", "B"))
-        text = captions.serialize(cap)
-        run.event("director", f"arm {arm}: caption " + ("valid" if not errs else f"INVALID {errs}") +
-                  f", ~{captions.rough_tokens(text)} tokens", input={"arm": arm, "story": story.get(arm)},
-                  output={"caption": cap, "lint": captions.lint(text), "errors": errs,
-                          "tokens": captions.rough_tokens(text)})
+        try:
+            cap = director_caption(arm, sfm, seconds, story.get(arm))
+            errs = builder.validate(cap, seconds, story_arm=arm in ("A", "B"))
+        except ValueError as e:
+            cap, errs = None, [str(e)]
+        text = builder.serialize(cap) if cap else ""
+        run.event("director", f"arm {arm}: {CAPTION_VARIANT if arm in ('A', 'B') else arm} caption "
+                  + ("valid" if not errs else f"INVALID {errs}") + f", ~{builder.rough_tokens(text)} tokens",
+                  input={"arm": arm, "story": story.get(arm), "variant": CAPTION_VARIANT if arm in ("A", "B") else arm},
+                  output={"caption": cap, "lint": builder.lint(text), "errors": errs,
+                          "tokens": builder.rough_tokens(text)})
         if errs:
             continue
         caps[arm] = text
@@ -174,6 +193,7 @@ def run_case(case_dir, K=4, seconds=6, arms=ARMS, control_k=1, provider="openai"
                 "start_frame": {"path": str(case["start"]), "sha256": reactor.sha256_file(case["start"]), "file_id": None},
                 "params": {"K": K, "seconds": seconds, "arms": list(arms), "control_k": control_k,
                            "provider": provider, "model": reactor.MODEL, "prompt_mode": "raw", "seed_base": SEED_BASE,
+                           "caption_variant": CAPTION_VARIANT,
                            "judge": {**judge.PARAMS, **(params or {})}, "probe": probe, "blind": blind},
                 "reference_ending": ref, "truth_check_m": check}
     run.write("run.json", run_json)
@@ -202,6 +222,13 @@ def run_case(case_dir, K=4, seconds=6, arms=ARMS, control_k=1, provider="openai"
                 end = {"A": None, "B": None, "valid": False, "bucket": "unscorable", "error": f"observe: {e}"}
             if res.get("rewrite_status") not in (None, "raw"):
                 end["flags"] = {**end.get("flags", {}), "rewritten": True}
+            used = reactor.clip_info(cdir / "result.json").get("caption")
+            used = used if isinstance(used, str) or used is None else builder.serialize(used)
+            bad = builder.lint(used or caps[arm])
+            end["used_caption_lint"] = bad
+            if bad and arm in ("A", "B"):
+                end.update(valid=False, bucket="outcome_words",
+                           error=f"caption PAN used has outcome words {bad}; not scored")
             w, D, _ = judge.weight(end, ref, params) if end.get("valid") else (0.0, None, 0.0)
             end["D"] = None if D is None else round(D, 3)
             end["w"] = w
