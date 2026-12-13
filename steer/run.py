@@ -1,7 +1,7 @@
 """Run and score the steering experiment.
 
   python3 -m steer.run gen --pairs leftturn_t10_j189a_v0_rA tbone_t10_j23b_v0_rB --seeds 1 2 3 \
-      --arms V0 V1c2.5 V1c1.0 V2 [--workers 3]
+      --arms V0 V0r V1c2.5 V1c1.0 V1c1.0k V1c1.0kr V1c1.0krt V2 [--workers 3]   (k keep last, r re-roll, t no LLM)
   python3 -m steer.run score [--pairs ...] [--jobs 4]     # -> runs/steering/scores.jsonl + docs/steering.json
   python3 -m steer.run sheet --pair P --seed 1 --arms V0 V1c1p0 V2   # contact sheet PNG
 

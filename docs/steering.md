@@ -8,7 +8,7 @@ Status log (newest first). Numbers live in `docs/steering.json`; per-step logs a
 Held-out pairs are the first three on the frozen list in `docs/pan-judge.md`: tbone_t10_j189a_v0_rA,
 leftturn_t10_j532a_v0_rA and tbone_t10_j23c_v0_rA.
 
-| Arm | Videos | Tracker-valid | Extra car | Vanished | Contact | End err true / false (m) | Votes correct / wrong / abstain | Cases decided | Wrong calls | Pair flips (median rule) |
+| Arm | Videos | Tracker-valid | Duplicate subject car | Vanished | Contact | End err true / false (m) | Votes correct / wrong / abstain | Cases decided | Wrong calls | Pair flips (median rule) |
 |---|---|---|---|---|---|---|---|---|---|---|
 | V0 | 60 | 57/60 | 10/60 | 3/60 | 56/60 | 4.88 / 8.72 | 35 / 19 / 6 | 2/6 | 0 | 2/3 |
 | **V0r** | 60 | **59/60** | **5/60** | **1/60** | 56/60 | 4.76 / 8.83 | 37 / 21 / 2 | **3/6** | **0** | 2/3 |
@@ -29,17 +29,40 @@ The re-roll is not free of noise. On tbone_j189a ty, replacing two invalid seeds
 ## Recommendation
 
 1. **Don't use the closed loop for the judge.** On dev at K = 10, steering (kr) decided 1/4 cases against V0's 3/4,
-   and its votes were 24/40 correct against 33/38. The template-only control (krt) did just as badly, so the loop
-   structure is the cause, not the LLM. Steering does make cars follow their claimed paths a little better before
-   contact (1.59 m against 1.83 m). The cost is the post-contact slide, and the slide is where the stories separate.
-2. **Use V0r for the judge.** It is V0 plus a tracker-only validity re-roll: re-roll with seed+1000 if a car is lost or
-   duplicated, up to 2 times, with the same rule for both stories and no position criterion. Results:
-   - dev: 40/40 valid, 3/4 decided, 0 wrong.
-   - held-out: 59/60 valid, 3/6 decided (V0: 2/6), 0 wrong.
-   - cost: about 12% more clips.
-   It does not catch white or grey extra cars, because the tracker is colour-based. An observer check for those is the
-   next cheap add.
+   and its votes were 24/40 correct against 33/38. The template-only control (krt) did just as badly. Steering also
+   did *not* measurably improve story adherence. At t = 1.5 and 2.0 s before the gate, the error against the story-only
+   sim is 3.44 m for V0, 3.43 m for kr and 3.42 m for krt (left-turn dev pair, n = 24-27 samples; the T-bone pair gates
+   before 1.5 s). The earlier 1.59 m against 1.83 m came from samples before the first restart, which kr and krt share,
+   so it says nothing about steering. What the chained arms lose is the post-contact slide, and the slide is where the
+   stories separate.
+2. **V0r buys validity, not separation.** V0r is V0 plus a tracker-only validity re-roll: re-roll with seed+1000 if a
+   blue or red car is lost or duplicated, up to 2 times, with the same rule for both stories and no position
+   criterion.
+   - It cost 16 extra clips over 100 chains (dev 7/40, held-out 9/60).
+   - Valid: 39/40 to 40/40 on dev and 57/60 to 59/60 on held-out. Abstentions on held-out: 6 to 2.
+   - Vote accuracy is unchanged: held-out 35/54 (65%) for V0 against 37/58 (64%) for V0r.
+   - Held-out decided cases went 2/6 to 3/6, but that is one case crossing p < 0.1 (6:2 to 7:2), while another went
+     6:3 to 5:5. Treat it as within noise.
+   - "0 wrong calls" is fragile: leftturn_j532a tx sits at 3:7 *against* the truth in both arms, one vote short of a
+     wrong call.
+   - Use V0r as cheap hygiene, not as a fix for separation.
 3. **Never use a scene-only final clip.** It makes PAN drive the cars through each other and off the frame.
+
+**Scope of the negative result.**
+
+- It covers one cut length (1.0 s), about one steered step per chain (the cars come within 4 m by about 1.2 s on
+  T-bone and 2.2 s on left turn), and 2 dev pairs at K = 10.
+- V0 here is the pan_prompts `rich_pos` builder caption, not pan-judge's S1, so these numbers are not comparable with
+  `docs/pan-judge.md`.
+- `D` here is physics/run_lab's `D`: sigma 3.5 m / 45 deg, heading compared mod 180 because tracker headings are
+  axial. pan_judge's `d_full` wraps heading at 360.
+- Held-out V0r was run although the gate text said "V0 only"; it is a non-steered control and needs no LLM calls.
+- "Extra car" in every table means a **duplicate blue or red car-sized blob (tracker)**. Non-subject vehicles, such as
+  the white car in the chained clips on the contact sheet, are **not measured** here.
+
+**Dashboard.** The loop logs are `runs/steering/<pair>/<arm>/<story>_s<seed>/events.jsonl`, using seer.engine's keys
+plus a `caption` stage. The studio server only lists `runs/<case>/<run>/` directories that contain a `run.json`, so
+these runs are **not visible** on the Reasoning page as they stand.
 
 Budget used: 322 of 450 Reactor clips and 147 of 200 LLM calls.
 
@@ -49,7 +72,7 @@ Votes are per case. Each seed votes for the story whose ending is closer to that
 clips only); a seed abstains if either story's clip is tracker-invalid. A case is decided when the one-sided sign test
 gives p < 0.1.
 
-| Arm | Videos | Steered steps | Re-rolls (A / B) | Seconds | Tracker-valid | Extra car | Vanished | Contact | Still moving at end | Adherence (m) | End err true / false (m) | Votes correct / wrong / abstain | Cases decided | Wrong calls |
+| Arm | Videos | Steered steps | Re-rolls (A / B) | Seconds | Tracker-valid | Duplicate subject car | Vanished | Contact | Still moving at end | Adherence (m) | End err true / false (m) | Votes correct / wrong / abstain | Cases decided | Wrong calls |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
 | **V0** single 8 s | 40 | 0 | 0 / 0 | 8.0 | 39/40 | 5/40 | 1/40 | 39/40 | 2/40 | 1.83 | 4.98 / 6.98 | 33 / 5 / 2 | **3/4** | 0 |
 | **V0r** (V0 + validity re-roll) | 40 | 0 | 4 / 3 | 8.0 | **40/40** | **0/40** | 0/40 | 39/40 | 2/40 | 1.83 | 5.03 / 6.99 | **35 / 5 / 0** | **3/4** | 0 |
@@ -81,9 +104,9 @@ Why it fails (contact sheet `docs/steering.png`, bottom block: tbone seed 2, row
   mid-approach frame leaves PAN about 1-2 s of "after" text and little momentum to carry.
 - **A white extra car also drives in at the top in the chained clips.** The re-roll rule does not catch it, because
   the tracker only checks blue and red blobs.
-- **Adherence before the gate does improve: 1.59 m against 1.83 m for V0.** The template-only control gets the same
-  1.59 m, so the gain comes from re-anchoring each step on tracked poses, not from Carbon or Astra. Compare V1c2p5 and
-  V2, which share the same step-0 clip and have no steered step: 2.24 m. No Astra note was rejected by the lint (0 rejections in the kr logs).
+- **The adherence column (1.59 m against 1.83 m) is mostly made of samples before the first restart.** It is
+  superseded by the 1.5-2.0 s comparison under Recommendation: V0 3.44 m, kr 3.43 m, krt 3.42 m, so there is no
+  steering gain. No Astra note was rejected by the lint (0 rejections in the kr logs).
 - **The neutral final clip (V1c1p0, V1c2p5) is the worst arm.** Told nothing about motion, PAN drives the cars through
   each other and off the frame (top block of the sheet).
 
@@ -106,7 +129,10 @@ Example videos:
 
 **Keep-last caveat.** In the k arms the footage after the gate runs under the step's story-arm builder caption. That
 caption has the same wording family as V0, and it carries Astra's pre-contact notes only in event 0. No LLM text is
-written after the gate. This is a deviation from "scene and subjects only after contact", and it is disclosed here.
+written after the gate. This is a deviation from "scene and subjects only after contact", and it is disclosed here. In 34 of the 37 kr chains
+that gated in a steered step, the gate falls inside event 0's time window, so Astra's pre-contact speed/heading notes
+are in the caption while contact happens. The notes never describe contact, but they are present. krt has no LLM text
+at all and scores the same, so it is the clean control.
 
 ## 13:05 decision rule (written before dev K = 10 is scored)
 
@@ -168,7 +194,8 @@ What I see:
 FastPAN2 keep each driver's claimed motion better? If it does, do PAN's own endings separate the two stories better
 than a single 8 s clip?
 
-**Arms.** All arms use the same seeds and the same caption family: pan_prompts `rich_pos`, which is the "only these
+**Arms.** The arm list grew during the run: V0r and the k/r/t variants were added. See Commands for the naming.
+All arms use the same seeds and the same caption family: pan_prompts `rich_pos`, which is the "only these
 two cars" wording. In the prompt-lab extras log it had the fewest extra cars with a usable n: EA 1/8, EB 1/7, EC 2/6,
 R3 8/24.
 

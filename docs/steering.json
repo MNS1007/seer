@@ -484,8 +484,8 @@
     ]
    }
   },
-  "clips_charged": 0,
-  "llm_calls": 0,
+  "clips_charged": 322,
+  "llm_calls": 147,
   "rows": [
    {
     "dir": "leftturn_t10_j189a_v0_rA/V0/A_s1",
@@ -7974,7 +7974,8 @@
      }
     }
    }
-  ]
+  ],
+  "note": "extra_car = duplicate blue/red blob (tracker); non-subject vehicles unmeasured. Ledger counts are global to runs/steering at 13:35."
  },
  "heldout": {
   "pairs": [
@@ -8150,8 +8151,8 @@
     ]
    }
   },
-  "clips_charged": 0,
-  "llm_calls": 0,
+  "clips_charged": 322,
+  "llm_calls": 147,
   "rows": [
    {
     "dir": "leftturn_t10_j532a_v0_rA/V0/A_s1",
@@ -12401,6 +12402,30 @@
      }
     }
    }
+  ],
+  "note": "extra_car = duplicate blue/red blob (tracker); non-subject vehicles unmeasured. Ledger counts are global to runs/steering at 13:35."
+ },
+ "examples": {
+  "contact_sheet": "docs/steering.png",
+  "V0_tbone_s2": [
+   "runs/steering/tbone_t10_j23b_v0_rB/V0/A_s2/stitched.mp4",
+   "runs/steering/tbone_t10_j23b_v0_rB/V0/B_s2/stitched.mp4"
+  ],
+  "kr_tbone_s2": [
+   "runs/steering/tbone_t10_j23b_v0_rB/V1c1p0kr/A_s2/stitched.mp4",
+   "runs/steering/tbone_t10_j23b_v0_rB/V1c1p0kr/B_s2/stitched.mp4"
+  ],
+  "steered_loop_logs": "runs/steering/leftturn_t10_j189a_v0_rA/V1c1p0kr/A_s1/events.jsonl",
+  "neutral_final_failure": "runs/steering/leftturn_t10_j189a_v0_rA/V1c1p0/A_s1/stitched.mp4"
+ },
+ "adherence_1p5_2p0_pregate_leftturn_dev": {
+  "V0": 3.44,
+  "V1c1p0kr": 3.43,
+  "V1c1p0krt": 3.42,
+  "n": [
+   27,
+   24,
+   24
   ]
  }
 }
