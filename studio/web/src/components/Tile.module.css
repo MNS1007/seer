@@ -25,3 +25,14 @@
 .state { position: absolute; inset: 0; display: grid; place-content: center; z-index: 3; color: var(--text-soft); font-weight: var(--w-medium); }
 .control .tag { font-weight: var(--w-medium); }
 @keyframes land { from { opacity: 0; } to { opacity: 1; } }
+
+/* hero: the replay a room watches */
+.hero::before { height: 4px; }
+.hero .tag { left: 10px; bottom: 10px; font-size: var(--fs-lead); line-height: 28px; padding: 1px 12px 1px 10px; gap: 8px; }
+.hero .badge { right: 10px; bottom: 10px; font-size: var(--fs-body); line-height: 28px; padding: 0 12px; }
+/* thumb: a seed waiting in the strip; click swaps it into focus */
+.thumb .tag { left: 4px; bottom: 4px; font-size: 13px; line-height: 18px; padding: 0 6px 0 5px; gap: 5px; }
+.thumb .badge { right: 4px; top: 7px; bottom: auto; font-size: 12px; line-height: 18px; padding: 0 7px; }
+.thumb .state { font-size: var(--fs-meta); }
+.selected::after { opacity: 1; }
+.thumb.selected { outline: 2px solid var(--c); outline-offset: 2px; }
