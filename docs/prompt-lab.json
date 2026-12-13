@@ -1,10 +1,14 @@
 {
- "generated": "2026-12-13 12:26",
- "lab_clips_spent": 218,
- "arms": {
+ "generated": "2026-12-13 12:36",
+ "lab_clips_spent": 312,
+ "dev_pairs": [
+  "leftturn_t10_j189a_v0_rA",
+  "tbone_t10_j23b_v0_rB"
+ ],
+ "arms_dev": {
   "CC": {
-   "clips": 5,
-   "clean_clips": 5,
+   "clips": 7,
+   "clean_clips": 7,
    "tainted": 0,
    "tainted_words": [],
    "tainted_dirs": [],
@@ -15,17 +19,109 @@
    "valid_pct": 100,
    "contact_pct": 100,
    "contact_valid_pct": 100,
-   "end_err_true_m": 5.38,
-   "end_err_false_m": 2.0,
-   "n_valid": 5,
+   "end_err_true_m": 5.32,
+   "end_err_false_m": 3.85,
+   "n_valid": 7,
    "pair_flips": {
-    "leftturn_t10_j189a_v0_rA": "no call",
+    "leftturn_t10_j189a_v0_rA": "same pick",
     "tbone_t10_j23b_v0_rB": "no call"
    },
-   "extra_car_pct": null,
-   "n_extras_checked": 0,
+   "extra_car_pct": 57,
+   "n_extras_checked": 7,
    "flip_correct": "0/2",
    "median_used_len": 4017.0
+  },
+  "EA": {
+   "clips": 8,
+   "clean_clips": 8,
+   "tainted": 0,
+   "tainted_words": [],
+   "tainted_dirs": [],
+   "pairs": [
+    "leftturn_t10_j189a_v0_rA"
+   ],
+   "valid_pct": 100,
+   "contact_pct": 100,
+   "contact_valid_pct": 100,
+   "end_err_true_m": 2.86,
+   "end_err_false_m": 3.44,
+   "n_valid": 8,
+   "pair_flips": {
+    "leftturn_t10_j189a_v0_rA": "flip correct"
+   },
+   "extra_car_pct": 12,
+   "n_extras_checked": 8,
+   "flip_correct": "1/1",
+   "median_used_len": 4174.5
+  },
+  "EB": {
+   "clips": 8,
+   "clean_clips": 8,
+   "tainted": 0,
+   "tainted_words": [],
+   "tainted_dirs": [],
+   "pairs": [
+    "leftturn_t10_j189a_v0_rA"
+   ],
+   "valid_pct": 100,
+   "contact_pct": 100,
+   "contact_valid_pct": 100,
+   "end_err_true_m": 2.83,
+   "end_err_false_m": 3.93,
+   "n_valid": 8,
+   "pair_flips": {
+    "leftturn_t10_j189a_v0_rA": "flip correct"
+   },
+   "extra_car_pct": 12,
+   "n_extras_checked": 8,
+   "flip_correct": "1/1",
+   "median_used_len": 3963.5
+  },
+  "EC": {
+   "clips": 7,
+   "clean_clips": 7,
+   "tainted": 0,
+   "tainted_words": [],
+   "tainted_dirs": [],
+   "pairs": [
+    "leftturn_t10_j189a_v0_rA"
+   ],
+   "valid_pct": 100,
+   "contact_pct": 100,
+   "contact_valid_pct": 100,
+   "end_err_true_m": 5.14,
+   "end_err_false_m": 5.54,
+   "n_valid": 7,
+   "pair_flips": {
+    "leftturn_t10_j189a_v0_rA": "flip wrong"
+   },
+   "extra_car_pct": 43,
+   "n_extras_checked": 7,
+   "flip_correct": "0/1",
+   "median_used_len": 4004.0
+  },
+  "ED": {
+   "clips": 8,
+   "clean_clips": 8,
+   "tainted": 0,
+   "tainted_words": [],
+   "tainted_dirs": [],
+   "pairs": [
+    "leftturn_t10_j189a_v0_rA"
+   ],
+   "valid_pct": 100,
+   "contact_pct": 100,
+   "contact_valid_pct": 100,
+   "end_err_true_m": 2.82,
+   "end_err_false_m": 3.47,
+   "n_valid": 8,
+   "pair_flips": {
+    "leftturn_t10_j189a_v0_rA": "flip correct"
+   },
+   "extra_car_pct": 25,
+   "n_extras_checked": 8,
+   "flip_correct": "1/1",
+   "median_used_len": 4131.5
   },
   "R0": {
    "clips": 16,
@@ -51,14 +147,14 @@
     "leftturn_t10_j189a_v0_rA": "no call",
     "tbone_t10_j23b_v0_rB": "same pick"
    },
-   "extra_car_pct": 62,
-   "n_extras_checked": 8,
+   "extra_car_pct": 60,
+   "n_extras_checked": 15,
    "flip_correct": "0/2",
    "median_used_len": 2920.0
   },
   "R1": {
-   "clips": 15,
-   "clean_clips": 12,
+   "clips": 16,
+   "clean_clips": 13,
    "tainted": 3,
    "tainted_words": [
     "rest",
@@ -73,24 +169,24 @@
     "leftturn_t10_j189a_v0_rA",
     "tbone_t10_j23b_v0_rB"
    ],
-   "valid_pct": 75,
-   "contact_pct": 33,
-   "contact_valid_pct": 33,
-   "end_err_true_m": 7.83,
-   "end_err_false_m": 7.87,
-   "n_valid": 9,
+   "valid_pct": 77,
+   "contact_pct": 38,
+   "contact_valid_pct": 38,
+   "end_err_true_m": 8.0,
+   "end_err_false_m": 6.78,
+   "n_valid": 10,
    "pair_flips": {
     "leftturn_t10_j189a_v0_rA": "flip correct",
     "tbone_t10_j23b_v0_rB": "same pick"
    },
-   "extra_car_pct": 40,
-   "n_extras_checked": 5,
+   "extra_car_pct": 54,
+   "n_extras_checked": 13,
    "flip_correct": "1/2",
-   "median_used_len": 3443.0
+   "median_used_len": 3400.0
   },
   "R2": {
-   "clips": 1,
-   "clean_clips": 1,
+   "clips": 2,
+   "clean_clips": 2,
    "tainted": 0,
    "tainted_words": [],
    "tainted_dirs": [],
@@ -100,43 +196,45 @@
    "valid_pct": 100,
    "contact_pct": 100,
    "contact_valid_pct": 100,
-   "end_err_true_m": 7.83,
-   "end_err_false_m": 7.87,
-   "n_valid": 1,
+   "end_err_true_m": 7.71,
+   "end_err_false_m": 7.07,
+   "n_valid": 2,
    "pair_flips": {
     "leftturn_t10_j189a_v0_rA": "no call"
    },
-   "extra_car_pct": null,
-   "n_extras_checked": 0,
+   "extra_car_pct": 0,
+   "n_extras_checked": 2,
    "flip_correct": "0/1",
    "median_used_len": 3087.0
   },
   "R3": {
-   "clips": 4,
-   "clean_clips": 4,
+   "clips": 10,
+   "clean_clips": 10,
    "tainted": 0,
    "tainted_words": [],
    "tainted_dirs": [],
    "pairs": [
-    "leftturn_t10_j189a_v0_rA"
+    "leftturn_t10_j189a_v0_rA",
+    "tbone_t10_j23b_v0_rB"
    ],
-   "valid_pct": 100,
+   "valid_pct": 90,
    "contact_pct": 100,
-   "contact_valid_pct": 100,
-   "end_err_true_m": 5.75,
-   "end_err_false_m": 2.62,
-   "n_valid": 4,
+   "contact_valid_pct": 90,
+   "end_err_true_m": 3.0,
+   "end_err_false_m": 4.11,
+   "n_valid": 9,
    "pair_flips": {
-    "leftturn_t10_j189a_v0_rA": "no call"
+    "leftturn_t10_j189a_v0_rA": "same pick",
+    "tbone_t10_j23b_v0_rB": "no call"
    },
-   "extra_car_pct": null,
-   "n_extras_checked": 0,
-   "flip_correct": "0/1",
+   "extra_car_pct": 20,
+   "n_extras_checked": 10,
+   "flip_correct": "0/2",
    "median_used_len": 4012.0
   },
   "R4": {
-   "clips": 4,
-   "clean_clips": 4,
+   "clips": 8,
+   "clean_clips": 8,
    "tainted": 0,
    "tainted_words": [],
    "tainted_dirs": [],
@@ -146,16 +244,62 @@
    "valid_pct": 100,
    "contact_pct": 100,
    "contact_valid_pct": 100,
-   "end_err_true_m": 5.72,
-   "end_err_false_m": 2.57,
+   "end_err_true_m": 4.04,
+   "end_err_false_m": 3.62,
+   "n_valid": 8,
+   "pair_flips": {
+    "leftturn_t10_j189a_v0_rA": "flip correct"
+   },
+   "extra_car_pct": 12,
+   "n_extras_checked": 8,
+   "flip_correct": "1/1",
+   "median_used_len": 4960.5
+  },
+  "RN": {
+   "clips": 8,
+   "clean_clips": 8,
+   "tainted": 0,
+   "tainted_words": [],
+   "tainted_dirs": [],
+   "pairs": [
+    "leftturn_t10_j189a_v0_rA"
+   ],
+   "valid_pct": 50,
+   "contact_pct": 25,
+   "contact_valid_pct": 25,
+   "end_err_true_m": 9.5,
+   "end_err_false_m": 9.54,
    "n_valid": 4,
    "pair_flips": {
     "leftturn_t10_j189a_v0_rA": "no call"
    },
-   "extra_car_pct": null,
-   "n_extras_checked": 0,
+   "extra_car_pct": 38,
+   "n_extras_checked": 8,
    "flip_correct": "0/1",
-   "median_used_len": 4950.0
+   "median_used_len": 3697.0
+  },
+  "RT": {
+   "clips": 8,
+   "clean_clips": 8,
+   "tainted": 0,
+   "tainted_words": [],
+   "tainted_dirs": [],
+   "pairs": [
+    "leftturn_t10_j189a_v0_rA"
+   ],
+   "valid_pct": 100,
+   "contact_pct": 100,
+   "contact_valid_pct": 100,
+   "end_err_true_m": 3.35,
+   "end_err_false_m": 3.96,
+   "n_valid": 8,
+   "pair_flips": {
+    "leftturn_t10_j189a_v0_rA": "same pick"
+   },
+   "extra_car_pct": 12,
+   "n_extras_checked": 8,
+   "flip_correct": "0/1",
+   "median_used_len": 4079.5
   },
   "S1": {
    "clips": 8,
@@ -175,8 +319,8 @@
    "pair_flips": {
     "leftturn_t10_j189a_v0_rA": "same pick"
    },
-   "extra_car_pct": 0,
-   "n_extras_checked": 1,
+   "extra_car_pct": 50,
+   "n_extras_checked": 8,
    "flip_correct": "0/1",
    "median_used_len": 2316.0
   },
@@ -202,6 +346,37 @@
    "n_extras_checked": 4,
    "flip_correct": "0/1",
    "median_used_len": 4027.0
+  }
+ },
+ "arms_heldout": {
+  "R1": {
+   "clips": 2,
+   "clean_clips": 1,
+   "tainted": 1,
+   "tainted_words": [
+    "collides",
+    "impact",
+    "rest"
+   ],
+   "tainted_dirs": [
+    "/Users/mns/developer/pan2-setup/runs/prompt_lab/leftturn_t10_j23a_v0_rA/R1/A_s1"
+   ],
+   "pairs": [
+    "leftturn_t10_j23a_v0_rA"
+   ],
+   "valid_pct": 0,
+   "contact_pct": 0,
+   "contact_valid_pct": 0,
+   "end_err_true_m": null,
+   "end_err_false_m": null,
+   "n_valid": 0,
+   "pair_flips": {
+    "leftturn_t10_j23a_v0_rA": "no call"
+   },
+   "extra_car_pct": 100,
+   "n_extras_checked": 1,
+   "flip_correct": "0/1",
+   "median_used_len": 4204.0
   }
  },
  "rows": [
@@ -237,7 +412,15 @@
     "B": 18.77
    },
    "dir": "/Users/mns/developer/pan2-setup/runs/prompt_lab/leftturn_t10_j189a_v0_rA/CC/A_s1",
-   "extras": null
+   "extras": {
+    "extra_vehicles": 0,
+    "extra_desc": "none",
+    "blue_same_throughout": true,
+    "red_same_throughout": true,
+    "max_cars_visible": 2,
+    "extra_car": false,
+    "model": "gemini-4-carbon"
+   }
   },
   {
    "pair": "leftturn_t10_j189a_v0_rA",
@@ -271,7 +454,15 @@
     "B": 22.69
    },
    "dir": "/Users/mns/developer/pan2-setup/runs/prompt_lab/leftturn_t10_j189a_v0_rA/CC/A_s2",
-   "extras": null
+   "extras": {
+    "extra_vehicles": 0,
+    "extra_desc": "none",
+    "blue_same_throughout": true,
+    "red_same_throughout": true,
+    "max_cars_visible": 2,
+    "extra_car": false,
+    "model": "gemini-4-carbon"
+   }
   },
   {
    "pair": "leftturn_t10_j189a_v0_rA",
@@ -305,7 +496,15 @@
     "B": 24.65
    },
    "dir": "/Users/mns/developer/pan2-setup/runs/prompt_lab/leftturn_t10_j189a_v0_rA/CC/A_s3",
-   "extras": null
+   "extras": {
+    "extra_vehicles": 1,
+    "extra_desc": "A light blue car drives down from the top road starting around 00:04.875 and stops before the upper crosswalk.",
+    "blue_same_throughout": true,
+    "red_same_throughout": true,
+    "max_cars_visible": 3,
+    "extra_car": true,
+    "model": "gemini-4-carbon"
+   }
   },
   {
    "pair": "leftturn_t10_j189a_v0_rA",
@@ -339,7 +538,1401 @@
     "B": 22.47
    },
    "dir": "/Users/mns/developer/pan2-setup/runs/prompt_lab/leftturn_t10_j189a_v0_rA/CC/A_s4",
-   "extras": null
+   "extras": {
+    "extra_vehicles": 2,
+    "extra_desc": "A dark car briefly enters from the right edge around 00:01.500 before backing out, and a second blue car enters from the left edge at 00:07.625.",
+    "blue_same_throughout": true,
+    "red_same_throughout": true,
+    "max_cars_visible": 3,
+    "extra_car": true,
+    "model": "gemini-4-carbon"
+   }
+  },
+  {
+   "pair": "leftturn_t10_j189a_v0_rA",
+   "arm": "CC",
+   "story": "B",
+   "seed": 1,
+   "seconds": 8,
+   "mode": "raw",
+   "rewrite_status": "raw",
+   "valid": true,
+   "reasons": [],
+   "contact": true,
+   "Jp": 0.18112227384276494,
+   "JE": 0.0,
+   "lint_used": [],
+   "used_len": 4010,
+   "per_case": {
+    "leftturn_t10_j189a_v0_rA_tx": {
+     "true_story": "B",
+     "D": 8.739072868104238,
+     "pos_m": 5.319701244554281
+    },
+    "leftturn_t10_j189a_v0_rA_ty": {
+     "true_story": "A",
+     "D": 12.953467579963156,
+     "pos_m": 6.737095249292652
+    }
+   },
+   "moved_m": {
+    "A": 18.2,
+    "B": 26.25
+   },
+   "dir": "/Users/mns/developer/pan2-setup/runs/prompt_lab/leftturn_t10_j189a_v0_rA/CC/B_s1",
+   "extras": {
+    "extra_vehicles": 0,
+    "extra_desc": "none",
+    "blue_same_throughout": true,
+    "red_same_throughout": true,
+    "max_cars_visible": 2,
+    "extra_car": false,
+    "model": "gemini-4-carbon"
+   }
+  },
+  {
+   "pair": "leftturn_t10_j189a_v0_rA",
+   "arm": "CC",
+   "story": "B",
+   "seed": 3,
+   "seconds": 8,
+   "mode": "raw",
+   "rewrite_status": "raw",
+   "valid": true,
+   "reasons": [],
+   "contact": true,
+   "Jp": 0.1347186246732902,
+   "JE": 0.0,
+   "lint_used": [],
+   "used_len": 4010,
+   "per_case": {
+    "leftturn_t10_j189a_v0_rA_tx": {
+     "true_story": "B",
+     "D": 3.3848925028878547,
+     "pos_m": 1.7609104850058588
+    },
+    "leftturn_t10_j189a_v0_rA_ty": {
+     "true_story": "A",
+     "D": 2.798284842588906,
+     "pos_m": 3.847985100375575
+    }
+   },
+   "moved_m": {
+    "A": 10.25,
+    "B": 24.53
+   },
+   "dir": "/Users/mns/developer/pan2-setup/runs/prompt_lab/leftturn_t10_j189a_v0_rA/CC/B_s3",
+   "extras": {
+    "extra_vehicles": 1,
+    "extra_desc": "A silver/white car enters from the top road at around 00:04.625 and stops at the intersection stop line.",
+    "blue_same_throughout": true,
+    "red_same_throughout": true,
+    "max_cars_visible": 3,
+    "extra_car": true,
+    "model": "gemini-4-carbon"
+   }
+  },
+  {
+   "pair": "leftturn_t10_j189a_v0_rA",
+   "arm": "EA",
+   "story": "A",
+   "seed": 1,
+   "seconds": 8,
+   "mode": "raw",
+   "rewrite_status": "raw",
+   "valid": true,
+   "reasons": [],
+   "contact": true,
+   "Jp": 1.1935469186708834,
+   "JE": 0.0,
+   "lint_used": [],
+   "used_len": 4178,
+   "per_case": {
+    "leftturn_t10_j189a_v0_rA_tx": {
+     "true_story": "B",
+     "D": 4.1464499370954755,
+     "pos_m": 3.0413858773467566
+    },
+    "leftturn_t10_j189a_v0_rA_ty": {
+     "true_story": "A",
+     "D": 5.648698269328147,
+     "pos_m": 5.544753009970009
+    }
+   },
+   "moved_m": {
+    "A": 12.17,
+    "B": 23.21
+   },
+   "dir": "/Users/mns/developer/pan2-setup/runs/prompt_lab/leftturn_t10_j189a_v0_rA/EA/A_s1",
+   "extras": {
+    "extra_vehicles": 0,
+    "extra_desc": "No other vehicles appear or move during the clip.",
+    "blue_same_throughout": true,
+    "red_same_throughout": true,
+    "max_cars_visible": 2,
+    "extra_car": false,
+    "model": "gemini-4-carbon"
+   }
+  },
+  {
+   "pair": "leftturn_t10_j189a_v0_rA",
+   "arm": "EA",
+   "story": "A",
+   "seed": 2,
+   "seconds": 8,
+   "mode": "raw",
+   "rewrite_status": "raw",
+   "valid": true,
+   "reasons": [],
+   "contact": true,
+   "Jp": 0.17728610370223977,
+   "JE": 0.0,
+   "lint_used": [],
+   "used_len": 4178,
+   "per_case": {
+    "leftturn_t10_j189a_v0_rA_tx": {
+     "true_story": "B",
+     "D": 4.057847617890393,
+     "pos_m": 1.6533203989439098
+    },
+    "leftturn_t10_j189a_v0_rA_ty": {
+     "true_story": "A",
+     "D": 6.738330623351288,
+     "pos_m": 5.2766029881122645
+    }
+   },
+   "moved_m": {
+    "A": 12.52,
+    "B": 23.44
+   },
+   "dir": "/Users/mns/developer/pan2-setup/runs/prompt_lab/leftturn_t10_j189a_v0_rA/EA/A_s2",
+   "extras": {
+    "extra_vehicles": 0,
+    "extra_desc": "none",
+    "blue_same_throughout": true,
+    "red_same_throughout": true,
+    "max_cars_visible": 2,
+    "extra_car": false,
+    "model": "gemini-4-carbon"
+   }
+  },
+  {
+   "pair": "leftturn_t10_j189a_v0_rA",
+   "arm": "EA",
+   "story": "A",
+   "seed": 3,
+   "seconds": 8,
+   "mode": "raw",
+   "rewrite_status": "raw",
+   "valid": true,
+   "reasons": [],
+   "contact": true,
+   "Jp": 0.10617927891717534,
+   "JE": 0.0,
+   "lint_used": [],
+   "used_len": 4178,
+   "per_case": {
+    "leftturn_t10_j189a_v0_rA_tx": {
+     "true_story": "B",
+     "D": 4.988401646764366,
+     "pos_m": 3.150006750845288
+    },
+    "leftturn_t10_j189a_v0_rA_ty": {
+     "true_story": "A",
+     "D": 2.53463901755297,
+     "pos_m": 2.761370644962387
+    }
+   },
+   "moved_m": {
+    "A": 8.39,
+    "B": 24.62
+   },
+   "dir": "/Users/mns/developer/pan2-setup/runs/prompt_lab/leftturn_t10_j189a_v0_rA/EA/A_s3",
+   "extras": {
+    "extra_vehicles": 0,
+    "extra_desc": "none",
+    "blue_same_throughout": true,
+    "red_same_throughout": true,
+    "max_cars_visible": 2,
+    "extra_car": false,
+    "model": "gemini-4-carbon"
+   }
+  },
+  {
+   "pair": "leftturn_t10_j189a_v0_rA",
+   "arm": "EA",
+   "story": "A",
+   "seed": 4,
+   "seconds": 8,
+   "mode": "raw",
+   "rewrite_status": "raw",
+   "valid": true,
+   "reasons": [],
+   "contact": true,
+   "Jp": 0.28234730932073276,
+   "JE": 0.0,
+   "lint_used": [],
+   "used_len": 4178,
+   "per_case": {
+    "leftturn_t10_j189a_v0_rA_tx": {
+     "true_story": "B",
+     "D": 2.5227868788016354,
+     "pos_m": 2.1779198923615084
+    },
+    "leftturn_t10_j189a_v0_rA_ty": {
+     "true_story": "A",
+     "D": 6.540118875164836,
+     "pos_m": 5.859077049016912
+    }
+   },
+   "moved_m": {
+    "A": 12.7,
+    "B": 22.76
+   },
+   "dir": "/Users/mns/developer/pan2-setup/runs/prompt_lab/leftturn_t10_j189a_v0_rA/EA/A_s4",
+   "extras": {
+    "extra_vehicles": 0,
+    "extra_desc": "none",
+    "blue_same_throughout": true,
+    "red_same_throughout": true,
+    "max_cars_visible": 2,
+    "extra_car": false,
+    "model": "gemini-4-carbon"
+   }
+  },
+  {
+   "pair": "leftturn_t10_j189a_v0_rA",
+   "arm": "EA",
+   "story": "B",
+   "seed": 1,
+   "seconds": 8,
+   "mode": "raw",
+   "rewrite_status": "raw",
+   "valid": true,
+   "reasons": [],
+   "contact": true,
+   "Jp": 0.21238025722483125,
+   "JE": 0.0,
+   "lint_used": [],
+   "used_len": 4171,
+   "per_case": {
+    "leftturn_t10_j189a_v0_rA_tx": {
+     "true_story": "B",
+     "D": 8.042750071129253,
+     "pos_m": 2.964575505224447
+    },
+    "leftturn_t10_j189a_v0_rA_ty": {
+     "true_story": "A",
+     "D": 6.437771899296796,
+     "pos_m": 5.930223146789131
+    }
+   },
+   "moved_m": {
+    "A": 13.19,
+    "B": 23.42
+   },
+   "dir": "/Users/mns/developer/pan2-setup/runs/prompt_lab/leftturn_t10_j189a_v0_rA/EA/B_s1",
+   "extras": {
+    "extra_vehicles": 0,
+    "extra_desc": "none",
+    "blue_same_throughout": true,
+    "red_same_throughout": true,
+    "max_cars_visible": 2,
+    "extra_car": false,
+    "model": "gemini-4-carbon"
+   }
+  },
+  {
+   "pair": "leftturn_t10_j189a_v0_rA",
+   "arm": "EA",
+   "story": "B",
+   "seed": 2,
+   "seconds": 8,
+   "mode": "raw",
+   "rewrite_status": "raw",
+   "valid": true,
+   "reasons": [],
+   "contact": true,
+   "Jp": 0.06768891811092088,
+   "JE": 0.0,
+   "lint_used": [],
+   "used_len": 4171,
+   "per_case": {
+    "leftturn_t10_j189a_v0_rA_tx": {
+     "true_story": "B",
+     "D": 3.2623331009609275,
+     "pos_m": 1.7873358264552985
+    },
+    "leftturn_t10_j189a_v0_rA_ty": {
+     "true_story": "A",
+     "D": 6.1052634451276155,
+     "pos_m": 5.574404465651414
+    }
+   },
+   "moved_m": {
+    "A": 12.37,
+    "B": 22.7
+   },
+   "dir": "/Users/mns/developer/pan2-setup/runs/prompt_lab/leftturn_t10_j189a_v0_rA/EA/B_s2",
+   "extras": {
+    "extra_vehicles": 0,
+    "extra_desc": "none",
+    "blue_same_throughout": true,
+    "red_same_throughout": true,
+    "max_cars_visible": 2,
+    "extra_car": false,
+    "model": "gemini-4-carbon"
+   }
+  },
+  {
+   "pair": "leftturn_t10_j189a_v0_rA",
+   "arm": "EA",
+   "story": "B",
+   "seed": 3,
+   "seconds": 8,
+   "mode": "raw",
+   "rewrite_status": "raw",
+   "valid": true,
+   "reasons": [],
+   "contact": true,
+   "Jp": 0.1054054285910894,
+   "JE": 0.0,
+   "lint_used": [],
+   "used_len": 4171,
+   "per_case": {
+    "leftturn_t10_j189a_v0_rA_tx": {
+     "true_story": "B",
+     "D": 3.4517916233527126,
+     "pos_m": 1.8621171069231717
+    },
+    "leftturn_t10_j189a_v0_rA_ty": {
+     "true_story": "A",
+     "D": 2.613515251513975,
+     "pos_m": 3.733762085900082
+    }
+   },
+   "moved_m": {
+    "A": 10.1,
+    "B": 24.55
+   },
+   "dir": "/Users/mns/developer/pan2-setup/runs/prompt_lab/leftturn_t10_j189a_v0_rA/EA/B_s3",
+   "extras": {
+    "extra_vehicles": 0,
+    "extra_desc": "none",
+    "blue_same_throughout": true,
+    "red_same_throughout": true,
+    "max_cars_visible": 2,
+    "extra_car": false,
+    "model": "gemini-4-carbon"
+   }
+  },
+  {
+   "pair": "leftturn_t10_j189a_v0_rA",
+   "arm": "EA",
+   "story": "B",
+   "seed": 4,
+   "seconds": 8,
+   "mode": "raw",
+   "rewrite_status": "raw",
+   "valid": true,
+   "reasons": [],
+   "contact": true,
+   "Jp": 0.5831026877167776,
+   "JE": 0.0,
+   "lint_used": [],
+   "used_len": 4171,
+   "per_case": {
+    "leftturn_t10_j189a_v0_rA_tx": {
+     "true_story": "B",
+     "D": 2.836270119143816,
+     "pos_m": 1.732007652874436
+    },
+    "leftturn_t10_j189a_v0_rA_ty": {
+     "true_story": "A",
+     "D": 6.464771545050773,
+     "pos_m": 5.784234562986841
+    }
+   },
+   "moved_m": {
+    "A": 12.88,
+    "B": 23.06
+   },
+   "dir": "/Users/mns/developer/pan2-setup/runs/prompt_lab/leftturn_t10_j189a_v0_rA/EA/B_s4",
+   "extras": {
+    "extra_vehicles": 1,
+    "extra_desc": "A second blue car enters from the left edge of the road near the end of the clip around 00:07.625.",
+    "blue_same_throughout": true,
+    "red_same_throughout": true,
+    "max_cars_visible": 3,
+    "extra_car": true,
+    "model": "gemini-4-carbon"
+   }
+  },
+  {
+   "pair": "leftturn_t10_j189a_v0_rA",
+   "arm": "EB",
+   "story": "A",
+   "seed": 1,
+   "seconds": 8,
+   "mode": "raw",
+   "rewrite_status": "raw",
+   "valid": true,
+   "reasons": [],
+   "contact": true,
+   "Jp": 1.0988040678653639,
+   "JE": 0.0,
+   "lint_used": [],
+   "used_len": 3967,
+   "per_case": {
+    "leftturn_t10_j189a_v0_rA_tx": {
+     "true_story": "B",
+     "D": 4.918783720780922,
+     "pos_m": 3.1526570165919345
+    },
+    "leftturn_t10_j189a_v0_rA_ty": {
+     "true_story": "A",
+     "D": 6.751624412289715,
+     "pos_m": 6.102135252209996
+    }
+   },
+   "moved_m": {
+    "A": 13.21,
+    "B": 23.28
+   },
+   "dir": "/Users/mns/developer/pan2-setup/runs/prompt_lab/leftturn_t10_j189a_v0_rA/EB/A_s1",
+   "extras": {
+    "extra_vehicles": 0,
+    "extra_desc": "none",
+    "blue_same_throughout": true,
+    "red_same_throughout": true,
+    "max_cars_visible": 2,
+    "extra_car": false,
+    "model": "gemini-4-carbon"
+   }
+  },
+  {
+   "pair": "leftturn_t10_j189a_v0_rA",
+   "arm": "EB",
+   "story": "A",
+   "seed": 2,
+   "seconds": 8,
+   "mode": "raw",
+   "rewrite_status": "raw",
+   "valid": true,
+   "reasons": [],
+   "contact": true,
+   "Jp": 0.07293218485438639,
+   "JE": 0.0,
+   "lint_used": [],
+   "used_len": 3967,
+   "per_case": {
+    "leftturn_t10_j189a_v0_rA_tx": {
+     "true_story": "B",
+     "D": 4.29685390134868,
+     "pos_m": 1.609579881920805
+    },
+    "leftturn_t10_j189a_v0_rA_ty": {
+     "true_story": "A",
+     "D": 5.202840770733815,
+     "pos_m": 5.350354883298505
+    }
+   },
+   "moved_m": {
+    "A": 12.61,
+    "B": 23.43
+   },
+   "dir": "/Users/mns/developer/pan2-setup/runs/prompt_lab/leftturn_t10_j189a_v0_rA/EB/A_s2",
+   "extras": {
+    "extra_vehicles": 0,
+    "extra_desc": "none",
+    "blue_same_throughout": true,
+    "red_same_throughout": true,
+    "max_cars_visible": 2,
+    "extra_car": false,
+    "model": "gemini-4-carbon"
+   }
+  },
+  {
+   "pair": "leftturn_t10_j189a_v0_rA",
+   "arm": "EB",
+   "story": "A",
+   "seed": 3,
+   "seconds": 8,
+   "mode": "raw",
+   "rewrite_status": "raw",
+   "valid": true,
+   "reasons": [],
+   "contact": true,
+   "Jp": 0.07531736567632161,
+   "JE": 0.0,
+   "lint_used": [],
+   "used_len": 3967,
+   "per_case": {
+    "leftturn_t10_j189a_v0_rA_tx": {
+     "true_story": "B",
+     "D": 4.6558844953347815,
+     "pos_m": 3.095086620753679
+    },
+    "leftturn_t10_j189a_v0_rA_ty": {
+     "true_story": "A",
+     "D": 2.6656546554444964,
+     "pos_m": 2.7559186106906397
+    }
+   },
+   "moved_m": {
+    "A": 8.38,
+    "B": 24.6
+   },
+   "dir": "/Users/mns/developer/pan2-setup/runs/prompt_lab/leftturn_t10_j189a_v0_rA/EB/A_s3",
+   "extras": {
+    "extra_vehicles": 1,
+    "extra_desc": "A dark blue SUV enters from the top road at around 00:04.375 and stops at the intersection line.",
+    "blue_same_throughout": true,
+    "red_same_throughout": true,
+    "max_cars_visible": 3,
+    "extra_car": true,
+    "model": "gemini-4-carbon"
+   }
+  },
+  {
+   "pair": "leftturn_t10_j189a_v0_rA",
+   "arm": "EB",
+   "story": "A",
+   "seed": 4,
+   "seconds": 8,
+   "mode": "raw",
+   "rewrite_status": "raw",
+   "valid": true,
+   "reasons": [],
+   "contact": true,
+   "Jp": 0.5541412046809361,
+   "JE": 0.0,
+   "lint_used": [],
+   "used_len": 3967,
+   "per_case": {
+    "leftturn_t10_j189a_v0_rA_tx": {
+     "true_story": "B",
+     "D": 5.38106246593542,
+     "pos_m": 4.067228870242262
+    },
+    "leftturn_t10_j189a_v0_rA_ty": {
+     "true_story": "A",
+     "D": 16.114242222789827,
+     "pos_m": 8.160373017224611
+    }
+   },
+   "moved_m": {
+    "A": 16.08,
+    "B": 22.59
+   },
+   "dir": "/Users/mns/developer/pan2-setup/runs/prompt_lab/leftturn_t10_j189a_v0_rA/EB/A_s4",
+   "extras": {
+    "extra_vehicles": 0,
+    "extra_desc": "none",
+    "blue_same_throughout": true,
+    "red_same_throughout": true,
+    "max_cars_visible": 2,
+    "extra_car": false,
+    "model": "gemini-4-carbon"
+   }
+  },
+  {
+   "pair": "leftturn_t10_j189a_v0_rA",
+   "arm": "EB",
+   "story": "B",
+   "seed": 1,
+   "seconds": 8,
+   "mode": "raw",
+   "rewrite_status": "raw",
+   "valid": true,
+   "reasons": [],
+   "contact": true,
+   "Jp": 0.16618753871904432,
+   "JE": 0.0,
+   "lint_used": [],
+   "used_len": 3960,
+   "per_case": {
+    "leftturn_t10_j189a_v0_rA_tx": {
+     "true_story": "B",
+     "D": 6.917786992630877,
+     "pos_m": 2.912333190141773
+    },
+    "leftturn_t10_j189a_v0_rA_ty": {
+     "true_story": "A",
+     "D": 6.185710861935181,
+     "pos_m": 6.032981475811539
+    }
+   },
+   "moved_m": {
+    "A": 13.27,
+    "B": 23.23
+   },
+   "dir": "/Users/mns/developer/pan2-setup/runs/prompt_lab/leftturn_t10_j189a_v0_rA/EB/B_s1",
+   "extras": {
+    "extra_vehicles": 0,
+    "extra_desc": "none",
+    "blue_same_throughout": true,
+    "red_same_throughout": true,
+    "max_cars_visible": 2,
+    "extra_car": false,
+    "model": "gemini-4-carbon"
+   }
+  },
+  {
+   "pair": "leftturn_t10_j189a_v0_rA",
+   "arm": "EB",
+   "story": "B",
+   "seed": 2,
+   "seconds": 8,
+   "mode": "raw",
+   "rewrite_status": "raw",
+   "valid": true,
+   "reasons": [],
+   "contact": true,
+   "Jp": 0.14005753686473055,
+   "JE": 0.0,
+   "lint_used": [],
+   "used_len": 3960,
+   "per_case": {
+    "leftturn_t10_j189a_v0_rA_tx": {
+     "true_story": "B",
+     "D": 3.457975724626176,
+     "pos_m": 1.7600299801190884
+    },
+    "leftturn_t10_j189a_v0_rA_ty": {
+     "true_story": "A",
+     "D": 7.285646931232094,
+     "pos_m": 5.6764152667190855
+    }
+   },
+   "moved_m": {
+    "A": 12.57,
+    "B": 22.71
+   },
+   "dir": "/Users/mns/developer/pan2-setup/runs/prompt_lab/leftturn_t10_j189a_v0_rA/EB/B_s2",
+   "extras": {
+    "extra_vehicles": 0,
+    "extra_desc": "none",
+    "blue_same_throughout": true,
+    "red_same_throughout": true,
+    "max_cars_visible": 2,
+    "extra_car": false,
+    "model": "gemini-4-carbon"
+   }
+  },
+  {
+   "pair": "leftturn_t10_j189a_v0_rA",
+   "arm": "EB",
+   "story": "B",
+   "seed": 3,
+   "seconds": 8,
+   "mode": "raw",
+   "rewrite_status": "raw",
+   "valid": true,
+   "reasons": [],
+   "contact": true,
+   "Jp": 0.23130579893003567,
+   "JE": 0.0,
+   "lint_used": [],
+   "used_len": 3960,
+   "per_case": {
+    "leftturn_t10_j189a_v0_rA_tx": {
+     "true_story": "B",
+     "D": 2.55584027351283,
+     "pos_m": 1.9015584711334048
+    },
+    "leftturn_t10_j189a_v0_rA_ty": {
+     "true_story": "A",
+     "D": 3.0526994964159204,
+     "pos_m": 3.793078119859941
+    }
+   },
+   "moved_m": {
+    "A": 10.18,
+    "B": 24.43
+   },
+   "dir": "/Users/mns/developer/pan2-setup/runs/prompt_lab/leftturn_t10_j189a_v0_rA/EB/B_s3",
+   "extras": {
+    "extra_vehicles": 0,
+    "extra_desc": "None.",
+    "blue_same_throughout": true,
+    "red_same_throughout": true,
+    "max_cars_visible": 2,
+    "extra_car": false,
+    "model": "gemini-4-carbon"
+   }
+  },
+  {
+   "pair": "leftturn_t10_j189a_v0_rA",
+   "arm": "EB",
+   "story": "B",
+   "seed": 4,
+   "seconds": 8,
+   "mode": "raw",
+   "rewrite_status": "raw",
+   "valid": true,
+   "reasons": [],
+   "contact": true,
+   "Jp": 0.5677373966231687,
+   "JE": 0.0,
+   "lint_used": [],
+   "used_len": 3960,
+   "per_case": {
+    "leftturn_t10_j189a_v0_rA_tx": {
+     "true_story": "B",
+     "D": 4.034741120309027,
+     "pos_m": 0.9035455752764183
+    },
+    "leftturn_t10_j189a_v0_rA_ty": {
+     "true_story": "A",
+     "D": 6.670294370908572,
+     "pos_m": 6.021845429599695
+    }
+   },
+   "moved_m": {
+    "A": 12.83,
+    "B": 22.59
+   },
+   "dir": "/Users/mns/developer/pan2-setup/runs/prompt_lab/leftturn_t10_j189a_v0_rA/EB/B_s4",
+   "extras": {
+    "extra_vehicles": 0,
+    "extra_desc": "none",
+    "blue_same_throughout": true,
+    "red_same_throughout": true,
+    "max_cars_visible": 2,
+    "extra_car": false,
+    "model": "gemini-4-carbon"
+   }
+  },
+  {
+   "pair": "leftturn_t10_j189a_v0_rA",
+   "arm": "EC",
+   "story": "A",
+   "seed": 1,
+   "seconds": 8,
+   "mode": "raw",
+   "rewrite_status": "raw",
+   "valid": true,
+   "reasons": [],
+   "contact": true,
+   "Jp": 0.912937252278286,
+   "JE": 1.7106807572579377,
+   "lint_used": [],
+   "used_len": 4011,
+   "per_case": {
+    "leftturn_t10_j189a_v0_rA_tx": {
+     "true_story": "B",
+     "D": 9.170297257572685,
+     "pos_m": 6.319866466243388
+    },
+    "leftturn_t10_j189a_v0_rA_ty": {
+     "true_story": "A",
+     "D": 18.97602831609078,
+     "pos_m": 10.38116674205526
+    }
+   },
+   "moved_m": {
+    "A": 16.92,
+    "B": 17.97
+   },
+   "dir": "/Users/mns/developer/pan2-setup/runs/prompt_lab/leftturn_t10_j189a_v0_rA/EC/A_s1",
+   "extras": {
+    "extra_vehicles": 1,
+    "extra_desc": "A second red car spawns out of the collision next to the blue car around 00:03.375, duplicating the red car.",
+    "blue_same_throughout": true,
+    "red_same_throughout": false,
+    "max_cars_visible": 3,
+    "extra_car": true,
+    "model": "gemini-4-carbon"
+   }
+  },
+  {
+   "pair": "leftturn_t10_j189a_v0_rA",
+   "arm": "EC",
+   "story": "A",
+   "seed": 2,
+   "seconds": 8,
+   "mode": "raw",
+   "rewrite_status": "raw",
+   "valid": true,
+   "reasons": [],
+   "contact": true,
+   "Jp": 0.2081459232916154,
+   "JE": 0.0,
+   "lint_used": [],
+   "used_len": 4011,
+   "per_case": {
+    "leftturn_t10_j189a_v0_rA_tx": {
+     "true_story": "B",
+     "D": 3.8169329055973495,
+     "pos_m": 1.8528570899541439
+    },
+    "leftturn_t10_j189a_v0_rA_ty": {
+     "true_story": "A",
+     "D": 5.157890709965891,
+     "pos_m": 5.50726330971837
+    }
+   },
+   "moved_m": {
+    "A": 12.22,
+    "B": 22.64
+   },
+   "dir": "/Users/mns/developer/pan2-setup/runs/prompt_lab/leftturn_t10_j189a_v0_rA/EC/A_s2",
+   "extras": {
+    "extra_vehicles": 0,
+    "extra_desc": "none",
+    "blue_same_throughout": true,
+    "red_same_throughout": true,
+    "max_cars_visible": 2,
+    "extra_car": false,
+    "model": "gemini-4-carbon"
+   }
+  },
+  {
+   "pair": "leftturn_t10_j189a_v0_rA",
+   "arm": "EC",
+   "story": "A",
+   "seed": 4,
+   "seconds": 8,
+   "mode": "raw",
+   "rewrite_status": "raw",
+   "valid": true,
+   "reasons": [],
+   "contact": true,
+   "Jp": 0.7443214170304416,
+   "JE": 0.0,
+   "lint_used": [],
+   "used_len": 4011,
+   "per_case": {
+    "leftturn_t10_j189a_v0_rA_tx": {
+     "true_story": "B",
+     "D": 2.5763914053036947,
+     "pos_m": 3.393032786677757
+    },
+    "leftturn_t10_j189a_v0_rA_ty": {
+     "true_story": "A",
+     "D": 13.914454873700917,
+     "pos_m": 8.088309652043959
+    }
+   },
+   "moved_m": {
+    "A": 16.54,
+    "B": 22.41
+   },
+   "dir": "/Users/mns/developer/pan2-setup/runs/prompt_lab/leftturn_t10_j189a_v0_rA/EC/A_s4",
+   "extras": {
+    "extra_vehicles": 2,
+    "extra_desc": "A dark car briefly enters from the right edge between 00:01.625 and 00:02.500 before backing out of frame, and another dark/grey car enters from the left edge onto the crosswalk at 00:07.750-00:07.875.",
+    "blue_same_throughout": true,
+    "red_same_throughout": true,
+    "max_cars_visible": 3,
+    "extra_car": true,
+    "model": "gemini-4-carbon"
+   }
+  },
+  {
+   "pair": "leftturn_t10_j189a_v0_rA",
+   "arm": "EC",
+   "story": "B",
+   "seed": 1,
+   "seconds": 8,
+   "mode": "raw",
+   "rewrite_status": "raw",
+   "valid": true,
+   "reasons": [],
+   "contact": true,
+   "Jp": 0.27665191078911927,
+   "JE": 0.02815551240352281,
+   "lint_used": [],
+   "used_len": 4004,
+   "per_case": {
+    "leftturn_t10_j189a_v0_rA_tx": {
+     "true_story": "B",
+     "D": 8.273335038301013,
+     "pos_m": 5.136850657134525
+    },
+    "leftturn_t10_j189a_v0_rA_ty": {
+     "true_story": "A",
+     "D": 9.67730615434815,
+     "pos_m": 5.5424575426431195
+    }
+   },
+   "moved_m": {
+    "A": 16.9,
+    "B": 28.01
+   },
+   "dir": "/Users/mns/developer/pan2-setup/runs/prompt_lab/leftturn_t10_j189a_v0_rA/EC/B_s1",
+   "extras": {
+    "extra_vehicles": 0,
+    "extra_desc": "none",
+    "blue_same_throughout": true,
+    "red_same_throughout": true,
+    "max_cars_visible": 2,
+    "extra_car": false,
+    "model": "gemini-4-carbon"
+   }
+  },
+  {
+   "pair": "leftturn_t10_j189a_v0_rA",
+   "arm": "EC",
+   "story": "B",
+   "seed": 2,
+   "seconds": 8,
+   "mode": "raw",
+   "rewrite_status": "raw",
+   "valid": true,
+   "reasons": [],
+   "contact": true,
+   "Jp": 0.10610315053092814,
+   "JE": 0.0,
+   "lint_used": [],
+   "used_len": 4004,
+   "per_case": {
+    "leftturn_t10_j189a_v0_rA_tx": {
+     "true_story": "B",
+     "D": 5.920906986065234,
+     "pos_m": 1.23727564030728
+    },
+    "leftturn_t10_j189a_v0_rA_ty": {
+     "true_story": "A",
+     "D": 7.486104982159548,
+     "pos_m": 5.926927902422875
+    }
+   },
+   "moved_m": {
+    "A": 12.97,
+    "B": 22.74
+   },
+   "dir": "/Users/mns/developer/pan2-setup/runs/prompt_lab/leftturn_t10_j189a_v0_rA/EC/B_s2",
+   "extras": {
+    "extra_vehicles": 0,
+    "extra_desc": "No other vehicles appear or move during the clip.",
+    "blue_same_throughout": true,
+    "red_same_throughout": true,
+    "max_cars_visible": 2,
+    "extra_car": false,
+    "model": "gemini-4-carbon"
+   }
+  },
+  {
+   "pair": "leftturn_t10_j189a_v0_rA",
+   "arm": "EC",
+   "story": "B",
+   "seed": 3,
+   "seconds": 8,
+   "mode": "raw",
+   "rewrite_status": "raw",
+   "valid": true,
+   "reasons": [],
+   "contact": true,
+   "Jp": 0.08997692236816769,
+   "JE": 0.0,
+   "lint_used": [],
+   "used_len": 4004,
+   "per_case": {
+    "leftturn_t10_j189a_v0_rA_tx": {
+     "true_story": "B",
+     "D": 3.5381359797096312,
+     "pos_m": 1.7093316013142326
+    },
+    "leftturn_t10_j189a_v0_rA_ty": {
+     "true_story": "A",
+     "D": 2.7877841250716933,
+     "pos_m": 3.8724703029597314
+    }
+   },
+   "moved_m": {
+    "A": 10.24,
+    "B": 24.49
+   },
+   "dir": "/Users/mns/developer/pan2-setup/runs/prompt_lab/leftturn_t10_j189a_v0_rA/EC/B_s3",
+   "extras": {
+    "extra_vehicles": 0,
+    "extra_desc": "none",
+    "blue_same_throughout": true,
+    "red_same_throughout": true,
+    "max_cars_visible": 2,
+    "extra_car": false,
+    "model": "gemini-4-carbon"
+   }
+  },
+  {
+   "pair": "leftturn_t10_j189a_v0_rA",
+   "arm": "EC",
+   "story": "B",
+   "seed": 4,
+   "seconds": 8,
+   "mode": "raw",
+   "rewrite_status": "raw",
+   "valid": true,
+   "reasons": [],
+   "contact": true,
+   "Jp": 0.2948474172148526,
+   "JE": 0.0,
+   "lint_used": [],
+   "used_len": 4004,
+   "per_case": {
+    "leftturn_t10_j189a_v0_rA_tx": {
+     "true_story": "B",
+     "D": 6.258179788231924,
+     "pos_m": 2.304723227816142
+    },
+    "leftturn_t10_j189a_v0_rA_ty": {
+     "true_story": "A",
+     "D": 11.159117828718689,
+     "pos_m": 7.812825172529919
+    }
+   },
+   "moved_m": {
+    "A": 15.91,
+    "B": 22.5
+   },
+   "dir": "/Users/mns/developer/pan2-setup/runs/prompt_lab/leftturn_t10_j189a_v0_rA/EC/B_s4",
+   "extras": {
+    "extra_vehicles": 1,
+    "extra_desc": "A dark grey/black car enters from the left edge of the frame at around 00:07.625.",
+    "blue_same_throughout": true,
+    "red_same_throughout": true,
+    "max_cars_visible": 3,
+    "extra_car": true,
+    "model": "gemini-4-carbon"
+   }
+  },
+  {
+   "pair": "leftturn_t10_j189a_v0_rA",
+   "arm": "ED",
+   "story": "A",
+   "seed": 1,
+   "seconds": 8,
+   "mode": "raw",
+   "rewrite_status": "raw",
+   "valid": true,
+   "reasons": [],
+   "contact": true,
+   "Jp": 1.2386911771672688,
+   "JE": 0.0,
+   "lint_used": [],
+   "used_len": 4135,
+   "per_case": {
+    "leftturn_t10_j189a_v0_rA_tx": {
+     "true_story": "B",
+     "D": 4.487066310347197,
+     "pos_m": 3.110310192510765
+    },
+    "leftturn_t10_j189a_v0_rA_ty": {
+     "true_story": "A",
+     "D": 6.981313810624464,
+     "pos_m": 6.128765850732421
+    }
+   },
+   "moved_m": {
+    "A": 13.09,
+    "B": 23.03
+   },
+   "dir": "/Users/mns/developer/pan2-setup/runs/prompt_lab/leftturn_t10_j189a_v0_rA/ED/A_s1",
+   "extras": {
+    "extra_vehicles": 0,
+    "extra_desc": "none",
+    "blue_same_throughout": true,
+    "red_same_throughout": true,
+    "max_cars_visible": 2,
+    "extra_car": false,
+    "model": "gemini-4-carbon"
+   }
+  },
+  {
+   "pair": "leftturn_t10_j189a_v0_rA",
+   "arm": "ED",
+   "story": "A",
+   "seed": 2,
+   "seconds": 8,
+   "mode": "raw",
+   "rewrite_status": "raw",
+   "valid": true,
+   "reasons": [],
+   "contact": true,
+   "Jp": 0.2528449469222471,
+   "JE": 0.0,
+   "lint_used": [],
+   "used_len": 4135,
+   "per_case": {
+    "leftturn_t10_j189a_v0_rA_tx": {
+     "true_story": "B",
+     "D": 4.585722496818418,
+     "pos_m": 1.6282345012882233
+    },
+    "leftturn_t10_j189a_v0_rA_ty": {
+     "true_story": "A",
+     "D": 5.275465907102994,
+     "pos_m": 5.40661544416684
+    }
+   },
+   "moved_m": {
+    "A": 12.64,
+    "B": 23.32
+   },
+   "dir": "/Users/mns/developer/pan2-setup/runs/prompt_lab/leftturn_t10_j189a_v0_rA/ED/A_s2",
+   "extras": {
+    "extra_vehicles": 0,
+    "extra_desc": "none",
+    "blue_same_throughout": true,
+    "red_same_throughout": true,
+    "max_cars_visible": 2,
+    "extra_car": false,
+    "model": "gemini-4-carbon"
+   }
+  },
+  {
+   "pair": "leftturn_t10_j189a_v0_rA",
+   "arm": "ED",
+   "story": "A",
+   "seed": 3,
+   "seconds": 8,
+   "mode": "raw",
+   "rewrite_status": "raw",
+   "valid": true,
+   "reasons": [],
+   "contact": true,
+   "Jp": 0.08152266735337246,
+   "JE": 0.0,
+   "lint_used": [],
+   "used_len": 4135,
+   "per_case": {
+    "leftturn_t10_j189a_v0_rA_tx": {
+     "true_story": "B",
+     "D": 4.76060527007019,
+     "pos_m": 3.1272210192515826
+    },
+    "leftturn_t10_j189a_v0_rA_ty": {
+     "true_story": "A",
+     "D": 2.799197711172926,
+     "pos_m": 2.7305060770575684
+    }
+   },
+   "moved_m": {
+    "A": 8.36,
+    "B": 24.61
+   },
+   "dir": "/Users/mns/developer/pan2-setup/runs/prompt_lab/leftturn_t10_j189a_v0_rA/ED/A_s3",
+   "extras": {
+    "extra_vehicles": 0,
+    "extra_desc": "none",
+    "blue_same_throughout": true,
+    "red_same_throughout": true,
+    "max_cars_visible": 2,
+    "extra_car": false,
+    "model": "gemini-4-carbon"
+   }
+  },
+  {
+   "pair": "leftturn_t10_j189a_v0_rA",
+   "arm": "ED",
+   "story": "A",
+   "seed": 4,
+   "seconds": 8,
+   "mode": "raw",
+   "rewrite_status": "raw",
+   "valid": true,
+   "reasons": [],
+   "contact": true,
+   "Jp": 0.7805219152054221,
+   "JE": 0.0,
+   "lint_used": [],
+   "used_len": 4135,
+   "per_case": {
+    "leftturn_t10_j189a_v0_rA_tx": {
+     "true_story": "B",
+     "D": 3.388259315690676,
+     "pos_m": 2.4944811297694582
+    },
+    "leftturn_t10_j189a_v0_rA_ty": {
+     "true_story": "A",
+     "D": 5.9558832553546655,
+     "pos_m": 5.665336352977115
+    }
+   },
+   "moved_m": {
+    "A": 12.14,
+    "B": 22.59
+   },
+   "dir": "/Users/mns/developer/pan2-setup/runs/prompt_lab/leftturn_t10_j189a_v0_rA/ED/A_s4",
+   "extras": {
+    "extra_vehicles": 1,
+    "extra_desc": "A second blue car splits off from the original blue car after the collision around 00:03.250 and drives upward.",
+    "blue_same_throughout": false,
+    "red_same_throughout": true,
+    "max_cars_visible": 3,
+    "extra_car": true,
+    "model": "gemini-4-carbon"
+   }
+  },
+  {
+   "pair": "leftturn_t10_j189a_v0_rA",
+   "arm": "ED",
+   "story": "B",
+   "seed": 1,
+   "seconds": 8,
+   "mode": "raw",
+   "rewrite_status": "raw",
+   "valid": true,
+   "reasons": [],
+   "contact": true,
+   "Jp": 0.18302003826189814,
+   "JE": 0.0,
+   "lint_used": [],
+   "used_len": 4128,
+   "per_case": {
+    "leftturn_t10_j189a_v0_rA_tx": {
+     "true_story": "B",
+     "D": 6.770807005368613,
+     "pos_m": 2.9035580874282854
+    },
+    "leftturn_t10_j189a_v0_rA_ty": {
+     "true_story": "A",
+     "D": 6.06923835899223,
+     "pos_m": 5.980948364899037
+    }
+   },
+   "moved_m": {
+    "A": 13.11,
+    "B": 23.26
+   },
+   "dir": "/Users/mns/developer/pan2-setup/runs/prompt_lab/leftturn_t10_j189a_v0_rA/ED/B_s1",
+   "extras": {
+    "extra_vehicles": 0,
+    "extra_desc": "none",
+    "blue_same_throughout": true,
+    "red_same_throughout": true,
+    "max_cars_visible": 2,
+    "extra_car": false,
+    "model": "gemini-4-carbon"
+   }
+  },
+  {
+   "pair": "leftturn_t10_j189a_v0_rA",
+   "arm": "ED",
+   "story": "B",
+   "seed": 2,
+   "seconds": 8,
+   "mode": "raw",
+   "rewrite_status": "raw",
+   "valid": true,
+   "reasons": [],
+   "contact": true,
+   "Jp": 0.1643487579463849,
+   "JE": 0.0,
+   "lint_used": [],
+   "used_len": 4128,
+   "per_case": {
+    "leftturn_t10_j189a_v0_rA_tx": {
+     "true_story": "B",
+     "D": 3.285481791064552,
+     "pos_m": 1.8406358613182334
+    },
+    "leftturn_t10_j189a_v0_rA_ty": {
+     "true_story": "A",
+     "D": 7.072107930361442,
+     "pos_m": 5.626441227659621
+    }
+   },
+   "moved_m": {
+    "A": 12.46,
+    "B": 22.68
+   },
+   "dir": "/Users/mns/developer/pan2-setup/runs/prompt_lab/leftturn_t10_j189a_v0_rA/ED/B_s2",
+   "extras": {
+    "extra_vehicles": 0,
+    "extra_desc": "none",
+    "blue_same_throughout": true,
+    "red_same_throughout": true,
+    "max_cars_visible": 2,
+    "extra_car": false,
+    "model": "gemini-4-carbon"
+   }
+  },
+  {
+   "pair": "leftturn_t10_j189a_v0_rA",
+   "arm": "ED",
+   "story": "B",
+   "seed": 3,
+   "seconds": 8,
+   "mode": "raw",
+   "rewrite_status": "raw",
+   "valid": true,
+   "reasons": [],
+   "contact": true,
+   "Jp": 0.2109977951425394,
+   "JE": 0.0,
+   "lint_used": [],
+   "used_len": 4128,
+   "per_case": {
+    "leftturn_t10_j189a_v0_rA_tx": {
+     "true_story": "B",
+     "D": 2.5390206607087604,
+     "pos_m": 1.9021732568902265
+    },
+    "leftturn_t10_j189a_v0_rA_ty": {
+     "true_story": "A",
+     "D": 3.0775877947026906,
+     "pos_m": 3.8053015634449787
+    }
+   },
+   "moved_m": {
+    "A": 10.15,
+    "B": 24.4
+   },
+   "dir": "/Users/mns/developer/pan2-setup/runs/prompt_lab/leftturn_t10_j189a_v0_rA/ED/B_s3",
+   "extras": {
+    "extra_vehicles": 0,
+    "extra_desc": "none",
+    "blue_same_throughout": true,
+    "red_same_throughout": true,
+    "max_cars_visible": 2,
+    "extra_car": false,
+    "model": "gemini-4-carbon"
+   }
+  },
+  {
+   "pair": "leftturn_t10_j189a_v0_rA",
+   "arm": "ED",
+   "story": "B",
+   "seed": 4,
+   "seconds": 8,
+   "mode": "raw",
+   "rewrite_status": "raw",
+   "valid": true,
+   "reasons": [],
+   "contact": true,
+   "Jp": 0.3407332152981811,
+   "JE": 0.0,
+   "lint_used": [],
+   "used_len": 4128,
+   "per_case": {
+    "leftturn_t10_j189a_v0_rA_tx": {
+     "true_story": "B",
+     "D": 3.3378467155179274,
+     "pos_m": 1.5840370271339488
+    },
+    "leftturn_t10_j189a_v0_rA_ty": {
+     "true_story": "A",
+     "D": 6.288458176951188,
+     "pos_m": 5.769636244730998
+    }
+   },
+   "moved_m": {
+    "A": 12.84,
+    "B": 23.03
+   },
+   "dir": "/Users/mns/developer/pan2-setup/runs/prompt_lab/leftturn_t10_j189a_v0_rA/ED/B_s4",
+   "extras": {
+    "extra_vehicles": 1,
+    "extra_desc": "A second blue car enters from the left edge of the frame in the lower lane right at the end of the clip (around 00:07.750 to 00:07.875).",
+    "blue_same_throughout": true,
+    "red_same_throughout": true,
+    "max_cars_visible": 3,
+    "extra_car": true,
+    "model": "gemini-4-carbon"
+   }
   },
   {
    "pair": "leftturn_t10_j189a_v0_rA",
@@ -820,7 +2413,15 @@
     "B": 29.46
    },
    "dir": "/Users/mns/developer/pan2-setup/runs/prompt_lab/leftturn_t10_j189a_v0_rA/R1/A_s3",
-   "extras": null
+   "extras": {
+    "extra_vehicles": 1,
+    "extra_desc": "A dark grey car drives down from the top road under the tree around 00:05.000 and stops near the crosswalk.",
+    "blue_same_throughout": true,
+    "red_same_throughout": true,
+    "max_cars_visible": 3,
+    "extra_car": true,
+    "model": "gemini-4-carbon"
+   }
   },
   {
    "pair": "leftturn_t10_j189a_v0_rA",
@@ -1029,7 +2630,15 @@
     "B": 27.91
    },
    "dir": "/Users/mns/developer/pan2-setup/runs/prompt_lab/leftturn_t10_j189a_v0_rA/R1/B_s4",
-   "extras": null
+   "extras": {
+    "extra_vehicles": 3,
+    "extra_desc": "A white car enters from the top road, followed later by a dark car from the top road and another white car entering from the left road near the end.",
+    "blue_same_throughout": true,
+    "red_same_throughout": true,
+    "max_cars_visible": 5,
+    "extra_car": true,
+    "model": "gemini-4-carbon"
+   }
   },
   {
    "pair": "leftturn_t10_j189a_v0_rA",
@@ -1063,7 +2672,57 @@
     "B": 32.62
    },
    "dir": "/Users/mns/developer/pan2-setup/runs/prompt_lab/leftturn_t10_j189a_v0_rA/R2/A_s1",
-   "extras": null
+   "extras": {
+    "extra_vehicles": 0,
+    "extra_desc": "none",
+    "blue_same_throughout": true,
+    "red_same_throughout": true,
+    "max_cars_visible": 2,
+    "extra_car": false,
+    "model": "gemini-4-carbon"
+   }
+  },
+  {
+   "pair": "leftturn_t10_j189a_v0_rA",
+   "arm": "R2",
+   "story": "A",
+   "seed": 2,
+   "seconds": 8,
+   "mode": "raw",
+   "rewrite_status": "raw",
+   "valid": true,
+   "reasons": [],
+   "contact": true,
+   "Jp": 0.15648588048972337,
+   "JE": 0.0,
+   "lint_used": [],
+   "used_len": 3087,
+   "per_case": {
+    "leftturn_t10_j189a_v0_rA_tx": {
+     "true_story": "B",
+     "D": 10.789281311039108,
+     "pos_m": 6.266763140741073
+    },
+    "leftturn_t10_j189a_v0_rA_ty": {
+     "true_story": "A",
+     "D": 11.963491308101403,
+     "pos_m": 7.578775591628498
+    }
+   },
+   "moved_m": {
+    "A": 17.64,
+    "B": 30.91
+   },
+   "dir": "/Users/mns/developer/pan2-setup/runs/prompt_lab/leftturn_t10_j189a_v0_rA/R2/A_s2",
+   "extras": {
+    "extra_vehicles": 0,
+    "extra_desc": "none",
+    "blue_same_throughout": true,
+    "red_same_throughout": true,
+    "max_cars_visible": 2,
+    "extra_car": false,
+    "model": "gemini-4-carbon"
+   }
   },
   {
    "pair": "leftturn_t10_j189a_v0_rA",
@@ -1097,7 +2756,15 @@
     "B": 23.23
    },
    "dir": "/Users/mns/developer/pan2-setup/runs/prompt_lab/leftturn_t10_j189a_v0_rA/R3/A_s1",
-   "extras": null
+   "extras": {
+    "extra_vehicles": 0,
+    "extra_desc": "none",
+    "blue_same_throughout": true,
+    "red_same_throughout": true,
+    "max_cars_visible": 2,
+    "extra_car": false,
+    "model": "gemini-4-carbon"
+   }
   },
   {
    "pair": "leftturn_t10_j189a_v0_rA",
@@ -1131,7 +2798,15 @@
     "B": 23.49
    },
    "dir": "/Users/mns/developer/pan2-setup/runs/prompt_lab/leftturn_t10_j189a_v0_rA/R3/A_s2",
-   "extras": null
+   "extras": {
+    "extra_vehicles": 0,
+    "extra_desc": "none",
+    "blue_same_throughout": true,
+    "red_same_throughout": true,
+    "max_cars_visible": 2,
+    "extra_car": false,
+    "model": "gemini-4-carbon"
+   }
   },
   {
    "pair": "leftturn_t10_j189a_v0_rA",
@@ -1165,7 +2840,15 @@
     "B": 24.42
    },
    "dir": "/Users/mns/developer/pan2-setup/runs/prompt_lab/leftturn_t10_j189a_v0_rA/R3/A_s3",
-   "extras": null
+   "extras": {
+    "extra_vehicles": 1,
+    "extra_desc": "A second blue car enters from the top road around 00:04.5 and stops behind the stop line.",
+    "blue_same_throughout": true,
+    "red_same_throughout": true,
+    "max_cars_visible": 3,
+    "extra_car": true,
+    "model": "gemini-4-carbon"
+   }
   },
   {
    "pair": "leftturn_t10_j189a_v0_rA",
@@ -1199,7 +2882,183 @@
     "B": 22.56
    },
    "dir": "/Users/mns/developer/pan2-setup/runs/prompt_lab/leftturn_t10_j189a_v0_rA/R3/A_s4",
-   "extras": null
+   "extras": {
+    "extra_vehicles": 0,
+    "extra_desc": "none",
+    "blue_same_throughout": true,
+    "red_same_throughout": true,
+    "max_cars_visible": 2,
+    "extra_car": false,
+    "model": "gemini-4-carbon"
+   }
+  },
+  {
+   "pair": "leftturn_t10_j189a_v0_rA",
+   "arm": "R3",
+   "story": "B",
+   "seed": 1,
+   "seconds": 8,
+   "mode": "raw",
+   "rewrite_status": "raw",
+   "valid": true,
+   "reasons": [],
+   "contact": true,
+   "Jp": 0.20643671659304172,
+   "JE": 0.0,
+   "lint_used": [],
+   "used_len": 4005,
+   "per_case": {
+    "leftturn_t10_j189a_v0_rA_tx": {
+     "true_story": "B",
+     "D": 7.08911154440124,
+     "pos_m": 2.9576091679201295
+    },
+    "leftturn_t10_j189a_v0_rA_ty": {
+     "true_story": "A",
+     "D": 6.255964609770862,
+     "pos_m": 6.0542739697662675
+    }
+   },
+   "moved_m": {
+    "A": 13.32,
+    "B": 23.31
+   },
+   "dir": "/Users/mns/developer/pan2-setup/runs/prompt_lab/leftturn_t10_j189a_v0_rA/R3/B_s1",
+   "extras": {
+    "extra_vehicles": 0,
+    "extra_desc": "none",
+    "blue_same_throughout": true,
+    "red_same_throughout": true,
+    "max_cars_visible": 2,
+    "extra_car": false,
+    "model": "gemini-4-carbon"
+   }
+  },
+  {
+   "pair": "leftturn_t10_j189a_v0_rA",
+   "arm": "R3",
+   "story": "B",
+   "seed": 2,
+   "seconds": 8,
+   "mode": "raw",
+   "rewrite_status": "raw",
+   "valid": true,
+   "reasons": [],
+   "contact": true,
+   "Jp": 0.16174872664880768,
+   "JE": 0.0,
+   "lint_used": [],
+   "used_len": 4005,
+   "per_case": {
+    "leftturn_t10_j189a_v0_rA_tx": {
+     "true_story": "B",
+     "D": 3.4340511778181626,
+     "pos_m": 1.8381810002188586
+    },
+    "leftturn_t10_j189a_v0_rA_ty": {
+     "true_story": "A",
+     "D": 7.2862148511974585,
+     "pos_m": 5.658918452708804
+    }
+   },
+   "moved_m": {
+    "A": 12.48,
+    "B": 22.69
+   },
+   "dir": "/Users/mns/developer/pan2-setup/runs/prompt_lab/leftturn_t10_j189a_v0_rA/R3/B_s2",
+   "extras": {
+    "extra_vehicles": 0,
+    "extra_desc": "No other vehicles appear or move during the clip.",
+    "blue_same_throughout": true,
+    "red_same_throughout": true,
+    "max_cars_visible": 2,
+    "extra_car": false,
+    "model": "gemini-4-carbon"
+   }
+  },
+  {
+   "pair": "leftturn_t10_j189a_v0_rA",
+   "arm": "R3",
+   "story": "B",
+   "seed": 3,
+   "seconds": 8,
+   "mode": "raw",
+   "rewrite_status": "raw",
+   "valid": true,
+   "reasons": [],
+   "contact": true,
+   "Jp": 0.3398433125105046,
+   "JE": 0.0,
+   "lint_used": [],
+   "used_len": 4005,
+   "per_case": {
+    "leftturn_t10_j189a_v0_rA_tx": {
+     "true_story": "B",
+     "D": 2.57830298659059,
+     "pos_m": 1.8873893217284239
+    },
+    "leftturn_t10_j189a_v0_rA_ty": {
+     "true_story": "A",
+     "D": 3.0628434575862684,
+     "pos_m": 3.8179930272865192
+    }
+   },
+   "moved_m": {
+    "A": 10.14,
+    "B": 24.37
+   },
+   "dir": "/Users/mns/developer/pan2-setup/runs/prompt_lab/leftturn_t10_j189a_v0_rA/R3/B_s3",
+   "extras": {
+    "extra_vehicles": 0,
+    "extra_desc": "none",
+    "blue_same_throughout": true,
+    "red_same_throughout": true,
+    "max_cars_visible": 2,
+    "extra_car": false,
+    "model": "gemini-4-carbon"
+   }
+  },
+  {
+   "pair": "leftturn_t10_j189a_v0_rA",
+   "arm": "R3",
+   "story": "B",
+   "seed": 4,
+   "seconds": 8,
+   "mode": "raw",
+   "rewrite_status": "raw",
+   "valid": true,
+   "reasons": [],
+   "contact": true,
+   "Jp": 0.4644126227476167,
+   "JE": 0.0,
+   "lint_used": [],
+   "used_len": 4005,
+   "per_case": {
+    "leftturn_t10_j189a_v0_rA_tx": {
+     "true_story": "B",
+     "D": 4.029253815543127,
+     "pos_m": 0.8113368410311481
+    },
+    "leftturn_t10_j189a_v0_rA_ty": {
+     "true_story": "A",
+     "D": 6.434202355464775,
+     "pos_m": 5.9260765299622715
+    }
+   },
+   "moved_m": {
+    "A": 12.8,
+    "B": 22.75
+   },
+   "dir": "/Users/mns/developer/pan2-setup/runs/prompt_lab/leftturn_t10_j189a_v0_rA/R3/B_s4",
+   "extras": {
+    "extra_vehicles": 1,
+    "extra_desc": "A blue car enters from the far left edge of the road in the final frame at 00:07.875.",
+    "blue_same_throughout": true,
+    "red_same_throughout": true,
+    "max_cars_visible": 3,
+    "extra_car": true,
+    "model": "gemini-4-carbon"
+   }
   },
   {
    "pair": "leftturn_t10_j189a_v0_rA",
@@ -1233,7 +3092,15 @@
     "B": 22.49
    },
    "dir": "/Users/mns/developer/pan2-setup/runs/prompt_lab/leftturn_t10_j189a_v0_rA/R4/A_s1",
-   "extras": null
+   "extras": {
+    "extra_vehicles": 0,
+    "extra_desc": "none",
+    "blue_same_throughout": true,
+    "red_same_throughout": true,
+    "max_cars_visible": 2,
+    "extra_car": false,
+    "model": "gemini-4-carbon"
+   }
   },
   {
    "pair": "leftturn_t10_j189a_v0_rA",
@@ -1267,7 +3134,15 @@
     "B": 23.46
    },
    "dir": "/Users/mns/developer/pan2-setup/runs/prompt_lab/leftturn_t10_j189a_v0_rA/R4/A_s2",
-   "extras": null
+   "extras": {
+    "extra_vehicles": 0,
+    "extra_desc": "none",
+    "blue_same_throughout": true,
+    "red_same_throughout": true,
+    "max_cars_visible": 2,
+    "extra_car": false,
+    "model": "gemini-4-carbon"
+   }
   },
   {
    "pair": "leftturn_t10_j189a_v0_rA",
@@ -1301,7 +3176,15 @@
     "B": 24.58
    },
    "dir": "/Users/mns/developer/pan2-setup/runs/prompt_lab/leftturn_t10_j189a_v0_rA/R4/A_s3",
-   "extras": null
+   "extras": {
+    "extra_vehicles": 0,
+    "extra_desc": "none",
+    "blue_same_throughout": true,
+    "red_same_throughout": true,
+    "max_cars_visible": 2,
+    "extra_car": false,
+    "model": "gemini-4-carbon"
+   }
   },
   {
    "pair": "leftturn_t10_j189a_v0_rA",
@@ -1335,7 +3218,866 @@
     "B": 22.39
    },
    "dir": "/Users/mns/developer/pan2-setup/runs/prompt_lab/leftturn_t10_j189a_v0_rA/R4/A_s4",
-   "extras": null
+   "extras": {
+    "extra_vehicles": 0,
+    "extra_desc": "none",
+    "blue_same_throughout": true,
+    "red_same_throughout": true,
+    "max_cars_visible": 2,
+    "extra_car": false,
+    "model": "gemini-4-carbon"
+   }
+  },
+  {
+   "pair": "leftturn_t10_j189a_v0_rA",
+   "arm": "R4",
+   "story": "B",
+   "seed": 1,
+   "seconds": 8,
+   "mode": "raw",
+   "rewrite_status": "raw",
+   "valid": true,
+   "reasons": [],
+   "contact": true,
+   "Jp": 0.2744277141506489,
+   "JE": 0.0,
+   "lint_used": [],
+   "used_len": 4971,
+   "per_case": {
+    "leftturn_t10_j189a_v0_rA_tx": {
+     "true_story": "B",
+     "D": 8.09085165005626,
+     "pos_m": 5.55148867578121
+    },
+    "leftturn_t10_j189a_v0_rA_ty": {
+     "true_story": "A",
+     "D": 8.730113563030606,
+     "pos_m": 5.767305438417872
+    }
+   },
+   "moved_m": {
+    "A": 15.67,
+    "B": 26.12
+   },
+   "dir": "/Users/mns/developer/pan2-setup/runs/prompt_lab/leftturn_t10_j189a_v0_rA/R4/B_s1",
+   "extras": {
+    "extra_vehicles": 0,
+    "extra_desc": "none",
+    "blue_same_throughout": true,
+    "red_same_throughout": true,
+    "max_cars_visible": 2,
+    "extra_car": false,
+    "model": "gemini-4-carbon"
+   }
+  },
+  {
+   "pair": "leftturn_t10_j189a_v0_rA",
+   "arm": "R4",
+   "story": "B",
+   "seed": 2,
+   "seconds": 8,
+   "mode": "raw",
+   "rewrite_status": "raw",
+   "valid": true,
+   "reasons": [],
+   "contact": true,
+   "Jp": 0.13304808530221224,
+   "JE": 0.0,
+   "lint_used": [],
+   "used_len": 4971,
+   "per_case": {
+    "leftturn_t10_j189a_v0_rA_tx": {
+     "true_story": "B",
+     "D": 3.619085603213426,
+     "pos_m": 1.8543194942300874
+    },
+    "leftturn_t10_j189a_v0_rA_ty": {
+     "true_story": "A",
+     "D": 7.305538352703058,
+     "pos_m": 5.611489462263316
+    }
+   },
+   "moved_m": {
+    "A": 12.47,
+    "B": 22.72
+   },
+   "dir": "/Users/mns/developer/pan2-setup/runs/prompt_lab/leftturn_t10_j189a_v0_rA/R4/B_s2",
+   "extras": {
+    "extra_vehicles": 0,
+    "extra_desc": "No other vehicles appear or move during the clip.",
+    "blue_same_throughout": true,
+    "red_same_throughout": true,
+    "max_cars_visible": 2,
+    "extra_car": false,
+    "model": "gemini-4-carbon"
+   }
+  },
+  {
+   "pair": "leftturn_t10_j189a_v0_rA",
+   "arm": "R4",
+   "story": "B",
+   "seed": 3,
+   "seconds": 8,
+   "mode": "raw",
+   "rewrite_status": "raw",
+   "valid": true,
+   "reasons": [],
+   "contact": true,
+   "Jp": 0.3338745952400665,
+   "JE": 0.0,
+   "lint_used": [],
+   "used_len": 4971,
+   "per_case": {
+    "leftturn_t10_j189a_v0_rA_tx": {
+     "true_story": "B",
+     "D": 2.6119343451397095,
+     "pos_m": 1.9358878908697654
+    },
+    "leftturn_t10_j189a_v0_rA_ty": {
+     "true_story": "A",
+     "D": 3.0125667153051614,
+     "pos_m": 3.7805841588358633
+    }
+   },
+   "moved_m": {
+    "A": 10.08,
+    "B": 24.4
+   },
+   "dir": "/Users/mns/developer/pan2-setup/runs/prompt_lab/leftturn_t10_j189a_v0_rA/R4/B_s3",
+   "extras": {
+    "extra_vehicles": 0,
+    "extra_desc": "none",
+    "blue_same_throughout": true,
+    "red_same_throughout": true,
+    "max_cars_visible": 2,
+    "extra_car": false,
+    "model": "gemini-4-carbon"
+   }
+  },
+  {
+   "pair": "leftturn_t10_j189a_v0_rA",
+   "arm": "R4",
+   "story": "B",
+   "seed": 4,
+   "seconds": 8,
+   "mode": "raw",
+   "rewrite_status": "raw",
+   "valid": true,
+   "reasons": [],
+   "contact": true,
+   "Jp": 0.41834254599413484,
+   "JE": 0.0,
+   "lint_used": [],
+   "used_len": 4971,
+   "per_case": {
+    "leftturn_t10_j189a_v0_rA_tx": {
+     "true_story": "B",
+     "D": 2.1765981105786536,
+     "pos_m": 1.9592709955664445
+    },
+    "leftturn_t10_j189a_v0_rA_ty": {
+     "true_story": "A",
+     "D": 7.265011400238464,
+     "pos_m": 5.990883928761084
+    }
+   },
+   "moved_m": {
+    "A": 12.85,
+    "B": 22.75
+   },
+   "dir": "/Users/mns/developer/pan2-setup/runs/prompt_lab/leftturn_t10_j189a_v0_rA/R4/B_s4",
+   "extras": {
+    "extra_vehicles": 1,
+    "extra_desc": "A light-blue/silver car enters from the left edge of the frame at the very end (around 00:07.875).",
+    "blue_same_throughout": true,
+    "red_same_throughout": true,
+    "max_cars_visible": 3,
+    "extra_car": true,
+    "model": "gemini-4-carbon"
+   }
+  },
+  {
+   "pair": "leftturn_t10_j189a_v0_rA",
+   "arm": "RN",
+   "story": "A",
+   "seed": 1,
+   "seconds": 8,
+   "mode": "raw",
+   "rewrite_status": "raw",
+   "valid": true,
+   "reasons": [],
+   "contact": true,
+   "Jp": 0.07091975957091017,
+   "JE": 0.0,
+   "lint_used": [],
+   "used_len": 3714,
+   "per_case": {
+    "leftturn_t10_j189a_v0_rA_tx": {
+     "true_story": "B",
+     "D": 12.937905389892643,
+     "pos_m": 7.243079220745578
+    },
+    "leftturn_t10_j189a_v0_rA_ty": {
+     "true_story": "A",
+     "D": 7.700207588021058,
+     "pos_m": 6.2610863923583295
+    }
+   },
+   "moved_m": {
+    "A": 14.06,
+    "B": 32.1
+   },
+   "dir": "/Users/mns/developer/pan2-setup/runs/prompt_lab/leftturn_t10_j189a_v0_rA/RN/A_s1",
+   "extras": {
+    "extra_vehicles": 0,
+    "extra_desc": "none",
+    "blue_same_throughout": true,
+    "red_same_throughout": true,
+    "max_cars_visible": 2,
+    "extra_car": false,
+    "model": "gemini-4-carbon"
+   }
+  },
+  {
+   "pair": "leftturn_t10_j189a_v0_rA",
+   "arm": "RN",
+   "story": "A",
+   "seed": 2,
+   "seconds": 8,
+   "mode": "raw",
+   "rewrite_status": "raw",
+   "valid": true,
+   "reasons": [],
+   "contact": false,
+   "Jp": null,
+   "JE": null,
+   "lint_used": [],
+   "used_len": 3714,
+   "per_case": {
+    "leftturn_t10_j189a_v0_rA_tx": {
+     "true_story": "B",
+     "D": 34.99422853010247,
+     "pos_m": 13.810362006732419
+    },
+    "leftturn_t10_j189a_v0_rA_ty": {
+     "true_story": "A",
+     "D": 31.977534752261214,
+     "pos_m": 13.121258213026469
+    }
+   },
+   "moved_m": {
+    "A": 20.69,
+    "B": 38.63
+   },
+   "dir": "/Users/mns/developer/pan2-setup/runs/prompt_lab/leftturn_t10_j189a_v0_rA/RN/A_s2",
+   "extras": {
+    "extra_vehicles": 0,
+    "extra_desc": "none",
+    "blue_same_throughout": true,
+    "red_same_throughout": true,
+    "max_cars_visible": 2,
+    "extra_car": false,
+    "model": "gemini-4-carbon"
+   }
+  },
+  {
+   "pair": "leftturn_t10_j189a_v0_rA",
+   "arm": "RN",
+   "story": "A",
+   "seed": 3,
+   "seconds": 8,
+   "mode": "raw",
+   "rewrite_status": "raw",
+   "valid": true,
+   "reasons": [],
+   "contact": true,
+   "Jp": 0.093016459371327,
+   "JE": 0.0,
+   "lint_used": [],
+   "used_len": 3714,
+   "per_case": {
+    "leftturn_t10_j189a_v0_rA_tx": {
+     "true_story": "B",
+     "D": 17.714615673500322,
+     "pos_m": 8.8201808859286
+    },
+    "leftturn_t10_j189a_v0_rA_ty": {
+     "true_story": "A",
+     "D": 13.830432454572309,
+     "pos_m": 8.835755299761363
+    }
+   },
+   "moved_m": {
+    "A": 16.97,
+    "B": 34.44
+   },
+   "dir": "/Users/mns/developer/pan2-setup/runs/prompt_lab/leftturn_t10_j189a_v0_rA/RN/A_s3",
+   "extras": {
+    "extra_vehicles": 1,
+    "extra_desc": "A blue car enters from the top road around 00:05.000 and stops at the stop line.",
+    "blue_same_throughout": true,
+    "red_same_throughout": true,
+    "max_cars_visible": 3,
+    "extra_car": true,
+    "model": "gemini-4-carbon"
+   }
+  },
+  {
+   "pair": "leftturn_t10_j189a_v0_rA",
+   "arm": "RN",
+   "story": "A",
+   "seed": 4,
+   "seconds": 8,
+   "mode": "raw",
+   "rewrite_status": "raw",
+   "valid": true,
+   "reasons": [],
+   "contact": false,
+   "Jp": null,
+   "JE": null,
+   "lint_used": [],
+   "used_len": 3714,
+   "per_case": {
+    "leftturn_t10_j189a_v0_rA_tx": {
+     "true_story": "B",
+     "D": 21.966618843725982,
+     "pos_m": 10.264094813825206
+    },
+    "leftturn_t10_j189a_v0_rA_ty": {
+     "true_story": "A",
+     "D": 20.716874375563997,
+     "pos_m": 10.16130155457035
+    }
+   },
+   "moved_m": {
+    "A": 20.79,
+    "B": 33.12
+   },
+   "dir": "/Users/mns/developer/pan2-setup/runs/prompt_lab/leftturn_t10_j189a_v0_rA/RN/A_s4",
+   "extras": {
+    "extra_vehicles": 1,
+    "extra_desc": "A second blue car enters from the far left edge near the end of the clip around 00:07.750.",
+    "blue_same_throughout": true,
+    "red_same_throughout": true,
+    "max_cars_visible": 3,
+    "extra_car": true,
+    "model": "gemini-4-carbon"
+   }
+  },
+  {
+   "pair": "leftturn_t10_j189a_v0_rA",
+   "arm": "RN",
+   "story": "B",
+   "seed": 1,
+   "seconds": 8,
+   "mode": "raw",
+   "rewrite_status": "raw",
+   "valid": false,
+   "reasons": [
+    "car A not visible at the end (vanished or recoloured)",
+    "car B not visible at the end (vanished or recoloured)"
+   ],
+   "contact": false,
+   "Jp": null,
+   "JE": null,
+   "lint_used": [],
+   "used_len": 3680,
+   "per_case": {
+    "leftturn_t10_j189a_v0_rA_tx": {
+     "true_story": "B",
+     "D": null,
+     "pos_m": null
+    },
+    "leftturn_t10_j189a_v0_rA_ty": {
+     "true_story": "A",
+     "D": null,
+     "pos_m": null
+    }
+   },
+   "moved_m": {
+    "A": 41.09,
+    "B": 54.52
+   },
+   "dir": "/Users/mns/developer/pan2-setup/runs/prompt_lab/leftturn_t10_j189a_v0_rA/RN/B_s1",
+   "extras": {
+    "extra_vehicles": 0,
+    "extra_desc": "none",
+    "blue_same_throughout": true,
+    "red_same_throughout": true,
+    "max_cars_visible": 2,
+    "extra_car": false,
+    "model": "gemini-4-carbon"
+   }
+  },
+  {
+   "pair": "leftturn_t10_j189a_v0_rA",
+   "arm": "RN",
+   "story": "B",
+   "seed": 2,
+   "seconds": 8,
+   "mode": "raw",
+   "rewrite_status": "raw",
+   "valid": false,
+   "reasons": [
+    "car A missing in 41% of frames"
+   ],
+   "contact": false,
+   "Jp": null,
+   "JE": null,
+   "lint_used": [],
+   "used_len": 3680,
+   "per_case": {
+    "leftturn_t10_j189a_v0_rA_tx": {
+     "true_story": "B",
+     "D": null,
+     "pos_m": null
+    },
+    "leftturn_t10_j189a_v0_rA_ty": {
+     "true_story": "A",
+     "D": null,
+     "pos_m": null
+    }
+   },
+   "moved_m": {
+    "A": 33.72,
+    "B": 40.89
+   },
+   "dir": "/Users/mns/developer/pan2-setup/runs/prompt_lab/leftturn_t10_j189a_v0_rA/RN/B_s2",
+   "extras": {
+    "extra_vehicles": 0,
+    "extra_desc": "none",
+    "blue_same_throughout": true,
+    "red_same_throughout": true,
+    "max_cars_visible": 2,
+    "extra_car": false,
+    "model": "gemini-4-carbon"
+   }
+  },
+  {
+   "pair": "leftturn_t10_j189a_v0_rA",
+   "arm": "RN",
+   "story": "B",
+   "seed": 3,
+   "seconds": 8,
+   "mode": "raw",
+   "rewrite_status": "raw",
+   "valid": false,
+   "reasons": [
+    "car A missing in 40% of frames",
+    "car A not visible at the end (vanished or recoloured)"
+   ],
+   "contact": false,
+   "Jp": null,
+   "JE": null,
+   "lint_used": [],
+   "used_len": 3680,
+   "per_case": {
+    "leftturn_t10_j189a_v0_rA_tx": {
+     "true_story": "B",
+     "D": null,
+     "pos_m": null
+    },
+    "leftturn_t10_j189a_v0_rA_ty": {
+     "true_story": "A",
+     "D": null,
+     "pos_m": null
+    }
+   },
+   "moved_m": {
+    "A": 40.64,
+    "B": 46.59
+   },
+   "dir": "/Users/mns/developer/pan2-setup/runs/prompt_lab/leftturn_t10_j189a_v0_rA/RN/B_s3",
+   "extras": {
+    "extra_vehicles": 1,
+    "extra_desc": "A silver car enters from the top road around 00:04.750 and stops at the stop line.",
+    "blue_same_throughout": true,
+    "red_same_throughout": true,
+    "max_cars_visible": 3,
+    "extra_car": true,
+    "model": "gemini-4-carbon"
+   }
+  },
+  {
+   "pair": "leftturn_t10_j189a_v0_rA",
+   "arm": "RN",
+   "story": "B",
+   "seed": 4,
+   "seconds": 8,
+   "mode": "raw",
+   "rewrite_status": "raw",
+   "valid": false,
+   "reasons": [
+    "car A missing in 79% of frames",
+    "car A not visible at the end (vanished or recoloured)"
+   ],
+   "contact": false,
+   "Jp": null,
+   "JE": null,
+   "lint_used": [],
+   "used_len": 3680,
+   "per_case": {
+    "leftturn_t10_j189a_v0_rA_tx": {
+     "true_story": "B",
+     "D": null,
+     "pos_m": null
+    },
+    "leftturn_t10_j189a_v0_rA_ty": {
+     "true_story": "A",
+     "D": null,
+     "pos_m": null
+    }
+   },
+   "moved_m": {
+    "A": 39.95,
+    "B": 43.34
+   },
+   "dir": "/Users/mns/developer/pan2-setup/runs/prompt_lab/leftturn_t10_j189a_v0_rA/RN/B_s4",
+   "extras": {
+    "extra_vehicles": 0,
+    "extra_desc": "none",
+    "blue_same_throughout": true,
+    "red_same_throughout": true,
+    "max_cars_visible": 2,
+    "extra_car": false,
+    "model": "gemini-4-carbon"
+   }
+  },
+  {
+   "pair": "leftturn_t10_j189a_v0_rA",
+   "arm": "RT",
+   "story": "A",
+   "seed": 1,
+   "seconds": 8,
+   "mode": "raw",
+   "rewrite_status": "raw",
+   "valid": true,
+   "reasons": [],
+   "contact": true,
+   "Jp": 1.1009623617250375,
+   "JE": 0.0,
+   "lint_used": [],
+   "used_len": 4012,
+   "per_case": {
+    "leftturn_t10_j189a_v0_rA_tx": {
+     "true_story": "B",
+     "D": 4.819863546708783,
+     "pos_m": 3.1575630414177667
+    },
+    "leftturn_t10_j189a_v0_rA_ty": {
+     "true_story": "A",
+     "D": 7.006960928525508,
+     "pos_m": 6.228098176116966
+    }
+   },
+   "moved_m": {
+    "A": 13.39,
+    "B": 23.23
+   },
+   "dir": "/Users/mns/developer/pan2-setup/runs/prompt_lab/leftturn_t10_j189a_v0_rA/RT/A_s1",
+   "extras": {
+    "extra_vehicles": 0,
+    "extra_desc": "None",
+    "blue_same_throughout": true,
+    "red_same_throughout": true,
+    "max_cars_visible": 2,
+    "extra_car": false,
+    "model": "gemini-4-carbon"
+   }
+  },
+  {
+   "pair": "leftturn_t10_j189a_v0_rA",
+   "arm": "RT",
+   "story": "A",
+   "seed": 2,
+   "seconds": 8,
+   "mode": "raw",
+   "rewrite_status": "raw",
+   "valid": true,
+   "reasons": [],
+   "contact": true,
+   "Jp": 0.2450353111770492,
+   "JE": 0.0,
+   "lint_used": [],
+   "used_len": 4012,
+   "per_case": {
+    "leftturn_t10_j189a_v0_rA_tx": {
+     "true_story": "B",
+     "D": 4.0783679532321635,
+     "pos_m": 1.6599191659596277
+    },
+    "leftturn_t10_j189a_v0_rA_ty": {
+     "true_story": "A",
+     "D": 7.026616934119525,
+     "pos_m": 5.271212266399795
+    }
+   },
+   "moved_m": {
+    "A": 12.5,
+    "B": 23.49
+   },
+   "dir": "/Users/mns/developer/pan2-setup/runs/prompt_lab/leftturn_t10_j189a_v0_rA/RT/A_s2",
+   "extras": {
+    "extra_vehicles": 0,
+    "extra_desc": "none",
+    "blue_same_throughout": true,
+    "red_same_throughout": true,
+    "max_cars_visible": 2,
+    "extra_car": false,
+    "model": "gemini-4-carbon"
+   }
+  },
+  {
+   "pair": "leftturn_t10_j189a_v0_rA",
+   "arm": "RT",
+   "story": "A",
+   "seed": 3,
+   "seconds": 8,
+   "mode": "raw",
+   "rewrite_status": "raw",
+   "valid": true,
+   "reasons": [],
+   "contact": true,
+   "Jp": 0.1419283447122654,
+   "JE": 0.0,
+   "lint_used": [],
+   "used_len": 4012,
+   "per_case": {
+    "leftturn_t10_j189a_v0_rA_tx": {
+     "true_story": "B",
+     "D": 3.2171133133878738,
+     "pos_m": 2.0879030342065485
+    },
+    "leftturn_t10_j189a_v0_rA_ty": {
+     "true_story": "A",
+     "D": 3.0078215167613926,
+     "pos_m": 3.825309885945133
+    }
+   },
+   "moved_m": {
+    "A": 10.23,
+    "B": 24.42
+   },
+   "dir": "/Users/mns/developer/pan2-setup/runs/prompt_lab/leftturn_t10_j189a_v0_rA/RT/A_s3",
+   "extras": {
+    "extra_vehicles": 1,
+    "extra_desc": "A second blue car enters from the top road around 00:04.500 and stops at the stop line.",
+    "blue_same_throughout": true,
+    "red_same_throughout": true,
+    "max_cars_visible": 3,
+    "extra_car": true,
+    "model": "gemini-4-carbon"
+   }
+  },
+  {
+   "pair": "leftturn_t10_j189a_v0_rA",
+   "arm": "RT",
+   "story": "A",
+   "seed": 4,
+   "seconds": 8,
+   "mode": "raw",
+   "rewrite_status": "raw",
+   "valid": true,
+   "reasons": [],
+   "contact": true,
+   "Jp": 0.5604394575338706,
+   "JE": 0.0,
+   "lint_used": [],
+   "used_len": 4012,
+   "per_case": {
+    "leftturn_t10_j189a_v0_rA_tx": {
+     "true_story": "B",
+     "D": 5.4530899045369345,
+     "pos_m": 4.113617771703433
+    },
+    "leftturn_t10_j189a_v0_rA_ty": {
+     "true_story": "A",
+     "D": 16.35220726378477,
+     "pos_m": 8.218292404909572
+    }
+   },
+   "moved_m": {
+    "A": 16.16,
+    "B": 22.56
+   },
+   "dir": "/Users/mns/developer/pan2-setup/runs/prompt_lab/leftturn_t10_j189a_v0_rA/RT/A_s4",
+   "extras": {
+    "extra_vehicles": 0,
+    "extra_desc": "none",
+    "blue_same_throughout": true,
+    "red_same_throughout": true,
+    "max_cars_visible": 2,
+    "extra_car": false,
+    "model": "gemini-4-carbon"
+   }
+  },
+  {
+   "pair": "leftturn_t10_j189a_v0_rA",
+   "arm": "RT",
+   "story": "B",
+   "seed": 1,
+   "seconds": 8,
+   "mode": "raw",
+   "rewrite_status": "raw",
+   "valid": true,
+   "reasons": [],
+   "contact": true,
+   "Jp": 0.12287894036270401,
+   "JE": 0.0,
+   "lint_used": [],
+   "used_len": 4147,
+   "per_case": {
+    "leftturn_t10_j189a_v0_rA_tx": {
+     "true_story": "B",
+     "D": 6.881992095990022,
+     "pos_m": 2.8781458588322306
+    },
+    "leftturn_t10_j189a_v0_rA_ty": {
+     "true_story": "A",
+     "D": 6.017190488520506,
+     "pos_m": 5.975881585952368
+    }
+   },
+   "moved_m": {
+    "A": 13.1,
+    "B": 23.18
+   },
+   "dir": "/Users/mns/developer/pan2-setup/runs/prompt_lab/leftturn_t10_j189a_v0_rA/RT/B_s1",
+   "extras": {
+    "extra_vehicles": 0,
+    "extra_desc": "none",
+    "blue_same_throughout": true,
+    "red_same_throughout": true,
+    "max_cars_visible": 2,
+    "extra_car": false,
+    "model": "gemini-4-carbon"
+   }
+  },
+  {
+   "pair": "leftturn_t10_j189a_v0_rA",
+   "arm": "RT",
+   "story": "B",
+   "seed": 2,
+   "seconds": 8,
+   "mode": "raw",
+   "rewrite_status": "raw",
+   "valid": true,
+   "reasons": [],
+   "contact": true,
+   "Jp": 0.10888914204649655,
+   "JE": 0.0,
+   "lint_used": [],
+   "used_len": 4147,
+   "per_case": {
+    "leftturn_t10_j189a_v0_rA_tx": {
+     "true_story": "B",
+     "D": 3.322464989452171,
+     "pos_m": 1.7138187632135913
+    },
+    "leftturn_t10_j189a_v0_rA_ty": {
+     "true_story": "A",
+     "D": 7.640164440411846,
+     "pos_m": 5.768950735711893
+    }
+   },
+   "moved_m": {
+    "A": 12.78,
+    "B": 22.72
+   },
+   "dir": "/Users/mns/developer/pan2-setup/runs/prompt_lab/leftturn_t10_j189a_v0_rA/RT/B_s2",
+   "extras": {
+    "extra_vehicles": 0,
+    "extra_desc": "None; no additional vehicles appear or move during the clip.",
+    "blue_same_throughout": true,
+    "red_same_throughout": true,
+    "max_cars_visible": 2,
+    "extra_car": false,
+    "model": "gemini-4-carbon"
+   }
+  },
+  {
+   "pair": "leftturn_t10_j189a_v0_rA",
+   "arm": "RT",
+   "story": "B",
+   "seed": 3,
+   "seconds": 8,
+   "mode": "raw",
+   "rewrite_status": "raw",
+   "valid": true,
+   "reasons": [],
+   "contact": true,
+   "Jp": 0.2139828304591046,
+   "JE": 0.0,
+   "lint_used": [],
+   "used_len": 4147,
+   "per_case": {
+    "leftturn_t10_j189a_v0_rA_tx": {
+     "true_story": "B",
+     "D": 2.6154210636807016,
+     "pos_m": 1.8994760096607304
+    },
+    "leftturn_t10_j189a_v0_rA_ty": {
+     "true_story": "A",
+     "D": 3.0249622090008352,
+     "pos_m": 3.8041336412781357
+    }
+   },
+   "moved_m": {
+    "A": 10.16,
+    "B": 24.4
+   },
+   "dir": "/Users/mns/developer/pan2-setup/runs/prompt_lab/leftturn_t10_j189a_v0_rA/RT/B_s3",
+   "extras": {
+    "extra_vehicles": 0,
+    "extra_desc": "none",
+    "blue_same_throughout": true,
+    "red_same_throughout": true,
+    "max_cars_visible": 2,
+    "extra_car": false,
+    "model": "gemini-4-carbon"
+   }
+  },
+  {
+   "pair": "leftturn_t10_j189a_v0_rA",
+   "arm": "RT",
+   "story": "B",
+   "seed": 4,
+   "seconds": 8,
+   "mode": "raw",
+   "rewrite_status": "raw",
+   "valid": true,
+   "reasons": [],
+   "contact": true,
+   "Jp": 0.5518014875841744,
+   "JE": 0.0,
+   "lint_used": [],
+   "used_len": 4147,
+   "per_case": {
+    "leftturn_t10_j189a_v0_rA_tx": {
+     "true_story": "B",
+     "D": 3.0361681259950606,
+     "pos_m": 1.6586380891128654
+    },
+    "leftturn_t10_j189a_v0_rA_ty": {
+     "true_story": "A",
+     "D": 6.302288654375683,
+     "pos_m": 5.776634299831003
+    }
+   },
+   "moved_m": {
+    "A": 12.88,
+    "B": 23.12
+   },
+   "dir": "/Users/mns/developer/pan2-setup/runs/prompt_lab/leftturn_t10_j189a_v0_rA/RT/B_s4",
+   "extras": {
+    "extra_vehicles": 0,
+    "extra_desc": "none",
+    "blue_same_throughout": true,
+    "red_same_throughout": true,
+    "max_cars_visible": 2,
+    "extra_car": false,
+    "model": "gemini-4-carbon"
+   }
   },
   {
    "pair": "leftturn_t10_j189a_v0_rA",
@@ -1369,7 +4111,15 @@
     "B": 18.54
    },
    "dir": "/Users/mns/developer/pan2-setup/runs/prompt_lab/leftturn_t10_j189a_v0_rA/S1/A_s1",
-   "extras": null
+   "extras": {
+    "extra_vehicles": 0,
+    "extra_desc": "none",
+    "blue_same_throughout": true,
+    "red_same_throughout": true,
+    "max_cars_visible": 2,
+    "extra_car": false,
+    "model": "gemini-4-carbon"
+   }
   },
   {
    "pair": "leftturn_t10_j189a_v0_rA",
@@ -1403,7 +4153,15 @@
     "B": 25.54
    },
    "dir": "/Users/mns/developer/pan2-setup/runs/prompt_lab/leftturn_t10_j189a_v0_rA/S1/A_s2",
-   "extras": null
+   "extras": {
+    "extra_vehicles": 0,
+    "extra_desc": "None; no other vehicles appear or move during the clip.",
+    "blue_same_throughout": true,
+    "red_same_throughout": true,
+    "max_cars_visible": 2,
+    "extra_car": false,
+    "model": "gemini-4-carbon"
+   }
   },
   {
    "pair": "leftturn_t10_j189a_v0_rA",
@@ -1437,7 +4195,15 @@
     "B": 33.02
    },
    "dir": "/Users/mns/developer/pan2-setup/runs/prompt_lab/leftturn_t10_j189a_v0_rA/S1/A_s3",
-   "extras": null
+   "extras": {
+    "extra_vehicles": 2,
+    "extra_desc": "A blue car splits off from the red car inside the yellow grid around 00:04.25, and another blue car enters from the top road around 00:05.00.",
+    "blue_same_throughout": true,
+    "red_same_throughout": false,
+    "max_cars_visible": 4,
+    "extra_car": true,
+    "model": "gemini-4-carbon"
+   }
   },
   {
    "pair": "leftturn_t10_j189a_v0_rA",
@@ -1474,7 +4240,15 @@
     "B": 22.16
    },
    "dir": "/Users/mns/developer/pan2-setup/runs/prompt_lab/leftturn_t10_j189a_v0_rA/S1/A_s4",
-   "extras": null
+   "extras": {
+    "extra_vehicles": 1,
+    "extra_desc": "A second blue car enters from the left edge of the road at 00:07.750.",
+    "blue_same_throughout": true,
+    "red_same_throughout": true,
+    "max_cars_visible": 2,
+    "extra_car": true,
+    "model": "gemini-4-carbon"
+   }
   },
   {
    "pair": "leftturn_t10_j189a_v0_rA",
@@ -1510,7 +4284,15 @@
     "B": 54.53
    },
    "dir": "/Users/mns/developer/pan2-setup/runs/prompt_lab/leftturn_t10_j189a_v0_rA/S1/B_s1",
-   "extras": null
+   "extras": {
+    "extra_vehicles": 1,
+    "extra_desc": "A dark grey car enters from the left side at 00:00.750 and drives straight across the intersection to the right.",
+    "blue_same_throughout": true,
+    "red_same_throughout": true,
+    "max_cars_visible": 3,
+    "extra_car": true,
+    "model": "gemini-4-carbon"
+   }
   },
   {
    "pair": "leftturn_t10_j189a_v0_rA",
@@ -1590,7 +4372,15 @@
     "B": 55.36
    },
    "dir": "/Users/mns/developer/pan2-setup/runs/prompt_lab/leftturn_t10_j189a_v0_rA/S1/B_s3",
-   "extras": null
+   "extras": {
+    "extra_vehicles": 2,
+    "extra_desc": "A second blue car enters from the top road around 00:04.375 and stops near the top crosswalk, and a dark grey car enters from the left edge moving right around 00:05.625.",
+    "blue_same_throughout": true,
+    "red_same_throughout": true,
+    "max_cars_visible": 3,
+    "extra_car": true,
+    "model": "gemini-4-carbon"
+   }
   },
   {
    "pair": "leftturn_t10_j189a_v0_rA",
@@ -1628,7 +4418,15 @@
     "B": 55.09
    },
    "dir": "/Users/mns/developer/pan2-setup/runs/prompt_lab/leftturn_t10_j189a_v0_rA/S1/B_s4",
-   "extras": null
+   "extras": {
+    "extra_vehicles": 0,
+    "extra_desc": "none",
+    "blue_same_throughout": true,
+    "red_same_throughout": true,
+    "max_cars_visible": 2,
+    "extra_car": false,
+    "model": "gemini-4-carbon"
+   }
   },
   {
    "pair": "leftturn_t10_j189a_v0_rA",
@@ -1799,6 +4597,97 @@
    }
   },
   {
+   "pair": "leftturn_t10_j23a_v0_rA",
+   "arm": "R1",
+   "story": "A",
+   "seed": 1,
+   "seconds": 8,
+   "mode": "rewrite",
+   "rewrite_status": "ok",
+   "valid": true,
+   "reasons": [],
+   "contact": true,
+   "Jp": 0.5642947580985775,
+   "JE": 0.0,
+   "lint_used": [
+    "collides",
+    "impact",
+    "rest"
+   ],
+   "used_len": 3046,
+   "per_case": {
+    "leftturn_t10_j23a_v0_rA_tx": {
+     "true_story": "B",
+     "D": 12.68916363681495,
+     "pos_m": 7.18549070029489
+    },
+    "leftturn_t10_j23a_v0_rA_ty": {
+     "true_story": "A",
+     "D": 15.101086229290914,
+     "pos_m": 8.899159220010315
+    }
+   },
+   "moved_m": {
+    "A": 16.18,
+    "B": 20.03
+   },
+   "dir": "/Users/mns/developer/pan2-setup/runs/prompt_lab/leftturn_t10_j23a_v0_rA/R1/A_s1",
+   "extras": {
+    "extra_vehicles": 0,
+    "extra_desc": "none",
+    "blue_same_throughout": true,
+    "red_same_throughout": true,
+    "max_cars_visible": 2,
+    "extra_car": false,
+    "model": "gemini-4-carbon"
+   }
+  },
+  {
+   "pair": "leftturn_t10_j23a_v0_rA",
+   "arm": "R1",
+   "story": "A",
+   "seed": 2,
+   "seconds": 8,
+   "mode": "rewrite",
+   "rewrite_status": "ok",
+   "valid": false,
+   "reasons": [
+    "car A missing in 31% of frames",
+    "car A not visible at the end (vanished or recoloured)"
+   ],
+   "contact": false,
+   "Jp": null,
+   "JE": null,
+   "lint_used": [],
+   "used_len": 4204,
+   "per_case": {
+    "leftturn_t10_j23a_v0_rA_tx": {
+     "true_story": "B",
+     "D": null,
+     "pos_m": null
+    },
+    "leftturn_t10_j23a_v0_rA_ty": {
+     "true_story": "A",
+     "D": null,
+     "pos_m": null
+    }
+   },
+   "moved_m": {
+    "A": 40.58,
+    "B": 40.43
+   },
+   "dir": "/Users/mns/developer/pan2-setup/runs/prompt_lab/leftturn_t10_j23a_v0_rA/R1/A_s2",
+   "extras": {
+    "extra_vehicles": 1,
+    "extra_desc": "A second red car splits off from the original red car on the left side of the intersection around 00:03.625.",
+    "blue_same_throughout": true,
+    "red_same_throughout": false,
+    "max_cars_visible": 3,
+    "extra_car": true,
+    "model": "gemini-4-carbon"
+   }
+  },
+  {
    "pair": "tbone_t10_j23b_v0_rB",
    "arm": "CC",
    "story": "A",
@@ -1830,7 +4719,15 @@
     "B": 14.98
    },
    "dir": "/Users/mns/developer/pan2-setup/runs/prompt_lab/tbone_t10_j23b_v0_rB/CC/A_s1",
-   "extras": null
+   "extras": {
+    "extra_vehicles": 1,
+    "extra_desc": "A second blue car splits off from the front of the original blue car around 00:04.500 and drives away toward the bottom-right road.",
+    "blue_same_throughout": false,
+    "red_same_throughout": true,
+    "max_cars_visible": 3,
+    "extra_car": true,
+    "model": "gemini-4-carbon"
+   }
   },
   {
    "pair": "tbone_t10_j23b_v0_rB",
@@ -1868,7 +4765,15 @@
     "B": 2.55
    },
    "dir": "/Users/mns/developer/pan2-setup/runs/prompt_lab/tbone_t10_j23b_v0_rB/R0/A_s1",
-   "extras": null
+   "extras": {
+    "extra_vehicles": 3,
+    "extra_desc": "A red sedan enters from the top-left road around 00:04.125, a second red car enters from the top-right road around 00:05.125, and a white car enters from the top-right road around 00:07.625.",
+    "blue_same_throughout": true,
+    "red_same_throughout": true,
+    "max_cars_visible": 4,
+    "extra_car": true,
+    "model": "gemini-4-carbon"
+   }
   },
   {
    "pair": "tbone_t10_j23b_v0_rB",
@@ -1902,7 +4807,15 @@
     "B": 28.98
    },
    "dir": "/Users/mns/developer/pan2-setup/runs/prompt_lab/tbone_t10_j23b_v0_rB/R0/A_s2",
-   "extras": null
+   "extras": {
+    "extra_vehicles": 2,
+    "extra_desc": "A yellow car moves away behind the palm fronds on the far left at the start (00:00.000-00:00.750), and a dark/silver car briefly appears on the road behind the blue car at the top-left edge (00:03.125-00:05.500).",
+    "blue_same_throughout": true,
+    "red_same_throughout": true,
+    "max_cars_visible": 3,
+    "extra_car": true,
+    "model": "gemini-4-carbon"
+   }
   },
   {
    "pair": "tbone_t10_j23b_v0_rB",
@@ -1940,7 +4853,15 @@
     "B": 26.5
    },
    "dir": "/Users/mns/developer/pan2-setup/runs/prompt_lab/tbone_t10_j23b_v0_rB/R0/A_s3",
-   "extras": null
+   "extras": {
+    "extra_vehicles": 0,
+    "extra_desc": "none; the blue car and red car collide in the junction and merge into a single red car with a blue roof",
+    "blue_same_throughout": false,
+    "red_same_throughout": false,
+    "max_cars_visible": 2,
+    "extra_car": false,
+    "model": "gemini-4-carbon"
+   }
   },
   {
    "pair": "tbone_t10_j23b_v0_rB",
@@ -1978,7 +4899,15 @@
     "B": 8.68
    },
    "dir": "/Users/mns/developer/pan2-setup/runs/prompt_lab/tbone_t10_j23b_v0_rB/R0/A_s4",
-   "extras": null
+   "extras": {
+    "extra_vehicles": 2,
+    "extra_desc": "A second blue car splits off from the original blue car near the start, and a new red car enters from the top-right road near the end.",
+    "blue_same_throughout": false,
+    "red_same_throughout": true,
+    "max_cars_visible": 3,
+    "extra_car": true,
+    "model": "gemini-4-carbon"
+   }
   },
   {
    "pair": "tbone_t10_j23b_v0_rB",
@@ -2015,7 +4944,15 @@
     "B": 10.71
    },
    "dir": "/Users/mns/developer/pan2-setup/runs/prompt_lab/tbone_t10_j23b_v0_rB/R0/B_s1",
-   "extras": null
+   "extras": {
+    "extra_vehicles": 1,
+    "extra_desc": "A second red car enters from the top-left road behind the blue car around 00:00.625 and follows it southeast through the junction.",
+    "blue_same_throughout": true,
+    "red_same_throughout": true,
+    "max_cars_visible": 3,
+    "extra_car": true,
+    "model": "gemini-4-carbon"
+   }
   },
   {
    "pair": "tbone_t10_j23b_v0_rB",
@@ -2049,7 +4986,15 @@
     "B": 19.78
    },
    "dir": "/Users/mns/developer/pan2-setup/runs/prompt_lab/tbone_t10_j23b_v0_rB/R0/B_s2",
-   "extras": null
+   "extras": {
+    "extra_vehicles": 0,
+    "extra_desc": "none",
+    "blue_same_throughout": true,
+    "red_same_throughout": true,
+    "max_cars_visible": 2,
+    "extra_car": false,
+    "model": "gemini-4-carbon"
+   }
   },
   {
    "pair": "tbone_t10_j23b_v0_rB",
@@ -2083,7 +5028,15 @@
     "B": 12.5
    },
    "dir": "/Users/mns/developer/pan2-setup/runs/prompt_lab/tbone_t10_j23b_v0_rB/R0/B_s3",
-   "extras": null
+   "extras": {
+    "extra_vehicles": 0,
+    "extra_desc": "none",
+    "blue_same_throughout": true,
+    "red_same_throughout": true,
+    "max_cars_visible": 2,
+    "extra_car": false,
+    "model": "gemini-4-carbon"
+   }
   },
   {
    "pair": "tbone_t10_j23b_v0_rB",
@@ -2119,7 +5072,15 @@
     "B": 14.05
    },
    "dir": "/Users/mns/developer/pan2-setup/runs/prompt_lab/tbone_t10_j23b_v0_rB/R0/B_s4",
-   "extras": null
+   "extras": {
+    "extra_vehicles": 1,
+    "extra_desc": "A white car enters from the top-right road near the end of the clip around 00:07.250.",
+    "blue_same_throughout": true,
+    "red_same_throughout": true,
+    "max_cars_visible": 3,
+    "extra_car": true,
+    "model": "gemini-4-carbon"
+   }
   },
   {
    "pair": "tbone_t10_j23b_v0_rB",
@@ -2156,7 +5117,15 @@
     "B": 11.1
    },
    "dir": "/Users/mns/developer/pan2-setup/runs/prompt_lab/tbone_t10_j23b_v0_rB/R1/A_s1",
-   "extras": null
+   "extras": {
+    "extra_vehicles": 1,
+    "extra_desc": "A second red car enters from the top-left behind the blue car around 00:00.375 and drives through the intersection.",
+    "blue_same_throughout": false,
+    "red_same_throughout": true,
+    "max_cars_visible": 3,
+    "extra_car": true,
+    "model": "gemini-4-carbon"
+   }
   },
   {
    "pair": "tbone_t10_j23b_v0_rB",
@@ -2190,7 +5159,15 @@
     "B": 15.65
    },
    "dir": "/Users/mns/developer/pan2-setup/runs/prompt_lab/tbone_t10_j23b_v0_rB/R1/A_s2",
-   "extras": null
+   "extras": {
+    "extra_vehicles": 0,
+    "extra_desc": "none",
+    "blue_same_throughout": true,
+    "red_same_throughout": true,
+    "max_cars_visible": 2,
+    "extra_car": false,
+    "model": "gemini-4-carbon"
+   }
   },
   {
    "pair": "tbone_t10_j23b_v0_rB",
@@ -2224,7 +5201,15 @@
     "B": 10.41
    },
    "dir": "/Users/mns/developer/pan2-setup/runs/prompt_lab/tbone_t10_j23b_v0_rB/R1/A_s3",
-   "extras": null
+   "extras": {
+    "extra_vehicles": 0,
+    "extra_desc": "none",
+    "blue_same_throughout": true,
+    "red_same_throughout": true,
+    "max_cars_visible": 2,
+    "extra_car": false,
+    "model": "gemini-4-carbon"
+   }
   },
   {
    "pair": "tbone_t10_j23b_v0_rB",
@@ -2258,7 +5243,15 @@
     "B": 18.58
    },
    "dir": "/Users/mns/developer/pan2-setup/runs/prompt_lab/tbone_t10_j23b_v0_rB/R1/A_s4",
-   "extras": null
+   "extras": {
+    "extra_vehicles": 2,
+    "extra_desc": "A dark maroon car appears on the top-right road around 00:03.250 driving away from the junction, and a white car enters from the top-right road around 00:07.375 driving toward the junction.",
+    "blue_same_throughout": true,
+    "red_same_throughout": true,
+    "max_cars_visible": 3,
+    "extra_car": true,
+    "model": "gemini-4-carbon"
+   }
   },
   {
    "pair": "tbone_t10_j23b_v0_rB",
@@ -2294,7 +5287,15 @@
     "B": 23.01
    },
    "dir": "/Users/mns/developer/pan2-setup/runs/prompt_lab/tbone_t10_j23b_v0_rB/R1/B_s1",
-   "extras": null
+   "extras": {
+    "extra_vehicles": 0,
+    "extra_desc": "none",
+    "blue_same_throughout": true,
+    "red_same_throughout": true,
+    "max_cars_visible": 2,
+    "extra_car": false,
+    "model": "gemini-4-carbon"
+   }
   },
   {
    "pair": "tbone_t10_j23b_v0_rB",
@@ -2328,7 +5329,15 @@
     "B": 15.15
    },
    "dir": "/Users/mns/developer/pan2-setup/runs/prompt_lab/tbone_t10_j23b_v0_rB/R1/B_s2",
-   "extras": null
+   "extras": {
+    "extra_vehicles": 0,
+    "extra_desc": "No additional vehicles appear or move during the clip.",
+    "blue_same_throughout": true,
+    "red_same_throughout": true,
+    "max_cars_visible": 2,
+    "extra_car": false,
+    "model": "gemini-4-carbon"
+   }
   },
   {
    "pair": "tbone_t10_j23b_v0_rB",
@@ -2362,7 +5371,144 @@
     "B": 15.51
    },
    "dir": "/Users/mns/developer/pan2-setup/runs/prompt_lab/tbone_t10_j23b_v0_rB/R1/B_s3",
-   "extras": null
+   "extras": {
+    "extra_vehicles": 1,
+    "extra_desc": "A second blue car splits off from the original blue car during the collision with the red car around 00:02.000.",
+    "blue_same_throughout": false,
+    "red_same_throughout": true,
+    "max_cars_visible": 3,
+    "extra_car": true,
+    "model": "gemini-4-carbon"
+   }
+  },
+  {
+   "pair": "tbone_t10_j23b_v0_rB",
+   "arm": "R1",
+   "story": "B",
+   "seed": 4,
+   "seconds": 8,
+   "mode": "rewrite",
+   "rewrite_status": "ok",
+   "valid": true,
+   "reasons": [],
+   "contact": true,
+   "Jp": 0.35317168176600516,
+   "JE": 0.0,
+   "lint_used": [],
+   "used_len": 3285,
+   "per_case": {
+    "tbone_t10_j23b_v0_rB_tx": {
+     "true_story": "A",
+     "D": 10.155586629601892,
+     "pos_m": 5.6876277503280495
+    },
+    "tbone_t10_j23b_v0_rB_ty": {
+     "true_story": "B",
+     "D": 22.00845996625697,
+     "pos_m": 10.229590384035339
+    }
+   },
+   "moved_m": {
+    "A": 18.47,
+    "B": 18.78
+   },
+   "dir": "/Users/mns/developer/pan2-setup/runs/prompt_lab/tbone_t10_j23b_v0_rB/R1/B_s4",
+   "extras": {
+    "extra_vehicles": 1,
+    "extra_desc": "A white car enters from the top-right road near the end of the clip (around 00:07.250).",
+    "blue_same_throughout": true,
+    "red_same_throughout": true,
+    "max_cars_visible": 3,
+    "extra_car": true,
+    "model": "gemini-4-carbon"
+   }
+  },
+  {
+   "pair": "tbone_t10_j23b_v0_rB",
+   "arm": "R3",
+   "story": "A",
+   "seed": 1,
+   "seconds": 8,
+   "mode": "raw",
+   "rewrite_status": "raw",
+   "valid": false,
+   "reasons": [
+    "car A missing in 68% of frames",
+    "car A not visible at the end (vanished or recoloured)"
+   ],
+   "contact": true,
+   "Jp": 0.5434284372375723,
+   "JE": 0.0,
+   "lint_used": [],
+   "used_len": 4032,
+   "per_case": {
+    "tbone_t10_j23b_v0_rB_tx": {
+     "true_story": "A",
+     "D": null,
+     "pos_m": null
+    },
+    "tbone_t10_j23b_v0_rB_ty": {
+     "true_story": "B",
+     "D": null,
+     "pos_m": null
+    }
+   },
+   "moved_m": {
+    "A": 20.39,
+    "B": 15.12
+   },
+   "dir": "/Users/mns/developer/pan2-setup/runs/prompt_lab/tbone_t10_j23b_v0_rB/R3/A_s1",
+   "extras": {
+    "extra_vehicles": 0,
+    "extra_desc": "none",
+    "blue_same_throughout": true,
+    "red_same_throughout": true,
+    "max_cars_visible": 2,
+    "extra_car": false,
+    "model": "gemini-4-carbon"
+   }
+  },
+  {
+   "pair": "tbone_t10_j23b_v0_rB",
+   "arm": "R3",
+   "story": "A",
+   "seed": 2,
+   "seconds": 8,
+   "mode": "raw",
+   "rewrite_status": "raw",
+   "valid": true,
+   "reasons": [],
+   "contact": true,
+   "Jp": 0.3629174085586767,
+   "JE": 0.0,
+   "lint_used": [],
+   "used_len": 4032,
+   "per_case": {
+    "tbone_t10_j23b_v0_rB_tx": {
+     "true_story": "A",
+     "D": 5.6839898630062144,
+     "pos_m": 2.996648749247106
+    },
+    "tbone_t10_j23b_v0_rB_ty": {
+     "true_story": "B",
+     "D": 14.813368000615899,
+     "pos_m": 8.080739500827466
+    }
+   },
+   "moved_m": {
+    "A": 23.23,
+    "B": 14.6
+   },
+   "dir": "/Users/mns/developer/pan2-setup/runs/prompt_lab/tbone_t10_j23b_v0_rB/R3/A_s2",
+   "extras": {
+    "extra_vehicles": 0,
+    "extra_desc": "none",
+    "blue_same_throughout": true,
+    "red_same_throughout": true,
+    "max_cars_visible": 2,
+    "extra_car": false,
+    "model": "gemini-4-carbon"
+   }
   }
  ]
 }

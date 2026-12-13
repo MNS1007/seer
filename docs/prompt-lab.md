@@ -28,20 +28,28 @@ km/h, physics wording); R4 R3 with 1 s slices and image-space paths (`rich_fine`
 (cars about 1.4x larger, homography remapped); RN R3 without the "arrive at the same spot / meet" sentences
 (ablation); RT R3 plus nose direction per slice (turns); EA-ED extra-car wording (below); `R3@6`, `R3@12` lengths.
 
-## Results so far (dev pairs only unless the pairs column says otherwise)
+## Results so far (12:37, partly scored; extra-car column from all generated clips checked so far)
 
-| arm | clips (clean) | tainted: outcome words in used caption | valid | contact | contact&valid | extra car (n checked) | end err true (m) | end err false (m) | pair flips correct |
+Dev pairs:
+
+| arm | clips (clean) | tainted | valid | contact | contact&valid | extra car (n checked) | end err true (m) | end err false (m) | pair flips correct |
 |---|---|---|---|---|---|---|---|---|---|
-| R0 | 16 (15) | 1 ['impact'] | 27% | 33% | 13% | 62% (8) | 12.73 | 13.28 | 0/2 |
-| R1 | 15 (12) | 3 ['rest', 'rests'] | 75% | 33% | 33% | 40% (5) | 7.83 | 7.87 | 1/2 |
-| R3 | 4 (4) scored | 0 | 100% | 100% | 100% | - | 5.75 | 2.62 | 0/1 |
-| R4 | 4 (4) scored | 0 | 100% | 100% | 100% | - | 5.72 | 2.57 | 0/1 |
-| S1 | 8 (8) | 0 | 50% | 25% | 25% | 0% (1) | 10.22 | 7.76 | 0/1 |
-| CC | 5 (5) scored | 0 | 100% | 100% | 100% | - | 5.38 | 2.0 | 0/2 |
-| ZM | 4 (4) scored | 0 | 100% | 75% | 75% | 0% (4) | 6.1 | 4.97 | 0/1 |
+| R0 short plain, rewrite | 16 (15) | 1 ['impact'] | 27% | 33% | 13% | 60% (15) | 12.73 | 13.28 | 0/2 |
+| R1 medium plain, rewrite | 16 (13) | 3 ['rest', 'rests'] | 77% | 38% | 38% | 54% (13) | 8.0 | 6.78 | 1/2 |
+| S1 physics-lab S1 | 8 (8) | 0 | 50% | 25% | 25% | 50% (8) | 10.22 | 7.76 | 0/1 |
+| R3 rich raw | 10 (10) | 0 | 90% | 100% | 90% | 20% (10) | 3.0 | 4.11 | 0/2 |
+| R4 rich, 1 s slices | 8 (8) | 0 | 100% | 100% | 100% | 12% (8) | 4.04 | 3.62 | 1/1 |
+| RT rich + nose direction | 8 (8) | 0 | 100% | 100% | 100% | 12% (8) | 3.35 | 3.96 | 0/1 |
+| **RN rich, no "meet" sentences** | 8 (8) | 0 | **50%** | **25%** | 25% | 38% (8) | 9.5 | 9.54 | 0/1 |
+| CC rich, real CCTV wording | 7 (7) | 0 | 100% | 100% | 100% | 57% (7) | 5.32 | 3.85 | 0/2 |
+| ZM rich, zoomed start frame | 4 (4) | 0 | 100% | 75% | 75% | 0% (4) | 6.1 | 4.97 | 0/1 |
+| EA positive "only two cars", every event | 8 (8) | 0 | 100% | 100% | 100% | 12% (8) | 2.86 | 3.44 | 1/1 |
+| EB never mention other vehicles | 8 (8) | 0 | 100% | 100% | 100% | 12% (8) | 2.83 | 3.93 | 1/1 |
+| EC closed test road style | 7 (7) | 0 | 100% | 100% | 100% | 43% (7) | 5.14 | 5.54 | 0/1 |
+| ED "one of exactly two vehicles" | 8 (8) | 0 | 100% | 100% | 100% | 25% (8) | 2.82 | 3.47 | 1/1 |
 
-Scoring lags generation (the machine is shared and heavily loaded); about 190 clips are generated, about 60 scored.
-The R3/R4/CC rows so far are the leftturn story-A clips only. The final table replaces this one.
+Scoring lags generation (shared, overloaded machine), so most rich rows above are the leftturn pair only so far;
+the final table replaces this one. Held-out pairs: generated, not scored yet.
 
 ## Findings so far
 
@@ -61,7 +69,10 @@ The R3/R4/CC rows so far are the leftturn story-A clips only. The final table re
    pair the R3 contact sheet looks plausible (the cars meet in the centre about 1.6 s in and slide together toward the
    lower middle, near where the real aftermath is). But R3 says the cars "arrive at the same spot ... at the same
    moment" and "meet; ... shoves the lighter ... sideways". That passes the word list but describes a meeting;
-   the RN ablation (same caption without those sentences) is running to separate richness from that sentence.
+   **The RN ablation answers it: without those sentences the rich caption falls back to S1 levels (valid 50%,
+   contact 25%, end error 9.5 m).** So the gain comes from telling PAN the paths meet at one spot at one time, not
+   from layout detail, masses or km/h. That sentence is lint-clean and follows from both drivers' accounts (each says
+   the cars met), but it is a statement about the meeting, so the doc and the engine should call it that.
 6. **Builder bug found and fixed on the way:** the story kinematics kept turning a left-turning car at 30 deg/s
    for the whole clip (a U-turn), so for leftturn story B the paths never met and R3 had no meeting sentences. Turns
    are now capped at 90 deg and the closest approach (< 10 m) counts as the meeting point. The 16 affected clips were
@@ -80,7 +91,22 @@ frame to the last". R3 (the current default) says "No other vehicles or people a
 Counting: a frame-difference blob detector was tried first and dropped (PAN re-renders building, sidewalk and
 zebra texture every frame, so car-sized blobs showed up everywhere); the count comes from gemini-4-carbon watching the
 clip with a fixed JSON schema (checked by eye on one R0 clip: a light-blue car really does enter from the top road at
-about 4.4 s after the blue car has left). Results: pending.
+about 4.4 s after the blue car has left). Results (extra car = gemini saw at least one vehicle that is not one of the two cars):
+
+- **Wording about other vehicles makes no measurable difference.** R3 (negative sentence) 20-31%, EA (positive,
+  restated) 12-31%, EB (no mention) 12-31%, ED (two subjects) 25-31% (ranges: scored subset vs all checked clips;
+  16 clips per arm). The negative sentence does not prime extra cars here.
+- **Style framing makes it worse:** EC "closed test road" 43-53%, CC "real CCTV footage" 50-57%.
+- **Plain and short prompts are worst:** R0 60%, R1 54%, S1 50-69%, RN 38-50%. Clips where the two cars do not meet
+  leave time for traffic to drive in.
+- **Cropping the start frame works best:** ZM 2 of 16 (12%) with the same caption as R3. Most entries come from the
+  side roads at the frame edges, which the crop removes; the cars are also bigger.
+- **Extra cars are partly seed-driven:** tbone story B seed 4 spawned traffic under R3, EA and EB alike.
+- Two kinds of extra car: traffic entering from a side road (often near the end), and a duplicate of a subject
+  ("a second blue car pops into existence" at the moment of contact, or "a second red car splits off").
+- Builder: no wording change is warranted by these numbers. `builder.zoom_start_frame()` is the lever; it is public
+  now (crop around both cars, upscale, remapped homography). The "only two cars" variants stay available as
+  `rich_pos`, `rich_none`, `rich_subj`.
 
 ## Not done yet / caveats
 
