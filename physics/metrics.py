@@ -56,6 +56,8 @@ def momentum_energy(traj, ci, masses=(1600.0, 1600.0), dt=0.05, w=5):
     # skip the two frames straddling contact: finite differences smear the jump
     vm = {k: np.nanmean(vel[k][lo:max(lo + 1, ci - 1)], 0) for k in "AB"}
     vp = {k: np.nanmean(vel[k][min(hi - 1, ci + 2):hi], 0) for k in "AB"}
+    if not all(np.all(np.isfinite(v)) for v in (*vm.values(), *vp.values())):
+        return {"Jp": None, "JE": None}
     m = dict(zip("AB", masses))
     dp = sum(m[k] * (vp[k] - vm[k]) for k in "AB")
     den = sum(m[k] * np.linalg.norm(vm[k]) for k in "AB")
