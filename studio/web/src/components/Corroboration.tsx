@@ -40,7 +40,7 @@ export default function CorroborationRows({ c, done }: { c: Corroboration; done:
         <div className={s.what}>
           {w ? <p className={s.main} title={w.tip}>{w.pick && <i className={`sw ${w.pick}`} />}{w.text}</p> : <p className={s.wait}>{done ? "Not recorded for this run" : "Replaying both stories"}</p>}
           {w?.detail && <p className={s.detail} title={w.tip}>{w.detail}</p>}
-          <p className={s.note}>What the witness says.{w && final && final !== "refer" ? (w.pick ? (w.pick === final ? " It agrees with the verdict." : " It disagrees with the verdict.") : " It does not decide.") : ""}</p>
+          <p className={s.note}>What the witness says.{w && final ? (final !== "refer" ? " One of three votes; it agrees." : w.pick ? " One of three votes." : " It makes no call, so Seer refers.") : " One of three votes."}</p>
         </div>
       </div>
       <div className={s.row}>
@@ -74,9 +74,9 @@ export default function CorroborationRows({ c, done }: { c: Corroboration; done:
           : final ? <p className={s.big}><i className={`sw ${final}`} />Seer: story {final}</p>
           : <p className={`${s.big} ${s.pending}`}>Seer: waiting for both checks</p>}
         <p className={s.rule} title={c.rule || undefined}>
-          {final === "refer" ? "The physics sim and the VLM do not agree on a story, so a person should look."
-            : final ? `The physics sim and the VLM both pick story ${final}. The witness is shown but does not decide.`
-            : "Seer decides only when the physics sim and the VLM agree. FastPAN2 alone never decides."}
+          {final === "refer" ? "The witness, the physics sim and the VLM do not all agree, so a person should look."
+            : final ? `The witness, the physics sim and the VLM all pick story ${final}.`
+            : "Seer decides only when the witness, the physics sim and the VLM all agree."}
         </p>
       </div>
     </div>
