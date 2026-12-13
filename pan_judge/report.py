@@ -15,7 +15,7 @@ from pathlib import Path
 from pan_judge import score as SC
 
 DOCS = Path(__file__).resolve().parent.parent / "docs"
-ARMS = [("S0", "valid"), ("S1", "valid"), ("S1", "pick"), ("S2", "valid"), ("S2", "pick"),
+ARMS = [("S0", "valid"), ("S1", "valid"), ("S1", "strict"), ("S1", "pick"), ("S2", "valid"), ("S2", "pick"),
         ("S4", "valid"), ("S1stop", "valid"), ("S1stop", "pick"), ("S5chain", "valid"), ("S5chain", "pick")]
 
 
@@ -32,6 +32,29 @@ def sim_control(root, pids):
                 out[pid]["S2sim"].append({"story": L, "valid": True, "both": True, "contact": True, "pick": True,
                                           "A": r["A"], "B": r["B"], "dir": str(f.parent)})
     return out
+
+
+def abc_flips(cases, eps="3.0"):
+    """Zero-clip reference: the physics lab's sim-only ABC (runs/physics_lab/abc.json) on the same pairs."""
+    f = SC.ROOT / "runs" / "physics_lab" / "abc.json"
+    if not f.exists() or not cases:
+        return None
+    lr = {r["case"]: r["lr"][eps] for r in json.loads(f.read_text())["rows"]}
+    k = n = 0
+    for pid, cs in cases.items():
+        if any(c["id"] not in lr for c in cs.values()):
+            continue  # abc.json predates the dataset rebuild: only pairs it covers count
+        picks = []
+        for c in cs.values():
+            r = lr[c["id"]]
+            picks.append(None if r["acc_A"] == r["acc_B"] else ("A" if r["acc_A"] > r["acc_B"] else "B"))
+        n += 1
+        k += picks == [cs["tx"]["true_story"], cs["ty"]["true_story"]]
+    if not n:
+        return None
+    return {"arm": f"Sim-only ABC (eps {eps} m, no video; pairs it covers)", "feature": "-", "clips": 0, "valid_pct": None, "contact_pct": None,
+            "median_err_true_m": None, "median_err_false_m": None, "flips_correct": k, "pairs": n, "wilson95": SC.wilson(k, n),
+            "cases_correct": None, "cases_called": None, "no_call": None, "no_flip": None, "wrong_flip": None, "strategies": []}
 
 
 def best_clips(clips, cases, strat, mode):
@@ -61,6 +84,10 @@ def main():
         except (OSError, KeyError):
             pass
     sep = {p: c for p, c in cases.items() if c["tx"]["separable"]}
+    incomplete = sorted(p for p in sep if any(not (d.parent / "ending.json").exists()
+                                              for d in Path(a.root, p, "S1").glob("*/output.mp4")))
+    for p in incomplete:  # a pair enters the table only when every S1 clip it has is scored
+        sep.pop(p)
     split = {p: c["tx"]["split"] for p, c in sep.items()}
     simc = sim_control(a.root, sep)
     rows = []
@@ -85,21 +112,26 @@ def main():
     for sp in ("dev", "heldout"):
         cl = {p: v for p, v in clips.items() if split.get(p) == sp}
         cs = {p: v for p, v in sep.items() if split.get(p) == sp}
-        for strat in ("S1", "S2", "S1stop"):
-            r = SC.summarize_vote(cl, cs, strat)
+        for strat, mode in (("S1", "valid"), ("S1", "strict"), ("S2", "valid"), ("S1stop", "valid"), ("S5chain", "valid")):
+            r = SC.summarize_vote(cl, cs, strat, mode=mode)
             if r["pairs"]:
                 r["split"] = sp
-                votes[f"{sp} {strat}"] = r
+                r["arm"] += f" [{mode}]"
+                votes[f"{sp} {strat} {mode}"] = r
+        abc = abc_flips(cs)
+        if abc:
+            abc["split"] = sp
+            rows.append(abc)
     # robust ending extraction (pan_judge.robust_track) is not reported: on visual check its "rescued" seeds had
     # latched onto background blobs (awning, crosswalk) after the blue car really vanished.
     best = {s: best_clips({p: v for p, v in clips.items() if split.get(p) == "heldout"}, sep, s, "valid")
             for s in ("S1", "S2", "S1stop", "S5chain")}
-    out = {"rows": rows, "vote": votes, "best_clips_heldout": best, "excluded_non_separable": sorted(set(cases) - set(sep))}
+    out = {"rows": rows, "vote": votes, "incomplete_pairs_left_out": incomplete, "best_clips_heldout": best, "excluded_non_separable": sorted(set(cases) - set(sep))}
     Path(a.out).write_text(json.dumps(out, indent=1, default=float))
-    print("| Split | Arm | Feature | Clips | Valid % | Contact % | Med end err true / false (m) | Pair flips | Wilson 95% | Cases right | no call / no flip / wrong flip |")
-    print("|---|---|---|---|---|---|---|---|---|---|---|")
+    print("| Split | Arm | Feature | Clips | Valid % | Strict-valid % | Contact % | Med end err true / false (m) | Pair flips | Wilson 95% | Cases right | no call / no flip / wrong flip |")
+    print("|---|---|---|---|---|---|---|---|---|---|---|---|")
     for r in rows:
-        print(f"| {r['split']} | {r['arm']} | {r['feature']} | {r['clips']} | {r['valid_pct']} | {r['contact_pct']} | "
+        print(f"| {r['split']} | {r['arm']} | {r['feature']} | {r['clips']} | {r['valid_pct']} | {r.get('strict_pct')} | {r['contact_pct']} | "
               f"{r['median_err_true_m']} / {r['median_err_false_m']} | {r['flips_correct']}/{r['pairs']} | "
               f"{r['wilson95'][0]}-{r['wilson95'][1]} | {r['cases_correct']}/{r['cases_called']} | "
               f"{r['no_call']} / {r['no_flip']} / {r['wrong_flip']} |")
