@@ -139,3 +139,10 @@ V only, accuracy over all calibration cases / pair flips (wrong verdicts in brac
 Selected for held-out by the 14:05 rule: **w24, ns_crop, ns_w24** (obl_ns misses: Fable 92% and 85% flips).
 Gemini outage window: HTTP 402 from about 13:50 to about 14:10; Carbon is back and is being run on held-out and on
 the calibration screen for the selected conditions.
+
+## Addendum 14:35: post-hoc placebo arm (added after seeing that shuffled = V+P under ns_w24 / w24 for Astra)
+
+`sham`: identical prompt and PAN wording, but each of the 8 replays is shown at its **first** frame (the start of the
+PAN clip, before any motion), so the model gets 8 extra sharp views of the scene in PAN's rendering but no predicted
+ending. Astra only, ns_w24 and w24, held-out. Labelled post-hoc. If sham recovers as much as V+P, the gain comes from
+extra images / scene reference, not from what PAN predicts.

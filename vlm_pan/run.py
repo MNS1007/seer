@@ -106,6 +106,16 @@ def last_frame(d):
     return out
 
 
+def first_frame(d):
+    out = d / "first_frame_vlmpan.png"
+    if not out.exists():
+        import cv2
+        ok, fr = cv2.VideoCapture(str(d / "output.mp4")).read()
+        assert ok, d
+        cv2.imwrite(str(out), fr)
+    return out
+
+
 def degraded(case, w, src=None):
     src = src or CASES / case / "aftermath.png"
     out = CACHE / "degraded" / f"{case}{'' if src.parent.parent == CASES else '_' + src.parent.parent.name}_w{w}.png"
@@ -195,7 +205,9 @@ def build(case, mode="both", pan=None, w=None):
         imgs = [after]
     if pan:
         fr = pan_frames(case.rsplit("_", 1)[0], OBL_CLIPS if "obl" in toks else OBST_CLIPS if "obst" in toks else CLIPS)
-        sa, sb = ("A", "B") if pan == "P" else ("B", "A")
+        sa, sb = ("B", "A") if pan == "shuf" else ("A", "B")
+        if pan == "sham":  # post-hoc placebo: same wording, but each replay shown at its FIRST frame (no motion)
+            fr = {L: [first_frame(f.parent) for f in fr[L]] for L in "AB"}
         n = len(imgs)
         block = PAN_BLOCK.format(start="image 1" if mode == "both" else "the scene 3 s before the crash (not shown)",
                                  a0=n + 1, a1=n + K, b0=n + K + 1, b1=n + 2 * K, after=n)
@@ -440,6 +452,13 @@ def score():
             row["discord_P_vs_V"] = discord(ms["V"], ms["P"], cs)
             row["discord_shuf_vs_V"] = discord(ms["V"], ms["shuf"], cs)
             row["discord_shuf_vs_P"] = discord(ms["P"], ms["shuf"], cs)
+            sh = load_all(m, cs, mode, "sham", w)
+            if w and all(v and not v.get("failed") for v in sh.values()):
+                msh = metrics(sh, cs)
+                row["sham_posthoc"] = {k: v for k, v in msh.items() if k != "verdicts"}
+                row["discord_sham_vs_V"] = discord(ms["V"], msh, cs)
+                print(f"  sham  correct {msh['correct']} wrong {msh['wrong']} dec {msh['decided_pct']}% flips "
+                      f"{msh['pair_flips']}/{msh['pairs']} conf {msh['mean_conf']}")
             row["per_case"] = {c: {"truth": truth(c), "physics": physics(c, w), **{k: ms[k]["verdicts"][c] for k in ms}}
                                for c in cs}
             row["physics_alone"] = metrics({c: {"verdict": physics(c, w) or "cant_tell"} for c in cs}, cs)
@@ -495,6 +514,9 @@ if __name__ == "__main__":
             jobs += [(m, c, "both", pan, "obst") for m in ms for pan in (None, "P", "shuf") for c in cases_of(OBST_PAIRS)]
         jobs += [("carbon", c, "both", None, w) for w in SCREEN2 for c in cases_for(CALIB_PAIRS, w)]
         run_jobs(jobs)
+    elif cmd == "sham":
+        run_jobs([(m, c, "both", "sham", w) for w in ("ns_w24", "w24") for m in ("astra",)
+                  for c in cases_of(HELDOUT_PAIRS)], workers=8)
     elif cmd == "carbon":  # Gemini back after the 402 outage: calibration screen + held-out + obstacle for carbon
         run_jobs([("carbon", c, "both", None, w) for w in SCREEN2 for c in cases_for(CALIB_PAIRS, w)]
                  + [("carbon", c, "both", pan, "obst") for pan in (None, "P", "shuf") for c in cases_of(OBST_PAIRS)])
