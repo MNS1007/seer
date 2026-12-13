@@ -271,8 +271,10 @@ def run_blind(run, endings, aftermath, providers=("claude", "openai")):
                 if not end.get("valid") or not lf.exists():
                     continue
                 r = judge.blind_judge(lf, aftermath, provider=prov)
-                scores[arm].append(r["score"])
-                run.event("blind_judge", f"{prov} on {arm}_s{seed}: {r['score']}/4", input={"clip": str(lf)},
+                if r["score"] is not None:
+                    scores[arm].append(r["score"])
+                run.event("blind_judge", f"{prov} on {arm}_s{seed}: {r['score']}/4" if r["score"] is not None
+                          else f"{prov} on {arm}_s{seed}: no answer", input={"clip": str(lf)},
                           output=r, model=r.get("model"), latency_s=r.get("latency_s"), cost_usd=r.get("cost_usd"))
         out[prov] = {**judge.blind_pick(scores), "scores": scores}
     return out

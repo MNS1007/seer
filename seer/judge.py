@@ -239,9 +239,12 @@ def blind_judge(last_frame, aftermath, provider="gemini"):
     """Score 0-4 of yes answers. Never sees the stories."""
     from . import llm
     out = llm.json_call(BLIND_PROMPT, images=[last_frame, aftermath], provider=provider,
-                        stage="blind_judge", max_tokens=400)
-    data = out["data"] or {}
+                        stage="blind_judge", max_tokens=2000)
+    data = out["data"]
     keys = ("same_zone", "same_heading", "same_contact", "same_relative")
+    if not isinstance(data, dict) or not any(k in data for k in keys):
+        return {"score": None, "answers": {}, "why": f"no parseable answer ({out.get('error')})",
+                "model": out.get("model"), "latency_s": out.get("latency_s"), "cost_usd": out.get("cost_usd")}
     score = sum(1 for k in keys if data.get(k) is True)
     return {"score": score, "answers": {k: data.get(k) for k in keys}, "why": data.get("why"),
             "model": out.get("model"), "latency_s": out.get("latency_s"), "cost_usd": out.get("cost_usd")}
