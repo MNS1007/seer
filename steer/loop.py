@@ -359,9 +359,23 @@ def run_v0(pair, letter, seed):
     return d
 
 
-def run_chain(pair, letter, seed, variant, cut_s=2.5):
+def rendering_problems(tr, upto=None, max_missing=0.3):
+    """Tracker-only rendering checks on frames before `upto` (the gate): a car lost or a duplicate same-colour car."""
+    fr = tr["frames"][: (upto + 1) if upto is not None else None] or tr["frames"]
+    out = []
+    for k in "AB":
+        miss = 1 - sum(1 for f in fr if f.get(k)) / max(1, len(fr))
+        if miss > max_missing:
+            out.append(f"car {k} lost in {miss:.0%} of frames")
+        if sum(1 for f in fr if f["dupes"][k] > 1) > 0.1 * len(fr):
+            out.append(f"extra {('blue', 'red')[k == 'B']} car")
+    return out
+
+
+def run_chain(pair, letter, seed, variant, cut_s=2.5, retry=False):
     case = C.load(pair + "_tx")
     tag = variant if variant != "V1" else f"V1c{str(cut_s).replace('.', 'p')}"
+    tag += "r" if retry else ""
     d = OUT / pair / tag / f"{letter}_s{seed}"
     if (d / "stitched.mp4").exists():
         return d
@@ -376,20 +390,26 @@ def run_chain(pair, letter, seed, variant, cut_s=2.5):
     log.event("load", f"{tag} story {letter} seed {seed}; sim contact at {sim.t_contact}",
               input={"pair": pair, "story": letter, "seed": seed, "cut_s": cut_s if variant == "V1" else None})
     cap = template_caption(case, letter, poses, 0.0, STEP_S)
-    gated, step = False, 0
+    gated, step, retries = False, 0, 0
     while True:
-        sd = d / f"step{step}"
-        log.event("simulate_submit", f"step {step}: t_story={t_story:.2f}s from {frame_path.name}",
-                  input={"frame": str(frame_path), "caption": cap})
-        res = gen_clip(cap, seed, STEP_S, frame_path, sd)
-        if res["status"] not in ("ok", "cached"):
-            log.event("error", f"step {step} clip {res['status']}: {res.get('error')}", output=res)
-            return None
-        frames, fps = read_frames(sd / "output.mp4")
-        n_cut = len(frames) if variant == "V2" else int(round(cut_s * fps))
-        tr = T.track_clip(None, case["truth"]["pixel_to_ground"], start=poses, frames=frames[:n_cut + 1], fps=fps)
-        g = gaps(tr, dm)
-        gate_i = next((i for i, x in enumerate(g) if x is not None and x <= GATE_M), None)
+        for r in range(3 if retry else 1):  # retry = re-roll a step whose rendering broke (same rule both stories)
+            sd = d / (f"step{step}" if r == 0 else f"step{step}_r{r}")
+            log.event("simulate_submit", f"step {step}{' retry ' + str(r) if r else ''}: t_story={t_story:.2f}s from "
+                      f"{frame_path.name}", input={"frame": str(frame_path), "caption": cap, "seed": seed + 1000 * r})
+            res = gen_clip(cap, seed + 1000 * r, STEP_S, frame_path, sd)
+            if res["status"] not in ("ok", "cached"):
+                log.event("error", f"step {step} clip {res['status']}: {res.get('error')}", output=res)
+                return None
+            frames, fps = read_frames(sd / "output.mp4")
+            n_cut = len(frames) if variant == "V2" else int(round(cut_s * fps))
+            tr = T.track_clip(None, case["truth"]["pixel_to_ground"], start=poses, frames=frames[:n_cut + 1], fps=fps)
+            g = gaps(tr, dm)
+            gate_i = next((i for i, x in enumerate(g) if x is not None and x <= GATE_M), None)
+            bad = rendering_problems(tr, gate_i)
+            if not bad or not retry or r == 2:
+                break
+            log.event("observe", f"step {step}: rendering broke ({'; '.join(bad)}); re-rolling this step", model="tracker")
+            retries += 1
         keep = n_cut
         if gate_i is not None:
             gated = True
@@ -470,15 +490,28 @@ def run_chain(pair, letter, seed, variant, cut_s=2.5):
     ncap = neutral_caption(case, last, fin_s)
     log.event("simulate_submit", f"final unsteered clip from {frame_path.name} (t_story={t_story:.2f}s, gate={'yes' if gated else 'no'})",
               input={"frame": str(frame_path), "caption": ncap})
-    res = gen_clip(ncap, seed, fin_s, frame_path, fin)
-    if res["status"] not in ("ok", "cached"):
-        log.event("error", f"final clip {res['status']}: {res.get('error')}", output=res)
-        return None
+    for r in range(3 if retry else 1):
+        fin = d / ("final" if r == 0 else f"final_r{r}")
+        res = gen_clip(ncap, seed + 1000 * r, fin_s, frame_path, fin)
+        if res["status"] not in ("ok", "cached"):
+            log.event("error", f"final clip {res['status']}: {res.get('error')}", output=res)
+            return None
+        if not retry:
+            break
+        fr, fps = read_frames(fin / "output.mp4")
+        trf = T.track_clip(None, case["truth"]["pixel_to_ground"], start=last, frames=fr[::2], fps=fps / 2)
+        end = T.ending(trf)
+        bad = end.get("reasons", []) + [n for n in end.get("notes", []) if "more than one" in n]
+        if not bad or r == 2:
+            break
+        log.event("observe", f"final clip rendering broke ({'; '.join(bad)}); re-rolling (validity only, no position "
+                  "criterion)", model="tracker")
+        retries += 1
     segs.append({"dir": str(fin), "kept_frames": None, "kind": "final_unsteered"})
     parts = [Path(s["dir"]) / "kept.mp4" for s in segs[:-1]] + [fin / "output.mp4"]
     concat(parts, d / "stitched.mp4")
     jdump({"variant": tag, "pair": pair, "story": letter, "seed": seed, "cut_s": cut_s if variant == "V1" else None,
-           "segments": segs, "steered_steps": steered, "gated": gated, "t_story_at_final": t_story,
+           "segments": segs, "steered_steps": steered, "retries": retries, "gated": gated, "t_story_at_final": t_story,
            "sim_contact_t": sim.t_contact}, d / "chain.json")
     log.event("report", f"stitched {len(parts)} segments, {steered} steered steps", output={"video": str(d / 'stitched.mp4')})
     return d

@@ -51,7 +51,8 @@ def cmd_gen(a):
             if arm == "V0":
                 return j, L.run_v0(pair, letter, seed)
             if arm.startswith("V1c"):
-                return j, L.run_chain(pair, letter, seed, "V1", float(arm[3:].replace("p", ".")))
+                rt = arm.endswith("r")
+                return j, L.run_chain(pair, letter, seed, "V1", float(arm[3:].rstrip("r").replace("p", ".")), retry=rt)
             return j, L.run_chain(pair, letter, seed, "V2")
         except Exception as e:  # noqa: BLE001
             return j, f"ERROR {type(e).__name__}: {e}"
@@ -95,7 +96,7 @@ def score_one(d):
             if f.get(k):
                 adh.append(math.hypot(f[k]["x"] - p[k]["x"], f[k]["y"] - p[k]["y"]))
     res = {"dir": str(d.relative_to(L.OUT)), "pair": pair, "arm": d.parent.name, "story": letter, "seed": ch["seed"],
-           "steered_steps": ch.get("steered_steps", 0), "n_frames": len(frames), "seconds": round(len(frames) / fps, 2),
+           "steered_steps": ch.get("steered_steps", 0), "retries": ch.get("retries", 0), "n_frames": len(frames), "seconds": round(len(frames) / fps, 2),
            "valid": end["valid"], "reasons": end.get("reasons"), "notes": end.get("notes", []),
            "vanished": any("missing" in r or "not visible" in r for r in end.get("reasons", [])),
            "extra_car": dup_frames > 0.1 * max(1, len(frames)) or any("more than one" in n for n in end.get("notes", [])),
@@ -174,7 +175,7 @@ def cmd_score(a):
     with ProcessPoolExecutor(max_workers=a.jobs) as ex:
         rows = list(ex.map(score_one, dirs))
     (L.OUT / "scores.jsonl").write_text("".join(json.dumps(r) + "\n" for r in rows))
-    arms = [x for x in ("V0", "V1c2p5", "V1c1p0", "V2") if any(r["arm"] == x for r in rows)]
+    arms = [x for x in ("V0", "V1c2p5", "V1c1p0", "V1c1p0r", "V2") if any(r["arm"] == x for r in rows)]
     pairs = sorted({r["pair"] for r in rows})
     table, per_pair = summarize(rows, arms, pairs)
     for t in table:
