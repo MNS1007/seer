@@ -11,7 +11,7 @@ Robust results (they hold on dev and on held-out pairs):
   time ("Both cars arrive at the same spot in the centre of the frame at the same moment", then "the two solid cars
   meet ..."). Remove just those sentences (RN) and it falls back to plain-prompt levels: valid 50%, contact 19%
   (rich R3: 94% / 88%). Layout detail, masses, km/h, 1 s slices (R4) and nose directions (RT) change little.
-- **Raw beats rewrite mode.** Rewrite mode (R0/R1): valid 27-77%, contact 27-58%, true-story end error 8-13 m.
+- **Raw beats rewrite mode.** Rewrite mode (R0/R1): valid 27-77%, contact 27-58%, true-story end error 6-13 m.
   Raw rich captions: valid 81-94%, contact 83-100%, end error about 4-5 m (dev and held-out).
 - **PAN's rewriter writes outcome words itself.** 17 of 48 held-out R1 rewrites broke Seer's no-outcome rule,
   although our prompt does not use those words (all 80 R0/R1 rewrites: 8 with collide/impact-type words, 13 more
