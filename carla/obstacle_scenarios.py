@@ -188,7 +188,8 @@ def candidates(base):
 
 MODE = os.environ.get("MODE", "van")   # van | equal | chain
 CHAIN_CLEAR = float(os.environ.get("CHAIN_CLEAR", 3.0))
-CHAIN_MODEL, CHAIN_RGB, CHAIN_V = "vehicle.lincoln.mkz_2020", "15,15,15", float(os.environ.get("CHAIN_V", 6.0))
+CHAIN_MODEL = os.environ.get("CHAIN_MODEL", "vehicle.lincoln.mkz_2020")
+CHAIN_RGB, CHAIN_V = "15,15,15", float(os.environ.get("CHAIN_V", 6.0))
 
 
 def chain_candidates(base, m):
@@ -217,8 +218,9 @@ def chain_candidates(base, m):
                     continue
                 clear_o = min(math.hypot(pos(k)[0] - q[K]["x"], pos(k)[1] - q[K]["y"])
                               for k, q in enumerate(base[other]["log"]) for K in "AB")
+                Oc = "B" if L == "A" else "A"   # in V: clear of both cars before contact, of the other car until arrival
                 clear_v = min(math.hypot(pos(k)[0] - q[K]["x"], pos(k)[1] - q[K]["y"])
-                              for k, q in enumerate(r["log"][:arr - 6]) for K in "AB")
+                              for k, q in enumerate(r["log"][:arr]) for K in "AB" if k < r["hit"] or K == Oc)
                 if min(clear_o, clear_v) < CHAIN_CLEAR:
                     continue
                 pre = pos(B.SETTLE)
@@ -227,6 +229,8 @@ def chain_candidates(base, m):
                                 clearance_m=round(min(clear_o, clear_v), 2), arrive_tick=arr))
     out.sort(key=lambda c: -c["clearance_m"])
     return out
+EQ_TOL = float(os.environ.get("EQ_TOL", 2.0))   # MODE=equal: max |travel_X - travel_Y| per car (m)
+VRUNS = [float(x) for x in os.environ.get("VRUNS", "").split(",") if x]   # MODE=equal: runner speeds to try
 DELAYS = [int(x) for x in os.environ.get("DELAYS", "0,10,20,30,40").split(",")]
 
 
@@ -263,7 +267,7 @@ def equal_try(world, bp, spec, pl, out, town):
                               runs["X"]["pre"][K]["y"] - runs["Y"]["pre"][K]["y"]) for K in "AB")
         t = dict(delay=delay, travel=trav, dtravel=dtrav, dpos=dpos, dyaw=dyaw)
         tried.append(t)
-        if max(dtrav.values()) < 2.0 and (max(dpos.values()) > 3.0 or max(dyaw.values()) > 45.0) and dpre <= 0.3:
+        if max(dtrav.values()) < EQ_TOL and (max(dpos.values()) > 3.0 or max(dyaw.values()) > 45.0) and dpre <= 0.3:
             ids = B.write_cases(out, spec, pl, runs, town, "heldout")
             for cid, meta, truth in ids:
                 meta.update(hard_kind="equal_travel", brake_delay_s=delay * B.DT, travel_m=trav,
@@ -314,6 +318,20 @@ def main():
             spec, rec = specs[pid], dict(pair_id=pid)
             pl = B.plan(m, spec)
             if pl is None or not pl["cams"]:
+                continue
+            if MODE == "equal" and VRUNS:
+                # lower runner speeds narrow the X (v_run) vs Y (creep) travel gap; new pair id per speed
+                for vr in VRUNS:
+                    sp2 = dict(spec, v_run=vr, pair_id=f"{pid}_eq{str(vr).replace('.', 'p')}")
+                    pl2 = B.plan(m, sp2)
+                    if pl2 is None or not pl2["cams"] or os.path.exists(os.path.join(out, sp2["pair_id"] + "_tx")):
+                        continue
+                    r2 = equal_try(world, bp, sp2, pl2, out, town)
+                    print(json.dumps(dict(pair_id=sp2["pair_id"], **{k: v for k, v in r2.items() if k != "tried"},
+                                          tried=[{k: t.get(k) for k in ("delay", "dtravel", "dpos", "dyaw", "why")} for t in r2.get("tried", [])])), flush=True)
+                    if r2.get("cases"):
+                        done += 1
+                        break
                 continue
             if MODE == "equal":
                 rec.update(equal_try(world, bp, spec, pl, out, town))
