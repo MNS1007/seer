@@ -1,0 +1,197 @@
+{
+ "dir / strict / mean / none": {
+  "pairs": 30,
+  "flips": 11,
+  "wrong_flips": 2,
+  "no_flip": 17,
+  "no_call": 0,
+  "cases_right": 39,
+  "cases_called": 60,
+  "by_arm": {
+   "overhead S1": {
+    "pairs": 11,
+    "flips": 2,
+    "wrong_flips": 2,
+    "cases_right": 11,
+    "cases_called": 22
+   },
+   "overhead R3": {
+    "pairs": 11,
+    "flips": 6,
+    "wrong_flips": 0,
+    "cases_right": 17,
+    "cases_called": 22
+   },
+   "oblique S1": {
+    "pairs": 8,
+    "flips": 3,
+    "wrong_flips": 0,
+    "cases_right": 11,
+    "cases_called": 16
+   }
+  },
+  "wilson95": [
+   0.219,
+   0.545
+  ]
+ },
+ "dir / strict / mean / none [zero-PAN sim control, K=8]": {
+  "pairs": 20,
+  "flips": 3,
+  "wrong_flips": 0,
+  "no_flip": 17,
+  "no_call": 0,
+  "cases_right": 23,
+  "cases_called": 40,
+  "by_arm": {
+   "overhead sim-control": {
+    "pairs": 11,
+    "flips": 2,
+    "wrong_flips": 0,
+    "cases_right": 13,
+    "cases_called": 22
+   },
+   "oblique sim-control": {
+    "pairs": 9,
+    "flips": 1,
+    "wrong_flips": 0,
+    "cases_right": 10,
+    "cases_called": 18
+   }
+  },
+  "wilson95": [
+   0.052,
+   0.36
+  ]
+ },
+ "full / strict / median / cf": {
+  "pairs": 30,
+  "flips": 24,
+  "wrong_flips": 6,
+  "no_flip": 0,
+  "no_call": 0,
+  "cases_right": 48,
+  "cases_called": 60,
+  "by_arm": {
+   "overhead S1": {
+    "pairs": 11,
+    "flips": 10,
+    "wrong_flips": 1,
+    "cases_right": 20,
+    "cases_called": 22
+   },
+   "overhead R3": {
+    "pairs": 11,
+    "flips": 9,
+    "wrong_flips": 2,
+    "cases_right": 18,
+    "cases_called": 22
+   },
+   "oblique S1": {
+    "pairs": 8,
+    "flips": 5,
+    "wrong_flips": 3,
+    "cases_right": 10,
+    "cases_called": 16
+   }
+  },
+  "wilson95": [
+   0.627,
+   0.905
+  ]
+ },
+ "full / strict / median / cf [zero-PAN sim control, K=8]": {
+  "pairs": 20,
+  "flips": 16,
+  "wrong_flips": 4,
+  "no_flip": 0,
+  "no_call": 0,
+  "cases_right": 32,
+  "cases_called": 40,
+  "by_arm": {
+   "overhead sim-control": {
+    "pairs": 11,
+    "flips": 9,
+    "wrong_flips": 2,
+    "cases_right": 18,
+    "cases_called": 22
+   },
+   "oblique sim-control": {
+    "pairs": 9,
+    "flips": 7,
+    "wrong_flips": 2,
+    "cases_right": 14,
+    "cases_called": 18
+   }
+  },
+  "wilson95": [
+   0.584,
+   0.919
+  ]
+ },
+ "full / valid / median / none": {
+  "pairs": 30,
+  "flips": 10,
+  "wrong_flips": 0,
+  "no_flip": 20,
+  "no_call": 0,
+  "cases_right": 40,
+  "cases_called": 60,
+  "by_arm": {
+   "overhead S1": {
+    "pairs": 11,
+    "flips": 3,
+    "wrong_flips": 0,
+    "cases_right": 14,
+    "cases_called": 22
+   },
+   "overhead R3": {
+    "pairs": 11,
+    "flips": 6,
+    "wrong_flips": 0,
+    "cases_right": 17,
+    "cases_called": 22
+   },
+   "oblique S1": {
+    "pairs": 8,
+    "flips": 1,
+    "wrong_flips": 0,
+    "cases_right": 9,
+    "cases_called": 16
+   }
+  },
+  "wilson95": [
+   0.192,
+   0.512
+  ]
+ },
+ "full / valid / median / none [zero-PAN sim control, K=8]": {
+  "pairs": 20,
+  "flips": 10,
+  "wrong_flips": 0,
+  "no_flip": 10,
+  "no_call": 0,
+  "cases_right": 30,
+  "cases_called": 40,
+  "by_arm": {
+   "overhead sim-control": {
+    "pairs": 11,
+    "flips": 6,
+    "wrong_flips": 0,
+    "cases_right": 17,
+    "cases_called": 22
+   },
+   "oblique sim-control": {
+    "pairs": 9,
+    "flips": 4,
+    "wrong_flips": 0,
+    "cases_right": 13,
+    "cases_called": 18
+   }
+  },
+  "wilson95": [
+   0.299,
+   0.701
+  ]
+ }
+}

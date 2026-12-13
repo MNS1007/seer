@@ -23,38 +23,70 @@ twice the wrong flips, then cases right minus wrong. Full ranking in docs/pan-ju
 - Frozen in `pan_judge/search.py` (FROZEN, FROZEN_CF) and committed before `--apply`. It is applied once, after R3
   K=8 finishes on the 6 held-out pairs that lacked it (96 clips, 2 Reactor sessions).
 
-## FINAL (draft 13:41; updated below): summary, recommendation, reproduce
+## FINAL (14:10): PAN-alone clears the go bar on one arm, but only matches a K = 8 sim and never adds to physics
 
-**Recommendation: no-go for PAN as the judge or auditor. Physics (sim ABC) decides; a VLM reading the aftermath is
-the better check; PAN supplies the rendered video of each story.**
-Held-out = the frozen 11 overhead pairs (22 cases); oblique = 9 of them. Chance per pair = 25%. Clips used: 961 of
-1200 (592 overhead, 352 oblique plus 17 old oblique that are not used).
+Held-out = the frozen 11 overhead pairs (22 cases); oblique = the 9 of them the re-render produced (8 complete).
+Chance per pair = 25%. Go bar (12:40, written before held-out scoring): Wilson lower bound > 0.25 with 0 wrong flips.
+Clips used: 1,066 of 1,200 (697 overhead in runs/physics_lab, 352 oblique, 17 old oblique not used).
 
-| Arm (held-out) | Clips | Valid % | Strict % | Contact % | Med end err true / false (m) | Pair flips (Wilson 95%) | Wrong flips |
+**Headline: PAN alone, held-out pair flips**
+
+| Arm, rule | Clips | Valid % | Contact % | Med end err true / false (m) | Pair flips (Wilson 95%) | Wrong flips | Go bar |
 |---|---|---|---|---|---|---|---|
-| Sim-only ABC eps 3 (no video) | 0 | | | | | 9/11 (0.52-0.95) | 0 (2 cases wrong) |
-| S1 overhead K=10, median-D, valid (frozen rule) | 219 | 91.3 | 53.4 | 80.8 | 7.63 / 7.80 | 3/11 (0.10-0.57) | 0 |
-| S1 overhead, strict (post-hoc) | 219 | 91.3 | 53.4 | 80.8 | 5.90 / 5.29 | 5/11 (0.21-0.72) | 0 |
-| S1 overhead vote (sign p<0.1) | 219 | | | | | 1/11 (0.02-0.38), 10 can't tell | 0 |
-| R3 rich overhead K=8 (complete pairs) | 80 | 87.5 | 67.5 | 91.2 | 5.22 / 8.40 | 3/5 (0.23-0.88) | 0 |
-| O1 oblique K=8 (9 pairs, 8 complete) | 130 | 90.0 | 67.7 | 70.0 | 9.14 / 9.11 | 1/8 (0.02-0.47) | 0 |
-| VLM alone (other agent; each of 3 models) | 0 | | | | | 11/11 | 0 |
-| Dev only: E4 brake-to-stop S1stop | 36 | | 78 | | | 1/3 (2 cases wrong) | |
-| Dev only: E5 chaining S5chain | 41 | 82.9 | 43.9 | | ~12.5 | 0/3 | |
+| R3 rich captions K=8, frozen 11:50 rule (full / valid / median) | 176 | 88.1 | 92.0 | 5.89 / 7.78 | **6/11 (0.28-0.79)** | 0 | **passes** |
+| R3, pre-declared secondary feature disp | 176 | | | | **8/11 (0.43-0.90)** | 0 | passes |
+| R3 frozen rule without the 3 pairs the prompt lab looked at when it picked R3 | 128 | | | | 4/8 (0.22-0.79) | 0 | fails |
+| R3 disp without those 3 pairs | 128 | | | | 5/8 (0.31-0.86) | 0 | passes |
+| S1 K=10, frozen rule | 219 | 91.3 | 80.8 | 7.63 / 7.80 | 3/11 (0.10-0.57) | 0 | fails |
+| S1 vote (sign p < 0.1) | 219 | | | | 1/11 (10 can't tell) | 0 | fails |
+| R3 vote (sign p < 0.1) | 176 | | | | 0/11 (11 can't tell; 5/11 by majority) | 0 | fails |
+| Oblique O1 K=8, frozen rule | 130 | 90.0 | 70.0 | 9.14 / 9.11 | 1/8 (0.02-0.47) | 0 | fails |
+| 13:44 search rule, PAN alone: dir / strict / mean (frozen before held-out) | all | | | | 11/30 pooled (0.22-0.55): R3 6/11, oblique 3/8, S1 2/11 | **2 (S1)** | fails |
 
-- Fusion (13:36): PAN changes the physics call only on cases physics ties, and there it follows its story bias.
-- Auditor (13:40): the PAN rule chosen on dev+cal catches 0 of 2 physics errors. PAN's margin does not separate
-  physics-right from physics-wrong cases.
-- Head-to-head (13:45): each VLM auditor catches 2 of 2 errors and flags 0 correct calls.
-- Why PAN fails as a judge: same seed, other story moves the ending 1.9 m; same story, other seed moves it 5.0 m
-  (ratio 0.37). The seed dominates the story, and the residual story effect is a fixed preference, not one that
-  follows the truth.
-- Best held-out clips (lowest end distance to truth): runs/physics_lab/leftturn_t10_j189a_v1_rA/S1/B_s8 (D 0.36) and
-  .../S1/A_s2 (D 0.40), the one pair that flips. Full list: docs/pan-judge.json `best_clips_heldout`.
-- Oblique (E3): re-render done by the integrator for 22 of 25 pairs. The tracker works on it with looser size gates:
-  15 of 16 overlays sit on the right car (runs/pan_judge/oblique_track_check*.png). It does not improve decisions.
-  The selection of the view leaked from held-out pair j532a.
-- Rejected: robust_track (false re-acquisitions); the E2 best-of-K picker (never beat plain valid).
+**Controls (same held-out pairs, zero PAN clips)**
+
+| Control | Pair flips | Wrong flips |
+|---|---|---|
+| Sim ABC, 300 draws per story, eps 3 m (the physics verdict) | 9/11 | 0 (2 cases wrong) |
+| Same frozen rule on K = 8 sim draws per story instead of PAN clips | overhead 6/11, oblique 4/9 | 0 |
+| VLM alone (other agent's file; each of 3 models) | 11/11 | 0 |
+
+- **R3 vs the sim control.** R3's 6/11 matches the K = 8 sim control's 6/11, though not on identical pairs: R3 flips
+  leftturn_t10_j189a_v1_rA, the sim flips leftturn_t10_j189a_v1_rB, and both miss both sideswipes. The R3 captions
+  carry story-derived kinematics ("arrive at the same spot"). So PAN is performing about like a small story-driven
+  simulation, below the 300-draw ABC.
+- **Leak.** The prompt lab chose R3 partly after seeing 3 of our held-out pairs (tbone_t10_j189a_v0_rA,
+  leftturn_t10_j532a_v0_rA, tbone_t10_j23c_v0_rA; docs/prompt-lab.md). Without them, the frozen rule drops below
+  the bar (4/8). disp stays above it (5/8).
+- **Fusion.** R3 on all 11 pairs changes 0 physics calls (grid and naive Bayes). PAN-alone R3 decides 20/22 with
+  6 wrong cases.
+- **Auditor.** The rule chosen on dev+cal catches 0 of 2 physics errors. That choice is degenerate: physics makes 0
+  errors on tune, and S1 has clips on only 3 tune pairs, so the rule with the fewest calls wins by default. R3
+  median-D (post-hoc) catches 1 of 2 and flags 4 correct calls. PAN's margin does not separate physics-right from
+  physics-wrong cases.
+- **Head-to-head.** The VLM numbers are the other agent's (vlm-baseline.json, mtime 13:39). I did not check whether
+  the statements leak the outcome. On that file, each VLM auditor catches 2 of 2 errors and flags 0 correct calls.
+- **Secondary search rule (PAN + sim counterfactual, full / strict / median / cf).** 24/30 flips with 6 wrong.
+  The zero-PAN control with the same rule gets 16/20 with 4 wrong, the same rate. It is a physics result, not a PAN
+  one, and the counterfactual it uses is the CARLA ending of the other story, which a real case would not have.
+
+**Recommendation.**
+- PAN with the rich captions passes the pre-registered numeric bar on held-out (6/11, 0 wrong). That is the honest
+  PAN highlight: from the story text alone, its 8-second rollouts end nearer the true aftermath often enough to flip
+  the verdict correctly on half the pairs, with no wrong flips.
+- It should not be presented as the judge. It equals a K = 8 sim, trails the physics ABC (9/11) and the VLM (11/11),
+  adds nothing in fusion, and fails as an auditor.
+- The demo framing that matches the data is "physics decides, a VLM checks, PAN shows each story as video, and its
+  endings agree with the verdict on 6 of 11 held-out pairs".
+
+**Not done, or done partly**
+- Sequential top-ups: one oblique round was stopped before any clip, for the zero-new-clips auditor request.
+- A neutral-story control arm: not run. Story bias was handled by the dev+cal search (paired-seed and
+  counterfactual debiasing) instead.
+- Extra-car screen: computed (extras.json, `screen` rows in docs/pan-judge.json) but not used in any headline row.
+  Screened votes cannot clear the sign test at K = 8.
+- R3 on 2 calibration/dev pairs (leftturn_t10_j532a_v1_rB, tbone_t10_j23b_v0_rB): partial, left out.
+- Oblique missing 3 pairs (j23c pairs, tbone_t10_j189a_v2_rB); the E5 3 orphaned clips are lost.
 
 **Reproduce** (from the repo root; scoring offloaded to the Lambda VM by `pan_judge/vm_score.sh`; never copy .env):
 ```
