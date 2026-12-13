@@ -28,7 +28,7 @@ HELD = ["tbone_t10_j189a_v0_rA", "leftturn_t10_j532a_v0_rA", "tbone_t10_j23c_v0_
         "leftturn_t10_j189a_v1_rA", "leftturn_t10_j189a_v1_rB", "leftturn_t10_j189b_v0_rA", "tbone_t10_j189a_v0_rB",
         "tbone_t10_j189a_v2_rB", "tbone_t10_j189b_v2_rA", "sideswipe_t10_j10_v1_rB"]
 FEATS = ["full", "pos", "rel", "disp"]
-MODES = ["valid", "strict", "screen"]
+MODES = ["valid", "strict"]
 EPS = ["1.5", "3.0", "5.0"]
 WS = [0.0, 0.5, 1.0, 2.0, 4.0]
 TS = [0.0, 0.25, 0.5, 1.0, 1.5, 2.0, 3.0]
@@ -114,7 +114,7 @@ def tune(rows, arm):
         ev = evaluate(rows, eps, key, ws, wp, t)
         if not ev["decided"] or ev["wrong"] / ev["decided"] > MAX_ERR:
             continue
-        score = (ev["decided"], -ev["wrong"], -t)
+        score = (ev["decided"], -ev["wrong"], -t)  # ties: first in grid order (smallest eps, then FEATS/MODES order)
         if best is None or score > best[0]:
             best = (score, {"eps": eps, "key": key, "ws": ws, "wp": wp, "t": t}, ev)
     return best
@@ -140,6 +140,11 @@ def main():
         _, st, ev_t = b
         ev_h = evaluate(held_rows, st["eps"], st["key"], st["ws"], st["wp"], st["t"])
         out["arms"][arm] = {"settings": st, "tune": ev_t, "heldout": ev_h}
+    # physics alone at every eps, t = 0 (tuning cannot pick eps when physics is perfect on tune cases)
+    for e in EPS:
+        out["arms"][f"physics_eps{e}"] = {"settings": {"eps": e, "key": "full/valid", "ws": 1.0, "wp": 0.0, "t": 0.0},
+                                          "tune": evaluate(tune_rows, e, "full/valid", 1.0, 0.0, 0.0),
+                                          "heldout": evaluate(held_rows, e, "full/valid", 1.0, 0.0, 0.0)}
     # physics alone at the fused arm's eps and threshold (so a change of eps is not credited to PAN)
     if out["arms"].get("fused", {}).get("settings"):
         st = dict(out["arms"]["fused"]["settings"], wp=0.0)
