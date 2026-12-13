@@ -37,7 +37,7 @@ TRUTH_DELAY_S = 0.75   # real contact at 2.15 s; replays meet at about 2.5-3 s
 # most legible seed per view and story (from looking at the clips; see docs/pov.md)
 TELLER = {"A": "blue", "B": "red"}
 PICKS = {PAIR: {"blue_A": "r1_s1", "blue_B": "r1_s3", "red_A": "r1_s2", "red_B": "r1_s2"},
-         "tbone_t10_j189a_v0_rA": {"red_A": "r1_s1", "red_B": "r1_s1"}}
+         "tbone_t10_j189a_v0_rA": {"red_A": "r1_s2", "red_B": "r1_s2"}}
 
 
 def paths(pair):
