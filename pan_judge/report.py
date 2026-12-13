@@ -15,7 +15,7 @@ from pathlib import Path
 from pan_judge import score as SC
 
 DOCS = Path(__file__).resolve().parent.parent / "docs"
-ARMS = [("S0", "valid"), ("S1", "valid"), ("S1", "strict"), ("S1", "pick"), ("S2", "valid"), ("S2", "pick"),
+ARMS = [("S0", "valid"), ("S1", "valid"), ("S1", "strict"), ("S1", "pick"), ("R3", "valid"), ("R3", "strict"), ("S2", "valid"), ("S2", "pick"),
         ("S4", "valid"), ("S1stop", "valid"), ("S1stop", "pick"), ("S5chain", "valid"), ("S5chain", "pick")]
 
 
@@ -114,7 +114,7 @@ def main():
     for sp in ("dev", "cal", "heldout"):
         cl = {p: v for p, v in clips.items() if split.get(p) == sp}
         cs = {p: v for p, v in sep.items() if split.get(p) == sp}
-        for strat, mode in (("S1", "valid"), ("S1", "strict"), ("S2", "valid"), ("S1stop", "valid"), ("S5chain", "valid")):
+        for strat, mode in (("S1", "valid"), ("S1", "strict"), ("R3", "valid"), ("R3", "strict"), ("S2", "valid"), ("S1stop", "valid"), ("S5chain", "valid")):
             r = SC.summarize_vote(cl, cs, strat, mode=mode)
             if r["pairs"]:
                 r["split"] = sp
@@ -127,7 +127,7 @@ def main():
     # robust ending extraction (pan_judge.robust_track) is not reported: on visual check its "rescued" seeds had
     # latched onto background blobs (awning, crosswalk) after the blue car really vanished.
     best = {s: best_clips({p: v for p, v in clips.items() if split.get(p) == "heldout"}, sep, s, "valid")
-            for s in ("S1", "S2", "S1stop", "S5chain")}
+            for s in ("S1", "R3", "S2", "S1stop", "S5chain")}
     out = {"rows": rows, "vote": votes, "incomplete_pairs_left_out": incomplete, "best_clips_heldout": best, "excluded_non_separable": sorted(set(cases) - set(sep))}
     Path(a.out).write_text(json.dumps(out, indent=1, default=float))
     print("| Split | Arm | Feature | Clips | Valid % | Strict-valid % | Contact % | Med end err true / false (m) | Pair flips | Wilson 95% | Cases right | no call / no flip / wrong flip |")
