@@ -3,7 +3,10 @@ Writes runs/<case_id>/<run_id>/ per the shared data contract and appends one eve
 (keys: t, stage, model, summary, input, output, latency_s, cost_usd) so the dashboard can stream it.
 
 Stage names: load, observe_aftermath, intake, prefilter, scene, director, simulate_submit, simulate_done,
-observe, judge, probe, blind_judge, report, error.
+observe, hygiene, reroll, judge, probe, blind_judge, report, error.
+
+Hygiene (validity re-roll, same rule for every arm): a clip that is tracker-invalid or where gemini-4-carbon sees an
+extra vehicle is re-rolled once with seed + 1000; its ending.json gets "replaced_by" and the re-roll's "reroll_of".
 """
 import hashlib
 import json
@@ -15,13 +18,32 @@ from pathlib import Path
 
 import numpy as np
 
-from pan_prompts import builder
+from pan_prompts import builder, extras
 
 from . import captions, env, judge, llm, observe, reactor, stories
 
 SEED_BASE = 1000
 ARMS = ("A", "B", "neutral", "wishful")
 CAPTION_VARIANT = "rich"
+REROLL_OFFSET = 1000
+
+
+def extra_car_check(cdir):
+    """gemini-4-carbon extra-vehicle check (pan_prompts.extras), cached next to the clip in the clip cache by spec
+    hash so reruns are free. Returns (result | None, cached, error)."""
+    spec = json.loads((Path(cdir) / "spec.json").read_text())
+    cache_f = env.CACHE / spec["spec_hash"] / "extras.json"
+    if cache_f.exists():
+        r = json.loads(cache_f.read_text())
+        (Path(cdir) / "extras.json").write_text(json.dumps(r))
+        return r, True, None
+    try:
+        r = extras.run_dir(cdir, force=True)
+    except Exception as e:  # noqa: BLE001 -- unchecked, never an extra car by default
+        return None, False, f"{type(e).__name__}: {str(e)[:160]}"
+    if cache_f.parent.exists():
+        cache_f.write_text(json.dumps(r))
+    return r, False, None
 
 
 def director_caption(arm, sfm, seconds, story=None):
@@ -101,7 +123,8 @@ def cached_intake(text, teller, seconds, colours, provider):
 
 
 def run_case(case_dir, K=4, seconds=8, arms=ARMS, control_k=1, provider="openai", probe=True,
-             probe_extra=2, max_probe_rounds=1, blind=False, run_id=None, params=None, stories_json=None):
+             probe_extra=2, max_probe_rounds=1, blind=False, run_id=None, params=None, stories_json=None,
+             hygiene=True):
     case = load_case(case_dir)
     run_id = run_id or time.strftime("%Y%m%d-%H%M%S")
     run = Run(env.RUNS / case["case_id"] / run_id)
@@ -194,13 +217,14 @@ def run_case(case_dir, K=4, seconds=8, arms=ARMS, control_k=1, provider="openai"
                 "params": {"K": K, "seconds": seconds, "arms": list(arms), "control_k": control_k,
                            "provider": provider, "model": reactor.MODEL, "prompt_mode": "raw", "seed_base": SEED_BASE,
                            "caption_variant": CAPTION_VARIANT,
-                           "judge": {**judge.PARAMS, **(params or {})}, "probe": probe, "blind": blind},
+                           "judge": {**judge.PARAMS, **(params or {})}, "probe": probe, "blind": blind,
+                           "hygiene": {"on": hygiene, "reroll_offset": REROLL_OFFSET, "extra_car_model": extras.MODEL}},
                 "reference_ending": ref, "truth_check_m": check}
     run.write("run.json", run_json)
 
     endings = {arm: {} for arm in caps}
 
-    def do_clip(arm, seed):
+    def make_clip(arm, seed):
         name = f"{arm}_s{seed}"
         cdir = run.dir / "clips" / name
         spec = reactor.make_spec(caps[arm], seed, seconds, case["start"])
@@ -237,6 +261,47 @@ def run_case(case_dir, K=4, seconds=8, arms=ARMS, control_k=1, provider="openai"
                                                                                 "contact", "camera_drift_px")},
                       latency_s=round(time.time() - t1, 2))
         (cdir).mkdir(parents=True, exist_ok=True)
+        (cdir / "ending.json").write_text(json.dumps(end, indent=1, default=_np))
+        return end, cdir
+
+    def hygiene_check(arm, seed, end, cdir):
+        """Validity problems of one clip: tracker-invalid, or gemini-4-carbon sees an extra vehicle."""
+        if not end.get("valid"):
+            return [f"tracker: {end.get('bucket')}" + (f" ({end['error']})" if end.get("error") else "")]
+        t1 = time.time()
+        ex, cached, err = extra_car_check(cdir)
+        end["extras"] = ex
+        if err:
+            run.event("hygiene", f"{arm}_s{seed}: extra-car check failed ({err}); clip kept unchecked",
+                      input={"clip": str(cdir)}, output={"error": err}, model=extras.MODEL,
+                      latency_s=round(time.time() - t1, 2))
+            return []
+        run.event("hygiene", f"{arm}_s{seed}: {ex['extra_vehicles']} extra vehicle(s)" + (", cached" if cached else ""),
+                  input={"clip": str(cdir), "prompt": extras.PROMPT}, output=ex, model=extras.MODEL,
+                  latency_s=0 if cached else round(time.time() - t1, 2))
+        return [f"extra vehicle: {ex.get('extra_desc') or ex['extra_vehicles']}"] if ex.get("extra_car") else []
+
+    def do_clip(arm, seed):
+        """One seed with the validity re-roll: if the clip is tracker-invalid or has an extra car, re-roll once with
+        seed + REROLL_OFFSET (same rule for every arm). The re-roll keeps the original seed's slot for pairing."""
+        end, cdir = make_clip(arm, seed)
+        bad = hygiene_check(arm, seed, end, cdir)
+        if bad and hygiene:
+            seed2 = seed + REROLL_OFFSET
+            run.event("reroll", f"{arm}_s{seed}: {'; '.join(bad)}; re-rolling as {arm}_s{seed2}",
+                      input={"arm": arm, "seed": seed, "problems": bad}, output={"seed": seed2})
+            end["replaced_by"] = f"{arm}_s{seed2}"
+            end["hygiene"] = bad
+            (cdir / "ending.json").write_text(json.dumps(end, indent=1, default=_np))
+            end, cdir = make_clip(arm, seed2)
+            bad2 = hygiene_check(arm, seed2, end, cdir)
+            end["reroll_of"] = f"{arm}_s{seed}"
+            if bad2:
+                end["hygiene"] = bad2
+                if end.get("valid"):  # still an extra car after the one re-roll: drop it from scoring
+                    end.update(valid=False, bucket="extra_car", w=0.0)
+                run.event("reroll", f"{arm}_s{seed2}: still {'; '.join(bad2)}; seed counted as invalid",
+                          input={"arm": arm, "seed": seed2}, output={"problems": bad2})
         (cdir / "ending.json").write_text(json.dumps(end, indent=1, default=_np))
         endings[arm][seed] = end
         return end
@@ -367,7 +432,12 @@ def rejudge(run_dir, params=None):
         if not e.exists():
             continue
         arm, seed = d.name.rsplit("_s", 1)
-        arms_endings.setdefault(arm, []).append((int(seed), json.loads(e.read_text())))
+        end = json.loads(e.read_text())
+        if end.get("replaced_by"):  # superseded by its validity re-roll
+            continue
+        if end.get("reroll_of"):  # keeps the original seed's slot
+            seed = end["reroll_of"].rsplit("_s", 1)[1]
+        arms_endings.setdefault(arm, []).append((int(seed), end))
     arms_endings = {k: [e for _, e in sorted(v)] for k, v in arms_endings.items()}
     for s in ("A", "B"):
         arms_endings.setdefault(s, [])
