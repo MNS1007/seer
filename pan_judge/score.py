@@ -168,7 +168,7 @@ def wilson(k, n, z=1.96):
     return (round(c - h, 3), round(c + h, 3))
 
 
-def summarize(clips_by_pair, cases_by_pair, strategies, feature="full", agg="median", mode="valid"):
+def summarize(clips_by_pair, cases_by_pair, strategies, feature="full", agg="median", mode="valid", min_n=2):
     """One table row: clips, valid %, contact %, median end error true vs false (m), flips with Wilson 95%."""
     rows = []
     n_clips = n_valid = n_contact = 0
@@ -189,7 +189,7 @@ def summarize(clips_by_pair, cases_by_pair, strategies, feature="full", agg="med
                     continue
                 e = max(math.hypot(c[k]["x"] - cs["rest"][k]["x"], c[k]["y"] - cs["rest"][k]["y"]) for k in "AB")
                 (errs_t if c["story"] == cs["true_story"] else errs_f).append(e)
-        r = pair_decision(clips, cases, feature, agg, mode)
+        r = pair_decision(clips, cases, feature, agg, mode, min_n)
         r["pair_id"] = pid
         outcomes.append(r)
         for cr in r["cases"].values():
