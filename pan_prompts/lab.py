@@ -17,6 +17,7 @@ Arms (all story arms; same template for both stories of a pair, generated from t
   S1   raw, builder variant "base" (physics-lab S1-style reference)
   CC   raw, "rich_cctv" (real traffic-camera wording)       CF  raw, "rich_fine_cctv"
   ZM   raw, "rich" on a cropped + upscaled start frame (cars larger; homography remapped)
+  RT   raw, "rich_turn": R3 + nose direction before/after each slice
   RN   raw, "rich_nomeet": R3 without the sentences saying the cars arrive at one spot / meet (ablation)
   any arm can take a length suffix: R3@12 = 12 s clip.
 Clips: /Users/mns/developer/pan2-setup/runs/prompt_lab/<pair>/<arm>/<story>_s<seed>/ (gitignored).
@@ -47,7 +48,7 @@ SIGMA_POS, SIGMA_H = 3.5, 45.0
 CAR_DIMS = {"vehicle.tesla.model3": (4.79, 2.16, 1850.0), "vehicle.audi.tt": (4.18, 1.99, 1400.0)}
 ARMS = {"R0": ("rewrite", "short"), "R1": ("rewrite", "medium"), "R2": ("raw", "harvest"),
         "R3": ("raw", "rich"), "R4": ("raw", "rich_fine"), "S1": ("raw", "base"), "CC": ("raw", "rich_cctv"),
-        "CF": ("raw", "rich_fine_cctv"), "ZM": ("raw", "rich"), "RN": ("raw", "rich_nomeet")}
+        "CF": ("raw", "rich_fine_cctv"), "ZM": ("raw", "rich"), "RN": ("raw", "rich_nomeet"), "RT": ("raw", "rich_turn")}
 _lk = threading.Lock()
 
 
@@ -357,6 +358,30 @@ def cmd_report(a):
               DOCS / "prompt-lab.json")
 
 
+def cmd_stale(a):
+    """Move clips whose caption no longer matches the current builder output to runs/prompt_lab/_superseded/."""
+    import shutil
+    n = 0
+    for d in sorted(p.parent for p in LAB.glob("*/*/*/job.json")):
+        if d.parts[-3].startswith("_"):
+            continue
+        j = json.loads((d / "job.json").read_text())
+        if "result" not in j and not a.all:
+            continue
+        if arm_parse(j["arm"])[0] == "R2":
+            continue
+        new = make_job(j["pair"], j["arm"], j["story"], j["seed"], j["seconds"])
+        if new and new["caption"] != j["caption"]:
+            dst = LAB / "_superseded" / d.relative_to(LAB)
+            dst.parent.mkdir(parents=True, exist_ok=True)
+            if dst.exists():
+                shutil.rmtree(dst)
+            shutil.move(str(d), str(dst))
+            n += 1
+            log(f"superseded {d.relative_to(LAB)}")
+    log(f"{n} stale clips moved")
+
+
 # ---------------------------------------------------------------- rewrite mining
 MINE_TERMS = ["converge", "clos", "gap", "toward", "directly", "path", "brak", "stop", "momentum", "accelerat",
               "swerv", "turn", "cross", "inch", "creep", "speed", "mph", "km/h", "contact", "touch", "meet", "same spot",
@@ -439,6 +464,8 @@ def main():
     r = sp.add_parser("report")
     r.add_argument("--out", action="store_true")
     sp.add_parser("mine")
+    st = sp.add_parser("stale")
+    st.add_argument("--all", action="store_true")
     sh = sp.add_parser("sheet")
     sh.add_argument("dirs", nargs="+")
     a = ap.parse_args()
@@ -450,6 +477,8 @@ def main():
         cmd_report(a)
     elif a.cmd == "mine":
         cmd_mine(a)
+    elif a.cmd == "stale":
+        cmd_stale(a)
     else:
         for d in a.dirs:
             print(sheet(d))
