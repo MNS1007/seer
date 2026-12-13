@@ -1,15 +1,17 @@
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
 import { useNavigate, useLocation } from "react-router-dom";
 import { useRun } from "../lib/run";
-import { armClips, carName, isStory, tagOf } from "../lib/clips";
+import { hygieneNotes, armClips, carName, isStory, tagOf } from "../lib/clips";
 import { useInspector } from "./Inspector";
+import RerollToggle from "./RerollToggle";
 import Tile from "./Tile";
 import s from "./Fork.module.css";
 
 /** One start frame in the middle, story A's replays fanning left, story B's fanning right. */
 export default function Fork() {
-  const { run, clips } = useRun();
+  const { run, clips, allClips } = useRun();
   const { open } = useInspector();
+  const why = (n: string) => hygieneNotes(allClips.find((c) => c.name === n) || ({} as any));
   const nav = useNavigate();
   const { search } = useLocation();
   const root = useRef<HTMLDivElement>(null);
@@ -85,7 +87,7 @@ export default function Fork() {
         </div>
         <div className={s.seeds} data-n={list.length > 4 ? "many" : "few"}>
           {list.length === 0 && <div className={s.waiting}>Replays of this story land here</div>}
-          {list.map((c) => <Tile key={c.name} clip={c} tag={tagOf(c, clips)} playing={playing} onOpen={open} />)}
+          {list.map((c) => <Tile whyRerolled={why} key={c.name} clip={c} tag={tagOf(c, clips)} playing={playing} onOpen={open} />)}
         </div>
       </div>
     );
@@ -121,10 +123,11 @@ export default function Fork() {
           <div className={s.controls}>
             <span className={s.ctlLabel}>Controls<small>no story, to check the model isn't guessing</small></span>
             <div className={s.ctlTiles}>
-              {controls.map((c) => <div key={c.name} className={s.ctlTile}><Tile clip={c} tag={tagOf(c, clips)} playing={playing} onOpen={open} size="control" /></div>)}
+              {controls.map((c) => <div key={c.name} className={s.ctlTile}><Tile whyRerolled={why} clip={c} tag={tagOf(c, clips)} playing={playing} onOpen={open} size="control" /></div>)}
             </div>
           </div>
         )}
+        <RerollToggle />
         <div className={s.scrub}>
           <button className="btn quiet" onClick={togglePlay}>{playing ? "Pause all" : "Play all"}</button>
           <input type="range" min={0} max={1000} value={scrub} onChange={(e) => seek(+e.target.value / 1000)} aria-label="Scrub every clip" />

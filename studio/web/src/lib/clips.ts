@@ -20,6 +20,8 @@ export function validity(ci: Clip): { kind: Validity; label: string } {
   if (OK.has(flag) || (e.valid && !flag.includes("invalid"))) {
     return isMatch(ci) ? { kind: "match", label: "matches wreck" } : { kind: "valid", label: "valid" };
   }
+  const h = hygieneNotes(ci);
+  if (h.length) return { kind: "bad", label: hygieneShort(h[0]) };
   return { kind: "bad", label: invalidReason(ci) };
 }
 
@@ -42,19 +44,43 @@ function invalidReason(ci: Clip): string {
 
 export const isStory = (arm: string) => arm === "A" || arm === "B";
 
+/** One story's replays in slot order: a re-roll sits where the replay it replaced sat. */
 export function armClips(clips: Clip[], arm: string) {
-  return clips.filter((c) => c.arm === arm).sort((a, b) => (a.seed ?? 0) - (b.seed ?? 0));
+  const slot = (c: Clip) => seedOfName(rerollOf(c) || c.name);
+  return clips.filter((c) => c.arm === arm).sort((a, b) => slot(a) - slot(b) || (a.seed ?? 0) - (b.seed ?? 0));
 }
 
-/** "A1" … "A4" by seed order within a story; controls are named in words. */
+// ------------------------------------------------------------------ re-rolls
+// The engine re-rolls a replay that fails hygiene (extra car, tracker lost). The original's
+// ending.json gets replaced_by, the new one reroll_of; both keep their own hygiene notes.
+const raw = (c: Clip): Record<string, any> => (c.ending?.raw as any) || {};
+export const replacedBy = (c: Clip): string | null => raw(c).replaced_by || null;
+export const rerollOf = (c: Clip): string | null => raw(c).reroll_of || null;
+export function hygieneNotes(c: Clip): string[] {
+  const h = raw(c).hygiene;
+  return Array.isArray(h) ? h.filter(Boolean).map(String) : typeof h === "string" && h ? [h] : [];
+}
+/** "extra vehicle: A white car ..." -> "extra car"; "tracker: invalid" -> "tracker lost". */
+export function hygieneShort(note: string | undefined): string {
+  const head = (note || "").split(":")[0].trim().toLowerCase();
+  if (head.startsWith("extra vehicle")) return "extra car";
+  if (head.startsWith("tracker")) return "tracker lost";
+  return head || "failed a check";
+}
+/** The slot a replay fills: the first clip of its re-roll chain. */
+const slotName = (c: Clip) => rerollOf(c) || c.name;
+const seedOfName = (n: string) => +(n.match(/_s(\d+)$/)?.[1] ?? 0);
+
+/** "A1" … "A6" by slot within a story (a re-roll keeps its slot's tag); controls are named in words. */
 export function tagOf(ci: Clip, all: Clip[]): string {
+  const slots = [...new Set(all.filter((c) => c.arm === ci.arm).map(slotName))].sort((a, b) => seedOfName(a) - seedOfName(b));
+  const i = slots.indexOf(slotName(ci));
+  const old = replacedBy(ci) ? ", replaced" : "";
   if (!isStory(ci.arm)) {
-    const same = armClips(all, ci.arm);
-    const n = same.length > 1 ? ` ${same.indexOf(ci) + 1}` : "";
-    return `${ci.arm[0].toUpperCase()}${ci.arm.slice(1)}${n}`;
+    const n = slots.length > 1 ? ` ${i + 1}` : "";
+    return `${ci.arm[0].toUpperCase()}${ci.arm.slice(1)}${n}${old}`;
   }
-  const i = armClips(all, ci.arm).findIndex((c) => c.name === ci.name);
-  return `${ci.arm}${i + 1}`;
+  return `${ci.arm}${i + 1}${old}`;
 }
 
 /** Name cars by paint, never "car A". */

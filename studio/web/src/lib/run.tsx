@@ -1,5 +1,6 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { api, post } from "./api";
+import { replacedBy } from "./clips";
 import type { Clip, EngineEvent, RunPayload, RunSummary, Verdict } from "./types";
 
 type Status = "idle" | "live" | "finished" | "error";
@@ -8,7 +9,12 @@ interface RunState {
   runs: RunSummary[];
   key: string | null;
   run: RunPayload | null;
+  /** Replays in play: re-rolled originals are left out unless showRerolled. */
   clips: Clip[];
+  allClips: Clip[];
+  rerolled: number;
+  showRerolled: boolean;
+  setShowRerolled: (b: boolean) => void;
   events: EngineEvent[];
   verdict: Verdict | null;
   status: Status;
@@ -48,6 +54,7 @@ export function RunProvider({ children }: { children: ReactNode }) {
   const [notice, setNotice] = useState("");
   const [prior, setPrior] = useState(0.5);
   const [revealed, setRevealed] = useState(false);
+  const [showRerolled, setShowRerolled] = useState(false);
   const es = useRef<EventSource | null>(null);
 
   const refreshRuns = useCallback(async () => {
@@ -117,10 +124,12 @@ export function RunProvider({ children }: { children: ReactNode }) {
     }
   }, [key, run, openRun, refreshRuns]);
 
-  const clips = useMemo(() => [...clipMap.values()], [clipMap]);
+  const allClips = useMemo(() => [...clipMap.values()], [clipMap]);
+  const rerolled = useMemo(() => allClips.filter((c) => replacedBy(c)).length, [allClips]);
+  const clips = useMemo(() => (showRerolled ? allClips : allClips.filter((c) => !replacedBy(c))), [allClips, showRerolled]);
 
   const value: RunState = {
-    runs, key, run, clips, events, verdict, status, notice, prior, revealed,
+    runs, key, run, clips, allClips, rerolled, showRerolled, setShowRerolled, events, verdict, status, notice, prior, revealed,
     setPrior, setRevealed, openRun, refreshRuns, replay, setNotice,
   };
   return <Ctx.Provider value={value}>{children}</Ctx.Provider>;

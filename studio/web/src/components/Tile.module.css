@@ -36,3 +36,9 @@
 .thumb .state { font-size: var(--fs-meta); }
 .selected::after { opacity: 1; }
 .thumb.selected { outline: 2px solid var(--c); outline-offset: 2px; }
+
+/* re-rolls: a quiet note top-left; a replaced original is dimmed */
+.note { position: absolute; z-index: 3; left: 8px; top: 10px; background: var(--plate); color: var(--text); border-radius: 3px; padding: 1px 8px; font-size: var(--fs-meta); font-weight: var(--w-medium); line-height: 22px; }
+.hero .note { left: 10px; top: 12px; font-size: var(--fs-body); line-height: 26px; padding: 1px 10px; }
+.thumb .note { left: 4px; top: 7px; font-size: 12px; line-height: 18px; padding: 0 6px; }
+.replaced video, .replaced img { opacity: .45; filter: grayscale(.6); }

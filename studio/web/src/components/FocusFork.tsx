@@ -1,16 +1,17 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
 import { useRun } from "../lib/run";
-import { armClips, carName, isStory, tagOf, validity, type Validity } from "../lib/clips";
+import { hygieneNotes, replacedBy, armClips, carName, isStory, tagOf, validity, type Validity } from "../lib/clips";
 import type { Clip } from "../lib/types";
 import { useInspector } from "./Inspector";
+import RerollToggle from "./RerollToggle";
 import Tile from "./Tile";
 import Statement from "./Statement";
 import Scrub from "./Scrub";
 import s from "./FocusFork.module.css";
 
 const RANK: Record<Validity, number> = { match: 0, valid: 1, warn: 2, observing: 3, bad: 4, pending: 5 };
-const best = (list: Clip[]) => [...list].sort((a, b) => RANK[validity(a).kind] - RANK[validity(b).kind] || (a.seed ?? 0) - (b.seed ?? 0))[0];
+const best = (list: Clip[]) => [...list].sort((a, b) => +!!replacedBy(a) - +!!replacedBy(b) || RANK[validity(a).kind] - RANK[validity(b).kind] || (a.seed ?? 0) - (b.seed ?? 0))[0];
 
 /**
  * Focus view: one replay of each story plays large, side by side; the other seeds wait in a
@@ -18,8 +19,9 @@ const best = (list: Clip[]) => [...list].sort((a, b) => RANK[validity(a).kind] -
  * No fan lines here: the role-coloured top edges and the A-left, B-right layout carry the fork.
  */
 export default function FocusFork() {
-  const { run, clips } = useRun();
+  const { run, clips, allClips } = useRun();
   const { open } = useInspector();
+  const why = (n: string) => hygieneNotes(allClips.find((c) => c.name === n) || ({} as any));
   const nav = useNavigate();
   const { search } = useLocation();
   const root = useRef<HTMLDivElement>(null);
@@ -38,14 +40,14 @@ export default function FocusFork() {
 
   const hero = (arm: "A" | "B", c?: Clip) => (
     <figure className={s.hero} data-hero={arm}>
-      {c ? <Tile key={c.name} clip={c} tag={tagOf(c, clips)} playing={playing} onOpen={open} size="hero" />
+      {c ? <Tile whyRerolled={why} key={c.name} clip={c} tag={tagOf(c, clips)} playing={playing} onOpen={open} size="hero" />
         : <div className={s.waiting}>Replays of story {arm} land here</div>}
     </figure>
   );
   const strip = (arm: "A" | "B") => (
-    <div className={`${s.strip} ${s["strip" + arm]}`} data-strip={arm} aria-label={`Story ${arm} replays`}>
+    <div className={`${s.strip} ${s["strip" + arm]}`} style={{ ["--cols" as any]: lists[arm].length <= 4 ? 2 : lists[arm].length <= 6 ? 3 : 4 }} data-mini={lists[arm].length > 6 || undefined} data-strip={arm} aria-label={`Story ${arm} replays`}>
       {lists[arm].map((c) => (
-        <Tile key={c.name} clip={c} tag={tagOf(c, clips)} playing={playing} size="thumb"
+        <Tile whyRerolled={why} key={c.name} clip={c} tag={tagOf(c, clips)} playing={playing} size="thumb"
           selected={c.name === (arm === "A" ? fA : fB)?.name}
           onOpen={() => setPick((p) => ({ ...p, [arm]: c.name }))} />
       ))}
@@ -83,9 +85,10 @@ export default function FocusFork() {
         {controls.length > 0 && (
           <div className={s.controls}>
             <span className={s.ctlLabel}>Controls<small>no story, to check the model isn't guessing</small></span>
-            {controls.map((c) => <div key={c.name} className={s.ctlTile}><Tile clip={c} tag={tagOf(c, clips)} playing={playing} onOpen={open} size="thumb" /></div>)}
+            {controls.map((c) => <div key={c.name} className={s.ctlTile}><Tile whyRerolled={why} clip={c} tag={tagOf(c, clips)} playing={playing} onOpen={open} size="thumb" /></div>)}
           </div>
         )}
+        <RerollToggle />
         <Scrub scope={root} playing={playing} setPlaying={setPlaying} />
       </div>
     </div>

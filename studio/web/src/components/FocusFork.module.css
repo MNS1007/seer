@@ -8,7 +8,7 @@
 .hero { margin: 0; }
 .waiting { display: grid; place-content: center; aspect-ratio: 1248/704; border: var(--bw) dashed var(--rule); border-radius: var(--r-frame); color: var(--text-soft); font-size: var(--fs-lead); }
 .lower { display: grid; grid-template-columns: 1fr 300px 300px 1fr; gap: var(--s5); align-items: end; position: relative; z-index: 1; margin-top: var(--s3); }
-.strip { display: grid; grid-template-columns: repeat(2, minmax(0, 150px)); gap: 10px; align-content: end; }
+.strip { display: grid; grid-template-columns: repeat(var(--cols, 2), minmax(0, 150px)); gap: 10px; align-content: end; }
 .stripA { justify-content: start; }
 .stripB { justify-content: end; }
 .foot > :last-child { margin-left: auto; }
@@ -17,3 +17,4 @@
 .ctlLabel { display: flex; flex-direction: column; font-weight: var(--w-semi); line-height: 1.25; margin-right: var(--s2); }
 .ctlLabel small { font-size: var(--fs-meta); font-weight: var(--w-regular); color: var(--text-soft); }
 .ctlTile { width: 128px; }
+.strip[data-mini] :global(.badge) { display: none; }
