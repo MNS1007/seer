@@ -1,0 +1,42 @@
+import { useState } from "react";
+import { useRun } from "../lib/run";
+import { caseTitle } from "../lib/clips";
+import Fork from "../components/Fork";
+import VerdictPlate from "../components/Verdict";
+import RunPicker from "../components/RunPicker";
+import s from "./CasePage.module.css";
+
+export default function CasePage() {
+  const { run, key, replay, status } = useRun();
+  const [speed, setSpeed] = useState(2);
+  const cs = run?.case;
+  const m = cs?.meta || {};
+  const sub = [
+    run?.summary.fixture ? "Demo fixture" : m.split === "dev" || m.split === "test" ? "Held-out CARLA case" : "CARLA case",
+    m.map ? `in ${String(m.map).replace(/_Opt$/, "")}` : null,
+  ].filter(Boolean).join(" ") + (run?.summary.fixture
+    ? ". Real gate 1 clips; endings and numbers are hand-made to show the layout."
+    : ". Two drivers, one wreck, no dashcam.");
+  return (
+    <div className={s.page}>
+      <div className={s.bar}>
+        <div>
+          <h1 className="h2">{run ? caseTitle(cs, run.summary.case_id) : "No run loaded"}</h1>
+          <p className="soft">{run ? sub : "Pick a run to start."}</p>
+        </div>
+        <div className={s.actions}>
+          <RunPicker />
+          <span className={s.status} data-state={status}>{status === "live" ? "Live" : status === "error" ? "Stream lost" : status === "finished" ? "Finished" : "Idle"}</span>
+          <select value={speed} onChange={(e) => setSpeed(+e.target.value)} aria-label="Replay speed" className={s.speed}>
+            {[1, 2, 4, 10].map((v) => <option key={v} value={v}>{v}x speed</option>)}
+          </select>
+          <button className="btn primary" disabled={!key} onClick={() => replay(speed)} title="Play this run back with its original timing. No Reactor calls.">Replay this run</button>
+        </div>
+      </div>
+      <div className={s.grid}>
+        <Fork />
+        <VerdictPlate />
+      </div>
+    </div>
+  );
+}

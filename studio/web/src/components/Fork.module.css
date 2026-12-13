@@ -1,0 +1,34 @@
+.wrap { display: flex; flex-direction: column; gap: var(--s5); min-width: 0; min-height: 0; }
+.wrap > section { margin: auto 0; }
+.fork { position: relative; display: grid; grid-template-columns: 1fr 320px 1fr; column-gap: 52px; }
+.fan { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; overflow: visible; }
+.fan path { fill: none; stroke-width: 1.5; opacity: .55; }
+.fanA { stroke: var(--A); }
+.fanB { stroke: var(--B); }
+
+.lane { display: flex; flex-direction: column; gap: var(--s4); position: relative; z-index: 1; min-width: 0; }
+.statement { padding-left: var(--s4); border-left: var(--bw-role) solid var(--c); min-height: 132px; }
+.statement h3 { font-size: var(--fs-body); font-weight: var(--w-semi); display: flex; align-items: center; gap: var(--s2); }
+.statement p { font-size: 19px; line-height: 1.42; margin-top: 4px; max-width: 48ch; }
+.A { --c: var(--A); }
+.B { --c: var(--B); }
+.B .statement { border-left: 0; border-right: var(--bw-role) solid var(--c); padding: 0 var(--s4) 0 0; text-align: right; }
+.B .statement h3 { justify-content: flex-end; }
+.B .statement p { margin-left: auto; text-align: left; }
+
+.seeds { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; align-content: start; }
+.waiting { grid-column: 1 / -1; display: grid; place-content: center; aspect-ratio: 2.2; border: var(--bw) dashed var(--rule);
+  border-radius: var(--r-frame); color: var(--text-soft); }
+
+.spine { display: flex; flex-direction: column; gap: var(--s5); position: relative; z-index: 1; padding-top: 2px; }
+
+.foot { margin-top: auto; display: flex; align-items: center; gap: var(--s6); border-top: var(--bw) solid var(--rule); padding-top: var(--s4); }
+.controls { display: flex; align-items: center; gap: var(--s4); }
+.ctlLabel { display: flex; flex-direction: column; font-weight: var(--w-semi); line-height: 1.25; }
+.ctlLabel small { font-size: var(--fs-meta); font-weight: var(--w-regular); color: var(--text-soft); }
+.ctlTiles { display: flex; gap: var(--s3); }
+.ctlTile { width: 200px; }
+.ctlTile [class*="badge"] { top: 9px; bottom: auto; }
+.scrub { margin-left: auto; display: flex; align-items: center; gap: var(--s3); min-width: 520px; }
+.scrub input { flex: 1; }
+.time { font-variant-numeric: tabular-nums; width: 48px; text-align: right; color: var(--text-soft); }

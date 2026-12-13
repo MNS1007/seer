@@ -1,0 +1,27 @@
+.tile { position: relative; display: block; width: 100%; aspect-ratio: 1248 / 704; padding: 0; border: 0;
+  border-radius: var(--r-frame); background: var(--well); cursor: pointer; animation: land var(--t-land) var(--ease-out); }
+.tile video, .tile img, .blank { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; border-radius: var(--r-frame); display: block; }
+.tile::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: var(--bw-role); background: var(--c); z-index: 2;
+  border-radius: var(--r-frame) var(--r-frame) 0 0; }
+.tile::after { content: ""; position: absolute; inset: -5px; pointer-events: none; z-index: 2; --k: var(--rule-strong);
+  background:
+    linear-gradient(var(--k), var(--k)) left top / var(--tick) 1.5px no-repeat,
+    linear-gradient(var(--k), var(--k)) left top / 1.5px var(--tick) no-repeat,
+    linear-gradient(var(--k), var(--k)) right top / var(--tick) 1.5px no-repeat,
+    linear-gradient(var(--k), var(--k)) right top / 1.5px var(--tick) no-repeat,
+    linear-gradient(var(--k), var(--k)) left bottom / var(--tick) 1.5px no-repeat,
+    linear-gradient(var(--k), var(--k)) left bottom / 1.5px var(--tick) no-repeat,
+    linear-gradient(var(--k), var(--k)) right bottom / var(--tick) 1.5px no-repeat,
+    linear-gradient(var(--k), var(--k)) right bottom / 1.5px var(--tick) no-repeat;
+  opacity: 0; transition: opacity var(--t-quick) var(--ease-out); }
+.tile:hover::after, .tile:focus-visible::after { opacity: 1; }
+.tile:focus-visible { box-shadow: none; }
+.tag { position: absolute; left: 6px; bottom: 6px; z-index: 3; display: flex; align-items: center; gap: 6px;
+  background: var(--bg); color: var(--text); padding: 1px 8px 1px 6px; border-radius: var(--r-control);
+  font-size: var(--fs-meta); font-weight: var(--w-semi); line-height: 20px; }
+.badge { position: absolute; right: 6px; bottom: 6px; z-index: 3; }
+.pending img { opacity: .22; filter: grayscale(1); }
+.pending::before { opacity: .4; }
+.state { position: absolute; inset: 0; display: grid; place-content: center; z-index: 3; color: var(--text-soft); font-weight: var(--w-medium); }
+.control .tag { font-weight: var(--w-medium); }
+@keyframes land { from { opacity: 0; } to { opacity: 1; } }
