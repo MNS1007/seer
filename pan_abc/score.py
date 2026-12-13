@@ -230,9 +230,10 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--out", default=None)
     ap.add_argument("--sanity", action="store_true")
+    ap.add_argument("--split", default="dev", choices=["dev", "heldout"])
     a = ap.parse_args()
     if a.sanity:
-        print(json.dumps(sanity(DEV), indent=1))
+        print(json.dumps(sanity(DEV if a.split == "dev" else HELD), indent=1))
         return
     sims = sim_rows()
     res = {"dev": [pair_report(p, sims) for p in DEV], "heldout": [pair_report(p, sims) for p in HELD]}
