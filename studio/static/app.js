@@ -226,8 +226,8 @@ function renderVerdict() {
   const facts = [];
   for (const a of ["A", "B", "neutral", "wishful"]) if (arms[a] && (arms[a].n || arms[a].valid)) facts.push([`arm ${a}`, `${arms[a].a} of ${arms[a].n} match · ${arms[a].valid} valid`]);
   if (v.divergence_p != null) facts.push(["divergence p", (+v.divergence_p).toFixed(2) + (v.divergence_p > 0.1 ? " (stories not separated)" : "")]);
-  if (v.physics_judge && Object.keys(v.physics_judge).length) facts.push(["physics judge", v.physics_judge.line || v.physics_judge.summary || JSON.stringify(v.physics_judge)]);
-  for (const [k, j] of Object.entries(v.blind_judges || {})) facts.push([`blind judge ${k}`, typeof j === "object" ? (j.vote || j.answer || JSON.stringify(j)) : j]);
+  if (v.physics_judge && Object.keys(v.physics_judge).length) facts.push(["physics judge", v.physics_judge.line || v.physics_judge.summary || (v.physics_judge.supports ? "supports " + v.physics_judge.supports : null) || JSON.stringify(v.physics_judge)]);
+  for (const [k, j] of Object.entries(v.blind_judges || {})) facts.push([`blind judge ${k}`, typeof j === "object" ? (j.pick || j.vote || j.answer || JSON.stringify(j)) : j]);
   if (S.prior !== 0.5) facts.push(["prior", `P(A) ${pct(S.prior)} (verdict number shown at 50/50 is ${pct(v.P_A)})`]);
   $("#vfacts").replaceChildren(...facts.flatMap(([k, val]) => [h("dt", { text: k }), h("dd", { text: val })]));
   renderTruth();
@@ -562,7 +562,7 @@ async function loadSim() {
   if (S.run?.start_frame?.path) opts.push([S.run.start_frame.path, `run ${S.key} · start frame`]);
   for (const ci of S.clips.values()) if (ci.last_frame) opts.push([ci.last_frame.replace("/files/", ""), `${ci.name} · last frame`]);
   const sel = $("#gframe"); const cur = sel.value;
-  sel.replaceChildren(h("option", { value: "", text: "no start frame (text only)" }), ...opts.map(([v, t]) => h("option", { value: v, text: t })));
+  sel.replaceChildren(...opts.map(([v, t]) => h("option", { value: v, text: t })));
   if (cur) sel.value = cur; else if (opts.length) sel.value = opts[0][0];
   showFrame();
 }

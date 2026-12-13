@@ -189,3 +189,4 @@ dialog#drawer::backdrop { background: rgba(0,0,0,.55); }
 .cropwrap .box { position: absolute; border: 3px dashed var(--truth); box-shadow: 0 0 0 9999px rgba(0,0,0,.35); pointer-events: none; }
 .lintline { display: flex; gap: 6px; flex-wrap: wrap; margin: 6px 0; }
 .mjpeg { width: 100%; border-radius: 10px; background: #000; min-height: 240px; display: block; }
+[hidden] { display: none !important; }
