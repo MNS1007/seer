@@ -2,6 +2,24 @@
 
 Status log (newest first). Final table and go/no-go at the end once runs finish.
 
+## 11:58 interim: clips running
+
+- E2 (more seeds + physics filter): S1 then S2 at K = 6 per story on the 11 held-out pairs + third dev pair
+  (288 clips, `python3 -m pan_judge.gen`), scored in parallel as they land (`python3 -m pan_judge.score_clips --watch`).
+  Picker frozen on dev before held-out scoring: tracker-valid + cars meet + no per-frame jump over 3 m (24 fps).
+  On dev the picker removes few clips (S1 26 -> similar), and "pick" rows did not beat plain valid on dev
+  (S1 pick full 0/3 vs valid 1/3), so it is reported as a secondary row only.
+- Dev zero-clip control: the S2 captions' own sim rest poses alone flip 2/2 dev pairs (end error 3.9 m true vs 8.5 m false),
+  while PAN rendering those captions lands 9.3 m / 10.3 m. On dev, S2's flips are inherited from the sim.
+- E4 (S1 wording + 8-10 s "both drivers brake to a stop and stay stopped"): 36 clips on the 3 dev pairs.
+- E5 (chaining): Reactor's minimum clip is 5 s but time to contact is about 2.5 s, so clip 1 cannot end at contact.
+  Workaround: clip 2 starts from each S1 clip's own frame 0.3 s before its cars first meet (from its own track, never the
+  aftermath) with one shared contact-moment caption; about 36 clips on the 3 dev pairs.
+- E3: re-render script committed; `data/cases_oblique/` not present yet. Tracker gate ready
+  (`python3 -m pan_judge.track_check <dir>`; overhead set: pre 0.70 m, rest 0.41 m median error).
+- E6 (declared now, before held-out results are read): seed-paired comparison, i.e. per seed the sign of
+  D(story A seed s) - D(story B seed s), majority over seeds; exploratory row only.
+
 ## 11:50 interim: E1 done (zero new clips), scoring rule frozen before any held-out clip is scored
 
 E1 (`python3 -m pan_judge.e1`, rows in `docs/pan-judge-e1.json`): the 2 dev pairs' existing clips
