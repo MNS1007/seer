@@ -25,8 +25,8 @@ const STEPS: { key: "rewrite" | "render" | "measure"; label: string; t: "rewrite
 ];
 const ORDER = ["queued", "rewrite", "render", "measure", "done"];
 const WHY: Record<string, string> = {
-  invalid: "a car vanished or doubled in the last frame, so there is no distance to read",
-  unscorable: "the camera moved too much to measure where the cars stopped",
+  invalid: "the observer lost a car in the last frame",
+  unscorable: "the camera moved too much to measure",
   not_at_rest: "the cars were still moving when the clip ended",
 };
 const question = (c: string) => {
@@ -70,7 +70,10 @@ export default function WhatIf() {
   // ?whatif=<id> reopens a stored answer (demo deep link)
   useEffect(() => {
     const id = new URLSearchParams(location.search).get("whatif");
-    if (id && caseId && runId) { poll(caseId, runId, id); dlg.current?.showModal(); }
+    if (id && caseId && runId) {
+      api<WhatIfStatus>(`/api/whatif/${caseId}/${runId}/${id}`).then((x) => setStory(x.story)).catch(() => {});
+      poll(caseId, runId, id); dlg.current?.showModal();
+    }
   }, [caseId, runId, poll]);
 
   const ask = async () => {
