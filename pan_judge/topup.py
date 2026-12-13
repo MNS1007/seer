@@ -38,6 +38,9 @@ def main():
     a = ap.parse_args()
     from concurrent.futures import ThreadPoolExecutor
     RL.ThreadPoolExecutor = lambda max_workers=3: ThreadPoolExecutor(max_workers=a.workers)
+    G.paths.apply()  # PJ_CASES / PJ_LAB / PJ_VIEW (oblique camera wording)
+    G.check_start_frames(a.pairs)
+    print("lab", RL.LAB, flush=True)
     groups = {}
     for pid in a.pairs:
         n, ns, k, und, r = state(pid, a.strategy)
