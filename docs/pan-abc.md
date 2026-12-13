@@ -1,0 +1,52 @@
+# PAN-ABC: FastPAN2 as the simulator inside the physics ABC
+
+Question: the 2D sim inside ABC (physics/abc.py) flips 9 of the 11 frozen held-out pairs; FastPAN2 with one fixed
+caption per story flips 1-3 of 11. Is PAN's loss due to being sampled at one parameter setting? Test: swap the sim
+for PAN inside the same ABC, sampling each story's unknowns into the caption.
+
+## Protocol (written and committed before any held-out PAN-ABC clip is generated)
+
+**Simulator draws.** Per pair and story: D parameter draws x 4 seeds (paired: seeds 1-4 for every draw and story).
+A draw samples the story's unknowns from the prior ranges physics/abc.py uses, mapped onto what a caption can say:
+
+| Unknown | Story | Prior (same as physics/abc.py) | Caption effect |
+|---|---|---|---|
+| other car's speed | both | narrated mph x U(0.85, 1.15) | km/h + mph, distances per slice, meet time |
+| runner's speed | X (and sideswipe Y, where the runner holds its lane) | narrated mph x U(0.8, 1.2) | same |
+| runner's creep speed | Y (left turn, T-bone) | 4 mph x U(0.5, 1.5) | same |
+| onset of the steer / lane change | other car in Y; runner in sideswipe X | U(0.2, 0.8) s | action split time |
+
+Physics-only unknowns (friction, restitution, pose jitter, yaw rate, steer target) are left to PAN's seed.
+Draw d uses the same uniforms for story A and story B (common random numbers), so shared unknowns match.
+Draw uniforms are seeded by `pan-abc-<pair>-d<d>` (deterministic, no tuning).
+
+**Caption.** `pan_prompts.builder.build_caption(story_json, start_frame_meta, "rich", 8)` (prompt lab's BEST: rich, raw,
+full start frame, 8 s), with the sampled values written into the story JSON built by `pan_prompts.cases.story_from_case`
+(narrated speeds + claim X/Y + start-frame poses). Same template for both stories. Never reads aftermath,
+false_aftermath or rest/impact data.
+
+**Ending.** The frozen tracker (`pan_judge.score_clips`, run on the Lambda VM via `pan_judge/vm_score.sh pan_abc`).
+Contact = the scorer's physics contact flag.
+
+**Acceptance (primary, no tuning).** A clip is accepted for a case iff it is tracker-valid, made contact, and both
+cars' tracked end positions are within eps = 3 m of that case's observed rest positions (same rule as physics/abc.py).
+Invalid clips count as rejections (n is all generated clips of that story). LR_A/B = ((acc_A + 1)/(n_A + 2)) /
+((acc_B + 1)/(n_B + 2)), as in physics/abc.py. Pick A if LR > 1, B if LR < 1, no call if LR = 1.
+
+**Pair flip (key metric).** A pair flips correctly if the _tx case and the _ty case (same clips, different observed
+aftermath) are both called correctly. Also reported: cases decided, cases right, wrong calls.
+
+**Secondary (labelled as such):** eps = 5 m; kernel acceptance w = contact * exp(-d^2 / (2 * 3^2)), d = max per-car
+end distance, LR = (sum w_A + 1)/(n_A + 2) over (sum w_B + 1)/(n_B + 2); valid-only denominators; fusion
+log LR_fused = log LR_PAN-ABC + log LR_sim (naive Bayes, w = 1, no tuning; LR_sim from runs/pan_judge/abc_all.json,
+eps 3, n = 300 per story).
+
+**Comparisons on the same pairs:** physics ABC (9/11 at eps 3), PAN fixed caption (docs/pan-judge.md: 1-3/11).
+
+**Runs.**
+1. Dev sanity (2 dev pairs: leftturn_t10_j189a_v0_rA, tbone_t10_j23b_v0_rB), D = 4 (N = 16 per story): do tracked
+   speeds move with the captioned speeds?
+2. Held-out (frozen 11 from docs/pan-judge.md), D = 6 (N = 24 per story, 48 clips per pair, 528 clips), generated
+   in pair order and scored as they land; partial results report which pairs are complete.
+
+Extra-car screening: optional; if done, applied identically to both stories and reported as a secondary row.
