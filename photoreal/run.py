@@ -241,58 +241,83 @@ def table():
 
 def cmd_report(a):
     rows, nkeys = table()
-    print(f"{nkeys} (pair, story, seed) triples present in every arm")
-    print("| split | arm | clips | valid % | contact % | median err true (m) | false (m) | flips (full) | no call | wrong | flips (disp) |")
-    print("|---|---|---|---|---|---|---|---|---|---|---|")
+    L = [f"{nkeys} (pair, story, seed) triples present in every arm; only those are counted.", "",
+         "| split | arm | clips | valid % | contact % | median end err, true story (m) | false story (m) | flips (frozen rule) | no call | wrong flip | flips (disp) |",
+         "|---|---|---|---|---|---|---|---|---|---|---|"]
     for (split, arm), r in rows.items():
-        print(f"| {split} | {arm} | {r['clips']} | {r['valid_pct']} | {r['contact_pct']} | {r['median_err_true_m']} | "
-              f"{r['median_err_false_m']} | {r['flips_correct']}/{r['pairs']} | {r['no_call']} | {r['wrong_flip']} | {r['secondary_disp_flips']} |")
+        L.append(f"| {split} | {arm} | {r['clips']} | {r['valid_pct']} | {r['contact_pct']} | {r['median_err_true_m']} | "
+                 f"{r['median_err_false_m']} | {r['flips_correct']}/{r['pairs']} | {r['no_call']} | {r['wrong_flip']} | {r['secondary_disp_flips']} |")
+    L += ["", "Same pair, story and seed vs O-S1 (all 5 pairs):", "",
+          "| arm | paired clips | contact gained | contact lost | both valid | true-story end err O-S1 -> arm (median m) | arm closer | median diff (m) |",
+          "|---|---|---|---|---|---|---|---|"]
+    for (split, arm), r in rows.items():
+        q = r.get("paired_vs_O-S1")
+        if split == "all" and q:
+            e = q["true_story_end_err_m"]
+            L.append(f"| {arm} | {q['n']} | {q['contact_gain']} | {q['contact_loss']} | {q['both_valid']} | "
+                     f"{e['median_base']} -> {e['median_arm']} | {e['arm_closer']}/{e['n']} | {e['median_diff_arm_minus_base']} |")
+    L += ["", "Tracker coverage (is the HSV tracker confounded by the restyle?):", "",
+          "| arm | frame-0 found A / B (%) | frames found A / B (%) |", "|---|---|---|"]
     for (split, arm), r in rows.items():
         if split == "all":
-            print(arm, "tracker", json.dumps(r["tracker"]), "paired", json.dumps(r.get("paired_vs_O-S1")))
+            t = r["tracker"]
+            L.append(f"| {arm} | {t['frame0_found_pct']['A']} / {t['frame0_found_pct']['B']} | {t['frames_found_pct']['A']} / {t['frames_found_pct']['B']} |")
+    md = "\n".join(L)
+    print(md)
     frames = {p: json.loads((PR / f"{p}_tx" / "photoreal.json").read_text())["validation"] for p in PAIRS}
-    out = {"pairs": {"dev": DEV, "heldout": HELDOUT}, "seconds": SECONDS, "prompt_mode": "raw",
+    out = {"pairs": {"dev": DEV, "heldout": HELDOUT}, "seconds": SECONDS, "prompt_mode": "raw", "k": 4,
            "rule": "pan_judge frozen rule: feature full, median, tracker-valid clips, min 2 valid per story",
-           "frames": frames, "paired_triples": nkeys, "rows": [{"split": s, "arm": a_, **r} for (s, a_), r in rows.items()]}
+           "frames": frames, "paired_triples": nkeys, "rows": [{"split": s_, "arm": a_, **r} for (s_, a_), r in rows.items()]}
     DOCS.mkdir(exist_ok=True)
     (DOCS / "photoreal.json").write_text(json.dumps(out, indent=1, default=lambda x: x.item() if hasattr(x, "item") else str(x)))
+    doc = DOCS / "photoreal.md"
+    if doc.exists():
+        t = doc.read_text()
+        a_, b_ = "<!-- table -->", "<!-- /table -->"
+        if a_ in t and b_ in t:
+            doc.write_text(t[:t.index(a_) + len(a_)] + "\n" + md + "\n" + t[t.index(b_):])
 
 
 def cmd_sheet(a):
+    """Per pair, true story of the _tx case: one row per arm, same seeds in the same columns (paired), frames at
+    fractions of the clip (0.45 ~ contact time, 1.0 = end), CARLA truth aftermath at the right. Display only."""
     import cv2
     from pan_judge import score as PS
     (RUN / "sheets").mkdir(parents=True, exist_ok=True)
     clips = PS.load_clips(CLIPS)
-    W, H = 416, 235
-    lab = lambda im, t: cv2.putText(cv2.resize(im, (W, H)), t, (6, 20), cv2.FONT_HERSHEY_SIMPLEX, 0.55, (255, 255, 255), 2)
+    W, H = 312, 176
+    def lab(im, t):
+        im = cv2.resize(im, (W, H))
+        cv2.putText(im, t, (5, 16), cv2.FONT_HERSHEY_SIMPLEX, 0.45, (255, 255, 255), 2)
+        return im
+    blank = np.zeros((H, W, 3), np.uint8)
     for pid in PAIRS:
-        cases = PS.load_pair_cases(pid)
+        cs = PS.load_pair_cases(pid)["tx"]
+        truth = cv2.imread(str(ROOT / "data/cases" / cs["id"] / "aftermath.png"))
         rows = []
-        for suf in ("tx",):
-            cs = cases[suf]
-            truth = cv2.imread(str(ROOT / "data/cases" / cs["id"] / "aftermath.png"))
-            for arm in a.arms:
-                cl = [c for c in clips[pid].get(arm, []) if c["story"] == cs["true_story"]]
-                scored = sorted(cl, key=lambda c: PS.d_full({k: c[k] for k in "AB"}, cs["rest"]) if c["valid"] else 1e9)
-                pick = [("best", scored[0]), ("worst", scored[-1])] if scored else []
+        for arm in a.arms:
+            by = {c["seed"]: c for c in clips[pid].get(arm, []) if c["story"] == cs["true_story"]}
+            for frac in (0.45, 1.0):
                 tiles = [lab(cv2.imread(str(frame(pid, arm))), f"{arm} start")]
-                for tag, c in pick:
-                    d = Path(c["dir"])
-                    fr, fps = T.read_frames(d / "output.mp4")
-                    mid = fr[int(len(fr) * 0.45)] if fr else np.zeros((H, W, 3), np.uint8)
-                    tiles += [lab(mid, f"{tag} s{c['seed']} t~3.6s"), lab(fr[-1] if fr else mid, f"{tag} s{c['seed']} end v={int(c['valid'])} c={int(c['contact'])}")]
-                tiles += [lab(truth, f"CARLA truth (story {cs['true_story']})")]
-                while len(tiles) < 6:
-                    tiles.append(np.zeros((H, W, 3), np.uint8))
-                rows.append(np.hstack(tiles[:6]))
-        cv2.imwrite(str(RUN / "sheets" / f"{pid}.jpg"), np.vstack(rows), [cv2.IMWRITE_JPEG_QUALITY, 80])
-        print(RUN / "sheets" / f"{pid}.jpg")
+                for seed in range(1, a.k + 1):
+                    c = by.get(seed)
+                    if not c:
+                        tiles.append(lab(blank.copy(), f"s{seed} missing"))
+                        continue
+                    fr, _ = T.read_frames(Path(c["dir"]) / "output.mp4")
+                    im = fr[min(len(fr) - 1, int(len(fr) * frac))] if fr else blank.copy()
+                    tiles.append(lab(im, f"{arm} s{seed} {'end' if frac == 1 else 't~3.6s'} v{int(c['valid'])} c{int(c['contact'])}"))
+                tiles.append(lab(truth, f"CARLA truth, story {cs['true_story']}"))
+                rows.append(np.hstack(tiles))
+        out = RUN / "sheets" / f"{pid}.jpg"
+        cv2.imwrite(str(out), np.vstack(rows), [cv2.IMWRITE_JPEG_QUALITY, 80])
+        print(out, flush=True)
 
 
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("cmd", choices=["gen", "score", "report", "sheet"])
-    ap.add_argument("--arms", nargs="+", default=["O-S1", "P-S1", "P-cctv"])
+    ap.add_argument("--arms", nargs="+", default=["O-S1", "P-S1", "P-cctv"])  # gen: which arms; sheet: rows
     ap.add_argument("--k", type=int, default=4)
     ap.add_argument("--cap", type=int, default=160, help="max new Reactor clips this invocation")
     ap.add_argument("--workers", type=int, default=6)
