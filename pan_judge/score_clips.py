@@ -46,12 +46,55 @@ def add_filters(d):
     return e["pick"]
 
 
+class LazyFrames:
+    """Decode a clip frame by frame instead of holding all ~200 full-size frames in memory (identical frames,
+    identical tracking; the laptop was swapping with several workers each holding ~500 MB)."""
+
+    def __init__(self, video):
+        import cv2
+        self.video, self.cv2 = str(video), cv2
+        cap = cv2.VideoCapture(self.video)
+        self.fps = cap.get(cv2.CAP_PROP_FPS) or 24.0
+        ok, self.first = cap.read()
+        self.n = 0
+        while ok:
+            self.n += 1
+            ok = cap.grab()
+        cap.release()
+
+    def __len__(self):
+        return self.n
+
+    def __bool__(self):
+        return self.n > 0
+
+    def __getitem__(self, i):
+        if i != 0:
+            raise IndexError("LazyFrames only gives frame 0 by index")
+        return self.first
+
+    def __iter__(self):
+        cap = self.cv2.VideoCapture(self.video)
+        while True:
+            ok, f = cap.read()
+            if not ok:
+                break
+            yield f
+        cap.release()
+
+
+def lazy_read_frames(video):
+    lf = LazyFrames(video)
+    return lf, lf.fps
+
+
 def score_one(d):
     import cv2
     cv2.setNumThreads(1)  # one thread per worker: OpenCV's own pool oversubscribes a shared machine
     from pan_judge import paths
     from physics import run_lab as RL
     paths.apply()
+    RL.T.read_frames = lazy_read_frames
     d = Path(d)
     try:
         if not (d / "ending.json").exists():
