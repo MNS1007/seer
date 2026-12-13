@@ -1,0 +1,123 @@
+# Physics lab: can FastPAN2 render crash physics, and what closes the gap?
+
+Seer stream 4. All numbers come from `docs/physics-lab.json` (made by `python3 -m physics.run_lab report`).
+Clips and per-clip scores are in `runs/physics_lab/` (gitignored). Date: 2026-12-13.
+
+## Headline
+
+- **The sim decides.** A 150-line planar impulse-momentum sim with story-specific priors (ABC rejection, no video)
+  picks the true story on **22 of 24 held-out cases at eps = 3 m** (Wilson 90% of called cases 0.78 to 0.97),
+  and 4 of 4 dev cases. Both misses are the two sideswipe `_ty` cases; one sideswipe pair is labelled
+  `separable: false` by the dataset (rest poses of the two stories differ by under 3 m).
+- **FastPAN2 alone does not reproduce where the cars end up.** For the true story, valid PAN endings land a median of
+  7 to 14 m from the real rest positions (S0 to S4), against 2.7 m for the sim's typical draw. Almost no PAN
+  ending is within 3 m of the real aftermath for both cars.
+- **Telling PAN about physics helps it render a collision, not the right one.** Among lint-clean story arms,
+  S1 (physics-explicit wording) beats S0 (cause-only): valid clips 83% vs 50%, cars meet in 67% vs 17%,
+  end error 6.9 m vs 13.7 m. S2 (sim-written caption) gets 92% valid and 100% contact, but its endings sit a median
+  10 m from the sim rest pose its own caption describes, so PAN does not follow the stated outcome.
+- **Story discrimination with PAN is not shown.** On the 2 dev pairs, only S2 on the T-bone pair flipped its pick
+  correctly between the two truths (D margin about 9 for both truths). Every other strategy either picked the same story
+  for both truths or had too few valid seeds. n is tiny; treat this as anecdote, not a rate.
+
+## How the cases are used (and why "accuracy" needs care)
+
+Each dataset pair (`<pair>_tx`, `<pair>_ty`) shares one pre-crash state and the same two driver accounts; only which
+account is true differs (stage 1, `carla/scenarios.py`). We generate clips once per pair from the `_tx` start frame and
+score them against both aftermaths. A strategy that always prefers one story therefore scores exactly 50% on cases.
+The honest unit is the pair: did the pick flip with the truth? (`pairs_flip_correct` in the JSON.)
+The `_ty` start frame is a separate CARLA render of the same state (mean abs pixel difference about 2/255).
+
+## Results
+
+Dev pairs: `leftturn_t10_j189a_v0_rA`, `tbone_t10_j23b_v0_rB` (4 cases). K = 3 seeds per story per strategy
+(seeds 1-3, paired across strategies), 8 s clips, raw mode, `rewrite_status` = raw on every clip.
+Endings: overhead colour tracker on every frame -> last pose in the final 15% of frames.
+D = sum over cars of (pos / 3.5 m)^2 + (heading mod 180 / 45 deg)^2 (playbook 3.6 weights).
+
+| Strategy | Clips | Valid | Cars meet* | End err, true story (m) | Heading err (deg) | Jp | JE | Spatial IoU | ST-IoU | Pair flips |
+|---|---|---|---|---|---|---|---|---|---|---|
+| Sim-only (ABC, no video) | 0 | - | - | 2.7 (typical draw) | 9 | - | - | - | - | 4/4 dev cases, 22/24 held-out cases |
+| S0 plain cause-only | 12 | 50% | 17% | 13.7 (n=6) | 38 | 2.7 | 16.6 | 0.24 | 0.10 | 0/1 (1 no call) |
+| S1 physics wording | 12 | 83% | 67% | 6.9 (n=10) | 29 | 0.28 | 0 | 0.24 | 0.11 | 0/2 |
+| S2 sim-written (outcome caption) | 12 | 92% | 100% | 7.3 (n=11) | 29 | 0.14 | 0 | 0.31 | 0.14 | 1/2 |
+| S3 S2 best-of-3 by physics checks | 4 | 100% | 100% | 7.2 (n=4) | 18 | 0.07 | 0 | 0.28 | 0.14 | 0/2 |
+| S4 PhyT2V 2-round loop (Gemini) | 12 (+8 loop) | 58% | 25% | 7.2 (n=7) | 41 | 0.30 | 0 | 0.16 | 0.07 | 0/1 (1 no call) |
+| CARLA truth (floor) | - | - | see below | 0 | 0 | see below | see below | 1 | 1 | - |
+
+\* "Cars meet" = centres within 1.2 (r1 + r2) for 3 frames, r = equal-area radius (about 1.7 m), so the threshold is
+about 4.1 m, wider than a lane: a close pass counts. It is an upper bound on rendered contact.
+Jp / JE are only computed on clips flagged as contact, from tracked positions at 24 fps; JE = 0 means no energy gain
+was measured, not that the collision is physical. S2/S3 captions describe the simulated outcome on purpose
+(`outcome_caption: true` in `spec.json`); never pool them with Seer's story arms.
+
+### Sim validation (no video)
+
+| Check | Result |
+|---|---|
+| Exact CARLA speeds, 3 old `carla_out` T-bones, constant speed then braking | median rest error 1.6 m, heading 17 deg (mu = 1.0, e = 0.1, mu_c = 0.6 picked on these 3 runs: in-sample) |
+| Typical draw of the true story's prior, 28 contract cases | median rest error 2.7 m, heading 9 deg; same draws are 7.1 m from the false story's rest |
+| ABC, 150 draws per story, accept if both cars within eps | eps 1.5 m: 22/24 held-out (1 wrong, 1 no call); eps 3 m: 22/24 (2 wrong); eps 5 m: 20/24 (3 wrong, 1 no call) |
+
+Priors (in `physics/abc.py`, from story text only): narrated speeds +-15-20%, start pose +-0.5 m / 5 deg, runner
+yaw rate for left turns -50..-10 deg/s, veering car steers toward the other at 20-80 deg/s once within 12-30 m,
+mu 0.7-1.1, restitution 0.1-0.3, contact friction 0.3-0.8. They were adjusted while looking at the two dev pairs.
+
+### Tracker validation
+
+See `track_validation` in the JSON: per-case aftermath error and error along the real CARLA clip vs the logged
+truth track. On the first cases checked, aftermath error was 0.25 to 0.9 m per car and the per-frame median along
+the CARLA clip about 0.3 to 0.7 m (ground-plane homography; car tops sit about 0.4 m off the ground projection).
+
+## What we learned about FastPAN2 (observations, small n)
+
+- Cause-only captions (S0) usually let the cars pass each other or drive off; half the clips lose a car or recolour it
+  (one blue car turned black).
+- Physics wording (S1) makes the cars meet much more often and keeps them in frame, without outcome words.
+- Spelling out the outcome (S2) gets contact every time, but the stopping place does not follow the text
+  (median 10 m from the described rest pose).
+- The PhyT2V-style loop (S4) produced longer, more abstract captions ("preserving vehicle mass, tyre grip") and did
+  worse than plain S1 on validity and contact. Gemini's critiques were sensible (missed left turn, a third car,
+  instant stops), but the rewrites did not fix them in 2 rounds.
+- Stray coloured blobs (painted junction grid, buildings) appear in many clips; the tracker gates on the previous pose
+  and ignores colours present in the start frame.
+
+## Recommendation for the engine
+
+1. Use the sim ABC as the physics judge and as a strong prior; it is the only component that beats chance here.
+2. If PAN arms are kept for the demo, use S1-style wording (lint-clean) for story arms: it raises valid/contact rates.
+3. Do not score PAN endings on absolute rest position alone at this camera; the error (about 7 m) is larger than
+   the separation between the two stories' rests (dataset `rest_shift_m` is 3 to 9 m).
+4. S2 is useful as a visualisation of "what the physics says", clearly labelled, not as evidence.
+
+## Research summary (citations not re-checked today: marked unverified)
+
+| Work | Idea we used | Status |
+|---|---|---|
+| PhysGen (Liu et al., ECCV 2024, github.com/stevenlsw/physgen) | rigid-body sim drives the motion, generator renders it | idea only; own code; unverified details |
+| PhyT2V (Xue et al., 2024/25) | LLM critiques the video against the prompt and rewrites it, iterated | re-implemented as S4 with Gemini; unverified details |
+| Video-T1 (test-time scaling for video, 2025) | best-of-N with a verifier | S3 uses physics checks only as the verifier; unverified details |
+| CrashTwin (arXiv 2606.28757, github.com/phai-lab/CrashTwin) | momentum residual Jp, energy gain JE, contact = centres within 1.2(r1+r2) for 3 frames | re-implemented from the plan's description; exact radius and window not verified; their published Cosmos / Veo numbers not reproduced here |
+| Kimbrough, SAE 2004-01-1222 | Monte-Carlo / ABC accident reconstruction, accept within eps | idea; unverified |
+| NFI / Kager et al. (MC-Crash practice) | likelihood ratio between two scenarios, report at several eps | idea; unverified |
+| Physics-IQ (google-deepmind/physics-IQ-benchmark, Apache-2.0) | spatial / spatiotemporal IoU of motion masks | re-implemented (frame differences, 10 Hz, 10 time bins), not the official code |
+
+## Not done / caveats
+
+- Only 2 dev pairs went to Reactor; no held-out PAN numbers. Sim-only numbers cover all 28 cases.
+- Angular momentum residual (JH) not implemented.
+- The dataset was being rebuilt while the lab ran; ABC rows reflect the case files at run time (11:10-11:25).
+- CARLA's `impact_side` in the old `carla_out` runs came from the actor location, not the contact point, so it is not
+  used for validation.
+- Tracker uses fixed HSV thresholds tuned on CARLA blue/red; it will not transfer to real footage.
+
+## Reproduce
+
+```
+python3 -m physics.run_lab sim
+python3 -m physics.run_lab abc --n 150
+python3 -m physics.run_lab track
+python3 -m physics.run_lab gen --pairs leftturn_t10_j189a_v0_rA tbone_t10_j23b_v0_rB --strategies S0 S1 S2 --k 3
+python3 -m physics.run_lab s4 --pairs leftturn_t10_j189a_v0_rA tbone_t10_j23b_v0_rB --k 3
+python3 -m physics.run_lab score && python3 -m physics.run_lab report
+```
