@@ -3,6 +3,33 @@
 Status log (newest first). Numbers live in `docs/steering.json`; per-step logs are in
 `runs/steering/<pair>/<arm>/<story>_s<seed>/events.jsonl`.
 
+## 13:05 decision rule (written before dev K = 10 is scored)
+
+At 1-3 matched dev seeds, the keep-last arms fix the rendering problem:
+
+| Arm | Tracker-valid | Paired votes correct | Pair flips |
+|---|---|---|---|
+| V1c1p0kr | 12/12 | 8/12 | 1/2 |
+| V1c1p0k | 11/12 | 5/10 | 1/2 |
+| V0 | 11/12 | 8/10 | 2/2 |
+
+kr is not better than V0 on votes yet, so the held-out gate is not met.
+
+Two controls are added so that any gain can be attributed:
+
+- **V0r:** V0 with the same validity-only re-roll rule.
+- **V1c1p0krt:** the same cuts, re-timed captions and re-rolls as kr, but no Carbon or Astra. This is plain
+  short-horizon re-anchoring.
+
+**Rule for running kr on held-out.** On dev at seeds 1-10, all of these must hold:
+
+1. kr tracker-valid >= V0.
+2. kr paired-vote correct rate >= V0's.
+3. kr wrong calls (sign test p < 0.1 per case) <= V0's.
+4. kr beats both V0r and V1c1p0krt on correct votes.
+
+Otherwise held-out runs V0 only (it is already generating) and the steering result is reported as negative.
+
 ## 12:52 interim: dev pairs at K = 3 (V0 has more seeds landing): chaining into the collision breaks rendering
 
 Scored on the remote box with the same tracker -> `ending` pipeline for every arm (`docs/steering.json`).
