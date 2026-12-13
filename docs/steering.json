@@ -1,0 +1,2334 @@
+{
+ "pairs": [
+  "leftturn_t10_j189a_v0_rA",
+  "tbone_t10_j23b_v0_rB"
+ ],
+ "table": [
+  {
+   "arm": "V0",
+   "videos": 24,
+   "steered_steps_mean": 0.0,
+   "seconds_median": 8.04,
+   "tracker_valid": "23/24",
+   "extra_car": "4/24",
+   "vanished": "1/24",
+   "contact": "23/24",
+   "still_moving_end": "2/24",
+   "adherence_median_m": 1.92,
+   "end_err_true_m": 4.98,
+   "end_err_false_m": 7.0,
+   "pair_flips": "1/2 (2 called)",
+   "paired_seed_votes_correct": "18/22"
+  },
+  {
+   "arm": "V1c2p5",
+   "videos": 12,
+   "steered_steps_mean": 0.0,
+   "seconds_median": 8.21,
+   "tracker_valid": "5/12",
+   "extra_car": "6/12",
+   "vanished": "7/12",
+   "contact": "7/12",
+   "still_moving_end": "7/12",
+   "adherence_median_m": 2.24,
+   "end_err_true_m": 9.92,
+   "end_err_false_m": 10.42,
+   "pair_flips": "0/2 (0 called)",
+   "paired_seed_votes_correct": "4/4"
+  },
+  {
+   "arm": "V1c1p0",
+   "videos": 12,
+   "steered_steps_mean": 1.0,
+   "seconds_median": 8.46,
+   "tracker_valid": "3/12",
+   "extra_car": "7/12",
+   "vanished": "9/12",
+   "contact": "10/12",
+   "still_moving_end": "7/12",
+   "adherence_median_m": 1.6,
+   "end_err_true_m": 18.48,
+   "end_err_false_m": 17.09,
+   "pair_flips": "0/2 (0 called)",
+   "paired_seed_votes_correct": "0/0"
+  },
+  {
+   "arm": "V2",
+   "videos": 12,
+   "steered_steps_mean": 0.0,
+   "seconds_median": 10.08,
+   "tracker_valid": "10/12",
+   "extra_car": "2/12",
+   "vanished": "2/12",
+   "contact": "12/12",
+   "still_moving_end": "4/12",
+   "adherence_median_m": 2.24,
+   "end_err_true_m": 9.78,
+   "end_err_false_m": 11.76,
+   "pair_flips": "0/2 (2 called)",
+   "paired_seed_votes_correct": "4/8"
+  }
+ ],
+ "per_pair_case_correct": {
+  "V0": {
+   "leftturn_t10_j189a_v0_rA": [
+    false,
+    true
+   ],
+   "tbone_t10_j23b_v0_rB": [
+    true,
+    true
+   ]
+  },
+  "V1c2p5": {
+   "leftturn_t10_j189a_v0_rA": [
+    null,
+    null
+   ],
+   "tbone_t10_j23b_v0_rB": [
+    null,
+    null
+   ]
+  },
+  "V1c1p0": {
+   "leftturn_t10_j189a_v0_rA": [
+    null,
+    null
+   ],
+   "tbone_t10_j23b_v0_rB": [
+    null,
+    null
+   ]
+  },
+  "V2": {
+   "leftturn_t10_j189a_v0_rA": [
+    true,
+    false
+   ],
+   "tbone_t10_j23b_v0_rB": [
+    false,
+    true
+   ]
+  }
+ },
+ "clips_charged": 0,
+ "llm_calls": 0,
+ "rows": [
+  {
+   "dir": "leftturn_t10_j189a_v0_rA/V0/A_s1",
+   "pair": "leftturn_t10_j189a_v0_rA",
+   "arm": "V0",
+   "story": "A",
+   "seed": 1,
+   "steered_steps": 0,
+   "n_frames": 193,
+   "seconds": 8.04,
+   "valid": true,
+   "reasons": [],
+   "notes": [],
+   "vanished": false,
+   "extra_car": false,
+   "dup_frame_frac": 0.0,
+   "still_moving_end": false,
+   "contact": true,
+   "contact_t": 2.67,
+   "min_gap_m": 0.0,
+   "adherence_m": 2.79,
+   "n_adh": 8,
+   "per_case": {
+    "leftturn_t10_j189a_v0_rA_tx": {
+     "true_story": "B",
+     "D": 4.117934418689051,
+     "pos_max_m": 3.83642193258333
+    },
+    "leftturn_t10_j189a_v0_rA_ty": {
+     "true_story": "A",
+     "D": 5.645246845232485,
+     "pos_max_m": 5.969913128431061
+    }
+   }
+  },
+  {
+   "dir": "leftturn_t10_j189a_v0_rA/V0/A_s2",
+   "pair": "leftturn_t10_j189a_v0_rA",
+   "arm": "V0",
+   "story": "A",
+   "seed": 2,
+   "steered_steps": 0,
+   "retries": 0,
+   "n_frames": 193,
+   "seconds": 8.04,
+   "valid": true,
+   "reasons": [],
+   "notes": [],
+   "vanished": false,
+   "extra_car": false,
+   "dup_frame_frac": 0.0,
+   "still_moving_end": false,
+   "contact": true,
+   "contact_t": 2.08,
+   "min_gap_m": 0.0,
+   "adherence_m": 2.38,
+   "n_adh": 6,
+   "per_case": {
+    "leftturn_t10_j189a_v0_rA_tx": {
+     "true_story": "B",
+     "D": 4.056934477329343,
+     "pos_max_m": 1.9066563119645266
+    },
+    "leftturn_t10_j189a_v0_rA_ty": {
+     "true_story": "A",
+     "D": 6.731664518972255,
+     "pos_max_m": 6.341382645883383
+    }
+   }
+  },
+  {
+   "dir": "leftturn_t10_j189a_v0_rA/V0/A_s3",
+   "pair": "leftturn_t10_j189a_v0_rA",
+   "arm": "V0",
+   "story": "A",
+   "seed": 3,
+   "steered_steps": 0,
+   "retries": 0,
+   "n_frames": 193,
+   "seconds": 8.04,
+   "valid": true,
+   "reasons": [],
+   "notes": [],
+   "vanished": false,
+   "extra_car": false,
+   "dup_frame_frac": 0.0,
+   "still_moving_end": false,
+   "contact": true,
+   "contact_t": 1.92,
+   "min_gap_m": 0.0,
+   "adherence_m": 2.89,
+   "n_adh": 6,
+   "per_case": {
+    "leftturn_t10_j189a_v0_rA_tx": {
+     "true_story": "B",
+     "D": 4.988401646764366,
+     "pos_max_m": 4.3657809844421
+    },
+    "leftturn_t10_j189a_v0_rA_ty": {
+     "true_story": "A",
+     "D": 2.53463901755297,
+     "pos_max_m": 3.0680251383487533
+    }
+   }
+  },
+  {
+   "dir": "leftturn_t10_j189a_v0_rA/V0/A_s4",
+   "pair": "leftturn_t10_j189a_v0_rA",
+   "arm": "V0",
+   "story": "A",
+   "seed": 4,
+   "steered_steps": 0,
+   "retries": 0,
+   "n_frames": 193,
+   "seconds": 8.04,
+   "valid": true,
+   "reasons": [],
+   "notes": [],
+   "vanished": false,
+   "extra_car": false,
+   "dup_frame_frac": 0.0,
+   "still_moving_end": false,
+   "contact": true,
+   "contact_t": 2.83,
+   "min_gap_m": 0.0,
+   "adherence_m": 4.95,
+   "n_adh": 8,
+   "per_case": {
+    "leftturn_t10_j189a_v0_rA_tx": {
+     "true_story": "B",
+     "D": 2.522779410132722,
+     "pos_max_m": 3.067729032329934
+    },
+    "leftturn_t10_j189a_v0_rA_ty": {
+     "true_story": "A",
+     "D": 6.5400935639650974,
+     "pos_max_m": 6.593349569055556
+    }
+   }
+  },
+  {
+   "dir": "leftturn_t10_j189a_v0_rA/V0/A_s5",
+   "pair": "leftturn_t10_j189a_v0_rA",
+   "arm": "V0",
+   "story": "A",
+   "seed": 5,
+   "steered_steps": 0,
+   "retries": 0,
+   "n_frames": 193,
+   "seconds": 8.04,
+   "valid": true,
+   "reasons": [],
+   "notes": [],
+   "vanished": false,
+   "extra_car": false,
+   "dup_frame_frac": 0.0,
+   "still_moving_end": false,
+   "contact": true,
+   "contact_t": 2.58,
+   "min_gap_m": 0.0,
+   "adherence_m": 2.74,
+   "n_adh": 8,
+   "per_case": {
+    "leftturn_t10_j189a_v0_rA_tx": {
+     "true_story": "B",
+     "D": 7.092979989511886,
+     "pos_max_m": 6.050501542904401
+    },
+    "leftturn_t10_j189a_v0_rA_ty": {
+     "true_story": "A",
+     "D": 6.721091141247156,
+     "pos_max_m": 8.909568657836676
+    }
+   }
+  },
+  {
+   "dir": "leftturn_t10_j189a_v0_rA/V0/A_s6",
+   "pair": "leftturn_t10_j189a_v0_rA",
+   "arm": "V0",
+   "story": "A",
+   "seed": 6,
+   "steered_steps": 0,
+   "retries": 0,
+   "n_frames": 193,
+   "seconds": 8.04,
+   "valid": true,
+   "reasons": [],
+   "notes": [
+    "more than one blue car-sized blob near the end",
+    "car B still moving at the end (0.9 m in tail)"
+   ],
+   "vanished": false,
+   "extra_car": true,
+   "dup_frame_frac": 0.383,
+   "still_moving_end": true,
+   "contact": true,
+   "contact_t": 2.04,
+   "min_gap_m": 0.0,
+   "adherence_m": 2.82,
+   "n_adh": 6,
+   "per_case": {
+    "leftturn_t10_j189a_v0_rA_tx": {
+     "true_story": "B",
+     "D": 8.904620206197912,
+     "pos_max_m": 4.733232612313314
+    },
+    "leftturn_t10_j189a_v0_rA_ty": {
+     "true_story": "A",
+     "D": 5.912660065325224,
+     "pos_max_m": 8.425711260513236
+    }
+   }
+  },
+  {
+   "dir": "leftturn_t10_j189a_v0_rA/V0/B_s1",
+   "pair": "leftturn_t10_j189a_v0_rA",
+   "arm": "V0",
+   "story": "B",
+   "seed": 1,
+   "steered_steps": 0,
+   "n_frames": 193,
+   "seconds": 8.04,
+   "valid": true,
+   "reasons": [],
+   "notes": [],
+   "vanished": false,
+   "extra_car": false,
+   "dup_frame_frac": 0.0,
+   "still_moving_end": false,
+   "contact": true,
+   "contact_t": 2.46,
+   "min_gap_m": 0.0,
+   "adherence_m": 1.93,
+   "n_adh": 8,
+   "per_case": {
+    "leftturn_t10_j189a_v0_rA_tx": {
+     "true_story": "B",
+     "D": 8.072850000931284,
+     "pos_max_m": 3.672858334375607
+    },
+    "leftturn_t10_j189a_v0_rA_ty": {
+     "true_story": "A",
+     "D": 6.456994599926936,
+     "pos_max_m": 7.0021171401592825
+    }
+   }
+  },
+  {
+   "dir": "leftturn_t10_j189a_v0_rA/V0/B_s2",
+   "pair": "leftturn_t10_j189a_v0_rA",
+   "arm": "V0",
+   "story": "B",
+   "seed": 2,
+   "steered_steps": 0,
+   "retries": 0,
+   "n_frames": 193,
+   "seconds": 8.04,
+   "valid": true,
+   "reasons": [],
+   "notes": [],
+   "vanished": false,
+   "extra_car": false,
+   "dup_frame_frac": 0.0,
+   "still_moving_end": false,
+   "contact": true,
+   "contact_t": 2.0,
+   "min_gap_m": 0.0,
+   "adherence_m": 1.91,
+   "n_adh": 6,
+   "per_case": {
+    "leftturn_t10_j189a_v0_rA_tx": {
+     "true_story": "B",
+     "D": 3.2623338542507487,
+     "pos_max_m": 1.9961749321822653
+    },
+    "leftturn_t10_j189a_v0_rA_ty": {
+     "true_story": "A",
+     "D": 6.105265490925029,
+     "pos_max_m": 6.1713175221634895
+    }
+   }
+  },
+  {
+   "dir": "leftturn_t10_j189a_v0_rA/V0/B_s3",
+   "pair": "leftturn_t10_j189a_v0_rA",
+   "arm": "V0",
+   "story": "B",
+   "seed": 3,
+   "steered_steps": 0,
+   "retries": 0,
+   "n_frames": 193,
+   "seconds": 8.04,
+   "valid": true,
+   "reasons": [],
+   "notes": [],
+   "vanished": false,
+   "extra_car": false,
+   "dup_frame_frac": 0.0,
+   "still_moving_end": false,
+   "contact": true,
+   "contact_t": 1.88,
+   "min_gap_m": 0.0,
+   "adherence_m": 1.73,
+   "n_adh": 6,
+   "per_case": {
+    "leftturn_t10_j189a_v0_rA_tx": {
+     "true_story": "B",
+     "D": 3.4517909362618115,
+     "pos_max_m": 2.5921830463833833
+    },
+    "leftturn_t10_j189a_v0_rA_ty": {
+     "true_story": "A",
+     "D": 2.613515956543422,
+     "pos_max_m": 4.2424530901207635
+    }
+   }
+  },
+  {
+   "dir": "leftturn_t10_j189a_v0_rA/V0/B_s4",
+   "pair": "leftturn_t10_j189a_v0_rA",
+   "arm": "V0",
+   "story": "B",
+   "seed": 4,
+   "steered_steps": 0,
+   "retries": 0,
+   "n_frames": 193,
+   "seconds": 8.04,
+   "valid": true,
+   "reasons": [],
+   "notes": [],
+   "vanished": false,
+   "extra_car": false,
+   "dup_frame_frac": 0.0,
+   "still_moving_end": false,
+   "contact": true,
+   "contact_t": 1.25,
+   "min_gap_m": 0.0,
+   "adherence_m": 4.29,
+   "n_adh": 4,
+   "per_case": {
+    "leftturn_t10_j189a_v0_rA_tx": {
+     "true_story": "B",
+     "D": 2.8362704016571034,
+     "pos_max_m": 2.6422408251519456
+    },
+    "leftturn_t10_j189a_v0_rA_ty": {
+     "true_story": "A",
+     "D": 6.46477433596467,
+     "pos_max_m": 6.843162859104956
+    }
+   }
+  },
+  {
+   "dir": "leftturn_t10_j189a_v0_rA/V0/B_s5",
+   "pair": "leftturn_t10_j189a_v0_rA",
+   "arm": "V0",
+   "story": "B",
+   "seed": 5,
+   "steered_steps": 0,
+   "retries": 0,
+   "n_frames": 193,
+   "seconds": 8.04,
+   "valid": true,
+   "reasons": [],
+   "notes": [],
+   "vanished": false,
+   "extra_car": false,
+   "dup_frame_frac": 0.0,
+   "still_moving_end": false,
+   "contact": true,
+   "contact_t": 2.46,
+   "min_gap_m": 0.0,
+   "adherence_m": 2.45,
+   "n_adh": 8,
+   "per_case": {
+    "leftturn_t10_j189a_v0_rA_tx": {
+     "true_story": "B",
+     "D": 6.965482697235896,
+     "pos_max_m": 5.99670675144866
+    },
+    "leftturn_t10_j189a_v0_rA_ty": {
+     "true_story": "A",
+     "D": 7.053015135234255,
+     "pos_max_m": 9.12156461483556
+    }
+   }
+  },
+  {
+   "dir": "leftturn_t10_j189a_v0_rA/V0/B_s6",
+   "pair": "leftturn_t10_j189a_v0_rA",
+   "arm": "V0",
+   "story": "B",
+   "seed": 6,
+   "steered_steps": 0,
+   "retries": 0,
+   "n_frames": 193,
+   "seconds": 8.04,
+   "valid": true,
+   "reasons": [],
+   "notes": [],
+   "vanished": false,
+   "extra_car": false,
+   "dup_frame_frac": 0.0,
+   "still_moving_end": false,
+   "contact": false,
+   "contact_t": null,
+   "min_gap_m": 0.7971080063020404,
+   "adherence_m": 1.69,
+   "n_adh": 6,
+   "per_case": {
+    "leftturn_t10_j189a_v0_rA_tx": {
+     "true_story": "B",
+     "D": 7.059993350142859,
+     "pos_max_m": 5.048156093969683
+    },
+    "leftturn_t10_j189a_v0_rA_ty": {
+     "true_story": "A",
+     "D": 7.475038644821984,
+     "pos_max_m": 9.109303850681496
+    }
+   }
+  },
+  {
+   "dir": "leftturn_t10_j189a_v0_rA/V1c1p0/A_s1",
+   "pair": "leftturn_t10_j189a_v0_rA",
+   "arm": "V1c1p0",
+   "story": "A",
+   "seed": 1,
+   "steered_steps": 2,
+   "retries": 0,
+   "n_frames": 199,
+   "seconds": 8.29,
+   "valid": false,
+   "reasons": [
+    "car A missing in 43% of frames",
+    "car A not visible at the end (vanished or recoloured)",
+    "car B not visible at the end (vanished or recoloured)"
+   ],
+   "notes": [],
+   "vanished": true,
+   "extra_car": false,
+   "dup_frame_frac": 0.0,
+   "still_moving_end": false,
+   "contact": true,
+   "contact_t": 2.46,
+   "min_gap_m": 0.0,
+   "adherence_m": 2.35,
+   "n_adh": 8,
+   "per_case": {
+    "leftturn_t10_j189a_v0_rA_tx": {
+     "true_story": "B",
+     "D": null,
+     "pos_max_m": null
+    },
+    "leftturn_t10_j189a_v0_rA_ty": {
+     "true_story": "A",
+     "D": null,
+     "pos_max_m": null
+    }
+   }
+  },
+  {
+   "dir": "leftturn_t10_j189a_v0_rA/V1c1p0/A_s2",
+   "pair": "leftturn_t10_j189a_v0_rA",
+   "arm": "V1c1p0",
+   "story": "A",
+   "seed": 2,
+   "steered_steps": 1,
+   "retries": 0,
+   "n_frames": 207,
+   "seconds": 8.62,
+   "valid": false,
+   "reasons": [
+    "car A missing in 34% of frames",
+    "car A not visible at the end (vanished or recoloured)",
+    "car B not visible at the end (vanished or recoloured)"
+   ],
+   "notes": [],
+   "vanished": true,
+   "extra_car": false,
+   "dup_frame_frac": 0.0,
+   "still_moving_end": false,
+   "contact": true,
+   "contact_t": 1.88,
+   "min_gap_m": 0.0,
+   "adherence_m": 3.15,
+   "n_adh": 6,
+   "per_case": {
+    "leftturn_t10_j189a_v0_rA_tx": {
+     "true_story": "B",
+     "D": null,
+     "pos_max_m": null
+    },
+    "leftturn_t10_j189a_v0_rA_ty": {
+     "true_story": "A",
+     "D": null,
+     "pos_max_m": null
+    }
+   }
+  },
+  {
+   "dir": "leftturn_t10_j189a_v0_rA/V1c1p0/A_s3",
+   "pair": "leftturn_t10_j189a_v0_rA",
+   "arm": "V1c1p0",
+   "story": "A",
+   "seed": 3,
+   "steered_steps": 2,
+   "retries": 0,
+   "n_frames": 199,
+   "seconds": 8.29,
+   "valid": true,
+   "reasons": [],
+   "notes": [
+    "car A still moving at the end (4.3 m in tail)",
+    "car B still moving at the end (5.9 m in tail)"
+   ],
+   "vanished": false,
+   "extra_car": false,
+   "dup_frame_frac": 0.09,
+   "still_moving_end": true,
+   "contact": true,
+   "contact_t": 2.54,
+   "min_gap_m": 0.0,
+   "adherence_m": 3.0,
+   "n_adh": 8,
+   "per_case": {
+    "leftturn_t10_j189a_v0_rA_tx": {
+     "true_story": "B",
+     "D": 145.08524487533342,
+     "pos_max_m": 31.7947468360214
+    },
+    "leftturn_t10_j189a_v0_rA_ty": {
+     "true_story": "A",
+     "D": 157.09801064345024,
+     "pos_max_m": 37.02857418531884
+    }
+   }
+  },
+  {
+   "dir": "leftturn_t10_j189a_v0_rA/V1c1p0/B_s1",
+   "pair": "leftturn_t10_j189a_v0_rA",
+   "arm": "V1c1p0",
+   "story": "B",
+   "seed": 1,
+   "steered_steps": 1,
+   "retries": 0,
+   "n_frames": 213,
+   "seconds": 8.88,
+   "valid": false,
+   "reasons": [
+    "car B not visible at the end (vanished or recoloured)"
+   ],
+   "notes": [
+    "car A still moving at the end (5.7 m in tail)",
+    "more than one blue car-sized blob near the end"
+   ],
+   "vanished": true,
+   "extra_car": true,
+   "dup_frame_frac": 0.099,
+   "still_moving_end": true,
+   "contact": true,
+   "contact_t": 2.29,
+   "min_gap_m": 0.0,
+   "adherence_m": 1.48,
+   "n_adh": 6,
+   "per_case": {
+    "leftturn_t10_j189a_v0_rA_tx": {
+     "true_story": "B",
+     "D": null,
+     "pos_max_m": null
+    },
+    "leftturn_t10_j189a_v0_rA_ty": {
+     "true_story": "A",
+     "D": null,
+     "pos_max_m": null
+    }
+   }
+  },
+  {
+   "dir": "leftturn_t10_j189a_v0_rA/V1c1p0/B_s2",
+   "pair": "leftturn_t10_j189a_v0_rA",
+   "arm": "V1c1p0",
+   "story": "B",
+   "seed": 2,
+   "steered_steps": 1,
+   "retries": 0,
+   "n_frames": 207,
+   "seconds": 8.62,
+   "valid": false,
+   "reasons": [
+    "car A missing in 34% of frames",
+    "car A not visible at the end (vanished or recoloured)",
+    "car B not visible at the end (vanished or recoloured)"
+   ],
+   "notes": [],
+   "vanished": true,
+   "extra_car": true,
+   "dup_frame_frac": 0.106,
+   "still_moving_end": false,
+   "contact": true,
+   "contact_t": 1.88,
+   "min_gap_m": 0.0,
+   "adherence_m": 2.63,
+   "n_adh": 6,
+   "per_case": {
+    "leftturn_t10_j189a_v0_rA_tx": {
+     "true_story": "B",
+     "D": null,
+     "pos_max_m": null
+    },
+    "leftturn_t10_j189a_v0_rA_ty": {
+     "true_story": "A",
+     "D": null,
+     "pos_max_m": null
+    }
+   }
+  },
+  {
+   "dir": "leftturn_t10_j189a_v0_rA/V1c1p0/B_s3",
+   "pair": "leftturn_t10_j189a_v0_rA",
+   "arm": "V1c1p0",
+   "story": "B",
+   "seed": 3,
+   "steered_steps": 1,
+   "retries": 0,
+   "n_frames": 216,
+   "seconds": 9.0,
+   "valid": false,
+   "reasons": [
+    "car A missing in 42% of frames",
+    "car A not visible at the end (vanished or recoloured)"
+   ],
+   "notes": [],
+   "vanished": true,
+   "extra_car": false,
+   "dup_frame_frac": 0.0,
+   "still_moving_end": false,
+   "contact": true,
+   "contact_t": 2.21,
+   "min_gap_m": 0.0,
+   "adherence_m": 1.48,
+   "n_adh": 6,
+   "per_case": {
+    "leftturn_t10_j189a_v0_rA_tx": {
+     "true_story": "B",
+     "D": null,
+     "pos_max_m": null
+    },
+    "leftturn_t10_j189a_v0_rA_ty": {
+     "true_story": "A",
+     "D": null,
+     "pos_max_m": null
+    }
+   }
+  },
+  {
+   "dir": "leftturn_t10_j189a_v0_rA/V1c2p5/A_s1",
+   "pair": "leftturn_t10_j189a_v0_rA",
+   "arm": "V1c2p5",
+   "story": "A",
+   "seed": 1,
+   "steered_steps": 0,
+   "retries": 0,
+   "n_frames": 196,
+   "seconds": 8.17,
+   "valid": false,
+   "reasons": [
+    "car A missing in 40% of frames",
+    "car A not visible at the end (vanished or recoloured)",
+    "car B not visible at the end (vanished or recoloured)"
+   ],
+   "notes": [],
+   "vanished": true,
+   "extra_car": false,
+   "dup_frame_frac": 0.0,
+   "still_moving_end": false,
+   "contact": true,
+   "contact_t": 2.33,
+   "min_gap_m": 0.0,
+   "adherence_m": 2.42,
+   "n_adh": 8,
+   "per_case": {
+    "leftturn_t10_j189a_v0_rA_tx": {
+     "true_story": "B",
+     "D": null,
+     "pos_max_m": null
+    },
+    "leftturn_t10_j189a_v0_rA_ty": {
+     "true_story": "A",
+     "D": null,
+     "pos_max_m": null
+    }
+   }
+  },
+  {
+   "dir": "leftturn_t10_j189a_v0_rA/V1c2p5/A_s2",
+   "pair": "leftturn_t10_j189a_v0_rA",
+   "arm": "V1c2p5",
+   "story": "A",
+   "seed": 2,
+   "steered_steps": 0,
+   "retries": 0,
+   "n_frames": 196,
+   "seconds": 8.17,
+   "valid": false,
+   "reasons": [
+    "car A not visible at the end (vanished or recoloured)"
+   ],
+   "notes": [
+    "car B still moving at the end (3.6 m in tail)"
+   ],
+   "vanished": true,
+   "extra_car": false,
+   "dup_frame_frac": 0.005,
+   "still_moving_end": true,
+   "contact": true,
+   "contact_t": 2.42,
+   "min_gap_m": 0.0,
+   "adherence_m": 3.53,
+   "n_adh": 8,
+   "per_case": {
+    "leftturn_t10_j189a_v0_rA_tx": {
+     "true_story": "B",
+     "D": null,
+     "pos_max_m": null
+    },
+    "leftturn_t10_j189a_v0_rA_ty": {
+     "true_story": "A",
+     "D": null,
+     "pos_max_m": null
+    }
+   }
+  },
+  {
+   "dir": "leftturn_t10_j189a_v0_rA/V1c2p5/A_s3",
+   "pair": "leftturn_t10_j189a_v0_rA",
+   "arm": "V1c2p5",
+   "story": "A",
+   "seed": 3,
+   "steered_steps": 0,
+   "retries": 0,
+   "n_frames": 198,
+   "seconds": 8.25,
+   "valid": true,
+   "reasons": [],
+   "notes": [],
+   "vanished": false,
+   "extra_car": false,
+   "dup_frame_frac": 0.0,
+   "still_moving_end": false,
+   "contact": false,
+   "contact_t": null,
+   "min_gap_m": 2.6587892814485015,
+   "adherence_m": 3.34,
+   "n_adh": 8,
+   "per_case": {
+    "leftturn_t10_j189a_v0_rA_tx": {
+     "true_story": "B",
+     "D": 7.0702465653630675,
+     "pos_max_m": 5.373760150301915
+    },
+    "leftturn_t10_j189a_v0_rA_ty": {
+     "true_story": "A",
+     "D": 1.333855381289949,
+     "pos_max_m": 3.266843722251974
+    }
+   }
+  },
+  {
+   "dir": "leftturn_t10_j189a_v0_rA/V1c2p5/B_s1",
+   "pair": "leftturn_t10_j189a_v0_rA",
+   "arm": "V1c2p5",
+   "story": "B",
+   "seed": 1,
+   "steered_steps": 0,
+   "retries": 0,
+   "n_frames": 195,
+   "seconds": 8.12,
+   "valid": false,
+   "reasons": [
+    "car B not visible at the end (vanished or recoloured)"
+   ],
+   "notes": [],
+   "vanished": true,
+   "extra_car": false,
+   "dup_frame_frac": 0.0,
+   "still_moving_end": false,
+   "contact": true,
+   "contact_t": 2.21,
+   "min_gap_m": 0.0,
+   "adherence_m": 2.13,
+   "n_adh": 8,
+   "per_case": {
+    "leftturn_t10_j189a_v0_rA_tx": {
+     "true_story": "B",
+     "D": null,
+     "pos_max_m": null
+    },
+    "leftturn_t10_j189a_v0_rA_ty": {
+     "true_story": "A",
+     "D": null,
+     "pos_max_m": null
+    }
+   }
+  },
+  {
+   "dir": "leftturn_t10_j189a_v0_rA/V1c2p5/B_s2",
+   "pair": "leftturn_t10_j189a_v0_rA",
+   "arm": "V1c2p5",
+   "story": "B",
+   "seed": 2,
+   "steered_steps": 0,
+   "retries": 0,
+   "n_frames": 193,
+   "seconds": 8.04,
+   "valid": false,
+   "reasons": [
+    "car A missing in 38% of frames",
+    "car A not visible at the end (vanished or recoloured)"
+   ],
+   "notes": [
+    "car B still moving at the end (5.1 m in tail)"
+   ],
+   "vanished": true,
+   "extra_car": false,
+   "dup_frame_frac": 0.021,
+   "still_moving_end": true,
+   "contact": true,
+   "contact_t": 2.25,
+   "min_gap_m": 0.0,
+   "adherence_m": 3.6,
+   "n_adh": 8,
+   "per_case": {
+    "leftturn_t10_j189a_v0_rA_tx": {
+     "true_story": "B",
+     "D": null,
+     "pos_max_m": null
+    },
+    "leftturn_t10_j189a_v0_rA_ty": {
+     "true_story": "A",
+     "D": null,
+     "pos_max_m": null
+    }
+   }
+  },
+  {
+   "dir": "leftturn_t10_j189a_v0_rA/V1c2p5/B_s3",
+   "pair": "leftturn_t10_j189a_v0_rA",
+   "arm": "V1c2p5",
+   "story": "B",
+   "seed": 3,
+   "steered_steps": 0,
+   "retries": 0,
+   "n_frames": 196,
+   "seconds": 8.17,
+   "valid": true,
+   "reasons": [],
+   "notes": [
+    "car A still moving at the end (1.6 m in tail)",
+    "car B still moving at the end (1.7 m in tail)"
+   ],
+   "vanished": false,
+   "extra_car": false,
+   "dup_frame_frac": 0.0,
+   "still_moving_end": true,
+   "contact": true,
+   "contact_t": 5.75,
+   "min_gap_m": 0.0,
+   "adherence_m": 2.19,
+   "n_adh": 8,
+   "per_case": {
+    "leftturn_t10_j189a_v0_rA_tx": {
+     "true_story": "B",
+     "D": 5.048659943999551,
+     "pos_max_m": 5.5159681412024195
+    },
+    "leftturn_t10_j189a_v0_rA_ty": {
+     "true_story": "A",
+     "D": 9.784420176731336,
+     "pos_max_m": 10.418645307217714
+    }
+   }
+  },
+  {
+   "dir": "leftturn_t10_j189a_v0_rA/V2/A_s1",
+   "pair": "leftturn_t10_j189a_v0_rA",
+   "arm": "V2",
+   "story": "A",
+   "seed": 1,
+   "steered_steps": 0,
+   "n_frames": 242,
+   "seconds": 10.08,
+   "valid": true,
+   "reasons": [],
+   "notes": [
+    "more than one blue car-sized blob near the end",
+    "car B still moving at the end (1.8 m in tail)"
+   ],
+   "vanished": false,
+   "extra_car": true,
+   "dup_frame_frac": 0.037,
+   "still_moving_end": true,
+   "contact": true,
+   "contact_t": 2.38,
+   "min_gap_m": 0.0,
+   "adherence_m": 2.42,
+   "n_adh": 8,
+   "per_case": {
+    "leftturn_t10_j189a_v0_rA_tx": {
+     "true_story": "B",
+     "D": 4.373254316028499,
+     "pos_max_m": 4.230728349059224
+    },
+    "leftturn_t10_j189a_v0_rA_ty": {
+     "true_story": "A",
+     "D": 4.930178153815609,
+     "pos_max_m": 4.502115076314203
+    }
+   }
+  },
+  {
+   "dir": "leftturn_t10_j189a_v0_rA/V2/A_s2",
+   "pair": "leftturn_t10_j189a_v0_rA",
+   "arm": "V2",
+   "story": "A",
+   "seed": 2,
+   "steered_steps": 0,
+   "retries": 0,
+   "n_frames": 242,
+   "seconds": 10.08,
+   "valid": false,
+   "reasons": [
+    "car A not visible at the end (vanished or recoloured)",
+    "car B missing in 33% of frames",
+    "car B not visible at the end (vanished or recoloured)"
+   ],
+   "notes": [],
+   "vanished": true,
+   "extra_car": false,
+   "dup_frame_frac": 0.0,
+   "still_moving_end": false,
+   "contact": true,
+   "contact_t": 2.46,
+   "min_gap_m": 0.0,
+   "adherence_m": 3.53,
+   "n_adh": 8,
+   "per_case": {
+    "leftturn_t10_j189a_v0_rA_tx": {
+     "true_story": "B",
+     "D": null,
+     "pos_max_m": null
+    },
+    "leftturn_t10_j189a_v0_rA_ty": {
+     "true_story": "A",
+     "D": null,
+     "pos_max_m": null
+    }
+   }
+  },
+  {
+   "dir": "leftturn_t10_j189a_v0_rA/V2/A_s3",
+   "pair": "leftturn_t10_j189a_v0_rA",
+   "arm": "V2",
+   "story": "A",
+   "seed": 3,
+   "steered_steps": 0,
+   "retries": 0,
+   "n_frames": 242,
+   "seconds": 10.08,
+   "valid": true,
+   "reasons": [],
+   "notes": [],
+   "vanished": false,
+   "extra_car": false,
+   "dup_frame_frac": 0.0,
+   "still_moving_end": false,
+   "contact": true,
+   "contact_t": 2.46,
+   "min_gap_m": 0.0,
+   "adherence_m": 3.34,
+   "n_adh": 8,
+   "per_case": {
+    "leftturn_t10_j189a_v0_rA_tx": {
+     "true_story": "B",
+     "D": 22.885070225668105,
+     "pos_max_m": 15.65099411120178
+    },
+    "leftturn_t10_j189a_v0_rA_ty": {
+     "true_story": "A",
+     "D": 25.737212192695132,
+     "pos_max_m": 15.97672024592826
+    }
+   }
+  },
+  {
+   "dir": "leftturn_t10_j189a_v0_rA/V2/B_s1",
+   "pair": "leftturn_t10_j189a_v0_rA",
+   "arm": "V2",
+   "story": "B",
+   "seed": 1,
+   "steered_steps": 0,
+   "n_frames": 242,
+   "seconds": 10.08,
+   "valid": true,
+   "reasons": [],
+   "notes": [],
+   "vanished": false,
+   "extra_car": false,
+   "dup_frame_frac": 0.0,
+   "still_moving_end": false,
+   "contact": true,
+   "contact_t": 2.29,
+   "min_gap_m": 0.0,
+   "adherence_m": 2.13,
+   "n_adh": 8,
+   "per_case": {
+    "leftturn_t10_j189a_v0_rA_tx": {
+     "true_story": "B",
+     "D": 4.262535342384509,
+     "pos_max_m": 3.4557024341492926
+    },
+    "leftturn_t10_j189a_v0_rA_ty": {
+     "true_story": "A",
+     "D": 3.9268897281033146,
+     "pos_max_m": 4.77477418238997
+    }
+   }
+  },
+  {
+   "dir": "leftturn_t10_j189a_v0_rA/V2/B_s2",
+   "pair": "leftturn_t10_j189a_v0_rA",
+   "arm": "V2",
+   "story": "B",
+   "seed": 2,
+   "steered_steps": 0,
+   "retries": 0,
+   "n_frames": 242,
+   "seconds": 10.08,
+   "valid": true,
+   "reasons": [],
+   "notes": [
+    "car B still moving at the end (6.6 m in tail)"
+   ],
+   "vanished": false,
+   "extra_car": false,
+   "dup_frame_frac": 0.0,
+   "still_moving_end": true,
+   "contact": true,
+   "contact_t": 2.33,
+   "min_gap_m": 0.0,
+   "adherence_m": 2.7,
+   "n_adh": 6,
+   "per_case": {
+    "leftturn_t10_j189a_v0_rA_tx": {
+     "true_story": "B",
+     "D": 33.57725536612629,
+     "pos_max_m": 17.918841833547784
+    },
+    "leftturn_t10_j189a_v0_rA_ty": {
+     "true_story": "A",
+     "D": 23.011118611510103,
+     "pos_max_m": 13.811602773619263
+    }
+   }
+  },
+  {
+   "dir": "leftturn_t10_j189a_v0_rA/V2/B_s3",
+   "pair": "leftturn_t10_j189a_v0_rA",
+   "arm": "V2",
+   "story": "B",
+   "seed": 3,
+   "steered_steps": 0,
+   "retries": 0,
+   "n_frames": 242,
+   "seconds": 10.08,
+   "valid": true,
+   "reasons": [],
+   "notes": [],
+   "vanished": false,
+   "extra_car": false,
+   "dup_frame_frac": 0.0,
+   "still_moving_end": false,
+   "contact": true,
+   "contact_t": 2.46,
+   "min_gap_m": 0.0,
+   "adherence_m": 2.2,
+   "n_adh": 8,
+   "per_case": {
+    "leftturn_t10_j189a_v0_rA_tx": {
+     "true_story": "B",
+     "D": 5.2878865521745455,
+     "pos_max_m": 3.370554181052377
+    },
+    "leftturn_t10_j189a_v0_rA_ty": {
+     "true_story": "A",
+     "D": 7.592237793063615,
+     "pos_max_m": 7.499045566568006
+    }
+   }
+  },
+  {
+   "dir": "tbone_t10_j23b_v0_rB/V0/A_s1",
+   "pair": "tbone_t10_j23b_v0_rB",
+   "arm": "V0",
+   "story": "A",
+   "seed": 1,
+   "steered_steps": 0,
+   "n_frames": 193,
+   "seconds": 8.04,
+   "valid": false,
+   "reasons": [
+    "car A missing in 49% of frames"
+   ],
+   "notes": [],
+   "vanished": true,
+   "extra_car": false,
+   "dup_frame_frac": 0.0,
+   "still_moving_end": false,
+   "contact": true,
+   "contact_t": 1.58,
+   "min_gap_m": 0.0,
+   "adherence_m": 1.0,
+   "n_adh": 4,
+   "per_case": {
+    "tbone_t10_j23b_v0_rB_tx": {
+     "true_story": "A",
+     "D": null,
+     "pos_max_m": null
+    },
+    "tbone_t10_j23b_v0_rB_ty": {
+     "true_story": "B",
+     "D": null,
+     "pos_max_m": null
+    }
+   }
+  },
+  {
+   "dir": "tbone_t10_j23b_v0_rB/V0/A_s2",
+   "pair": "tbone_t10_j23b_v0_rB",
+   "arm": "V0",
+   "story": "A",
+   "seed": 2,
+   "steered_steps": 0,
+   "retries": 0,
+   "n_frames": 193,
+   "seconds": 8.04,
+   "valid": true,
+   "reasons": [],
+   "notes": [
+    "more than one blue car-sized blob near the end"
+   ],
+   "vanished": false,
+   "extra_car": true,
+   "dup_frame_frac": 0.15,
+   "still_moving_end": false,
+   "contact": true,
+   "contact_t": 1.58,
+   "min_gap_m": 0.0,
+   "adherence_m": 2.63,
+   "n_adh": 2,
+   "per_case": {
+    "tbone_t10_j23b_v0_rB_tx": {
+     "true_story": "A",
+     "D": 6.61272932186216,
+     "pos_max_m": 4.596003381597863
+    },
+    "tbone_t10_j23b_v0_rB_ty": {
+     "true_story": "B",
+     "D": 15.33952059914601,
+     "pos_max_m": 8.451655776430044
+    }
+   }
+  },
+  {
+   "dir": "tbone_t10_j23b_v0_rB/V0/A_s3",
+   "pair": "tbone_t10_j23b_v0_rB",
+   "arm": "V0",
+   "story": "A",
+   "seed": 3,
+   "steered_steps": 0,
+   "retries": 0,
+   "n_frames": 193,
+   "seconds": 8.04,
+   "valid": true,
+   "reasons": [],
+   "notes": [],
+   "vanished": false,
+   "extra_car": false,
+   "dup_frame_frac": 0.0,
+   "still_moving_end": false,
+   "contact": true,
+   "contact_t": 1.33,
+   "min_gap_m": 0.0,
+   "adherence_m": 0.95,
+   "n_adh": 2,
+   "per_case": {
+    "tbone_t10_j23b_v0_rB_tx": {
+     "true_story": "A",
+     "D": 1.0598581378629182,
+     "pos_max_m": 1.2808792394638944
+    },
+    "tbone_t10_j23b_v0_rB_ty": {
+     "true_story": "B",
+     "D": 14.65017688988831,
+     "pos_max_m": 10.376509644915426
+    }
+   }
+  },
+  {
+   "dir": "tbone_t10_j23b_v0_rB/V0/A_s4",
+   "pair": "tbone_t10_j23b_v0_rB",
+   "arm": "V0",
+   "story": "A",
+   "seed": 4,
+   "steered_steps": 0,
+   "retries": 0,
+   "n_frames": 193,
+   "seconds": 8.04,
+   "valid": true,
+   "reasons": [],
+   "notes": [],
+   "vanished": false,
+   "extra_car": false,
+   "dup_frame_frac": 0.005,
+   "still_moving_end": false,
+   "contact": true,
+   "contact_t": 1.42,
+   "min_gap_m": 0.0,
+   "adherence_m": 0.88,
+   "n_adh": 4,
+   "per_case": {
+    "tbone_t10_j23b_v0_rB_tx": {
+     "true_story": "A",
+     "D": 1.468680060806145,
+     "pos_max_m": 2.768220549443621
+    },
+    "tbone_t10_j23b_v0_rB_ty": {
+     "true_story": "B",
+     "D": 13.940985114515097,
+     "pos_max_m": 11.509542189513823
+    }
+   }
+  },
+  {
+   "dir": "tbone_t10_j23b_v0_rB/V0/A_s5",
+   "pair": "tbone_t10_j23b_v0_rB",
+   "arm": "V0",
+   "story": "A",
+   "seed": 5,
+   "steered_steps": 0,
+   "retries": 0,
+   "n_frames": 193,
+   "seconds": 8.04,
+   "valid": true,
+   "reasons": [],
+   "notes": [],
+   "vanished": false,
+   "extra_car": false,
+   "dup_frame_frac": 0.016,
+   "still_moving_end": false,
+   "contact": true,
+   "contact_t": 1.33,
+   "min_gap_m": 0.0,
+   "adherence_m": 1.03,
+   "n_adh": 2,
+   "per_case": {
+    "tbone_t10_j23b_v0_rB_tx": {
+     "true_story": "A",
+     "D": 5.217089967431507,
+     "pos_max_m": 4.979554978807356
+    },
+    "tbone_t10_j23b_v0_rB_ty": {
+     "true_story": "B",
+     "D": 11.86417711785517,
+     "pos_max_m": 9.36696543283459
+    }
+   }
+  },
+  {
+   "dir": "tbone_t10_j23b_v0_rB/V0/A_s6",
+   "pair": "tbone_t10_j23b_v0_rB",
+   "arm": "V0",
+   "story": "A",
+   "seed": 6,
+   "steered_steps": 0,
+   "retries": 0,
+   "n_frames": 193,
+   "seconds": 8.04,
+   "valid": true,
+   "reasons": [],
+   "notes": [
+    "car A still moving at the end (0.6 m in tail)",
+    "car B still moving at the end (0.8 m in tail)"
+   ],
+   "vanished": false,
+   "extra_car": false,
+   "dup_frame_frac": 0.021,
+   "still_moving_end": true,
+   "contact": true,
+   "contact_t": 1.38,
+   "min_gap_m": 0.0,
+   "adherence_m": 1.71,
+   "n_adh": 4,
+   "per_case": {
+    "tbone_t10_j23b_v0_rB_tx": {
+     "true_story": "A",
+     "D": 3.2189082637109734,
+     "pos_max_m": 3.304810347140716
+    },
+    "tbone_t10_j23b_v0_rB_ty": {
+     "true_story": "B",
+     "D": 18.629398610948115,
+     "pos_max_m": 12.114404029051604
+    }
+   }
+  },
+  {
+   "dir": "tbone_t10_j23b_v0_rB/V0/B_s1",
+   "pair": "tbone_t10_j23b_v0_rB",
+   "arm": "V0",
+   "story": "B",
+   "seed": 1,
+   "steered_steps": 0,
+   "n_frames": 193,
+   "seconds": 8.04,
+   "valid": true,
+   "reasons": [],
+   "notes": [],
+   "vanished": false,
+   "extra_car": false,
+   "dup_frame_frac": 0.0,
+   "still_moving_end": false,
+   "contact": true,
+   "contact_t": 2.29,
+   "min_gap_m": 0.0,
+   "adherence_m": 2.5,
+   "n_adh": 6,
+   "per_case": {
+    "tbone_t10_j23b_v0_rB_tx": {
+     "true_story": "A",
+     "D": 9.680037392608199,
+     "pos_max_m": 6.830064667736397
+    },
+    "tbone_t10_j23b_v0_rB_ty": {
+     "true_story": "B",
+     "D": 5.811381290876086,
+     "pos_max_m": 7.7254092019736955
+    }
+   }
+  },
+  {
+   "dir": "tbone_t10_j23b_v0_rB/V0/B_s2",
+   "pair": "tbone_t10_j23b_v0_rB",
+   "arm": "V0",
+   "story": "B",
+   "seed": 2,
+   "steered_steps": 0,
+   "retries": 0,
+   "n_frames": 193,
+   "seconds": 8.04,
+   "valid": true,
+   "reasons": [],
+   "notes": [],
+   "vanished": false,
+   "extra_car": false,
+   "dup_frame_frac": 0.026,
+   "still_moving_end": false,
+   "contact": true,
+   "contact_t": 1.42,
+   "min_gap_m": 0.0,
+   "adherence_m": 1.78,
+   "n_adh": 4,
+   "per_case": {
+    "tbone_t10_j23b_v0_rB_tx": {
+     "true_story": "A",
+     "D": 7.3078425480521645,
+     "pos_max_m": 7.4693286879689476
+    },
+    "tbone_t10_j23b_v0_rB_ty": {
+     "true_story": "B",
+     "D": 8.82574336966493,
+     "pos_max_m": 7.994122482798071
+    }
+   }
+  },
+  {
+   "dir": "tbone_t10_j23b_v0_rB/V0/B_s3",
+   "pair": "tbone_t10_j23b_v0_rB",
+   "arm": "V0",
+   "story": "B",
+   "seed": 3,
+   "steered_steps": 0,
+   "retries": 0,
+   "n_frames": 193,
+   "seconds": 8.04,
+   "valid": true,
+   "reasons": [],
+   "notes": [
+    "more than one red car-sized blob near the end"
+   ],
+   "vanished": false,
+   "extra_car": true,
+   "dup_frame_frac": 0.565,
+   "still_moving_end": false,
+   "contact": true,
+   "contact_t": 1.83,
+   "min_gap_m": 0.0,
+   "adherence_m": 2.11,
+   "n_adh": 4,
+   "per_case": {
+    "tbone_t10_j23b_v0_rB_tx": {
+     "true_story": "A",
+     "D": 12.865587888506077,
+     "pos_max_m": 9.484362560412963
+    },
+    "tbone_t10_j23b_v0_rB_ty": {
+     "true_story": "B",
+     "D": 10.15720154002598,
+     "pos_max_m": 10.67346375913956
+    }
+   }
+  },
+  {
+   "dir": "tbone_t10_j23b_v0_rB/V0/B_s4",
+   "pair": "tbone_t10_j23b_v0_rB",
+   "arm": "V0",
+   "story": "B",
+   "seed": 4,
+   "steered_steps": 0,
+   "retries": 0,
+   "n_frames": 193,
+   "seconds": 8.04,
+   "valid": true,
+   "reasons": [],
+   "notes": [],
+   "vanished": false,
+   "extra_car": false,
+   "dup_frame_frac": 0.026,
+   "still_moving_end": false,
+   "contact": true,
+   "contact_t": 1.79,
+   "min_gap_m": 0.0,
+   "adherence_m": 1.37,
+   "n_adh": 4,
+   "per_case": {
+    "tbone_t10_j23b_v0_rB_tx": {
+     "true_story": "A",
+     "D": 11.42223192004217,
+     "pos_max_m": 8.316942188716379
+    },
+    "tbone_t10_j23b_v0_rB_ty": {
+     "true_story": "B",
+     "D": 9.27371607299606,
+     "pos_max_m": 8.155959152742335
+    }
+   }
+  },
+  {
+   "dir": "tbone_t10_j23b_v0_rB/V0/B_s5",
+   "pair": "tbone_t10_j23b_v0_rB",
+   "arm": "V0",
+   "story": "B",
+   "seed": 5,
+   "steered_steps": 0,
+   "retries": 0,
+   "n_frames": 193,
+   "seconds": 8.04,
+   "valid": true,
+   "reasons": [],
+   "notes": [
+    "more than one blue car-sized blob near the end"
+   ],
+   "vanished": false,
+   "extra_car": true,
+   "dup_frame_frac": 0.896,
+   "still_moving_end": false,
+   "contact": true,
+   "contact_t": 1.25,
+   "min_gap_m": 0.0,
+   "adherence_m": 1.35,
+   "n_adh": 2,
+   "per_case": {
+    "tbone_t10_j23b_v0_rB_tx": {
+     "true_story": "A",
+     "D": 15.521674217256763,
+     "pos_max_m": 10.442119261832394
+    },
+    "tbone_t10_j23b_v0_rB_ty": {
+     "true_story": "B",
+     "D": 2.4556546478056407,
+     "pos_max_m": 1.8007406830148411
+    }
+   }
+  },
+  {
+   "dir": "tbone_t10_j23b_v0_rB/V0/B_s6",
+   "pair": "tbone_t10_j23b_v0_rB",
+   "arm": "V0",
+   "story": "B",
+   "seed": 6,
+   "steered_steps": 0,
+   "retries": 0,
+   "n_frames": 193,
+   "seconds": 8.04,
+   "valid": true,
+   "reasons": [],
+   "notes": [],
+   "vanished": false,
+   "extra_car": false,
+   "dup_frame_frac": 0.021,
+   "still_moving_end": false,
+   "contact": true,
+   "contact_t": 2.46,
+   "min_gap_m": 0.0,
+   "adherence_m": 1.48,
+   "n_adh": 4,
+   "per_case": {
+    "tbone_t10_j23b_v0_rB_tx": {
+     "true_story": "A",
+     "D": 6.968787236711475,
+     "pos_max_m": 6.704154760439298
+    },
+    "tbone_t10_j23b_v0_rB_ty": {
+     "true_story": "B",
+     "D": 2.0840076358335087,
+     "pos_max_m": 3.1101811794645418
+    }
+   }
+  },
+  {
+   "dir": "tbone_t10_j23b_v0_rB/V1c1p0/A_s1",
+   "pair": "tbone_t10_j23b_v0_rB",
+   "arm": "V1c1p0",
+   "story": "A",
+   "seed": 1,
+   "steered_steps": 0,
+   "retries": 0,
+   "n_frames": 216,
+   "seconds": 9.0,
+   "valid": false,
+   "reasons": [
+    "car B not visible at the end (vanished or recoloured)"
+   ],
+   "notes": [
+    "car A still moving at the end (6.9 m in tail)",
+    "more than one blue car-sized blob near the end"
+   ],
+   "vanished": true,
+   "extra_car": true,
+   "dup_frame_frac": 0.273,
+   "still_moving_end": true,
+   "contact": false,
+   "contact_t": null,
+   "min_gap_m": 1.1718091505288537,
+   "adherence_m": 1.43,
+   "n_adh": 2,
+   "per_case": {
+    "tbone_t10_j23b_v0_rB_tx": {
+     "true_story": "A",
+     "D": null,
+     "pos_max_m": null
+    },
+    "tbone_t10_j23b_v0_rB_ty": {
+     "true_story": "B",
+     "D": null,
+     "pos_max_m": null
+    }
+   }
+  },
+  {
+   "dir": "tbone_t10_j23b_v0_rB/V1c1p0/A_s2",
+   "pair": "tbone_t10_j23b_v0_rB",
+   "arm": "V1c1p0",
+   "story": "A",
+   "seed": 2,
+   "steered_steps": 0,
+   "retries": 0,
+   "n_frames": 193,
+   "seconds": 8.04,
+   "valid": false,
+   "reasons": [
+    "car B missing in 52% of frames",
+    "car B not visible at the end (vanished or recoloured)"
+   ],
+   "notes": [
+    "more than one blue car-sized blob near the end"
+   ],
+   "vanished": true,
+   "extra_car": true,
+   "dup_frame_frac": 0.611,
+   "still_moving_end": false,
+   "contact": true,
+   "contact_t": 1.46,
+   "min_gap_m": 0.0,
+   "adherence_m": 1.58,
+   "n_adh": 4,
+   "per_case": {
+    "tbone_t10_j23b_v0_rB_tx": {
+     "true_story": "A",
+     "D": null,
+     "pos_max_m": null
+    },
+    "tbone_t10_j23b_v0_rB_ty": {
+     "true_story": "B",
+     "D": null,
+     "pos_max_m": null
+    }
+   }
+  },
+  {
+   "dir": "tbone_t10_j23b_v0_rB/V1c1p0/A_s3",
+   "pair": "tbone_t10_j23b_v0_rB",
+   "arm": "V1c1p0",
+   "story": "A",
+   "seed": 3,
+   "steered_steps": 1,
+   "retries": 0,
+   "n_frames": 199,
+   "seconds": 8.29,
+   "valid": false,
+   "reasons": [
+    "car A missing in 50% of frames",
+    "car A not visible at the end (vanished or recoloured)"
+   ],
+   "notes": [
+    "car B still moving at the end (1.2 m in tail)"
+   ],
+   "vanished": true,
+   "extra_car": false,
+   "dup_frame_frac": 0.025,
+   "still_moving_end": true,
+   "contact": true,
+   "contact_t": 2.25,
+   "min_gap_m": 0.250617856420796,
+   "adherence_m": 1.39,
+   "n_adh": 4,
+   "per_case": {
+    "tbone_t10_j23b_v0_rB_tx": {
+     "true_story": "A",
+     "D": null,
+     "pos_max_m": null
+    },
+    "tbone_t10_j23b_v0_rB_ty": {
+     "true_story": "B",
+     "D": null,
+     "pos_max_m": null
+    }
+   }
+  },
+  {
+   "dir": "tbone_t10_j23b_v0_rB/V1c1p0/B_s1",
+   "pair": "tbone_t10_j23b_v0_rB",
+   "arm": "V1c1p0",
+   "story": "B",
+   "seed": 1,
+   "steered_steps": 1,
+   "retries": 0,
+   "n_frames": 203,
+   "seconds": 8.46,
+   "valid": false,
+   "reasons": [
+    "car B missing in 43% of frames",
+    "car B not visible at the end (vanished or recoloured)"
+   ],
+   "notes": [
+    "car A still moving at the end (4.2 m in tail)",
+    "more than one blue car-sized blob near the end"
+   ],
+   "vanished": true,
+   "extra_car": true,
+   "dup_frame_frac": 0.143,
+   "still_moving_end": true,
+   "contact": false,
+   "contact_t": null,
+   "min_gap_m": 1.2910660737121318,
+   "adherence_m": 2.4,
+   "n_adh": 4,
+   "per_case": {
+    "tbone_t10_j23b_v0_rB_tx": {
+     "true_story": "A",
+     "D": null,
+     "pos_max_m": null
+    },
+    "tbone_t10_j23b_v0_rB_ty": {
+     "true_story": "B",
+     "D": null,
+     "pos_max_m": null
+    }
+   }
+  },
+  {
+   "dir": "tbone_t10_j23b_v0_rB/V1c1p0/B_s2",
+   "pair": "tbone_t10_j23b_v0_rB",
+   "arm": "V1c1p0",
+   "story": "B",
+   "seed": 2,
+   "steered_steps": 1,
+   "retries": 0,
+   "n_frames": 203,
+   "seconds": 8.46,
+   "valid": true,
+   "reasons": [],
+   "notes": [
+    "more than one blue car-sized blob near the end",
+    "car B still moving at the end (5.6 m in tail)"
+   ],
+   "vanished": false,
+   "extra_car": true,
+   "dup_frame_frac": 0.458,
+   "still_moving_end": true,
+   "contact": true,
+   "contact_t": 2.21,
+   "min_gap_m": 0.0,
+   "adherence_m": 1.57,
+   "n_adh": 4,
+   "per_case": {
+    "tbone_t10_j23b_v0_rB_tx": {
+     "true_story": "A",
+     "D": 18.539311144404337,
+     "pos_max_m": 11.542855520601913
+    },
+    "tbone_t10_j23b_v0_rB_ty": {
+     "true_story": "B",
+     "D": 26.925172556447393,
+     "pos_max_m": 16.083162188371478
+    }
+   }
+  },
+  {
+   "dir": "tbone_t10_j23b_v0_rB/V1c1p0/B_s3",
+   "pair": "tbone_t10_j23b_v0_rB",
+   "arm": "V1c1p0",
+   "story": "B",
+   "seed": 3,
+   "steered_steps": 1,
+   "retries": 0,
+   "n_frames": 200,
+   "seconds": 8.33,
+   "valid": true,
+   "reasons": [],
+   "notes": [
+    "car A still moving at the end (3.2 m in tail)",
+    "more than one blue car-sized blob near the end"
+   ],
+   "vanished": false,
+   "extra_car": true,
+   "dup_frame_frac": 0.125,
+   "still_moving_end": true,
+   "contact": true,
+   "contact_t": 2.54,
+   "min_gap_m": 0.0,
+   "adherence_m": 1.63,
+   "n_adh": 4,
+   "per_case": {
+    "tbone_t10_j23b_v0_rB_tx": {
+     "true_story": "A",
+     "D": 33.56914668327799,
+     "pos_max_m": 17.09095457115971
+    },
+    "tbone_t10_j23b_v0_rB_ty": {
+     "true_story": "B",
+     "D": 39.44742643294976,
+     "pos_max_m": 18.477672315416026
+    }
+   }
+  },
+  {
+   "dir": "tbone_t10_j23b_v0_rB/V1c2p5/A_s1",
+   "pair": "tbone_t10_j23b_v0_rB",
+   "arm": "V1c2p5",
+   "story": "A",
+   "seed": 1,
+   "steered_steps": 0,
+   "retries": 0,
+   "n_frames": 216,
+   "seconds": 9.0,
+   "valid": false,
+   "reasons": [
+    "car B not visible at the end (vanished or recoloured)"
+   ],
+   "notes": [
+    "car A still moving at the end (3.1 m in tail)",
+    "more than one blue car-sized blob near the end"
+   ],
+   "vanished": true,
+   "extra_car": true,
+   "dup_frame_frac": 0.25,
+   "still_moving_end": true,
+   "contact": false,
+   "contact_t": null,
+   "min_gap_m": 1.1973872249325648,
+   "adherence_m": 1.43,
+   "n_adh": 2,
+   "per_case": {
+    "tbone_t10_j23b_v0_rB_tx": {
+     "true_story": "A",
+     "D": null,
+     "pos_max_m": null
+    },
+    "tbone_t10_j23b_v0_rB_ty": {
+     "true_story": "B",
+     "D": null,
+     "pos_max_m": null
+    }
+   }
+  },
+  {
+   "dir": "tbone_t10_j23b_v0_rB/V1c2p5/A_s2",
+   "pair": "tbone_t10_j23b_v0_rB",
+   "arm": "V1c2p5",
+   "story": "A",
+   "seed": 2,
+   "steered_steps": 0,
+   "retries": 0,
+   "n_frames": 193,
+   "seconds": 8.04,
+   "valid": false,
+   "reasons": [
+    "car B missing in 52% of frames",
+    "car B not visible at the end (vanished or recoloured)"
+   ],
+   "notes": [
+    "more than one blue car-sized blob near the end"
+   ],
+   "vanished": true,
+   "extra_car": true,
+   "dup_frame_frac": 0.611,
+   "still_moving_end": false,
+   "contact": true,
+   "contact_t": 1.46,
+   "min_gap_m": 0.0,
+   "adherence_m": 1.58,
+   "n_adh": 4,
+   "per_case": {
+    "tbone_t10_j23b_v0_rB_tx": {
+     "true_story": "A",
+     "D": null,
+     "pos_max_m": null
+    },
+    "tbone_t10_j23b_v0_rB_ty": {
+     "true_story": "B",
+     "D": null,
+     "pos_max_m": null
+    }
+   }
+  },
+  {
+   "dir": "tbone_t10_j23b_v0_rB/V1c2p5/A_s3",
+   "pair": "tbone_t10_j23b_v0_rB",
+   "arm": "V1c2p5",
+   "story": "A",
+   "seed": 3,
+   "steered_steps": 0,
+   "retries": 0,
+   "n_frames": 200,
+   "seconds": 8.33,
+   "valid": true,
+   "reasons": [],
+   "notes": [
+    "car A still moving at the end (2.9 m in tail)",
+    "more than one blue car-sized blob near the end",
+    "car B still moving at the end (1.8 m in tail)"
+   ],
+   "vanished": false,
+   "extra_car": true,
+   "dup_frame_frac": 0.18,
+   "still_moving_end": true,
+   "contact": false,
+   "contact_t": null,
+   "min_gap_m": 0.41399030486026633,
+   "adherence_m": 1.42,
+   "n_adh": 4,
+   "per_case": {
+    "tbone_t10_j23b_v0_rB_tx": {
+     "true_story": "A",
+     "D": 11.890175361484975,
+     "pos_max_m": 9.919473739422568
+    },
+    "tbone_t10_j23b_v0_rB_ty": {
+     "true_story": "B",
+     "D": 29.565163692678368,
+     "pos_max_m": 13.194029356903872
+    }
+   }
+  },
+  {
+   "dir": "tbone_t10_j23b_v0_rB/V1c2p5/B_s1",
+   "pair": "tbone_t10_j23b_v0_rB",
+   "arm": "V1c2p5",
+   "story": "B",
+   "seed": 1,
+   "steered_steps": 0,
+   "retries": 0,
+   "n_frames": 203,
+   "seconds": 8.46,
+   "valid": false,
+   "reasons": [
+    "car B missing in 59% of frames",
+    "car B not visible at the end (vanished or recoloured)"
+   ],
+   "notes": [
+    "car A still moving at the end (1.0 m in tail)"
+   ],
+   "vanished": true,
+   "extra_car": true,
+   "dup_frame_frac": 0.118,
+   "still_moving_end": true,
+   "contact": false,
+   "contact_t": null,
+   "min_gap_m": 0.657922943583077,
+   "adherence_m": 2.4,
+   "n_adh": 4,
+   "per_case": {
+    "tbone_t10_j23b_v0_rB_tx": {
+     "true_story": "A",
+     "D": null,
+     "pos_max_m": null
+    },
+    "tbone_t10_j23b_v0_rB_ty": {
+     "true_story": "B",
+     "D": null,
+     "pos_max_m": null
+    }
+   }
+  },
+  {
+   "dir": "tbone_t10_j23b_v0_rB/V1c2p5/B_s2",
+   "pair": "tbone_t10_j23b_v0_rB",
+   "arm": "V1c2p5",
+   "story": "B",
+   "seed": 2,
+   "steered_steps": 0,
+   "retries": 0,
+   "n_frames": 211,
+   "seconds": 8.79,
+   "valid": true,
+   "reasons": [],
+   "notes": [
+    "more than one blue car-sized blob near the end"
+   ],
+   "vanished": false,
+   "extra_car": true,
+   "dup_frame_frac": 0.427,
+   "still_moving_end": false,
+   "contact": true,
+   "contact_t": 2.67,
+   "min_gap_m": 0.0,
+   "adherence_m": 1.99,
+   "n_adh": 6,
+   "per_case": {
+    "tbone_t10_j23b_v0_rB_tx": {
+     "true_story": "A",
+     "D": 39.077918542635516,
+     "pos_max_m": 15.7430398635781
+    },
+    "tbone_t10_j23b_v0_rB_ty": {
+     "true_story": "B",
+     "D": 64.77021696132661,
+     "pos_max_m": 21.743806824288967
+    }
+   }
+  },
+  {
+   "dir": "tbone_t10_j23b_v0_rB/V1c2p5/B_s3",
+   "pair": "tbone_t10_j23b_v0_rB",
+   "arm": "V1c2p5",
+   "story": "B",
+   "seed": 3,
+   "steered_steps": 0,
+   "retries": 0,
+   "n_frames": 207,
+   "seconds": 8.62,
+   "valid": true,
+   "reasons": [],
+   "notes": [
+    "car A still moving at the end (3.3 m in tail)",
+    "more than one blue car-sized blob near the end"
+   ],
+   "vanished": false,
+   "extra_car": true,
+   "dup_frame_frac": 0.106,
+   "still_moving_end": true,
+   "contact": false,
+   "contact_t": null,
+   "min_gap_m": 0.405224337539663,
+   "adherence_m": 2.29,
+   "n_adh": 6,
+   "per_case": {
+    "tbone_t10_j23b_v0_rB_tx": {
+     "true_story": "A",
+     "D": 12.198106496916076,
+     "pos_max_m": 8.740537733033609
+    },
+    "tbone_t10_j23b_v0_rB_ty": {
+     "true_story": "B",
+     "D": 27.18879432623998,
+     "pos_max_m": 14.432825093424823
+    }
+   }
+  },
+  {
+   "dir": "tbone_t10_j23b_v0_rB/V2/A_s1",
+   "pair": "tbone_t10_j23b_v0_rB",
+   "arm": "V2",
+   "story": "A",
+   "seed": 1,
+   "steered_steps": 0,
+   "retries": 0,
+   "n_frames": 242,
+   "seconds": 10.08,
+   "valid": true,
+   "reasons": [],
+   "notes": [
+    "car A still moving at the end (2.5 m in tail)"
+   ],
+   "vanished": false,
+   "extra_car": false,
+   "dup_frame_frac": 0.017,
+   "still_moving_end": true,
+   "contact": true,
+   "contact_t": 1.38,
+   "min_gap_m": 0.0,
+   "adherence_m": 1.39,
+   "n_adh": 2,
+   "per_case": {
+    "tbone_t10_j23b_v0_rB_tx": {
+     "true_story": "A",
+     "D": 24.78276450832077,
+     "pos_max_m": 15.065042870223696
+    },
+    "tbone_t10_j23b_v0_rB_ty": {
+     "true_story": "B",
+     "D": 52.18309692739797,
+     "pos_max_m": 20.731244841443516
+    }
+   }
+  },
+  {
+   "dir": "tbone_t10_j23b_v0_rB/V2/A_s2",
+   "pair": "tbone_t10_j23b_v0_rB",
+   "arm": "V2",
+   "story": "A",
+   "seed": 2,
+   "steered_steps": 0,
+   "retries": 0,
+   "n_frames": 242,
+   "seconds": 10.08,
+   "valid": true,
+   "reasons": [],
+   "notes": [
+    "car A still moving at the end (0.7 m in tail)",
+    "more than one blue car-sized blob near the end"
+   ],
+   "vanished": false,
+   "extra_car": true,
+   "dup_frame_frac": 0.099,
+   "still_moving_end": true,
+   "contact": true,
+   "contact_t": 1.42,
+   "min_gap_m": 0.0,
+   "adherence_m": 1.59,
+   "n_adh": 4,
+   "per_case": {
+    "tbone_t10_j23b_v0_rB_tx": {
+     "true_story": "A",
+     "D": 28.146037270903097,
+     "pos_max_m": 17.149001038519547
+    },
+    "tbone_t10_j23b_v0_rB_ty": {
+     "true_story": "B",
+     "D": 39.83585204412085,
+     "pos_max_m": 21.551707759884557
+    }
+   }
+  },
+  {
+   "dir": "tbone_t10_j23b_v0_rB/V2/A_s3",
+   "pair": "tbone_t10_j23b_v0_rB",
+   "arm": "V2",
+   "story": "A",
+   "seed": 3,
+   "steered_steps": 0,
+   "retries": 0,
+   "n_frames": 242,
+   "seconds": 10.08,
+   "valid": true,
+   "reasons": [],
+   "notes": [],
+   "vanished": false,
+   "extra_car": false,
+   "dup_frame_frac": 0.041,
+   "still_moving_end": false,
+   "contact": true,
+   "contact_t": 1.79,
+   "min_gap_m": 0.0,
+   "adherence_m": 1.42,
+   "n_adh": 4,
+   "per_case": {
+    "tbone_t10_j23b_v0_rB_tx": {
+     "true_story": "A",
+     "D": 0.5873993018402631,
+     "pos_max_m": 2.100598750561811
+    },
+    "tbone_t10_j23b_v0_rB_ty": {
+     "true_story": "B",
+     "D": 10.257989473498407,
+     "pos_max_m": 9.701907524611482
+    }
+   }
+  },
+  {
+   "dir": "tbone_t10_j23b_v0_rB/V2/B_s1",
+   "pair": "tbone_t10_j23b_v0_rB",
+   "arm": "V2",
+   "story": "B",
+   "seed": 1,
+   "steered_steps": 0,
+   "retries": 0,
+   "n_frames": 242,
+   "seconds": 10.08,
+   "valid": true,
+   "reasons": [],
+   "notes": [],
+   "vanished": false,
+   "extra_car": false,
+   "dup_frame_frac": 0.058,
+   "still_moving_end": false,
+   "contact": true,
+   "contact_t": 2.04,
+   "min_gap_m": 0.0,
+   "adherence_m": 2.4,
+   "n_adh": 4,
+   "per_case": {
+    "tbone_t10_j23b_v0_rB_tx": {
+     "true_story": "A",
+     "D": 23.573765612731293,
+     "pos_max_m": 14.02468831444791
+    },
+    "tbone_t10_j23b_v0_rB_ty": {
+     "true_story": "B",
+     "D": 35.96324986826027,
+     "pos_max_m": 16.54407440237133
+    }
+   }
+  },
+  {
+   "dir": "tbone_t10_j23b_v0_rB/V2/B_s2",
+   "pair": "tbone_t10_j23b_v0_rB",
+   "arm": "V2",
+   "story": "B",
+   "seed": 2,
+   "steered_steps": 0,
+   "retries": 0,
+   "n_frames": 242,
+   "seconds": 10.08,
+   "valid": true,
+   "reasons": [],
+   "notes": [],
+   "vanished": false,
+   "extra_car": false,
+   "dup_frame_frac": 0.008,
+   "still_moving_end": false,
+   "contact": true,
+   "contact_t": 2.21,
+   "min_gap_m": 0.0,
+   "adherence_m": 2.1,
+   "n_adh": 6,
+   "per_case": {
+    "tbone_t10_j23b_v0_rB_tx": {
+     "true_story": "A",
+     "D": 6.082798933921846,
+     "pos_max_m": 5.9285321551225865
+    },
+    "tbone_t10_j23b_v0_rB_ty": {
+     "true_story": "B",
+     "D": 3.052853300220667,
+     "pos_max_m": 4.407289583861191
+    }
+   }
+  },
+  {
+   "dir": "tbone_t10_j23b_v0_rB/V2/B_s3",
+   "pair": "tbone_t10_j23b_v0_rB",
+   "arm": "V2",
+   "story": "B",
+   "seed": 3,
+   "steered_steps": 0,
+   "retries": 0,
+   "n_frames": 242,
+   "seconds": 10.08,
+   "valid": false,
+   "reasons": [
+    "car A not visible at the end (vanished or recoloured)"
+   ],
+   "notes": [],
+   "vanished": true,
+   "extra_car": false,
+   "dup_frame_frac": 0.008,
+   "still_moving_end": false,
+   "contact": true,
+   "contact_t": 2.12,
+   "min_gap_m": 0.0,
+   "adherence_m": 2.28,
+   "n_adh": 6,
+   "per_case": {
+    "tbone_t10_j23b_v0_rB_tx": {
+     "true_story": "A",
+     "D": null,
+     "pos_max_m": null
+    },
+    "tbone_t10_j23b_v0_rB_ty": {
+     "true_story": "B",
+     "D": null,
+     "pos_max_m": null
+    }
+   }
+  }
+ ]
+}

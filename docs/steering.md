@@ -3,7 +3,34 @@
 Status log (newest first). Numbers live in `docs/steering.json`; per-step logs are in
 `runs/steering/<pair>/<arm>/<story>_s<seed>/events.jsonl`.
 
-## Interim (dev pairs, running)
+## 12:52 interim: dev pairs at K = 3 (V0 has more seeds landing): chaining into the collision breaks rendering
+
+Scored on the remote box with the same tracker -> `ending` pipeline for every arm (`docs/steering.json`).
+
+| Arm | Videos | Steered steps per chain | Tracker-valid | Extra car | Vanished | Contact | Adherence before contact (median m) | End err true / false (m) | Paired seed votes correct | Pair flips |
+|---|---|---|---|---|---|---|---|---|---|---|
+| V0 single 8 s | 24 | 0 | 23/24 | 4/24 | 1/24 | 23/24 | 1.92 | 4.98 / 7.00 | 18/22 | 1/2 (2 called) |
+| V1c2p5 | 12 | 0.0 | 5/12 | 6/12 | 7/12 | 7/12 | 2.24 | 9.9 / 10.4 | 4/4 | 0/2 (0 called) |
+| V1c1p0 | 12 | 1.0 | 3/12 | 7/12 | 9/12 | 10/12 | **1.60** | 18.5 / 17.1 | 0/0 | 0/2 (0 called) |
+| V2 | 12 | 0.0 | 10/12 | 2/12 | 2/12 | 12/12 | 2.24 | 9.8 / 11.8 | 4/8 | 0/2 (2 called) |
+
+What I see:
+
+- **Steering does help before contact.** V1c1p0 is the only arm with a real steered step. Its position error against
+  the story-only sim, measured before the gate, is 1.60 m, against 1.92 m for V0. Astra's notes are sensible, e.g.
+  "the blue sedan is moving at 22 km/h instead of about 6 km/h" leads to the note "slows to about 6 km/h and creeps
+  right while waiting to turn left".
+- **The neutral final clip ruins the ending.** The contact sheet is `docs/steering.png`: rows are V0 A/B, V1c1p0 A/B
+  and V2 A/B, for leftturn seed 1. Once the caption says nothing about motion, PAN drives the two cars *through* each
+  other and off the frame. Most V1 videos therefore end with a car missing (vanished 7-9 of 12). Each restart also
+  loses scene detail: the yellow box-junction grid fades by the second regenerated frame.
+- **V2 is a re-anchoring control, not steering.** On both dev pairs the 4 m gate falls inside the first 5 s clip.
+- **Next arms (running):** V1c1p0k keeps the gated step's whole clip, so the post-contact part is PAN's own rollout
+  under the same story-arm caption family as V0, with no notes after contact. V1c1p0kr does the same and also re-rolls a
+  step whose tracker check fails (car lost, duplicate car). The re-roll uses the same rule for both stories and has
+  no position criterion.
+
+## Design
 
 **Question.** Does splitting a story rollout into short steps, with a frontier model steering between steps, make
 FastPAN2 keep each driver's claimed motion better? If it does, do PAN's own endings separate the two stories better
