@@ -10,6 +10,7 @@ story for both _tx and _ty (the two cases share the start frame and the clips; o
 """
 import json
 import math
+import os
 from collections import defaultdict
 from itertools import combinations
 from pathlib import Path
@@ -73,7 +74,8 @@ AGG = {"median": np.median, "mean": np.mean, "min": np.min}
 
 
 # ---------------------------------------------------------------- data
-def load_pair_cases(pid, cases_dir=ROOT / "data" / "cases"):
+def load_pair_cases(pid, cases_dir=None):
+    cases_dir = cases_dir or os.environ.get("PJ_CASES") or ROOT / "data" / "cases"
     out = {}
     for suf in ("tx", "ty"):
         d = Path(cases_dir) / f"{pid}_{suf}"
@@ -141,7 +143,16 @@ def pair_decision(clips, cases, feature="full", agg="median", mode="valid", min_
             e = {k: c[k] for k in "AB"}
             return d_disp(e, cs["rest"], cs["pre"]) if feature == "disp" else f(e, cs["rest"])
         ds = {s: [dist(c) for c in by[s]] for s in "AB"}
-        sc = {s: float(AGG[agg](ds[s])) for s in "AB"}
+        if agg == "paired":  # E6: same seed for both stories, median of per-seed differences
+            sa = {c["seed"]: dist(c) for c in by["A"]}
+            diffs = [sa[c["seed"]] - dist(c) for c in by["B"] if c["seed"] in sa]
+            if len(diffs) < min_n:
+                res["outcome"] = "no call"
+                return res
+            m = float(np.median(diffs))
+            sc = {"A": m, "B": -m}
+        else:
+            sc = {s: float(AGG[agg](ds[s])) for s in "AB"}
         pick = min(sc, key=sc.get)
         T = cs["true_story"]; Fs = "B" if T == "A" else "A"
         picks[suf] = pick
@@ -168,7 +179,7 @@ def wilson(k, n, z=1.96):
     return (round(c - h, 3), round(c + h, 3))
 
 
-def summarize(clips_by_pair, cases_by_pair, strategies, feature="full", agg="median", mode="valid"):
+def summarize(clips_by_pair, cases_by_pair, strategies, feature="full", agg="median", mode="valid", min_n=2):
     """One table row: clips, valid %, contact %, median end error true vs false (m), flips with Wilson 95%."""
     rows = []
     n_clips = n_valid = n_contact = 0
@@ -189,7 +200,7 @@ def summarize(clips_by_pair, cases_by_pair, strategies, feature="full", agg="med
                     continue
                 e = max(math.hypot(c[k]["x"] - cs["rest"][k]["x"], c[k]["y"] - cs["rest"][k]["y"]) for k in "AB")
                 (errs_t if c["story"] == cs["true_story"] else errs_f).append(e)
-        r = pair_decision(clips, cases, feature, agg, mode)
+        r = pair_decision(clips, cases, feature, agg, mode, min_n)
         r["pair_id"] = pid
         outcomes.append(r)
         for cr in r["cases"].values():
@@ -206,3 +217,87 @@ def summarize(clips_by_pair, cases_by_pair, strategies, feature="full", agg="med
             "wrong_flip": sum(o["outcome"] == "wrong flip" for o in outcomes),
             "no_flip": sum(o["outcome"] == "no flip" for o in outcomes),
             "cases_correct": cases_correct, "cases_called": cases_n, "per_pair": outcomes}
+
+
+# ---------------------------------------------------------------- self-consistency vote (paired seeds)
+def sign_p(k, n):
+    """One-sided exact sign test: P(X >= k) for X ~ Binomial(n, 0.5)."""
+    return sum(math.comb(n, i) for i in range(k, n + 1)) / 2 ** n if n else 1.0
+
+
+def vote_decision(clips, cases, feature="full", mode="valid", alpha=0.1, k_max=None):
+    """Each seed with both stories' clips passing `mode` votes for the story whose ending is closer (feature) to
+    the case's aftermath; a seed with either clip failing abstains. Call the majority only if sign_p < alpha."""
+    f = FEATURES[feature]
+    by = {(c["story"], c["seed"]): c for c in clips}
+    seeds = sorted({s for (_, s) in by})
+    if k_max:
+        seeds = [s for s in seeds if s <= k_max]
+    res = {"seeds": len(seeds), "cases": {}}
+    picks = {}
+    for suf, cs in cases.items():
+        votes = {"A": 0, "B": 0}
+        abst = 0
+        for s in seeds:
+            a, b = by.get(("A", s)), by.get(("B", s))
+            if not (a and b and clip_ok(a, mode) and clip_ok(b, mode)):
+                abst += 1
+                continue
+            da = f({k: a[k] for k in "AB"}, cs["rest"])
+            db = f({k: b[k] for k in "AB"}, cs["rest"])
+            votes["A" if da < db else "B"] += 1
+        n = votes["A"] + votes["B"]
+        maj = max(votes, key=votes.get) if n else None
+        k = votes[maj] if maj else 0
+        p = sign_p(k, n) if n and votes["A"] != votes["B"] else 1.0
+        called = p < alpha
+        T = cs["true_story"]
+        picks[suf] = maj if called else None
+        res["cases"][cs["id"]] = {"true": T, "votes": votes, "abstain": abst, "majority": maj,
+                                  "agreement": round(k / n, 3) if n else None, "sign_p": round(p, 4),
+                                  "called": called, "majority_correct": maj == T if maj and votes["A"] != votes["B"] else None,
+                                  "correct": called and maj == T}
+    tx, ty = cases["tx"]["true_story"], cases["ty"]["true_story"]
+    if picks["tx"] is None or picks["ty"] is None:
+        res["outcome"] = "can't tell"
+    elif picks["tx"] == tx and picks["ty"] == ty:
+        res["outcome"] = "correct flip"
+    elif picks["tx"] == picks["ty"]:
+        res["outcome"] = "no flip"
+    else:
+        res["outcome"] = "wrong flip"
+    # majority-only flip (ignores the sign-test gate), for reference
+    mt = {suf: res["cases"][cs["id"]]["majority"] for suf, cs in cases.items()}
+    res["majority_flip_correct"] = mt["tx"] == tx and mt["ty"] == ty and res["cases"][cases["tx"]["id"]]["majority_correct"] is not None \
+        and res["cases"][cases["ty"]["id"]]["majority_correct"] is not None
+    return res
+
+
+def summarize_vote(clips_by_pair, cases_by_pair, strategy, feature="full", mode="valid", alpha=0.1, k_max=None):
+    per, seeds_total, abst_total = [], 0, 0
+    for pid, by in clips_by_pair.items():
+        cl = by.get(strategy, [])
+        if not cl or pid not in cases_by_pair:
+            continue
+        r = vote_decision(cl, cases_by_pair[pid], feature, mode, alpha, k_max)
+        r["pair_id"] = pid
+        per.append(r)
+        for c in r["cases"].values():
+            seeds_total += r["seeds"]; abst_total += c["abstain"]
+    n = len(per)
+    k = sum(r["outcome"] == "correct flip" for r in per)
+    cases = [c for r in per for c in r["cases"].values()]
+    called = [c for c in cases if c["called"]]
+    # agreement vs correctness (majority, ungated), bucketed
+    buckets = {}
+    for lo, hi in ((0.5, 0.6), (0.6, 0.8), (0.8, 1.01)):
+        g = [c for c in cases if c["agreement"] is not None and lo <= c["agreement"] < hi and c["majority_correct"] is not None]
+        buckets[f"{lo:.1f}-{min(hi, 1.0):.1f}"] = {"n": len(g), "majority_correct": sum(c["majority_correct"] for c in g)}
+    return {"strategy": strategy, "arm": f"{strategy} vote (paired seeds, sign p<{alpha})", "feature": feature, "mode": mode,
+            "pairs": n, "flips_correct": k, "wilson95": wilson(k, n),
+            "cant_tell": sum(r["outcome"] == "can't tell" for r in per), "no_flip": sum(r["outcome"] == "no flip" for r in per),
+            "wrong_flip": sum(r["outcome"] == "wrong flip" for r in per),
+            "majority_flips_correct": sum(r["majority_flip_correct"] for r in per),
+            "cases_called": len(called), "cases_called_correct": sum(c["correct"] for c in called), "cases": len(cases),
+            "seed_abstain_rate": round(abst_total / seeds_total, 3) if seeds_total else None,
+            "agreement_vs_correct": buckets, "per_pair": per}
