@@ -1,28 +1,38 @@
 # Prompt lab: how should Seer word a story for FastPAN2?
 
-Final, 2026-12-13 13:10. Numbers come from `docs/prompt-lab.json` (`python3 -m pan_prompts.lab report --out`).
+Final, 2026-12-13 13:25. Numbers come from `docs/prompt-lab.json` (`python3 -m pan_prompts.lab report --out`).
 Clips, scores, extra-car checks and contact sheets are in `runs/prompt_lab/` (gitignored). 440 Reactor clips used.
 
 ## Headline
 
-- **Use raw mode with our rich caption (`builder` variant `rich`), and send a zoomed start frame
-  (`builder.zoom_start_frame`, 0.7 crop, upscaled).** This is `builder.BEST`. On 8 pairs (2 dev, 6 held-out):
-  valid 75-94%, the cars meet in 94-98% of clips, extra cars in 12-23%, and the story pick flipped correctly with
-  the truth on 5 of 7 called pairs (12 of 14 cases), with no wrong flips. R3 (same caption, full frame) managed 2 of
-  8 pairs (10 of 16 cases) and R1 (PAN's own rewriter) 1 of 8 (9 of 16). Chance is 50% of cases.
-  n is small (4 seeds per story); treat the flip rate as promising, not as established.
-- **What makes the rich caption work is one sentence.** It says the two paths reach one spot at one time ("Both cars
-  arrive at the same spot in the centre of the frame at the same moment", then "the two solid cars meet ..."). Remove
-  just those sentences (RN) and the rich caption falls back to plain-prompt levels: valid 50%, contact 19%.
-  Layout detail, masses, km/h, 1 s slices (R4) and nose directions (RT) change little.
-- **The organisers were half right about the rewriter.** Rich captions are not needed for PAN to make a nice
-  clip, but they are needed for our purpose. Rewrite mode (R0/R1) gives valid 27-77% and contact 27-58%, and **PAN's
-  rewriter writes outcome words itself**: 17 of 48 held-out R1 rewrites break Seer's no-outcome rule although our prompt does not (all 80 R0/R1 rewrites: 8 with
-  collide/impact-type words, 13 more with "rest" words only, 9 using "contact"). Raw mode is the only way
-  to keep story arms clean.
-- **Extra cars: wording does not fix them; cropping does.** "No other vehicles" (negative), positive-only wording,
-  no mention and "exactly two vehicles" all gave 31-38% on dev. "Closed test road" and "real CCTV footage" made it
-  worse (50-56%). The zoomed start frame cut it to 12% (dev) and 23% (held-out).
+Robust results (they hold on dev and on held-out pairs):
+
+- **What makes PAN render the meeting is one sentence.** The rich caption says the two paths reach one spot at one
+  time ("Both cars arrive at the same spot in the centre of the frame at the same moment", then "the two solid cars
+  meet ..."). Remove just those sentences (RN) and it falls back to plain-prompt levels: valid 50%, contact 19%
+  (rich R3: 94% / 88%). Layout detail, masses, km/h, 1 s slices (R4) and nose directions (RT) change little.
+- **Raw beats rewrite mode.** Rewrite mode (R0/R1): valid 27-77%, contact 27-58%, true-story end error 8-13 m.
+  Raw rich captions: valid 81-94%, contact 83-100%, end error about 4-5 m (dev and held-out).
+- **PAN's rewriter writes outcome words itself.** 17 of 48 held-out R1 rewrites broke Seer's no-outcome rule,
+  although our prompt does not use those words (all 80 R0/R1 rewrites: 8 with collide/impact-type words, 13 more
+  with "rest" words only, 9 using "contact"). Raw mode is the only way to keep story arms clean. So the
+  organisers are right that PAN's rewriter makes a nice clip from a short prompt, but it is the wrong tool for Seer.
+- **Extra cars break tracks, and screening seeds fixes that.** On held-out R3 clips, valid was 97% without an extra
+  car and 53% with one. Wording about other vehicles did not change the extra-car rate (negative, positive-only, no
+  mention and "exactly two vehicles" all 31-38% on dev). "Closed test road" and "real CCTV footage" made it worse
+  (50-56%).
+
+Not robust:
+
+- **Story discrimination by PAN is still unproven.** The pair flip (story pick changes correctly with the truth) was
+  2/2 dev for several arms, but on the 3 fresh held-out pairs generated after the pick, R3 and ZM each flipped 1 of 3
+  and R1 0 of 3. Over all 6 held-out pairs: ZM 3/6, R3 1/6 (2/5 on screened seeds), R1 0/6.
+- **The zoomed start frame (ZM) is not better than the full frame.** It looked better on dev (extra cars 12% vs 31%,
+  flips 2/2) and on the first held-out pairs, but on the fresh pairs it had more extra cars (29% vs 21%) and lower
+  validity (83% vs 92%), and on the sideswipe pair the cars drove out of the crop (story B 0/4 valid).
+
+**Pick: `builder.BEST` = variant `rich`, raw mode, full start frame, 8 s, K >= 4 seeds, drop seeds with an extra car.**
+The zoom helper stays available (`builder.zoom_start_frame`) but is not the default.
 
 ## Setup
 
@@ -67,7 +77,7 @@ Dev pairs (2 pairs, 16 clips per arm):
 | RT rich + nose direction | 16 (16) | 0 | 94% | 94% | 88% | 25% | 2.99 | 5.78 | 1/2 |
 | **RN rich without meet sentences** | 16 (16) | 0 | **50%** | **19%** | 19% | 50% | 7.55 | 8.16 | 0/2 |
 | CC real CCTV wording | 16 (16) | 0 | 94% | 100% | 94% | 50% | 3.24 | 6.52 | 1/2 |
-| **ZM rich + zoomed frame** | 16 (16) | 0 | 94% | 94% | 88% | **12%** | 5.12 | 6.54 | **2/2** |
+| ZM rich + zoomed frame | 16 (16) | 0 | 94% | 94% | 88% | 12% | 5.12 | 6.54 | 2/2 |
 | ZM@12 | 16 (16) | 0 | 94% | 100% | 94% | 25% | 4.99 | 7.13 | 1/2 |
 | EA positive "only two cars", every event | 16 (16) | 0 | 94% | 94% | 88% | 31% | 3.19 | 5.78 | 2/2 |
 | EB never mention other vehicles | 16 (16) | 0 | 81% | 100% | 81% | 31% | 2.91 | 5.68 | 2/2 |
@@ -80,15 +90,22 @@ Held-out pairs (R1, R3, ZM on 6 pairs; RT and ZM@12 on 2):
 |---|---|---|---|---|---|---|---|---|---|
 | R1 medium plain, rewrite | 48 (31) | 17 ['collide(s)', 'colliding', 'impact', 'rest', 'resting', 'rests'] | 68% | 58% | 39% | 26% | 8.91 | 9.34 | 0/6 |
 | R3 rich raw | 48 (48) | 0 | 81% | 83% | 75% | 35% | 5.29 | 7.66 | 1/6 |
-| **ZM rich + zoomed frame** | 48 (48) | 0 | 75% | 98% | 75% | 23% | 5.18 | 5.56 | **3/6** (1 no call) |
+| ZM rich + zoomed frame | 48 (48) | 0 | 75% | 98% | 75% | 23% | 5.18 | 5.56 | 3/6 (1 no call) |
 | RT | 16 (16) | 0 | 88% | 75% | 75% | 25% | 9.3 | 8.89 | 0/2 |
 | ZM@12 | 16 (16) | 0 | 100% | 100% | 100% | 44% | 5.67 | 7.81 | 0/2 |
 
-Per pair, all 8 pairs (cases right out of called cases): ZM 12/14 (flip correct on both dev pairs,
-`leftturn_t10_j23a_v0_rA`, `tbone_t10_j189a_v0_rB`, `tbone_t10_j23c_v0_rA`; same pick on `leftturn_t10_j532a_v0_rA`,
-`tbone_t10_j189a_v0_rA`; no call on the sideswipe pair, where all 4 story-B clips lost a car). R3 10/16, R1 9/16,
-RT 5/8, ZM@12 5/8. The physics lab's PAN strategies were at 0-1 of 2 dev pairs; the sim ABC is still far stronger
-(22/24 held-out cases).
+Fresh held-out pairs only (`tbone_t10_j189a_v0_rA`, `leftturn_t10_j532a_v0_rA`, `tbone_t10_j23c_v0_rA`,
+generated after the first pick was made):
+
+| arm | clips (clean) | tainted | valid | contact | contact & valid | extra car | end err true (m) | end err false (m) | pair flips correct |
+|---|---|---|---|---|---|---|---|---|---|
+| R1 | 24 (16) | 8 ['colliding', 'rest', 'resting'] | 75% | 50% | 31% | 12% | 5.98 | 8.57 | 0/3 |
+| R3 | 24 (24) | 0 | 92% | 88% | 88% | 21% | 3.96 | 7.3 | 1/3 |
+| ZM | 24 (24) | 0 | 83% | 96% | 83% | 29% | 4.51 | 5.23 | 1/3 |
+
+Seed screening (usable = valid and no extra car), held-out: R3 usable 62%, valid 97% without an extra car vs 53% with
+one, flips on usable seeds 2/5; ZM usable 58%, 76% vs 73%, flips 3/6; R1 usable 52%, flips 1/6. Dev: R3 62%, ZM 81%,
+R0 20%, S1 12%, RN 25%. All in `seed_screening` in the JSON.
 
 Reading the numbers:
 - Rich raw captions bring the true-story end error to about 3-5 m on dev and 5 m on held-out, against 8-13 m for
@@ -97,12 +114,13 @@ Reading the numbers:
   extra 4 s give traffic time to drive in. Stay at 8 s.
 - RT and R4 (more timing and direction detail) do not beat R3. The rewriter's own captions sent raw (R2) are worse
   than ours on every column.
-- The ZM flip result is thin: in two flipped pairs the margin between the stories' median D is about 1-3 of 10. ZM@12
-  on the same frames did not flip the held-out pairs. More seeds per story would settle it.
+- Flip margins are thin: in two of ZM's flipped pairs the stories' median D differ by only about 1-2. ZM@12 on the
+  same frames did not flip the held-out pairs. More seeds per story would settle it.
 
 ## Best caption, verbatim
 
-The `rich` caption for `tbone_t10_j189a_v0_rB`, story A, as sent with the zoomed frame (ZM). Seed 3 ended 1.2 m
+The `rich` caption for `tbone_t10_j189a_v0_rB`, story A, as sent with the zoomed frame (ZM; on the full frame
+only the image regions in `init_frame_visual_description` and the actions differ). Seed 3 ended 1.2 m
 from the real rest positions, cars side by side in the same order as the real aftermath; the contact sheet looks
 like a plausible T-bone followed by a short shared slide (`runs/prompt_lab/tbone_t10_j189a_v0_rB/ZM/A_s3/sheet.jpg`).
 
@@ -159,29 +177,35 @@ road."
 | EC closed test road | 56% | - |
 | CC real CCTV | 50% | - |
 | R0 / R1 / S1 / RN | 60% / 54% / 69% / 50% | R1 26% |
-| **ZM zoomed frame** | **12%** | **23%** |
+| ZM zoomed frame | 12% | 23% (fresh pairs 29%, R3 21%) |
 
 Counting method: a frame-difference blob detector was tried first and dropped, because PAN re-renders building,
 sidewalk and zebra texture every frame and car-sized blobs showed up everywhere. The count comes from gemini-4-carbon
-(the anomaly pick in `docs/models.md`), checked by eye on one R0 clip (a light-blue car does enter from the top road
-at about 4.4 s after the blue car has left). Gemini is known to over-call contact; its false-positive rate on extra
-cars was not measured.
+(the anomaly pick in `docs/models.md`). Spot check by eye, frames around the stated times: 3 of 4 flagged clips
+clearly show the extra car (a light-blue car from the top road, a second blue car at the top road, a red duplicate
+splitting off in a sideswipe); one flag ("a dark blue car enters from the bottom-right") was not visible in the
+sampled frames. 2 of 2 unflagged clips had no extra car. Gemini is known to over-call contact; treat the rates as
+roughly right, not exact.
 
 Builder decision: no wording won, so the default text is unchanged (the variants stay as `rich_pos`, `rich_none`,
-`rich_closed`, `rich_subj`). The lever is `builder.zoom_start_frame()`, plus screening seeds with
-`pan_prompts.extras` and dropping the ones with an extra car.
+`rich_closed`, `rich_subj`). Cropping helped on dev but not on fresh pairs. The lever that works is screening
+seeds with `pan_prompts.extras` and dropping the ones with an extra car.
 
 ## Recommendation for the engine and the judge
 
-1. Story arms: `build_caption(story, sfm, "rich", 8)` in raw mode, on `zoom_start_frame(pre_crash.png, sfm, out,
-   0.7)`; track with the returned sfm (its `pixel_to_ground` is remapped). Generate K >= 4 seeds per story, drop
-   seeds with an extra car (gemini check) or an invalid track, and compare the survivors.
+1. Story arms: `build_caption(story, sfm, "rich", 8)` in raw mode on the full start frame. Generate K >= 4 seeds per
+   story, drop seeds where `pan_prompts.extras` sees an extra car or the track is invalid, and compare the survivors.
+   On held-out R3 clips that keeps 62% of seeds, and 97% of the kept ones have a valid track.
 2. Do not use rewrite mode for story arms: it is less valid, and its own captions break the outcome rule.
-3. Keep 8 s. Do not use CCTV or closed-road style wording.
-4. Say plainly in the demo that the caption states the two paths meet, because both drivers say so. The story
+3. Keep 8 s (12 s adds traffic, 44% extra cars). Do not use CCTV or closed-road style wording.
+4. If you use `zoom_start_frame`, track with the sfm it returns (its `pixel_to_ground` is remapped) and do not use it
+   when the cars travel fast in parallel (sideswipe): they leave the crop.
+5. Say plainly in the demo that the caption states the two paths meet, because both drivers say so. The story
    difference lives in the driver inputs (who pulled out, who swerved, speeds) and the start-frame geometry.
-5. The sim ABC remains the strongest discriminator. ZM PAN arms are the best PAN evidence we have (5 of 7 called
-   pairs flipped correctly) and worth showing next to it, labelled with n.
+6. `swerve_*` is always phrased and simulated as steering toward the other car. That matches this dataset's claim Y,
+   but it is wrong for an evasive swerve in a real `seer/stories.py` story; check that before using real intake.
+7. The sim ABC remains the discriminator (22/24 held-out cases). PAN arms give plausible pictures of each story and
+   much smaller end errors than before, but they have not shown that they can tell the stories apart.
 
 ## Caveats
 
