@@ -151,14 +151,15 @@ export function greyBand(verdict: Verdict | null): [number, number] {
 
 export const STEPS: { key: string; name: string; stages: string[]; plain: string }[] = [
   { key: "intake", name: "Intake", stages: ["load", "intake"], plain: "Read both statements" },
-  { key: "prefilter", name: "Physics check", stages: ["prefilter", "physics"], plain: "Could each story happen at all" },
+  { key: "prefilter", name: "Plausibility", stages: ["prefilter", "physics"], plain: "Could each story happen at all (a quick rule check, not the physics sim)" },
   { key: "scene", name: "Scene", stages: ["scene", "observe_aftermath"], plain: "Start frame and the real wreck" },
   { key: "director", name: "Director", stages: ["director"], plain: "Write one caption per story" },
   { key: "simulate", name: "Simulate", stages: ["simulate", "simulate_submit", "simulate_done"], plain: "Replay each story in FastPAN2" },
   { key: "observe", name: "Observe", stages: ["observe"], plain: "Read where the cars ended up" },
+  { key: "hygiene", name: "Hygiene", stages: ["hygiene", "reroll"], plain: "Throw out replays with extra cars or lost tracking, and re-roll them" },
   { key: "judge", name: "Judge", stages: ["judge", "probe"], plain: "Score the endings against the wreck" },
-  { key: "corroborate", name: "Corroborate", stages: ["corroborate_physics", "corroborate_vlm"], plain: "Check with a physics sim and a VLM" },
-  { key: "report", name: "Report", stages: ["report", "verdict"], plain: "Write the verdict" },
+  { key: "corroborate", name: "Corroborate", stages: ["corroborate_physics", "corroborate_vlm", "verdict"], plain: "Check with a physics sim and a VLM" },
+  { key: "report", name: "Report", stages: ["report"], plain: "Write the verdict" },
 ];
 
 export function stepOf(stage: string | undefined): string {
