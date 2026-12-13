@@ -1,0 +1,202 @@
+"""PAN-ABC scoring: acceptance, LR and pair flips from scored clips (ending.json from pan_judge.score_clips on the VM).
+
+  python3 -m pan_abc.score [--out docs/pan-abc.json]          # table + json
+  python3 -m pan_abc.score --sanity                            # dev: tracked vs captioned speeds
+
+Rule (docs/pan-abc.md, fixed before held-out generation): accept a clip for a case iff tracker-valid, contact and both
+end positions within eps of that case's rest positions. LR = ((acc_A+1)/(n_A+2)) / ((acc_B+1)/(n_B+2)).
+"""
+import argparse
+import json
+import math
+from collections import defaultdict
+from pathlib import Path
+
+LAB = Path("/Users/mns/developer/pan2-setup/runs/pan_abc")
+CASES = Path("/Users/mns/developer/pan2-setup/data/cases")
+SIM = Path("/Users/mns/developer/pan2-setup/runs/pan_judge/abc_all.json")
+DEV = ["leftturn_t10_j189a_v0_rA", "tbone_t10_j23b_v0_rB"]
+HELD = ["tbone_t10_j189a_v0_rA", "leftturn_t10_j532a_v0_rA", "tbone_t10_j23c_v0_rA", "sideswipe_t10_j10_v1_rA",
+        "leftturn_t10_j189a_v1_rA", "leftturn_t10_j189a_v1_rB", "leftturn_t10_j189b_v0_rA", "tbone_t10_j189a_v0_rB",
+        "tbone_t10_j189a_v2_rB", "tbone_t10_j189b_v2_rA", "sideswipe_t10_j10_v1_rB"]
+# PAN fixed caption (S1 median-D, frozen rule) per held-out pair, from docs/pan-judge.md is aggregate only (3/11).
+
+
+def load_clips(pid):
+    out = []
+    for d in sorted((LAB / pid / "PABC").glob("*_d*_s*")):
+        sp = d / "spec.json"
+        if not sp.exists():
+            continue
+        s = json.loads(sp.read_text())
+        if "gen_status" not in s:
+            continue  # still generating
+        e = json.loads((d / "ending.json").read_text()) if (d / "ending.json").exists() else None
+        out.append({"dir": d, "story": s["story"], "draw": s["draw"], "seed": s["request"]["input"]["seed"],
+                    "gen_ok": s["gen_status"] in ("ok", "cached"), "spec": s, "e": e})
+    return out
+
+
+def dist(c, cid):
+    """Max per-car end distance (m) to case cid's rest, or None if invalid."""
+    e = c["e"]
+    if not e or not e["ending"]["valid"]:
+        return None
+    err = (e["per_case"].get(cid) or {}).get("err")
+    if not err or any(err[k] is None for k in "AB"):
+        return None
+    return max(err[k]["pos_m"] for k in "AB")
+
+
+def contact(c):
+    return bool(c["e"] and (c["e"].get("physics") or {}).get("contact"))
+
+
+def case_lr(clips, cid, eps=3.0, kernel=False, valid_only=False):
+    acc, n = {}, {}
+    for L in "AB":
+        S = [c for c in clips if c["story"] == L and c["gen_ok"]]
+        if valid_only:
+            S = [c for c in S if c["e"] and c["e"]["ending"]["valid"]]
+        n[L] = len(S)
+        a = 0.0
+        for c in S:
+            d = dist(c, cid)
+            if d is None or not contact(c):
+                continue
+            a += math.exp(-d * d / (2 * eps * eps)) if kernel else (1.0 if d <= eps else 0.0)
+        acc[L] = a
+    lr = ((acc["A"] + 1) / (n["A"] + 2)) / ((acc["B"] + 1) / (n["B"] + 2))
+    return {"acc_A": round(acc["A"], 3), "acc_B": round(acc["B"], 3), "n_A": n["A"], "n_B": n["B"],
+            "LR": lr, "log10_LR": math.log10(lr)}
+
+
+def call(log10_lr):
+    return "A" if log10_lr > 1e-9 else "B" if log10_lr < -1e-9 else None
+
+
+def sim_rows():
+    if not SIM.exists():
+        return {}
+    j = json.loads(SIM.read_text())
+    return {r["case"]: r for r in j["rows"]}
+
+
+def sim_log10(r, eps="3.0"):
+    x = r["lr"][eps]
+    return math.log10(((x["acc_A"] + 1) / (x["n_A"] + 2)) / ((x["acc_B"] + 1) / (x["n_B"] + 2)))
+
+
+ARMS = {"eps3 (primary)": dict(eps=3.0), "eps5": dict(eps=5.0), "kernel3": dict(eps=3.0, kernel=True),
+        "eps3 valid-only": dict(eps=3.0, valid_only=True)}
+
+
+def pair_report(pid, sims):
+    clips = load_clips(pid)
+    cases = sorted(p.name for p in CASES.iterdir() if p.name.startswith(pid + "_t"))
+    ok = [c for c in clips if c["gen_ok"]]
+    scored = [c for c in ok if c["e"]]
+    row = {"pair": pid, "clips": len(clips), "gen_ok": len(ok), "scored": len(scored),
+           "valid_rate": sum(c["e"]["ending"]["valid"] for c in scored) / max(1, len(scored)),
+           "contact_rate": sum(contact(c) for c in scored) / max(1, len(scored)),
+           "per_story_n": {L: sum(c["story"] == L for c in scored) for L in "AB"}, "cases": {}, "arms": {}}
+    for cid in cases:
+        truth = json.loads((CASES / cid / "meta.json").read_text())["true_story"]
+        cr = {"true_story": truth}
+        for arm, kw in ARMS.items():
+            cr[arm] = case_lr(scored, cid, **kw)
+            cr[arm]["call"] = call(cr[arm]["log10_LR"])
+        if cid in sims:
+            s = sim_log10(sims[cid])
+            cr["sim"] = {"log10_LR": s, "call": call(s)}
+            f = s + cr["eps3 (primary)"]["log10_LR"]
+            cr["fused (sim + PAN-ABC eps3)"] = {"log10_LR": f, "call": call(f)}
+        row["cases"][cid] = cr
+    for arm in list(ARMS) + ["sim", "fused (sim + PAN-ABC eps3)"]:
+        cs = [cr for cr in row["cases"].values() if arm in cr]
+        if len(cs) != 2:
+            continue
+        calls = [(cr[arm]["call"], cr["true_story"]) for cr in cs]
+        row["arms"][arm] = {"flip": all(c == t for c, t in calls), "decided": sum(c is not None for c, _ in calls),
+                            "right": sum(c == t for c, t in calls), "wrong": sum(c is not None and c != t for c, t in calls)}
+    return row
+
+
+def speeds(track, k, t_max=2.0):
+    fr = track["frames"]
+    fps = track.get("fps") or 24.0
+    pts = [(i / fps, f.get(k)) for i, f in enumerate(fr) if f.get(k) and i / fps <= t_max]
+    if len(pts) < 5:
+        return None
+    (t0, a), (t1, b) = pts[0], pts[-1]
+    return math.hypot(b["x"] - a["x"], b["y"] - a["y"]) / max(1e-6, t1 - t0) * 2.23694  # mph
+
+
+def sanity(pairs):
+    import numpy as np
+    out = {}
+    for pid in pairs:
+        rows = []
+        for c in load_clips(pid):
+            tp = c["dir"] / "track.json"
+            if not c["gen_ok"] or not tp.exists():
+                continue
+            tr = json.loads(tp.read_text())
+            cars = c["spec"]["story_json"]["cars"]
+            for k in "AB":
+                v = speeds(tr, k)
+                if v is not None:
+                    rows.append({"story": c["story"], "car": k, "draw": c["draw"], "cap_mph": cars[k]["speed_mph"],
+                                 "trk_mph": v})
+        res = {}
+        for (L, k) in [(L, k) for L in "AB" for k in "AB"]:
+            R = [r for r in rows if r["story"] == L and r["car"] == k]
+            if len(R) >= 4 and len({r["cap_mph"] for r in R}) > 1:
+                x, y = np.array([r["cap_mph"] for r in R]), np.array([r["trk_mph"] for r in R])
+                res[f"story{L}_car{k}"] = {"n": len(R), "cap_range": [float(x.min()), float(x.max())],
+                                           "trk_median": float(np.median(y)), "pearson_r": float(np.corrcoef(x, y)[0, 1]),
+                                           "slope": float(np.polyfit(x, y, 1)[0])}
+        # story contrast: runner speed captioned 4-6 vs 10-15 mph between Y and X
+        out[pid] = res
+    return out
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--out", default=None)
+    ap.add_argument("--sanity", action="store_true")
+    a = ap.parse_args()
+    if a.sanity:
+        print(json.dumps(sanity(DEV), indent=1))
+        return
+    sims = sim_rows()
+    res = {"dev": [pair_report(p, sims) for p in DEV], "heldout": [pair_report(p, sims) for p in HELD]}
+    for split in ("dev", "heldout"):
+        rows = [r for r in res[split] if r["scored"]]
+        complete = [r for r in rows if r["per_story_n"]["A"] >= (24 if split == "heldout" else 16) * 0.9
+                    and r["per_story_n"]["B"] >= (24 if split == "heldout" else 16) * 0.9]
+        print(f"\n== {split}: {len(rows)} pairs with scored clips, {len(complete)} complete")
+        print("pair | n A/B | valid | contact | case: acc A/B eps3, log10LR, call/truth | flips: PAN-ABC eps3 / eps5 / kernel / sim / fused")
+        for r in rows:
+            cs = "; ".join(f"{cid[-2:]} {cr['eps3 (primary)']['acc_A']:.0f}/{cr['eps3 (primary)']['acc_B']:.0f} "
+                           f"{cr['eps3 (primary)']['log10_LR']:+.2f} {cr['eps3 (primary)']['call']}/{cr['true_story']}"
+                           for cid, cr in r["cases"].items())
+            fl = " / ".join(str(r["arms"].get(k, {}).get("flip")) for k in
+                            ("eps3 (primary)", "eps5", "kernel3", "sim", "fused (sim + PAN-ABC eps3)"))
+            print(f"{r['pair']} | {r['per_story_n']['A']}/{r['per_story_n']['B']} | {r['valid_rate']:.2f} | "
+                  f"{r['contact_rate']:.2f} | {cs} | {fl}")
+        summ = {}
+        for arm in list(ARMS) + ["sim", "fused (sim + PAN-ABC eps3)"]:
+            A = [r["arms"][arm] for r in complete if arm in r["arms"]]
+            summ[arm] = {"pairs": len(A), "flips": sum(x["flip"] for x in A), "decided": sum(x["decided"] for x in A),
+                         "right": sum(x["right"] for x in A), "wrong": sum(x["wrong"] for x in A)}
+            print(f"  {arm}: flips {summ[arm]['flips']}/{len(A)}, decided {summ[arm]['decided']}/{2 * len(A)}, "
+                  f"right {summ[arm]['right']}, wrong {summ[arm]['wrong']}")
+        res[f"{split}_summary_complete_pairs"] = summ
+        res[f"{split}_complete_pairs"] = [r["pair"] for r in complete]
+    if a.out:
+        Path(a.out).write_text(json.dumps(res, indent=1, default=str))
+
+
+if __name__ == "__main__":
+    main()
