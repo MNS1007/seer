@@ -448,20 +448,27 @@ def main():
         picks[s], counts[s] = chosen, (nv, n)
         if not chosen:
             print(f"warning: no clips for story {s}", file=sys.stderr)
-    clip_s = sum(duration(c["dir"] / "output.mp4") for s in "AB" for c in picks[s])
-    n_clips = sum(len(picks[s]) for s in "AB")
-    # base timings, then stretch holds and cards so the reel lands in 46-60 s
+    dur = {c["dir"]: duration(c["dir"] / "output.mp4") for s in "AB" for c in picks[s]}
+    # base timings; a second replay per story only if both stories' second replays fit under 60 s
     T = {"case": 5.0, "stmt": 4.0, "hold": 1.5, "rest": 7.0, "corr": 7.0, "close": 4.5}
-    total = lambda: T["case"] + 2 * T["stmt"] + clip_s + n_clips * T["hold"] + T["rest"] + T["corr"] + T["close"]
-    if total() < TARGET_MIN:
-        short = TARGET_MIN - total()
-        T["hold"] += min(short / max(n_clips, 1), 1.0) if n_clips else 0
-        short = TARGET_MIN - total()
-        if short > 0:
-            for k, share in (("rest", 0.4), ("corr", 0.4), ("case", 0.2)):
-                T[k] += short * share
-    elif total() > TARGET_MAX:
-        T["hold"] = 0.75
+
+    def total():
+        n = sum(len(picks[s]) for s in "AB")
+        clip_s = sum(dur[c["dir"]] for s in "AB" for c in picks[s])
+        return T["case"] + 2 * T["stmt"] + clip_s + n * T["hold"] + T["rest"] + T["corr"] + T["close"], n
+
+    if total()[0] > TARGET_MAX:
+        T.update(case=4.0, stmt=3.5, hold=1.0, rest=6.5, corr=6.5, close=4.0)
+    if total()[0] > TARGET_MAX:
+        T.update(case=5.0, stmt=4.0, hold=1.5, rest=7.0, corr=7.0, close=4.5)
+        picks = {s: picks[s][:1] for s in "AB"}
+    t, n = total()
+    if t < TARGET_MIN and n:
+        T["hold"] += min((TARGET_MIN - t) / n, 1.0)
+    t, n = total()
+    if t < TARGET_MIN:
+        for k, share in (("rest", 0.4), ("corr", 0.4), ("case", 0.2)):
+            T[k] += (TARGET_MIN - t) * share
 
     tmp = Path(tempfile.mkdtemp(prefix="exhibit_"))
     segs, marks = [], {}
