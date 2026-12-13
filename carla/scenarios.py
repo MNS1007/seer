@@ -130,6 +130,10 @@ def junction_layouts(m, kind, per_junction=2):
                 pa, pb = path_through(ea, xa), path_through(eb, xb)
                 c = crossing(pa, pb)
                 if c and c[0] > 35 and c[1] > 35:
+                    if kind == "tbone":  # paths must cut across, not merge, where they meet
+                        cut = abs(wrap(point_at(pa, c[0])[2] - point_at(pb, c[1])[2]))
+                        if not 65 < cut < 115:
+                            continue
                     roads.add(key)
                     out.append((pa, pb, f"{jid}{'abc'[len(roads) - 1]}"))
     return out
@@ -212,13 +216,13 @@ def matrix(m, town="t10"):
     lt = junction_layouts(m, "leftturn")
     st = straight_layouts(m)
     specs = []
-    speed_pairs = {"tbone": [(9.0, 7.0), (11.0, 8.0)], "leftturn": [(10.0, 6.0), (8.0, 5.0)],
+    speed_pairs = {"tbone": [(9.0, 7.0), (11.0, 8.0), (10.0, 6.0)], "leftturn": [(10.0, 6.0), (8.0, 5.0)],
                    "sideswipe": [(10.0, 10.0), (12.0, 12.0)]}
     for kind, lays in (("tbone", tb), ("leftturn", lt), ("sideswipe", st)):
         k = 0
         for li, (pm, pr, jid) in enumerate(lays):
             for si, (vm, vr) in enumerate(speed_pairs[kind]):
-                runner = "AB"[(li + si + k) % 2]
+                runner = "AB"[k % 2]
                 k += 1
                 specs.append(dict(pair_id=f"{kind}_{town}_j{jid}_v{si}_r{runner}", kind=kind, junction=jid,
                                   runner=runner, v_main=vm, v_run=vr, path_main=pm, path_run=pr))
