@@ -125,13 +125,19 @@ def rate(rows, key):
     return f"{sum(1 for r in rows if r[key])}/{len(rows)}" if rows else "-"
 
 
-def summarize(rows, arms, pairs):
+def sign_p(k, n):
+    """One-sided exact sign test: P(X >= k) for X ~ Bin(n, 1/2)."""
+    return sum(math.comb(n, i) for i in range(k, n + 1)) / 2 ** n
+
+
+def summarize(rows, arms, pairs, alpha=0.1):
     table, per_pair = [], {}
     for arm in arms:
         R = [r for r in rows if r["arm"] == arm and r["pair"] in pairs]
         if not R:
             continue
         flips, calls, votes_ok, votes_n, end_t, end_f = 0, 0, 0, 0, [], []
+        vc_called, vc_wrong, vc_cases, vote_detail = 0, 0, 0, {}
         for pair in pairs:
             P = [r for r in R if r["pair"] == pair]
             case_ok = []
@@ -148,13 +154,25 @@ def summarize(rows, arms, pairs):
                 if len(dt) >= 2 and len(df) >= 2:
                     ok = st.median(dt) < st.median(df)
                 case_ok.append(ok)
-                # paired seed vote
+                # paired seed vote (abstain if either story's clip is tracker-invalid)
+                vt = vf = 0
                 for s in sorted({r["seed"] for r in P}):
                     a = [r for r in P if r["seed"] == s and r["story"] == ts and r["valid"]]
                     b = [r for r in P if r["seed"] == s and r["story"] == fs and r["valid"]]
                     if a and b:
                         votes_n += 1
-                        votes_ok += a[0]["per_case"][cid]["D"] < b[0]["per_case"][cid]["D"]
+                        win = a[0]["per_case"][cid]["D"] < b[0]["per_case"][cid]["D"]
+                        votes_ok += win
+                        vt += win
+                        vf += not win
+                n = vt + vf
+                pv = sign_p(max(vt, vf), n) if n and vt != vf else 1.0
+                vc_cases += 1
+                if pv < alpha:
+                    vc_called += 1
+                    vc_wrong += vf > vt
+                vote_detail[cid] = {"true": vt, "false": vf, "abstain": len({r["seed"] for r in P}) - n,
+                                    "p": round(pv, 3), "call": None if pv >= alpha else ("correct" if vt > vf else "WRONG")}
             per_pair.setdefault(arm, {})[pair] = case_ok
             if case_ok and all(x is not None for x in case_ok):
                 calls += 1
@@ -166,7 +184,9 @@ def summarize(rows, arms, pairs):
                       "adherence_median_m": med([r["adherence_m"] for r in R]),
                       "end_err_true_m": med(end_t), "end_err_false_m": med(end_f),
                       "pair_flips": f"{flips}/{len(pairs)} ({calls} called)",
-                      "paired_seed_votes_correct": f"{votes_ok}/{votes_n}"})
+                      "paired_seed_votes_correct": f"{votes_ok}/{votes_n}",
+                      "vote_cases_decided": f"{vc_called}/{vc_cases}", "vote_cases_wrong": vc_wrong,
+                      "vote_detail": vote_detail})
     return table, per_pair
 
 
