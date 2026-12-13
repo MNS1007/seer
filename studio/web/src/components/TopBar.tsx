@@ -46,7 +46,7 @@ export default function TopBar() {
         <div className={s.cell}><b>{receipt.n}</b><span>clips</span></div>
         <div className={s.cell}><b>${receipt.cost.toFixed(2)}</b><span>model spend</span></div>
         <i className={s.vs} aria-hidden="true" />
-        <div className={s.cell}><b>Days, $5k+</b><span>reconstruction expert</span></div>
+        <div className={s.cell}><b>$250-600/hr</b><span>reconstruction expert</span></div>
       </div>
     </header>
   );
