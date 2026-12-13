@@ -10,6 +10,7 @@ story for both _tx and _ty (the two cases share the start frame and the clips; o
 """
 import json
 import math
+import os
 from collections import defaultdict
 from itertools import combinations
 from pathlib import Path
@@ -73,7 +74,8 @@ AGG = {"median": np.median, "mean": np.mean, "min": np.min}
 
 
 # ---------------------------------------------------------------- data
-def load_pair_cases(pid, cases_dir=ROOT / "data" / "cases"):
+def load_pair_cases(pid, cases_dir=None):
+    cases_dir = cases_dir or os.environ.get("PJ_CASES") or ROOT / "data" / "cases"
     out = {}
     for suf in ("tx", "ty"):
         d = Path(cases_dir) / f"{pid}_{suf}"

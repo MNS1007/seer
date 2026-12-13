@@ -8,6 +8,7 @@ aftermath). "S2 sim-only control" applies the same rule to the S2 captions' own 
 """
 import argparse
 import json
+import os
 from collections import defaultdict
 from pathlib import Path
 
@@ -49,7 +50,8 @@ def best_clips(clips, cases, strat, mode):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--root", default=str(SC.ROOT / "runs" / "physics_lab"))
+    ap.add_argument("--root", default=os.environ.get("PJ_LAB", str(SC.ROOT / "runs" / "physics_lab")))
+    ap.add_argument("--out", default=str(DOCS / "pan-judge.json"))
     a = ap.parse_args()
     clips = SC.load_clips(a.root)
     cases = {}
@@ -77,7 +79,7 @@ def main():
     best = {s: best_clips({p: v for p, v in clips.items() if split.get(p) == "heldout"}, sep, s, "valid")
             for s in ("S1", "S2", "S1stop", "S5chain")}
     out = {"rows": rows, "best_clips_heldout": best, "excluded_non_separable": sorted(set(cases) - set(sep))}
-    (DOCS / "pan-judge.json").write_text(json.dumps(out, indent=1, default=float))
+    Path(a.out).write_text(json.dumps(out, indent=1, default=float))
     print("| Split | Arm | Feature | Clips | Valid % | Contact % | Med end err true / false (m) | Pair flips | Wilson 95% | Cases right | no call / no flip / wrong flip |")
     print("|---|---|---|---|---|---|---|---|---|---|---|")
     for r in rows:

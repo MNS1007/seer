@@ -9,6 +9,7 @@ tracker-valid, the cars meet (contact rule), and no car jumps more than JUMP_M b
 import argparse
 import json
 import math
+import os
 import time
 from concurrent.futures import ProcessPoolExecutor
 from pathlib import Path
@@ -46,7 +47,9 @@ def add_filters(d):
 
 
 def score_one(d):
+    from pan_judge import paths
     from physics import run_lab as RL
+    paths.apply()
     d = Path(d)
     try:
         if not (d / "ending.json").exists():
@@ -73,7 +76,7 @@ def todo(root):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--root", default="/Users/mns/developer/pan2-setup/runs/physics_lab")
+    ap.add_argument("--root", default=os.environ.get("PJ_LAB", "/Users/mns/developer/pan2-setup/runs/physics_lab"))
     ap.add_argument("--workers", type=int, default=6)
     ap.add_argument("--watch", type=float, default=0, help="keep polling for new clips for this many minutes")
     a = ap.parse_args()

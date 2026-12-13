@@ -7,6 +7,7 @@ Clips land in runs/physics_lab/<pair>/<strategy>/<story>_s<seed>/ so seeds alrea
 import argparse
 
 from pan_judge import captions as PC
+from pan_judge import paths
 from physics import run_lab as RL
 
 _orig_build = RL.build_caption
@@ -30,6 +31,7 @@ def main():
     ap.add_argument("--budget", type=int, default=680, help="cap on total submitted clips under runs/physics_lab")
     ap.add_argument("--dry", action="store_true")
     a = ap.parse_args()
+    paths.apply()
     RL.BUDGET = a.budget
     RL.cmd_gen(a)
 
