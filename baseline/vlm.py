@@ -48,7 +48,16 @@ If the images do not let you tell, say so: answer "cant_tell" rather than guess.
 Reply with JSON only: {{"verdict": "A" | "B" | "cant_tell", "confidence": <0-1>, "reasoning": "<at most 80 words>"}}"""
 
 
-def case_inputs(case, swap=False):
+EVIDENCE = {
+    "pre_only": ("- Image 1: the scene 3 s before the crash. (No image of where the cars stopped is available.)",
+                 "Work out which statement fits where the cars were 3 s before the crash (positions, headings, which\n"
+                 "car is where relative to the junction and the other car)."),
+    "after_only": ("- Image 1: the aftermath, showing where the cars stopped. (No earlier image is available.)",
+                   None),
+}
+
+
+def case_inputs(case, swap=False, mode="both"):
     d = CASES / case
     meta = json.loads((d / "meta.json").read_text())
     cols = {k: meta["cars"][k]["colour"] for k in ("A", "B")}
@@ -57,7 +66,15 @@ def case_inputs(case, swap=False):
         cols = {"A": cols["B"], "B": cols["A"]}
         stories = {"A": stories["B"], "B": stories["A"]}
     prompt = PROMPT.format(col_a=cols["A"], col_b=cols["B"], story_a=stories["A"], story_b=stories["B"])
-    return prompt, [d / "pre_crash.png", d / "aftermath.png"]
+    imgs = [d / "pre_crash.png", d / "aftermath.png"]
+    if mode != "both":
+        ev, work = EVIDENCE[mode]
+        prompt = prompt.replace("- Image 1: the scene 3 s before the crash.\n- Image 2: the aftermath, showing where the cars "
+                                "stopped.", ev).replace("in image 2", "in the image").replace(", same view in both images", "")
+        if work:
+            prompt = prompt.replace(prompt[prompt.index("Work out"):prompt.index("If the images")], work + "\n")
+        imgs = imgs[:1] if mode == "pre_only" else imgs[1:]
+    return prompt, imgs
 
 
 def truth(case):
@@ -65,14 +82,14 @@ def truth(case):
     return json.loads((CASES / case / "meta.json").read_text())["true_story"]
 
 
-def one_call(name, case, swap=False):
-    tag = f"{name}{'_swap' if swap else ''}__{case}.json"
+def one_call(name, case, swap=False, mode="both"):
+    tag = f"{name}{'_swap' if swap else ''}{'' if mode == 'both' else '_' + mode}__{case}.json"
     path = CACHE / tag
     if path.exists():
         return json.loads(path.read_text())
     prov, model = MODELS[name]
-    prompt, images = case_inputs(case, swap)
-    rec = {"model": model, "case": case, "swap": swap, "attempts": [], "cost_usd": 0.0}
+    prompt, images = case_inputs(case, swap, mode)
+    rec = {"model": model, "case": case, "swap": swap, "mode": mode, "attempts": [], "cost_usd": 0.0}
     for attempt in range(2):
         t0 = time.time()
         try:
@@ -107,6 +124,14 @@ def heldout_cases():
     return [f"{p}_{s}" for p in HELDOUT_PAIRS for s in ("tx", "ty")]
 
 
+def run_ablations():
+    jobs = [(m, c, False, mode) for m in ("astra", "carbon") for mode in ("pre_only", "after_only")
+            for c in heldout_cases()]
+    with ThreadPoolExecutor(24) as ex:
+        for r in ex.map(lambda j: one_call(*j), jobs):
+            print(r["model"], r["mode"], r["case"], r["verdict"], flush=True)
+
+
 def run():
     jobs = [(m, c, False) for m in MODELS for c in all_cases()]
     jobs += [("astra", c, True) for c in heldout_cases()]
@@ -133,14 +158,24 @@ def metrics(verdicts, cases):
     wrong = len(dec) - len(right)
     pairs = sorted({c.rsplit("_", 1)[0] for c in cases})
     flips = wrong_flips = 0
+    nofl = {"same_story_both": 0, "one_right_one_abstain": 0, "one_wrong_one_abstain": 0, "both_abstain": 0}
+    any_wrong = 0
     for p in pairs:
         pc = [f"{p}_tx", f"{p}_ty"]
-        if not all(c in verdicts for c in pc):
-            continue
+        assert all(c in verdicts for c in pc), p
         ok = [verdicts[c] == truth(c) for c in pc]
         bad = [verdicts[c] in ("A", "B") and verdicts[c] != truth(c) for c in pc]
         flips += all(ok)
         wrong_flips += all(bad)
+        any_wrong += any(bad)
+        ab = sum(verdicts[c] == "cant_tell" for c in pc)
+        if not all(ok) and not all(bad):
+            if ab == 2:
+                nofl["both_abstain"] += 1
+            elif ab == 1:
+                nofl["one_right_one_abstain" if any(ok) else "one_wrong_one_abstain"] += 1
+            else:
+                nofl["same_story_both"] += 1
     a_dec = sum(verdicts[c] == "A" for c in dec)
     return {"cases": n, "decided": len(dec), "decided_pct": round(100 * len(dec) / n, 1),
             "correct": len(right), "wrong": wrong,
@@ -149,13 +184,13 @@ def metrics(verdicts, cases):
             "wrong_rate": round(wrong / n, 3), "wrong_rate_wilson": wilson(wrong, n),
             "abstain_pct": round(100 * (n - len(dec)) / n, 1),
             "pairs": len(pairs), "pair_flips": flips, "pair_flips_wilson": wilson(flips, len(pairs)),
-            "wrong_flips": wrong_flips,
+            "wrong_flips": wrong_flips, "no_flip_breakdown": nofl, "pairs_with_any_wrong": any_wrong,
             "share_A_of_decided": round(a_dec / len(dec), 3) if dec else None,
             "share_truth_A": round(sum(truth(c) == "A" for c in cases) / n, 3)}
 
 
-def load(name, case, swap=False):
-    p = CACHE / f"{name}{'_swap' if swap else ''}__{case}.json"
+def load(name, case, swap=False, mode="both"):
+    p = CACHE / f"{name}{'_swap' if swap else ''}{'' if mode == 'both' else '_' + mode}__{case}.json"
     return json.loads(p.read_text()) if p.exists() else None
 
 
@@ -175,6 +210,9 @@ def score():
     for c in sets["all58"]:
         out["per_case"][c] = {"truth": truth(c), **{m: verd[m][c] for m in verd},
                               **{f"{m}_conf": (recs[m][c] or {}).get("confidence") for m in MODELS}}
+    out["per_model_cases"] = {
+        m: [{"case_id": c, "heldout": c in sets["heldout"], "verdict": verd[m][c],
+             "confidence": (recs[m][c] or {}).get("confidence")} for c in sets["all58"]] for m in MODELS}
     for m in MODELS:
         rs = [r for r in recs[m].values() if r]
         out["cost_usd"][m] = round(sum(r["cost_usd"] for r in rs), 3)
@@ -188,6 +226,20 @@ def score():
         "metrics_swapped_run": metrics(sw_v, sets["heldout"]),
         "per_case": {c: {"orig": verd["astra"][c], "swapped_mapped_back": sw_v[c]} for c in sets["heldout"]},
         "cost_usd": round(sum(r["cost_usd"] for r in sw.values() if r), 3)}
+    out["ablations_heldout_posthoc"] = {}
+    for m in ("astra", "carbon"):
+        for mode in ("pre_only", "after_only"):
+            rs = {c: load(m, c, mode=mode) for c in sets["heldout"]}
+            if not all(rs.values()):
+                continue
+            out["ablations_heldout_posthoc"][f"{m}_{mode}"] = {
+                "metrics": metrics({c: r["verdict"] for c, r in rs.items()}, sets["heldout"]),
+                "per_case": {c: r["verdict"] for c, r in rs.items()},
+                "cost_usd": round(sum(r["cost_usd"] for r in rs.values()), 3)}
+            out["cost_usd"][f"{m}_{mode}"] = out["ablations_heldout_posthoc"][f"{m}_{mode}"]["cost_usd"]
+            t = out["ablations_heldout_posthoc"][f"{m}_{mode}"]["metrics"]
+            print(f"ablation {m} {mode}: correct {t['correct']} wrong {t['wrong']} abstain {t['abstain_pct']}% "
+                  f"flips {t['pair_flips']}/{t['pairs']} {t['no_flip_breakdown']}")
     out["cost_usd"]["astra_swap"] = out["swap_check_astra_heldout"]["cost_usd"]
     out["cost_usd"]["total"] = round(sum(v for k, v in out["cost_usd"].items() if k != "total"), 3)
     OUT_JSON.write_text(json.dumps(out, indent=1))
@@ -203,4 +255,4 @@ def score():
 
 
 if __name__ == "__main__":
-    {"run": lambda: (run(), score()), "score": score}[sys.argv[1] if len(sys.argv) > 1 else "run"]()
+    {"run": lambda: (run(), score()), "score": score, "ablate": lambda: (run_ablations(), score())}[sys.argv[1] if len(sys.argv) > 1 else "run"]()
