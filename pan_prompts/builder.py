@@ -43,6 +43,11 @@ VARIANTS = {
     "rich_fine_cctv": ("rich", "fine", "cctv"),
     "rich_nomeet": ("rich", "physics_nomeet", "render"),
     "rich_turn": ("rich", "physics_turn", "render"),  # R3 + nose direction before/after each slice (turns)  # ablation: rich, but never says the cars meet
+    # extra-car axis (PAN adds city traffic): R3 with different "only two cars" wording, see SCENE
+    "rich_pos": ("rich", "physics", "render"),     # E-a positive only, restated in every event
+    "rich_none": ("rich", "physics", "render"),    # E-b never mention other vehicles
+    "rich_closed": ("rich", "physics", "render"),  # E-c closed test road / empty early-morning street framing
+    "rich_subj": ("rich", "physics", "render"),    # E-d subjects say "one of exactly two vehicles"
     "outcome": ("rich", "outcome", "render"),      # NOT a story arm: describes contact, never pool
 }
 
@@ -421,6 +426,30 @@ def events_physics(story, sfm, seconds, fine=False, outcome=False, compact=False
     return events
 
 
+SCENE = {"rich_pos": "pos", "rich_none": "none", "rich_closed": "closed", "rich_subj": "subj"}
+NEG = " No other vehicles or people are on the road."
+POS_INIT = " The road is closed and empty; only these two cars are present."
+POS_EVENT = " Only these two cars are on the road."
+CLOSED_STYLE = ("Aerial footage of a closed test road: an empty early-morning city junction seen from a fixed overhead "
+                "camera, one continuous uninterrupted shot. Vehicles behave like solid objects with real mass and momentum "
+                "and never pass through each other.")
+
+
+def _scene(cap, mode):
+    """Rewrite the 'no other vehicles' sentence for the extra-car axis. Only touches shared text + descriptions."""
+    init = cap["init_frame_visual_description"].replace(NEG, POS_INIT if mode == "pos" else "")
+    cap["init_frame_visual_description"] = init
+    if mode == "pos":
+        for e in cap["events"]:
+            e["event_description"] += POS_EVENT
+    if mode == "closed":
+        cap["video_style"] = CLOSED_STYLE
+    if mode == "subj":
+        for sbj in cap["subjects_lifecycle"]:
+            sbj["subject_attribute"] += "; one of exactly two vehicles in the scene, present from the first frame to the last"
+    return cap
+
+
 # ---------------------------------------------------------------- public API
 def build_caption(story_json, start_frame_meta, variant="rich", seconds=8):
     layout, evk, style = VARIANTS[variant]
@@ -431,11 +460,15 @@ def build_caption(story_json, start_frame_meta, variant="rich", seconds=8):
         events = events_physics(story_json, start_frame_meta, seconds, fine=evk == "fine", outcome=evk == "outcome",
                                 nomeet=evk == "physics_nomeet", turn=evk == "physics_turn")
     out = {k: (events if k == "events" else cap[k]) for k in KEYS}
+    if variant in SCENE:
+        out = _scene(out, SCENE[variant])
     errs = validate(out, seconds, story_arm=variant != "outcome")
     if errs and evk != "coarse" and all(e.startswith("too long") for e in errs):
         events = events_physics(story_json, start_frame_meta, seconds, fine=evk == "fine", outcome=evk == "outcome",
                                 compact=True, nomeet=evk == "physics_nomeet", turn=evk == "physics_turn")
         out = {k: (events if k == "events" else cap[k]) for k in KEYS}
+        if variant in SCENE:
+            out = _scene(out, SCENE[variant])
         errs = validate(out, seconds, story_arm=variant != "outcome")
     if errs:
         raise ValueError(f"caption for variant {variant} invalid: {errs}")

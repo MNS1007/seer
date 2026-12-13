@@ -17,6 +17,8 @@ Arms (all story arms; same template for both stories of a pair, generated from t
   S1   raw, builder variant "base" (physics-lab S1-style reference)
   CC   raw, "rich_cctv" (real traffic-camera wording)       CF  raw, "rich_fine_cctv"
   ZM   raw, "rich" on a cropped + upscaled start frame (cars larger; homography remapped)
+  EA/EB/EC/ED  R3 with "only two cars" wording: positive+restated / none / closed test road style / subjects say
+       exactly two vehicles (extra-car axis)
   RT   raw, "rich_turn": R3 + nose direction before/after each slice
   RN   raw, "rich_nomeet": R3 without the sentences saying the cars arrive at one spot / meet (ablation)
   any arm can take a length suffix: R3@12 = 12 s clip.
@@ -48,7 +50,8 @@ SIGMA_POS, SIGMA_H = 3.5, 45.0
 CAR_DIMS = {"vehicle.tesla.model3": (4.79, 2.16, 1850.0), "vehicle.audi.tt": (4.18, 1.99, 1400.0)}
 ARMS = {"R0": ("rewrite", "short"), "R1": ("rewrite", "medium"), "R2": ("raw", "harvest"),
         "R3": ("raw", "rich"), "R4": ("raw", "rich_fine"), "S1": ("raw", "base"), "CC": ("raw", "rich_cctv"),
-        "CF": ("raw", "rich_fine_cctv"), "ZM": ("raw", "rich"), "RN": ("raw", "rich_nomeet"), "RT": ("raw", "rich_turn")}
+        "CF": ("raw", "rich_fine_cctv"), "ZM": ("raw", "rich"), "RN": ("raw", "rich_nomeet"), "RT": ("raw", "rich_turn"),
+        "EA": ("raw", "rich_pos"), "EB": ("raw", "rich_none"), "EC": ("raw", "rich_closed"), "ED": ("raw", "rich_subj")}
 _lk = threading.Lock()
 
 
