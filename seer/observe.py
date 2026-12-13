@@ -246,6 +246,47 @@ def camera_drift(f0, f1, mask0=None, mask1=None):
     return float(np.median(d[good])) if good.sum() >= 10 else None
 
 
+def bg_homography(f_ref, f, mask_ref=None, mask=None):
+    """Background homography mapping frame f -> f_ref (ORB + RANSAC, cars masked out).
+    Returns (M or None, inliers, median identity displacement px or None)."""
+    orb = cv2.ORB_create(3000)
+    g0, g1 = cv2.cvtColor(f_ref, cv2.COLOR_BGR2GRAY), cv2.cvtColor(f, cv2.COLOR_BGR2GRAY)
+    k0, d0 = orb.detectAndCompute(g0, None if mask_ref is None else cv2.bitwise_not(mask_ref))
+    k1, d1 = orb.detectAndCompute(g1, None if mask is None else cv2.bitwise_not(mask))
+    if d0 is None or d1 is None or len(k0) < 20 or len(k1) < 20:
+        return None, 0, None
+    ms = cv2.BFMatcher(cv2.NORM_HAMMING, crossCheck=True).match(d0, d1)
+    if len(ms) < 20:
+        return None, 0, None
+    p0 = np.float32([k0[m.queryIdx].pt for m in ms])
+    p1 = np.float32([k1[m.trainIdx].pt for m in ms])
+    M, inl = cv2.findHomography(p1, p0, cv2.RANSAC, 4.0)
+    if M is None:
+        return None, 0, None
+    inl = inl.ravel().astype(bool)
+    drift = float(np.median(np.linalg.norm(p1[inl] - p0[inl], axis=1))) if inl.sum() else None
+    # reject wild warps: frame corners must stay within 250 px
+    h, w = f.shape[:2]
+    c = np.float32([[0, 0], [w, 0], [w, h], [0, h]]).reshape(-1, 1, 2)
+    if np.abs(cv2.perspectiveTransform(c, M) - c).max() > 250 or inl.sum() < 30:
+        return None, int(inl.sum()), drift
+    return M, int(inl.sum()), drift
+
+
+def stabilise(f_ref, f, Hm, exclude=None):
+    """Warp f into f_ref's pixel frame if the camera drifted. Returns (frame, info)."""
+    M, inl, drift = bg_homography(f_ref, f, _car_mask(f_ref, Hm, exclude), _car_mask(f, Hm, exclude))
+    if drift is None:
+        return f, {"drift_px": None, "inliers": inl, "compensated": False, "ok": False}
+    if drift <= DRIFT_PX:
+        return f, {"drift_px": round(drift, 2), "inliers": inl, "compensated": False, "ok": True}
+    if M is None:
+        return f, {"drift_px": round(drift, 2), "inliers": inl, "compensated": False, "ok": False}
+    h, w = f_ref.shape[:2]
+    return cv2.warpPerspective(f, M, (w, h)), {"drift_px": round(drift, 2), "inliers": inl,
+                                               "compensated": True, "ok": True}
+
+
 def observe_image(img, Hm, exclude=None):
     """Ending of a single still (e.g. aftermath.png): poses + counts, no motion checks."""
     p = poses(img, Hm, exclude)
@@ -267,22 +308,24 @@ def observe_clip(clip, Hm, start_img=None, tail=12, contact_m=None, exclude=None
         img = cv2.imread(str(lf))
         if img is not None and img.shape == last.shape:
             last = img
+    # camera drift: map the last frame back onto frame 0 through a background homography when the
+    # camera moved (FastPAN2 often pans/zooms despite "static"); unscorable only if that fails
+    last, stab = stabilise(frames[0], last, Hm, exclude)
+    drift = stab["drift_px"]
     end = observe_image(last, Hm, exclude)
     flags = end["flags"]
+    flags["drift_compensated"] = stab["compensated"]
 
     # still moving: ground displacement of each car across the last `tail` frames
     moved = {}
-    early = frames[max(0, len(frames) - tail)]
+    early, _ = stabilise(frames[0], frames[max(0, len(frames) - tail)], Hm, exclude)
     pe = poses(early, Hm, exclude)
     for c in "AB":
         if pe[c] and end[c]:
             moved[c] = round(math.dist(pe[c]["ground"], end[c]["ground"]), 3)
     flags["moving"] = any(v > MOVING_M for v in moved.values())
 
-    # camera drift: frame 0 vs last, background only
-    m0, m1 = _car_mask(frames[0], Hm, exclude), _car_mask(last, Hm, exclude)
-    drift = camera_drift(frames[0], last, m0, m1)
-    flags["camera_drift"] = drift is not None and drift > DRIFT_PX
+    flags["camera_drift"] = not stab["ok"]
 
     # first-frame pop: frame 0 vs the start image
     pop = None
