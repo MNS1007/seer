@@ -30,7 +30,13 @@ export default function FocusFork() {
   const [pick, setPick] = useState<Record<string, string | null>>({ A: null, B: null });
 
   const lists = useMemo(() => ({ A: armClips(clips, "A"), B: armClips(clips, "B") }), [clips]);
-  const focus = (arm: "A" | "B") => lists[arm].find((c) => c.name === pick[arm]) || best(lists[arm], firstRolls);
+  // the large replay is the story's typical one: the valid replay at the median distance to the wreck
+  const typical = (list: Clip[]) => {
+    const ok = list.filter((c) => (firstRolls ? !rerollOf(c) : !replacedBy(c)) && ["match", "valid"].includes(validity(c).kind)
+      && typeof (c.ending as any)?.D === "number").sort((a, b) => (a.ending as any).D - (b.ending as any).D);
+    return ok.length ? ok[Math.floor((ok.length - 1) / 2)] : undefined;
+  };
+  const focus = (arm: "A" | "B") => lists[arm].find((c) => c.name === pick[arm]) || typical(lists[arm]) || best(lists[arm], firstRolls);
   const fA = focus("A"), fB = focus("B");
   // a new run resets the choice
   useEffect(() => setPick({ A: null, B: null }), [run?.summary.case_id, run?.summary.run_id]);
