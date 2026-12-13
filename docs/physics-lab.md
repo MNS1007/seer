@@ -10,8 +10,8 @@ Clips and per-clip scores are in `runs/physics_lab/` (gitignored). Date: 2026-12
   and 4 of 4 dev cases. Both misses are the two sideswipe `_ty` cases; one sideswipe pair is labelled
   `separable: false` by the dataset (rest poses of the two stories differ by under 3 m).
 - **FastPAN2 alone does not reproduce where the cars end up.** For the true story, valid PAN endings land a median of
-  6.6 to 13.7 m from the real rest positions (S0 to S4), against 2.7 m for the sim's typical draw. Almost no PAN
-  ending is within 3 m of the real aftermath for both cars.
+  6.6 to 13.7 m from the real rest positions (S0 to S4), against 2.7 m for the sim's typical draw. Valid true-story endings
+  within 3 m of the real aftermath for both cars: S0 0/6, S1 1/21, S2 0/21, S4 2/7.
 - **Physics wording helps PAN render a meeting of the cars, not the right ending.** Among lint-clean story arms,
   S1 (physics-explicit wording, K=6) beats S0 (cause-only, K=3): valid clips 88% vs 50%, cars meet 75% vs 17%,
   end error 6.6 m vs 13.7 m. S2 (sim-written caption) gets 88% valid and 96% "meet", but its endings sit a median
@@ -32,7 +32,7 @@ The `_ty` start frame is a separate CARLA render of the same state (mean abs pix
 ## Results
 
 Dev pairs: `leftturn_t10_j189a_v0_rA`, `tbone_t10_j23b_v0_rB` (4 cases). Seeds paired across strategies:
-S0 and S4 have K = 3 (seeds 1-3); S1 and S2 have K = 6 (seeds 1-6). Clips are 8 s (S2 up to 12 s), raw mode,
+S0 and S4 have K = 3 (seeds 1-3); S1 and S2 have K = 6 (seeds 1-6). Clips are 8 s (S2 up to 12 s), raw mode, the banned-word regex finds no hit in any non-outcome prompt (all keys),
 `rewrite_status` = raw on every clip. 80 of the 120-clip budget used (S4 includes 8 critique-round clips).
 Endings: overhead colour tracker on every frame -> last pose in the final 15% of frames.
 D = sum over cars of (pos / 3.5 m)^2 + (heading mod 180 / 45 deg)^2 (playbook 3.6 weights).
@@ -50,8 +50,9 @@ D = sum over cars of (pos / 3.5 m)^2 + (heading mod 180 / 45 deg)^2 (playbook 3.
 \* "Cars meet" = centres within 1.2 (r1 + r2) for 3 frames, r = equal-area radius (about 1.7 m): threshold about 4.1 m.
 A close pass can count, and real front-to-front hits can be missed. \*\* On the real CARLA crashes this test fires on
 only 36% of 58 cases (all 6 sideswipes, 12/18 T-bones, 3/34 left turns), so treat "cars meet" as a rough signal.
-Jp (momentum residual) is not near 0 even on CARLA truth (0.57 from the logged track) because both cars brake hard
-during the 5-frame window and the window is wide; compare strategies against that floor, not against 0.
+Jp (momentum residual) is 0.57 on CARLA truth (logged track) but only 0.2-0.3 on PAN clips, so Jp as implemented
+does not separate physical from unphysical motion here. Our guess (untested) is that hard braking inside the wide
+5-frame window and the coarse contact frame dominate it.
 Jp / JE are computed only on clips flagged as contact, from tracked positions at 24 fps. JE = 0 means no energy gain
 was measured, not that the collision is physical. S2/S3 captions describe the simulated outcome on purpose
 (`outcome_caption: true` in `spec.json`), so never pool them with Seer's story arms.
@@ -123,6 +124,7 @@ python3 -m physics.run_lab sim
 python3 -m physics.run_lab abc --n 150
 python3 -m physics.run_lab track
 python3 -m physics.run_lab gen --pairs leftturn_t10_j189a_v0_rA tbone_t10_j23b_v0_rB --strategies S0 S1 S2 --k 3
+python3 -m physics.run_lab gen --pairs leftturn_t10_j189a_v0_rA tbone_t10_j23b_v0_rB --strategies S1 S2 --k 6   # seeds 4-6; 1-3 are cached
 python3 -m physics.run_lab s4 --pairs leftturn_t10_j189a_v0_rA tbone_t10_j23b_v0_rB --k 3
 python3 -m physics.run_lab score && python3 -m physics.run_lab report
 ```
