@@ -32,10 +32,11 @@ def story_model(case, letter):
     return variant, R, O, spec.get("v_main"), spec.get("v_run"), m.get("crash_type", spec.get("kind"))
 
 
-def sample_story(case, letter, rng):
+def sample_story(case, letter, rng, nominal=False):
+    """One draw from story `letter`'s prior; nominal=True gives the prior midpoints (no jitter)."""
     variant, R, O, v_main, v_run, kind = story_model(case, letter)
     cars = {k: car_spec(case, k) for k in "AB"}
-    j = lambda lo, hi: rng.uniform(lo, hi)
+    j = (lambda lo, hi: (lo + hi) / 2) if nominal else (lambda lo, hi: rng.uniform(lo, hi))
     for k in "AB":  # small pose jitter: the start frame is shared, but read to ~0.5 m / 5 deg
         cars[k]["x"] += j(-0.5, 0.5); cars[k]["y"] += j(-0.5, 0.5); cars[k]["yaw"] += j(-5, 5)
     vm = v_main * j(0.85, 1.15)
