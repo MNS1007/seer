@@ -238,8 +238,8 @@ def main():
     res = {"dev": [pair_report(p, sims) for p in DEV], "heldout": [pair_report(p, sims) for p in HELD]}
     for split in ("dev", "heldout"):
         rows = [r for r in res[split] if r["scored"]]
-        complete = [r for r in rows if r["per_story_n"]["A"] >= (24 if split == "heldout" else 16) * 0.9
-                    and r["per_story_n"]["B"] >= (24 if split == "heldout" else 16) * 0.9]
+        need = 11 if split == "heldout" else 14  # >= ~90% of pass-1 N = 12 (held-out) / N = 16 (dev)
+        complete = [r for r in rows if min(r["per_story_n"].values()) >= need]
         print(f"\n== {split}: {len(rows)} pairs with scored clips, {len(complete)} complete")
         print("pair | n A/B | valid | contact | case: acc A/B eps3, log10LR, call/truth | flips: PAN-ABC eps3 / eps5 / kernel / sim / fused")
         for r in rows:
