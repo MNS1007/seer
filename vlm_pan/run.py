@@ -1,0 +1,323 @@
+"""Does showing a VLM FastPAN2's replays of each story help it pick the true one? Protocol: docs/vlm-pan.md.
+
+python3 -m vlm_pan.run calib     # V on calibration at 3 aftermath resolutions (choose the degradation)
+python3 -m vlm_pan.run heldout   # V / V+P / shuffled on held-out: full, degraded, after_only
+python3 -m vlm_pan.run score     # re-score from cache
+Never shows truth.json, false_aftermath.png, clip.mp4 or meta.json truth fields to a model.
+"""
+import json
+import math
+import os
+import sys
+import time
+from concurrent.futures import ThreadPoolExecutor
+from pathlib import Path
+
+from PIL import Image
+
+from seer import env, llm
+
+CASES = env.CASES
+CACHE = env.RUNS / "vlm_pan"
+BASE_CACHE = env.RUNS / "vlm_baseline"
+CLIPS = env.RUNS / "physics_lab"
+OUT_JSON = Path(__file__).resolve().parents[1] / "docs" / "vlm-pan.json"
+
+HELDOUT_PAIRS = ["tbone_t10_j189a_v0_rA", "leftturn_t10_j532a_v0_rA", "tbone_t10_j23c_v0_rA",
+                 "sideswipe_t10_j10_v1_rA", "leftturn_t10_j189a_v1_rA", "leftturn_t10_j189a_v1_rB",
+                 "leftturn_t10_j189b_v0_rA", "tbone_t10_j189a_v0_rB", "tbone_t10_j189a_v2_rB",
+                 "tbone_t10_j189b_v2_rA", "sideswipe_t10_j10_v1_rB"]
+CALIB_PAIRS = ["leftturn_t10_j189b_v0_rB", "leftturn_t10_j189b_v1_rB", "leftturn_t10_j23a_v0_rA",
+               "leftturn_t10_j23a_v1_rA", "leftturn_t10_j23a_v1_rB", "leftturn_t10_j532a_v1_rB",
+               "leftturn_t10_j532b_v0_rA", "leftturn_t10_j532b_v1_rB", "leftturn_t10_j719a_v0_rA",
+               "leftturn_t10_j719a_v1_rB", "leftturn_t10_j719b_v0_rA", "leftturn_t10_j719b_v1_rB",
+               "tbone_t10_j23a_v2_rA", "tbone_t10_j23c_v2_rA"]
+MODELS = {"astra": ("openai", "gpt-6.3-astra"), "carbon": ("gemini", "gemini-4-carbon"),
+          "fable": ("claude", "claude-fable-5-2")}
+PRICE = {"gpt-6.3-astra": (8.0, 40.0), "claude-fable-5-2": (8.0, 40.0), "gemini-4-carbon": (2.5, 10.0)}
+LEVELS = [96, 48, 24]
+K = 4
+
+# Byte-identical copy of baseline/vlm.py PROMPT.
+PROMPT = """You are an insurance claims adjuster. Two drivers were in a collision and gave conflicting statements.
+Exactly one statement is true. Decide which.
+
+Evidence (fixed overhead camera, same view in both images):
+- Image 1: the scene 3 s before the crash.
+- Image 2: the aftermath, showing where the cars stopped.
+
+Statement A, from the driver of the {col_a} car:
+"{story_a}"
+
+Statement B, from the driver of the {col_b} car:
+"{story_b}"
+
+Work out where each statement's version of events would leave the two cars, and compare that with where they
+actually stopped in image 2 (positions, headings, which car is where relative to the junction and the other car).
+If the images do not let you tell, say so: answer "cant_tell" rather than guess.
+
+Reply with JSON only: {{"verdict": "A" | "B" | "cant_tell", "confidence": <0-1>, "reasoning": "<at most 80 words>"}}"""
+
+# baseline/vlm.py after_only edits, reproduced exactly
+AFTER_EV = "- Image 1: the aftermath, showing where the cars stopped. (No earlier image is available.)"
+
+PAN_BLOCK = """Additional evidence: replays from a video world model (FastPAN2). Starting from {start}, the world model was
+asked to play out each statement. Images {a0}-{a1} are the final frames of 4 independent replays of statement A (where
+the world model predicts the cars end up if statement A is true). Images {b0}-{b1} are the final frames of 4
+independent replays of statement B. World-model replays can be imperfect (cars may drift, distort or vanish).
+Use them as one input when comparing each statement with where the cars actually stopped in image {after}.
+
+"""
+
+
+def pan_frames(pair):
+    """Frozen rule: the K lowest seeds whose A and B S1 clips are both tracker-valid."""
+    seeds = {}
+    for f in (CLIPS / pair / "S1").glob("*/ending.json"):
+        if "round" in f.parent.name:
+            continue
+        j = json.loads(f.read_text())
+        if j["ending"].get("valid") and (f.parent / "last_frame.png").exists():
+            seeds.setdefault(j["seed"], {})[j["story"]] = f.parent / "last_frame.png"
+    ok = sorted(s for s, v in seeds.items() if "A" in v and "B" in v)[:K]
+    assert len(ok) == K, (pair, ok)
+    return {"seeds": ok, "A": [seeds[s]["A"] for s in ok], "B": [seeds[s]["B"] for s in ok]}
+
+
+def degraded(case, w):
+    out = CACHE / "degraded" / f"{case}_w{w}.png"
+    if not out.exists():
+        im = Image.open(CASES / case / "aftermath.png").convert("RGB")
+        W, H = im.size
+        small = im.resize((w, max(1, round(H * w / W))), Image.BOX)
+        out.parent.mkdir(parents=True, exist_ok=True)
+        small.resize((W, H), Image.BICUBIC).save(out)
+    return out
+
+
+def build(case, mode="both", pan=None, w=None):
+    """mode: both | after_only. pan: None | 'P' | 'shuf'. w: aftermath width or None (full)."""
+    d = CASES / case
+    meta = json.loads((d / "meta.json").read_text())
+    cols = {k: meta["cars"][k]["colour"] for k in ("A", "B")}
+    stories = {k: (d / f"story_{k}.txt").read_text().strip() for k in ("A", "B")}
+    prompt = PROMPT.format(col_a=cols["A"], col_b=cols["B"], story_a=stories["A"], story_b=stories["B"])
+    after = degraded(case, w) if w else d / "aftermath.png"
+    imgs = [d / "pre_crash.png", after]
+    if mode == "after_only":
+        prompt = prompt.replace("- Image 1: the scene 3 s before the crash.\n- Image 2: the aftermath, showing where the "
+                                "cars stopped.", AFTER_EV).replace("in image 2", "in the image").replace(
+            ", same view in both images", "")
+        imgs = [after]
+    if pan:
+        fr = pan_frames(case.rsplit("_", 1)[0])
+        sa, sb = ("A", "B") if pan == "P" else ("B", "A")
+        n = len(imgs)
+        block = PAN_BLOCK.format(start="image 1" if mode == "both" else "the scene 3 s before the crash (not shown)",
+                                 a0=n + 1, a1=n + K, b0=n + K + 1, b1=n + 2 * K, after=n)
+        i = prompt.index("Reply with JSON only")
+        prompt = prompt[:i] + block + prompt[i:]
+        imgs = imgs + fr[sa] + fr[sb]
+    return prompt, imgs
+
+
+def truth(case):
+    return json.loads((CASES / case / "meta.json").read_text())["true_story"]
+
+
+def tag(name, case, mode, pan, w):
+    return f"{name}__{mode}__{pan or 'V'}__{'w%d' % w if w else 'full'}__{case}.json"
+
+
+def base_path(name, case, mode):
+    return BASE_CACHE / f"{name}{'' if mode == 'both' else '_' + mode}__{case}.json"
+
+
+def one_call(name, case, mode="both", pan=None, w=None):
+    if pan is None and w is None:  # V on undegraded evidence = the baseline's own cached call
+        p = base_path(name, case, mode)
+        if p.exists():
+            return json.loads(p.read_text())
+    path = CACHE / tag(name, case, mode, pan, w)
+    if path.exists():
+        return json.loads(path.read_text())
+    prov, model = MODELS[name]
+    prompt, images = build(case, mode, pan, w)
+    rec = {"model": model, "case": case, "mode": mode, "pan": pan, "w": w, "attempts": [], "cost_usd": 0.0}
+    for _ in range(2):
+        t0 = time.time()
+        try:
+            text, tin, tout = llm._FN[prov](model, prompt, None, images, True, 16000)
+            pi, po = PRICE[model]
+            rec["cost_usd"] += (tin or 0) * pi / 1e6 + (tout or 0) * po / 1e6
+            data = llm.parse_json(text)
+            rec["attempts"].append({"latency_s": round(time.time() - t0, 1), "tokens": [tin, tout],
+                                    "parsed": data is not None, "raw": None if data else text[:500]})
+            if isinstance(data, dict) and str(data.get("verdict", "")).strip() in ("A", "B", "cant_tell"):
+                rec.update(verdict=data["verdict"].strip(), confidence=data.get("confidence"),
+                           reasoning=data.get("reasoning"))
+                break
+        except Exception as e:  # noqa: BLE001
+            rec["attempts"].append({"latency_s": round(time.time() - t0, 1), "error": str(e)[:200]})
+    rec.setdefault("verdict", "cant_tell")
+    rec["failed"] = "reasoning" not in rec
+    rec["cost_usd"] = round(rec["cost_usd"], 5)
+    CACHE.mkdir(parents=True, exist_ok=True)
+    path.write_text(json.dumps(rec, indent=1))
+    return rec
+
+
+def cases_of(pairs):
+    return [f"{p}_{s}" for p in pairs for s in ("tx", "ty")]
+
+
+def run_jobs(jobs, workers=24):
+    with ThreadPoolExecutor(workers) as ex:
+        for r in ex.map(lambda j: one_call(*j), jobs):
+            print(r["model"], r.get("mode"), r.get("pan"), r.get("w"), r["case"], r["verdict"], flush=True)
+
+
+def wilson(k, n, z=1.96):
+    if n == 0:
+        return [None, None]
+    p = k / n
+    den = 1 + z * z / n
+    c = (p + z * z / (2 * n)) / den
+    h = z * math.sqrt(p * (1 - p) / n + z * z / (4 * n * n)) / den
+    return [round(c - h, 3), round(c + h, 3)]
+
+
+def metrics(recs, cases):
+    v = {c: recs[c]["verdict"] if recs.get(c) else "cant_tell" for c in cases}
+    n = len(cases)
+    dec = [c for c in cases if v[c] in ("A", "B")]
+    right = sum(v[c] == truth(c) for c in dec)
+    pairs = sorted({c.rsplit("_", 1)[0] for c in cases})
+    flips = sum(all(v[f"{p}_{s}"] == truth(f"{p}_{s}") for s in ("tx", "ty")) for p in pairs)
+    wflips = sum(all(v[f"{p}_{s}"] in ("A", "B") and v[f"{p}_{s}"] != truth(f"{p}_{s}") for s in ("tx", "ty"))
+                 for p in pairs)
+    confs = [recs[c].get("confidence") for c in cases if recs.get(c) and isinstance(recs[c].get("confidence"), (int, float))]
+    return {"cases": n, "decided": len(dec), "decided_pct": round(100 * len(dec) / n, 1), "correct": right,
+            "wrong": len(dec) - right, "acc_on_decided": round(right / len(dec), 3) if dec else None,
+            "acc_on_decided_wilson": wilson(right, len(dec)), "acc_all": round(right / n, 3),
+            "wrong_rate": round((len(dec) - right) / n, 3), "wrong_rate_wilson": wilson(len(dec) - right, n),
+            "pairs": len(pairs), "pair_flips": flips, "pair_flips_wilson": wilson(flips, len(pairs)),
+            "wrong_flips": wflips, "mean_conf": round(sum(confs) / len(confs), 3) if confs else None,
+            "verdicts": v}
+
+
+def discord(base, arm, cases):
+    out = {"right_to_wrong": [], "right_to_abstain": [], "not_right_to_right": [], "changed": 0}
+    for c in cases:
+        b, a, t = base["verdicts"][c], arm["verdicts"][c], truth(c)
+        out["changed"] += a != b
+        if b == t and a not in (t, "cant_tell"):
+            out["right_to_wrong"].append(c)
+        elif b == t and a == "cant_tell":
+            out["right_to_abstain"].append(c)
+        elif b != t and a == t:
+            out["not_right_to_right"].append(c)
+    return out
+
+
+def load_all(name, cases, mode, pan, w):
+    out = {}
+    for c in cases:
+        if pan is None and w is None:
+            p = base_path(name, c, mode)
+        else:
+            p = CACHE / tag(name, c, mode, pan, w)
+        out[c] = json.loads(p.read_text()) if p.exists() else None
+    return out
+
+
+def chosen_level():
+    f = CACHE / "chosen_level.json"
+    return json.loads(f.read_text())["w"] if f.exists() else None
+
+
+def calib():
+    cs = cases_of(CALIB_PAIRS)
+    run_jobs([("astra", c, "both", None, w) for w in LEVELS for c in cs])
+    res = {w: metrics(load_all("astra", cs, "both", None, w), cs) for w in LEVELS}
+    accs = {w: res[w]["acc_all"] for w in LEVELS}
+    if all(a >= 0.9 for a in accs.values()):
+        pick = 24
+    elif all(a <= 0.5 for a in accs.values()):
+        pick = 96
+    else:
+        pick = min(LEVELS, key=lambda w: (abs(accs[w] - 0.7), -w))
+    (CACHE / "chosen_level.json").write_text(json.dumps({"w": pick, "acc_all": accs}))
+    print("calibration acc_all", accs, "->", pick)
+
+
+def conditions():
+    w = chosen_level()
+    conds = [("full", "both", None)]
+    if w:
+        conds.append((f"lowres_w{w}", "both", w))
+    conds.append(("after_only", "after_only", None))
+    return conds
+
+
+def heldout(models=("astra", "carbon"), only=None):
+    cs = cases_of(HELDOUT_PAIRS)
+    jobs = []
+    for _, mode, w in conditions():
+        if only and mode != only and not (only == "lowres" and w):
+            continue
+        for m in models:
+            for pan in (None, "P", "shuf"):
+                jobs += [(m, c, mode, pan, w) for c in cs]
+    run_jobs(jobs)
+
+
+def score():
+    cs = cases_of(HELDOUT_PAIRS)
+    out = {"protocol": "docs/vlm-pan.md", "models": {m: v[1] for m, v in MODELS.items()},
+           "pan_seeds": {p: pan_frames(p)["seeds"] for p in HELDOUT_PAIRS}, "calibration": {}, "heldout": {},
+           "cost_usd": 0.0}
+    calc = cases_of(CALIB_PAIRS)
+    for w in LEVELS:
+        r = load_all("astra", calc, "both", None, w)
+        if all(r.values()):
+            mm = metrics(r, calc)
+            out["calibration"][f"astra_w{w}"] = {k: v for k, v in mm.items() if k != "verdicts"}
+    out["chosen_level"] = chosen_level()
+    for cname, mode, w in conditions():
+        for m in MODELS:
+            arms = {pan or "V": load_all(m, cs, mode, pan, w) for pan in (None, "P", "shuf")}
+            if not all(all(r.values()) for r in arms.values()):
+                continue
+            ms = {k: metrics(r, cs) for k, r in arms.items()}
+            row = {k: {kk: vv for kk, vv in v.items() if kk != "verdicts"} for k, v in ms.items()}
+            row["discord_P_vs_V"] = discord(ms["V"], ms["P"], cs)
+            row["discord_shuf_vs_V"] = discord(ms["V"], ms["shuf"], cs)
+            row["discord_shuf_vs_P"] = discord(ms["P"], ms["shuf"], cs)
+            row["per_case"] = {c: {"truth": truth(c), **{k: ms[k]["verdicts"][c] for k in ms}} for c in cs}
+            row["cost_usd"] = round(sum(r["cost_usd"] for k, a in arms.items() if k != "V" or w for r in a.values()), 3)
+            out["cost_usd"] += row["cost_usd"]
+            out["heldout"][f"{cname}/{m}"] = row
+            print(f"\n[{cname} / {m}]")
+            for k in ("V", "P", "shuf"):
+                t = row[k]
+                print(f"  {k:5s} correct {t['correct']} wrong {t['wrong']} dec {t['decided_pct']}% acc_dec "
+                      f"{t['acc_on_decided']} {t['acc_on_decided_wilson']} flips {t['pair_flips']}/11 "
+                      f"{t['pair_flips_wilson']} wflips {t['wrong_flips']} conf {t['mean_conf']}")
+            print("  P vs V", {k: v for k, v in row["discord_P_vs_V"].items()})
+            print("  shuf vs P", {k: v for k, v in row["discord_shuf_vs_P"].items()})
+    out["cost_usd"] = round(out["cost_usd"], 3)
+    OUT_JSON.write_text(json.dumps(out, indent=1))
+    print("calibration", out["calibration"].keys(), "chosen", out["chosen_level"], "cost", out["cost_usd"])
+    return out
+
+
+if __name__ == "__main__":
+    cmd = sys.argv[1] if len(sys.argv) > 1 else "score"
+    if cmd == "calib":
+        calib()
+    elif cmd == "heldout":
+        heldout(only=sys.argv[2] if len(sys.argv) > 2 else None)
+    elif cmd == "fable":
+        heldout(models=("fable",), only=sys.argv[2] if len(sys.argv) > 2 else None)
+    score()
