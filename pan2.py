@@ -40,7 +40,11 @@ def submit(prompt, seconds, seed, frame, raw):
         inp["starting_frame"] = frame
     if raw:
         inp["prompt_mode"] = "raw"
-    r = requests.post(f"{BASE}/generations", headers=HEADERS, json={"model": MODEL, "input": inp}, timeout=60)
+    for attempt in range(8):  # burst limit is 3 back-to-back: back off on 429
+        r = requests.post(f"{BASE}/generations", headers=HEADERS, json={"model": MODEL, "input": inp}, timeout=60)
+        if r.status_code != 429:
+            break
+        time.sleep(float(r.json().get("retry_after_seconds", 2)) + attempt)
     if not r.ok:
         raise RuntimeError(f"create {r.status_code}: {r.text}")
     return r.json()
