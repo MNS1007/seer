@@ -1,0 +1,3498 @@
+{
+ "dev": [
+  {
+   "pair": "leftturn_t10_j189a_v0_rA",
+   "clips": 32,
+   "gen_ok": 32,
+   "scored": 32,
+   "valid_rate": 1.0,
+   "contact_rate": 1.0,
+   "extras_screened": 0,
+   "extras_fail": 0,
+   "per_story_n": {
+    "A": 16,
+    "B": 16
+   },
+   "cases": {
+    "leftturn_t10_j189a_v0_rA_tx": {
+     "true_story": "B",
+     "median_end_dist_m": {
+      "A": 3.9,
+      "B": 2.5
+     },
+     "claim": {
+      "A": "Y",
+      "B": "X"
+     },
+     "eps3 (primary)": {
+      "acc_A": 5.0,
+      "acc_B": 12.0,
+      "n_A": 16,
+      "n_B": 16,
+      "LR": 0.4615384615384615,
+      "log10_LR": -0.33579210192319314,
+      "call": "B"
+     },
+     "eps5": {
+      "acc_A": 15.0,
+      "acc_B": 16.0,
+      "n_A": 16,
+      "n_B": 16,
+      "LR": 0.9411764705882353,
+      "log10_LR": -0.026328938722349152,
+      "call": "B"
+     },
+     "kernel3": {
+      "acc_A": 8.086,
+      "acc_B": 10.868,
+      "n_A": 16,
+      "n_B": 16,
+      "LR": 0.7656347804770721,
+      "log10_LR": -0.11597834609566085,
+      "call": "B"
+     },
+     "eps3 valid-only": {
+      "acc_A": 5.0,
+      "acc_B": 12.0,
+      "n_A": 16,
+      "n_B": 16,
+      "LR": 0.4615384615384615,
+      "log10_LR": -0.33579210192319314,
+      "call": "B"
+     },
+     "eps3 extra-car screened": {
+      "acc_A": 0.0,
+      "acc_B": 0.0,
+      "n_A": 0,
+      "n_B": 0,
+      "LR": 1.0,
+      "log10_LR": 0.0,
+      "call": null
+     },
+     "sim": {
+      "log10_LR": -1.7160033436347992,
+      "call": "B"
+     },
+     "fused (sim + PAN-ABC eps3)": {
+      "log10_LR": -2.0517954455579925,
+      "call": "B"
+     },
+     "fixed S1 eps3": {
+      "acc_A": 2.0,
+      "acc_B": 0.0,
+      "n_A": 10,
+      "n_B": 10,
+      "LR": 3.0,
+      "log10_LR": 0.47712125471966244,
+      "call": "A"
+     }
+    },
+    "leftturn_t10_j189a_v0_rA_ty": {
+     "true_story": "A",
+     "median_end_dist_m": {
+      "A": 6.98,
+      "B": 6.79
+     },
+     "claim": {
+      "A": "Y",
+      "B": "X"
+     },
+     "eps3 (primary)": {
+      "acc_A": 0.0,
+      "acc_B": 0.0,
+      "n_A": 16,
+      "n_B": 16,
+      "LR": 1.0,
+      "log10_LR": 0.0,
+      "call": null
+     },
+     "eps5": {
+      "acc_A": 4.0,
+      "acc_B": 3.0,
+      "n_A": 16,
+      "n_B": 16,
+      "LR": 1.2500000000000002,
+      "log10_LR": 0.09691001300805649,
+      "call": "A"
+     },
+     "kernel3": {
+      "acc_A": 2.895,
+      "acc_B": 2.335,
+      "n_A": 16,
+      "n_B": 16,
+      "LR": 1.1678346529630077,
+      "log10_LR": 0.06738135785424061,
+      "call": "A"
+     },
+     "eps3 valid-only": {
+      "acc_A": 0.0,
+      "acc_B": 0.0,
+      "n_A": 16,
+      "n_B": 16,
+      "LR": 1.0,
+      "log10_LR": 0.0,
+      "call": null
+     },
+     "eps3 extra-car screened": {
+      "acc_A": 0.0,
+      "acc_B": 0.0,
+      "n_A": 0,
+      "n_B": 0,
+      "LR": 1.0,
+      "log10_LR": 0.0,
+      "call": null
+     },
+     "sim": {
+      "log10_LR": 2.385606273598312,
+      "call": "A"
+     },
+     "fused (sim + PAN-ABC eps3)": {
+      "log10_LR": 2.385606273598312,
+      "call": "A"
+     },
+     "fixed S1 eps3": {
+      "acc_A": 1.0,
+      "acc_B": 0.0,
+      "n_A": 10,
+      "n_B": 10,
+      "LR": 2.0,
+      "log10_LR": 0.3010299956639812,
+      "call": "A"
+     }
+    }
+   },
+   "arms": {
+    "eps3 (primary)": {
+     "flip": false,
+     "decided": 1,
+     "right": 1,
+     "wrong": 0
+    },
+    "eps5": {
+     "flip": true,
+     "decided": 2,
+     "right": 2,
+     "wrong": 0
+    },
+    "kernel3": {
+     "flip": true,
+     "decided": 2,
+     "right": 2,
+     "wrong": 0
+    },
+    "eps3 valid-only": {
+     "flip": false,
+     "decided": 1,
+     "right": 1,
+     "wrong": 0
+    },
+    "eps3 extra-car screened": {
+     "flip": false,
+     "decided": 0,
+     "right": 0,
+     "wrong": 0
+    },
+    "sim": {
+     "flip": true,
+     "decided": 2,
+     "right": 2,
+     "wrong": 0
+    },
+    "fused (sim + PAN-ABC eps3)": {
+     "flip": true,
+     "decided": 2,
+     "right": 2,
+     "wrong": 0
+    },
+    "fixed S1 eps3": {
+     "flip": false,
+     "decided": 2,
+     "right": 1,
+     "wrong": 1
+    }
+   }
+  },
+  {
+   "pair": "tbone_t10_j23b_v0_rB",
+   "clips": 32,
+   "gen_ok": 32,
+   "scored": 32,
+   "valid_rate": 0.84375,
+   "contact_rate": 0.9375,
+   "extras_screened": 0,
+   "extras_fail": 0,
+   "per_story_n": {
+    "A": 16,
+    "B": 16
+   },
+   "cases": {
+    "tbone_t10_j23b_v0_rB_tx": {
+     "true_story": "A",
+     "median_end_dist_m": {
+      "A": 2.51,
+      "B": 6.94
+     },
+     "claim": {
+      "A": "X",
+      "B": "Y"
+     },
+     "eps3 (primary)": {
+      "acc_A": 9.0,
+      "acc_B": 0.0,
+      "n_A": 16,
+      "n_B": 16,
+      "LR": 10.000000000000002,
+      "log10_LR": 1.0,
+      "call": "A"
+     },
+     "eps5": {
+      "acc_A": 13.0,
+      "acc_B": 0.0,
+      "n_A": 16,
+      "n_B": 16,
+      "LR": 14.000000000000002,
+      "log10_LR": 1.1461280356782382,
+      "call": "A"
+     },
+     "kernel3": {
+      "acc_A": 8.463,
+      "acc_B": 1.119,
+      "n_A": 16,
+      "n_B": 16,
+      "LR": 4.465895400795479,
+      "log10_LR": 0.649908546906194,
+      "call": "A"
+     },
+     "eps3 valid-only": {
+      "acc_A": 7.0,
+      "acc_B": 0.0,
+      "n_A": 11,
+      "n_B": 11,
+      "LR": 8.0,
+      "log10_LR": 0.9030899869919435,
+      "call": "A"
+     },
+     "eps3 extra-car screened": {
+      "acc_A": 0.0,
+      "acc_B": 0.0,
+      "n_A": 0,
+      "n_B": 0,
+      "LR": 1.0,
+      "log10_LR": 0.0,
+      "call": null
+     },
+     "sim": {
+      "log10_LR": 1.414973347970818,
+      "call": "A"
+     },
+     "fused (sim + PAN-ABC eps3)": {
+      "log10_LR": 2.414973347970818,
+      "call": "A"
+     },
+     "fixed R3 eps3": {
+      "acc_A": 0.0,
+      "acc_B": 0.0,
+      "n_A": 0,
+      "n_B": 0,
+      "LR": 1.0,
+      "log10_LR": 0.0,
+      "call": null
+     },
+     "fixed S1 eps3": {
+      "acc_A": 2.0,
+      "acc_B": 4.0,
+      "n_A": 10,
+      "n_B": 10,
+      "LR": 0.6,
+      "log10_LR": -0.2218487496163564,
+      "call": "B"
+     }
+    },
+    "tbone_t10_j23b_v0_rB_ty": {
+     "true_story": "B",
+     "median_end_dist_m": {
+      "A": 10.62,
+      "B": 7.93
+     },
+     "claim": {
+      "A": "X",
+      "B": "Y"
+     },
+     "eps3 (primary)": {
+      "acc_A": 0.0,
+      "acc_B": 0.0,
+      "n_A": 16,
+      "n_B": 16,
+      "LR": 1.0,
+      "log10_LR": 0.0,
+      "call": null
+     },
+     "eps5": {
+      "acc_A": 0.0,
+      "acc_B": 5.0,
+      "n_A": 16,
+      "n_B": 16,
+      "LR": 0.16666666666666666,
+      "log10_LR": -0.7781512503836436,
+      "call": "B"
+     },
+     "kernel3": {
+      "acc_A": 0.126,
+      "acc_B": 2.074,
+      "n_A": 16,
+      "n_B": 16,
+      "LR": 0.3661907273802459,
+      "log10_LR": -0.4362926570266153,
+      "call": "B"
+     },
+     "eps3 valid-only": {
+      "acc_A": 0.0,
+      "acc_B": 0.0,
+      "n_A": 11,
+      "n_B": 11,
+      "LR": 1.0,
+      "log10_LR": 0.0,
+      "call": null
+     },
+     "eps3 extra-car screened": {
+      "acc_A": 0.0,
+      "acc_B": 0.0,
+      "n_A": 0,
+      "n_B": 0,
+      "LR": 1.0,
+      "log10_LR": 0.0,
+      "call": null
+     },
+     "sim": {
+      "log10_LR": -1.7781512503836436,
+      "call": "B"
+     },
+     "fused (sim + PAN-ABC eps3)": {
+      "log10_LR": -1.7781512503836436,
+      "call": "B"
+     },
+     "fixed R3 eps3": {
+      "acc_A": 0.0,
+      "acc_B": 0.0,
+      "n_A": 0,
+      "n_B": 0,
+      "LR": 1.0,
+      "log10_LR": 0.0,
+      "call": null
+     },
+     "fixed S1 eps3": {
+      "acc_A": 0.0,
+      "acc_B": 0.0,
+      "n_A": 10,
+      "n_B": 10,
+      "LR": 1.0,
+      "log10_LR": 0.0,
+      "call": null
+     }
+    }
+   },
+   "arms": {
+    "eps3 (primary)": {
+     "flip": false,
+     "decided": 1,
+     "right": 1,
+     "wrong": 0
+    },
+    "eps5": {
+     "flip": true,
+     "decided": 2,
+     "right": 2,
+     "wrong": 0
+    },
+    "kernel3": {
+     "flip": true,
+     "decided": 2,
+     "right": 2,
+     "wrong": 0
+    },
+    "eps3 valid-only": {
+     "flip": false,
+     "decided": 1,
+     "right": 1,
+     "wrong": 0
+    },
+    "eps3 extra-car screened": {
+     "flip": false,
+     "decided": 0,
+     "right": 0,
+     "wrong": 0
+    },
+    "sim": {
+     "flip": true,
+     "decided": 2,
+     "right": 2,
+     "wrong": 0
+    },
+    "fused (sim + PAN-ABC eps3)": {
+     "flip": true,
+     "decided": 2,
+     "right": 2,
+     "wrong": 0
+    },
+    "fixed R3 eps3": {
+     "flip": false,
+     "decided": 0,
+     "right": 0,
+     "wrong": 0
+    },
+    "fixed S1 eps3": {
+     "flip": false,
+     "decided": 1,
+     "right": 0,
+     "wrong": 1
+    }
+   }
+  }
+ ],
+ "heldout": [
+  {
+   "pair": "tbone_t10_j189a_v0_rA",
+   "clips": 48,
+   "gen_ok": 48,
+   "scored": 48,
+   "valid_rate": 1.0,
+   "contact_rate": 0.9791666666666666,
+   "extras_screened": 0,
+   "extras_fail": 0,
+   "per_story_n": {
+    "A": 24,
+    "B": 24
+   },
+   "cases": {
+    "tbone_t10_j189a_v0_rA_tx": {
+     "true_story": "B",
+     "median_end_dist_m": {
+      "A": 4.87,
+      "B": 3.09
+     },
+     "claim": {
+      "A": "Y",
+      "B": "X"
+     },
+     "eps3 (primary)": {
+      "acc_A": 0.0,
+      "acc_B": 7.0,
+      "n_A": 24,
+      "n_B": 24,
+      "LR": 0.125,
+      "log10_LR": -0.9030899869919435,
+      "call": "B"
+     },
+     "eps5": {
+      "acc_A": 13.0,
+      "acc_B": 24.0,
+      "n_A": 24,
+      "n_B": 24,
+      "LR": 0.5599999999999999,
+      "log10_LR": -0.25181197299379965,
+      "call": "B"
+     },
+     "kernel3": {
+      "acc_A": 5.518,
+      "acc_B": 13.893,
+      "n_A": 24,
+      "n_B": 24,
+      "LR": 0.4376576021585936,
+      "log10_LR": -0.3588655233901312,
+      "call": "B"
+     },
+     "eps3 valid-only": {
+      "acc_A": 0.0,
+      "acc_B": 7.0,
+      "n_A": 24,
+      "n_B": 24,
+      "LR": 0.125,
+      "log10_LR": -0.9030899869919435,
+      "call": "B"
+     },
+     "eps3 extra-car screened": {
+      "acc_A": 0.0,
+      "acc_B": 0.0,
+      "n_A": 0,
+      "n_B": 0,
+      "LR": 1.0,
+      "log10_LR": 0.0,
+      "call": null
+     },
+     "sim": {
+      "log10_LR": -2.0043213737826426,
+      "call": "B"
+     },
+     "fused (sim + PAN-ABC eps3)": {
+      "log10_LR": -2.907411360774586,
+      "call": "B"
+     },
+     "fixed R3 eps3": {
+      "acc_A": 0.0,
+      "acc_B": 2.0,
+      "n_A": 8,
+      "n_B": 8,
+      "LR": 0.33333333333333337,
+      "log10_LR": -0.4771212547196624,
+      "call": "B"
+     },
+     "fixed S1 eps3": {
+      "acc_A": 2.0,
+      "acc_B": 1.0,
+      "n_A": 10,
+      "n_B": 10,
+      "LR": 1.5,
+      "log10_LR": 0.17609125905568124,
+      "call": "A"
+     }
+    },
+    "tbone_t10_j189a_v0_rA_ty": {
+     "true_story": "A",
+     "median_end_dist_m": {
+      "A": 11.51,
+      "B": 9.72
+     },
+     "claim": {
+      "A": "Y",
+      "B": "X"
+     },
+     "eps3 (primary)": {
+      "acc_A": 0.0,
+      "acc_B": 0.0,
+      "n_A": 24,
+      "n_B": 24,
+      "LR": 1.0,
+      "log10_LR": 0.0,
+      "call": null
+     },
+     "eps5": {
+      "acc_A": 0.0,
+      "acc_B": 0.0,
+      "n_A": 24,
+      "n_B": 24,
+      "LR": 1.0,
+      "log10_LR": 0.0,
+      "call": null
+     },
+     "kernel3": {
+      "acc_A": 0.243,
+      "acc_B": 0.251,
+      "n_A": 24,
+      "n_B": 24,
+      "LR": 0.9933579276131635,
+      "log10_LR": -0.002894237930867356,
+      "call": "B"
+     },
+     "eps3 valid-only": {
+      "acc_A": 0.0,
+      "acc_B": 0.0,
+      "n_A": 24,
+      "n_B": 24,
+      "LR": 1.0,
+      "log10_LR": 0.0,
+      "call": null
+     },
+     "eps3 extra-car screened": {
+      "acc_A": 0.0,
+      "acc_B": 0.0,
+      "n_A": 0,
+      "n_B": 0,
+      "LR": 1.0,
+      "log10_LR": 0.0,
+      "call": null
+     },
+     "sim": {
+      "log10_LR": 1.4771212547196624,
+      "call": "A"
+     },
+     "fused (sim + PAN-ABC eps3)": {
+      "log10_LR": 1.4771212547196624,
+      "call": "A"
+     },
+     "fixed R3 eps3": {
+      "acc_A": 0.0,
+      "acc_B": 0.0,
+      "n_A": 8,
+      "n_B": 8,
+      "LR": 1.0,
+      "log10_LR": 0.0,
+      "call": null
+     },
+     "fixed S1 eps3": {
+      "acc_A": 0.0,
+      "acc_B": 0.0,
+      "n_A": 10,
+      "n_B": 10,
+      "LR": 1.0,
+      "log10_LR": 0.0,
+      "call": null
+     }
+    }
+   },
+   "arms": {
+    "eps3 (primary)": {
+     "flip": false,
+     "decided": 1,
+     "right": 1,
+     "wrong": 0
+    },
+    "eps5": {
+     "flip": false,
+     "decided": 1,
+     "right": 1,
+     "wrong": 0
+    },
+    "kernel3": {
+     "flip": false,
+     "decided": 2,
+     "right": 1,
+     "wrong": 1
+    },
+    "eps3 valid-only": {
+     "flip": false,
+     "decided": 1,
+     "right": 1,
+     "wrong": 0
+    },
+    "eps3 extra-car screened": {
+     "flip": false,
+     "decided": 0,
+     "right": 0,
+     "wrong": 0
+    },
+    "sim": {
+     "flip": true,
+     "decided": 2,
+     "right": 2,
+     "wrong": 0
+    },
+    "fused (sim + PAN-ABC eps3)": {
+     "flip": true,
+     "decided": 2,
+     "right": 2,
+     "wrong": 0
+    },
+    "fixed R3 eps3": {
+     "flip": false,
+     "decided": 1,
+     "right": 1,
+     "wrong": 0
+    },
+    "fixed S1 eps3": {
+     "flip": false,
+     "decided": 1,
+     "right": 0,
+     "wrong": 1
+    }
+   }
+  },
+  {
+   "pair": "leftturn_t10_j532a_v0_rA",
+   "clips": 48,
+   "gen_ok": 48,
+   "scored": 48,
+   "valid_rate": 0.9375,
+   "contact_rate": 1.0,
+   "extras_screened": 0,
+   "extras_fail": 0,
+   "per_story_n": {
+    "A": 24,
+    "B": 24
+   },
+   "cases": {
+    "leftturn_t10_j532a_v0_rA_tx": {
+     "true_story": "B",
+     "median_end_dist_m": {
+      "A": 4.19,
+      "B": 3.28
+     },
+     "claim": {
+      "A": "Y",
+      "B": "X"
+     },
+     "eps3 (primary)": {
+      "acc_A": 4.0,
+      "acc_B": 11.0,
+      "n_A": 24,
+      "n_B": 24,
+      "LR": 0.4166666666666667,
+      "log10_LR": -0.38021124171160603,
+      "call": "B"
+     },
+     "eps5": {
+      "acc_A": 21.0,
+      "acc_B": 14.0,
+      "n_A": 24,
+      "n_B": 24,
+      "LR": 1.4666666666666668,
+      "log10_LR": 0.16633142176652502,
+      "call": "A"
+     },
+     "kernel3": {
+      "acc_A": 8.849,
+      "acc_B": 10.738,
+      "n_A": 24,
+      "n_B": 24,
+      "LR": 0.8390163630828923,
+      "log10_LR": -0.07622956917450635,
+      "call": "B"
+     },
+     "eps3 valid-only": {
+      "acc_A": 4.0,
+      "acc_B": 11.0,
+      "n_A": 21,
+      "n_B": 21,
+      "LR": 0.4166666666666667,
+      "log10_LR": -0.38021124171160603,
+      "call": "B"
+     },
+     "eps3 extra-car screened": {
+      "acc_A": 0.0,
+      "acc_B": 0.0,
+      "n_A": 0,
+      "n_B": 0,
+      "LR": 1.0,
+      "log10_LR": 0.0,
+      "call": null
+     },
+     "sim": {
+      "log10_LR": -1.6127838567197355,
+      "call": "B"
+     },
+     "fused (sim + PAN-ABC eps3)": {
+      "log10_LR": -1.9929950984313414,
+      "call": "B"
+     },
+     "fixed R3 eps3": {
+      "acc_A": 2.0,
+      "acc_B": 3.0,
+      "n_A": 8,
+      "n_B": 8,
+      "LR": 0.7499999999999999,
+      "log10_LR": -0.12493873660830002,
+      "call": "B"
+     },
+     "fixed S1 eps3": {
+      "acc_A": 0.0,
+      "acc_B": 0.0,
+      "n_A": 10,
+      "n_B": 10,
+      "LR": 1.0,
+      "log10_LR": 0.0,
+      "call": null
+     }
+    },
+    "leftturn_t10_j532a_v0_rA_ty": {
+     "true_story": "A",
+     "median_end_dist_m": {
+      "A": 9.46,
+      "B": 9.55
+     },
+     "claim": {
+      "A": "Y",
+      "B": "X"
+     },
+     "eps3 (primary)": {
+      "acc_A": 0.0,
+      "acc_B": 0.0,
+      "n_A": 24,
+      "n_B": 24,
+      "LR": 1.0,
+      "log10_LR": 0.0,
+      "call": null
+     },
+     "eps5": {
+      "acc_A": 0.0,
+      "acc_B": 0.0,
+      "n_A": 24,
+      "n_B": 24,
+      "LR": 1.0,
+      "log10_LR": 0.0,
+      "call": null
+     },
+     "kernel3": {
+      "acc_A": 0.148,
+      "acc_B": 0.171,
+      "n_A": 24,
+      "n_B": 24,
+      "LR": 0.9797898888114795,
+      "log10_LR": -0.00886704666784707,
+      "call": "B"
+     },
+     "eps3 valid-only": {
+      "acc_A": 0.0,
+      "acc_B": 0.0,
+      "n_A": 21,
+      "n_B": 21,
+      "LR": 1.0,
+      "log10_LR": 0.0,
+      "call": null
+     },
+     "eps3 extra-car screened": {
+      "acc_A": 0.0,
+      "acc_B": 0.0,
+      "n_A": 0,
+      "n_B": 0,
+      "LR": 1.0,
+      "log10_LR": 0.0,
+      "call": null
+     },
+     "sim": {
+      "log10_LR": 2.444044795918076,
+      "call": "A"
+     },
+     "fused (sim + PAN-ABC eps3)": {
+      "log10_LR": 2.444044795918076,
+      "call": "A"
+     },
+     "fixed R3 eps3": {
+      "acc_A": 0.0,
+      "acc_B": 0.0,
+      "n_A": 8,
+      "n_B": 8,
+      "LR": 1.0,
+      "log10_LR": 0.0,
+      "call": null
+     },
+     "fixed S1 eps3": {
+      "acc_A": 0.0,
+      "acc_B": 0.0,
+      "n_A": 10,
+      "n_B": 10,
+      "LR": 1.0,
+      "log10_LR": 0.0,
+      "call": null
+     }
+    }
+   },
+   "arms": {
+    "eps3 (primary)": {
+     "flip": false,
+     "decided": 1,
+     "right": 1,
+     "wrong": 0
+    },
+    "eps5": {
+     "flip": false,
+     "decided": 1,
+     "right": 0,
+     "wrong": 1
+    },
+    "kernel3": {
+     "flip": false,
+     "decided": 2,
+     "right": 1,
+     "wrong": 1
+    },
+    "eps3 valid-only": {
+     "flip": false,
+     "decided": 1,
+     "right": 1,
+     "wrong": 0
+    },
+    "eps3 extra-car screened": {
+     "flip": false,
+     "decided": 0,
+     "right": 0,
+     "wrong": 0
+    },
+    "sim": {
+     "flip": true,
+     "decided": 2,
+     "right": 2,
+     "wrong": 0
+    },
+    "fused (sim + PAN-ABC eps3)": {
+     "flip": true,
+     "decided": 2,
+     "right": 2,
+     "wrong": 0
+    },
+    "fixed R3 eps3": {
+     "flip": false,
+     "decided": 1,
+     "right": 1,
+     "wrong": 0
+    },
+    "fixed S1 eps3": {
+     "flip": false,
+     "decided": 0,
+     "right": 0,
+     "wrong": 0
+    }
+   }
+  },
+  {
+   "pair": "tbone_t10_j23c_v0_rA",
+   "clips": 48,
+   "gen_ok": 48,
+   "scored": 48,
+   "valid_rate": 0.875,
+   "contact_rate": 0.8541666666666666,
+   "extras_screened": 0,
+   "extras_fail": 0,
+   "per_story_n": {
+    "A": 24,
+    "B": 24
+   },
+   "cases": {
+    "tbone_t10_j23c_v0_rA_tx": {
+     "true_story": "B",
+     "median_end_dist_m": {
+      "A": 13.08,
+      "B": 1.75
+     },
+     "claim": {
+      "A": "Y",
+      "B": "X"
+     },
+     "eps3 (primary)": {
+      "acc_A": 0.0,
+      "acc_B": 22.0,
+      "n_A": 24,
+      "n_B": 24,
+      "LR": 0.04347826086956522,
+      "log10_LR": -1.3617278360175928,
+      "call": "B"
+     },
+     "eps5": {
+      "acc_A": 0.0,
+      "acc_B": 22.0,
+      "n_A": 24,
+      "n_B": 24,
+      "LR": 0.04347826086956522,
+      "log10_LR": -1.3617278360175928,
+      "call": "B"
+     },
+     "kernel3": {
+      "acc_A": 0.136,
+      "acc_B": 18.654,
+      "n_A": 24,
+      "n_B": 24,
+      "LR": 0.05781868592709747,
+      "log10_LR": -1.2379317829714067,
+      "call": "B"
+     },
+     "eps3 valid-only": {
+      "acc_A": 0.0,
+      "acc_B": 18.0,
+      "n_A": 18,
+      "n_B": 18,
+      "LR": 0.052631578947368425,
+      "log10_LR": -1.2787536009528289,
+      "call": "B"
+     },
+     "eps3 extra-car screened": {
+      "acc_A": 0.0,
+      "acc_B": 0.0,
+      "n_A": 0,
+      "n_B": 0,
+      "LR": 1.0,
+      "log10_LR": 0.0,
+      "call": null
+     },
+     "sim": {
+      "log10_LR": -1.6720978579357173,
+      "call": "B"
+     },
+     "fused (sim + PAN-ABC eps3)": {
+      "log10_LR": -3.03382569395331,
+      "call": "B"
+     },
+     "fixed R3 eps3": {
+      "acc_A": 0.0,
+      "acc_B": 6.0,
+      "n_A": 8,
+      "n_B": 8,
+      "LR": 0.14285714285714288,
+      "log10_LR": -0.8450980400142568,
+      "call": "B"
+     },
+     "fixed S1 eps3": {
+      "acc_A": 5.0,
+      "acc_B": 2.0,
+      "n_A": 10,
+      "n_B": 10,
+      "LR": 2.0,
+      "log10_LR": 0.3010299956639812,
+      "call": "A"
+     }
+    },
+    "tbone_t10_j23c_v0_rA_ty": {
+     "true_story": "A",
+     "median_end_dist_m": {
+      "A": 7.93,
+      "B": 9.05
+     },
+     "claim": {
+      "A": "Y",
+      "B": "X"
+     },
+     "eps3 (primary)": {
+      "acc_A": 2.0,
+      "acc_B": 0.0,
+      "n_A": 24,
+      "n_B": 24,
+      "LR": 3.0,
+      "log10_LR": 0.47712125471966244,
+      "call": "A"
+     },
+     "eps5": {
+      "acc_A": 4.0,
+      "acc_B": 0.0,
+      "n_A": 24,
+      "n_B": 24,
+      "LR": 5.0,
+      "log10_LR": 0.6989700043360189,
+      "call": "A"
+     },
+     "kernel3": {
+      "acc_A": 3.139,
+      "acc_B": 0.267,
+      "n_A": 24,
+      "n_B": 24,
+      "LR": 3.2675108359276686,
+      "log10_LR": 0.5142170364900079,
+      "call": "A"
+     },
+     "eps3 valid-only": {
+      "acc_A": 2.0,
+      "acc_B": 0.0,
+      "n_A": 18,
+      "n_B": 18,
+      "LR": 2.9999999999999996,
+      "log10_LR": 0.4771212547196624,
+      "call": "A"
+     },
+     "eps3 extra-car screened": {
+      "acc_A": 0.0,
+      "acc_B": 0.0,
+      "n_A": 0,
+      "n_B": 0,
+      "LR": 1.0,
+      "log10_LR": 0.0,
+      "call": null
+     },
+     "sim": {
+      "log10_LR": 1.8260748027008264,
+      "call": "A"
+     },
+     "fused (sim + PAN-ABC eps3)": {
+      "log10_LR": 2.303196057420489,
+      "call": "A"
+     },
+     "fixed R3 eps3": {
+      "acc_A": 0.0,
+      "acc_B": 0.0,
+      "n_A": 8,
+      "n_B": 8,
+      "LR": 1.0,
+      "log10_LR": 0.0,
+      "call": null
+     },
+     "fixed S1 eps3": {
+      "acc_A": 0.0,
+      "acc_B": 0.0,
+      "n_A": 10,
+      "n_B": 10,
+      "LR": 1.0,
+      "log10_LR": 0.0,
+      "call": null
+     }
+    }
+   },
+   "arms": {
+    "eps3 (primary)": {
+     "flip": true,
+     "decided": 2,
+     "right": 2,
+     "wrong": 0
+    },
+    "eps5": {
+     "flip": true,
+     "decided": 2,
+     "right": 2,
+     "wrong": 0
+    },
+    "kernel3": {
+     "flip": true,
+     "decided": 2,
+     "right": 2,
+     "wrong": 0
+    },
+    "eps3 valid-only": {
+     "flip": true,
+     "decided": 2,
+     "right": 2,
+     "wrong": 0
+    },
+    "eps3 extra-car screened": {
+     "flip": false,
+     "decided": 0,
+     "right": 0,
+     "wrong": 0
+    },
+    "sim": {
+     "flip": true,
+     "decided": 2,
+     "right": 2,
+     "wrong": 0
+    },
+    "fused (sim + PAN-ABC eps3)": {
+     "flip": true,
+     "decided": 2,
+     "right": 2,
+     "wrong": 0
+    },
+    "fixed R3 eps3": {
+     "flip": false,
+     "decided": 1,
+     "right": 1,
+     "wrong": 0
+    },
+    "fixed S1 eps3": {
+     "flip": false,
+     "decided": 1,
+     "right": 0,
+     "wrong": 1
+    }
+   }
+  },
+  {
+   "pair": "sideswipe_t10_j10_v1_rA",
+   "clips": 48,
+   "gen_ok": 48,
+   "scored": 48,
+   "valid_rate": 0.3333333333333333,
+   "contact_rate": 0.9375,
+   "extras_screened": 0,
+   "extras_fail": 0,
+   "per_story_n": {
+    "A": 24,
+    "B": 24
+   },
+   "cases": {
+    "sideswipe_t10_j10_v1_rA_tx": {
+     "true_story": "B",
+     "median_end_dist_m": {
+      "A": 6.69,
+      "B": 6.89
+     },
+     "claim": {
+      "A": "Y",
+      "B": "X"
+     },
+     "eps3 (primary)": {
+      "acc_A": 0.0,
+      "acc_B": 0.0,
+      "n_A": 24,
+      "n_B": 24,
+      "LR": 1.0,
+      "log10_LR": 0.0,
+      "call": null
+     },
+     "eps5": {
+      "acc_A": 2.0,
+      "acc_B": 1.0,
+      "n_A": 24,
+      "n_B": 24,
+      "LR": 1.5,
+      "log10_LR": 0.17609125905568124,
+      "call": "A"
+     },
+     "kernel3": {
+      "acc_A": 1.407,
+      "acc_B": 0.905,
+      "n_A": 24,
+      "n_B": 24,
+      "LR": 1.2632911808799703,
+      "log10_LR": 0.10150346431175274,
+      "call": "A"
+     },
+     "eps3 valid-only": {
+      "acc_A": 0.0,
+      "acc_B": 0.0,
+      "n_A": 3,
+      "n_B": 3,
+      "LR": 1.0,
+      "log10_LR": 0.0,
+      "call": null
+     },
+     "eps3 extra-car screened": {
+      "acc_A": 0.0,
+      "acc_B": 0.0,
+      "n_A": 0,
+      "n_B": 0,
+      "LR": 1.0,
+      "log10_LR": 0.0,
+      "call": null
+     },
+     "sim": {
+      "log10_LR": -1.5563025007672873,
+      "call": "B"
+     },
+     "fused (sim + PAN-ABC eps3)": {
+      "log10_LR": -1.5563025007672873,
+      "call": "B"
+     },
+     "fixed R3 eps3": {
+      "acc_A": 0.0,
+      "acc_B": 0.0,
+      "n_A": 8,
+      "n_B": 8,
+      "LR": 1.0,
+      "log10_LR": 0.0,
+      "call": null
+     },
+     "fixed S1 eps3": {
+      "acc_A": 0.0,
+      "acc_B": 0.0,
+      "n_A": 10,
+      "n_B": 10,
+      "LR": 1.0,
+      "log10_LR": 0.0,
+      "call": null
+     }
+    },
+    "sideswipe_t10_j10_v1_rA_ty": {
+     "true_story": "A",
+     "median_end_dist_m": {
+      "A": 5.69,
+      "B": 5.86
+     },
+     "claim": {
+      "A": "Y",
+      "B": "X"
+     },
+     "eps3 (primary)": {
+      "acc_A": 0.0,
+      "acc_B": 0.0,
+      "n_A": 24,
+      "n_B": 24,
+      "LR": 1.0,
+      "log10_LR": 0.0,
+      "call": null
+     },
+     "eps5": {
+      "acc_A": 2.0,
+      "acc_B": 1.0,
+      "n_A": 24,
+      "n_B": 24,
+      "LR": 1.5,
+      "log10_LR": 0.17609125905568124,
+      "call": "A"
+     },
+     "kernel3": {
+      "acc_A": 1.693,
+      "acc_B": 1.311,
+      "n_A": 24,
+      "n_B": 24,
+      "LR": 1.1653638881860493,
+      "log10_LR": 0.06646155622494002,
+      "call": "A"
+     },
+     "eps3 valid-only": {
+      "acc_A": 0.0,
+      "acc_B": 0.0,
+      "n_A": 3,
+      "n_B": 3,
+      "LR": 1.0,
+      "log10_LR": 0.0,
+      "call": null
+     },
+     "eps3 extra-car screened": {
+      "acc_A": 0.0,
+      "acc_B": 0.0,
+      "n_A": 0,
+      "n_B": 0,
+      "LR": 1.0,
+      "log10_LR": 0.0,
+      "call": null
+     },
+     "sim": {
+      "log10_LR": -1.255272505103306,
+      "call": "B"
+     },
+     "fused (sim + PAN-ABC eps3)": {
+      "log10_LR": -1.255272505103306,
+      "call": "B"
+     },
+     "fixed R3 eps3": {
+      "acc_A": 0.0,
+      "acc_B": 1.0,
+      "n_A": 8,
+      "n_B": 8,
+      "LR": 0.5,
+      "log10_LR": -0.3010299956639812,
+      "call": "B"
+     },
+     "fixed S1 eps3": {
+      "acc_A": 0.0,
+      "acc_B": 0.0,
+      "n_A": 10,
+      "n_B": 10,
+      "LR": 1.0,
+      "log10_LR": 0.0,
+      "call": null
+     }
+    }
+   },
+   "arms": {
+    "eps3 (primary)": {
+     "flip": false,
+     "decided": 0,
+     "right": 0,
+     "wrong": 0
+    },
+    "eps5": {
+     "flip": false,
+     "decided": 2,
+     "right": 1,
+     "wrong": 1
+    },
+    "kernel3": {
+     "flip": false,
+     "decided": 2,
+     "right": 1,
+     "wrong": 1
+    },
+    "eps3 valid-only": {
+     "flip": false,
+     "decided": 0,
+     "right": 0,
+     "wrong": 0
+    },
+    "eps3 extra-car screened": {
+     "flip": false,
+     "decided": 0,
+     "right": 0,
+     "wrong": 0
+    },
+    "sim": {
+     "flip": false,
+     "decided": 2,
+     "right": 1,
+     "wrong": 1
+    },
+    "fused (sim + PAN-ABC eps3)": {
+     "flip": false,
+     "decided": 2,
+     "right": 1,
+     "wrong": 1
+    },
+    "fixed R3 eps3": {
+     "flip": false,
+     "decided": 1,
+     "right": 0,
+     "wrong": 1
+    },
+    "fixed S1 eps3": {
+     "flip": false,
+     "decided": 0,
+     "right": 0,
+     "wrong": 0
+    }
+   }
+  },
+  {
+   "pair": "leftturn_t10_j189a_v1_rA",
+   "clips": 48,
+   "gen_ok": 48,
+   "scored": 48,
+   "valid_rate": 0.9375,
+   "contact_rate": 1.0,
+   "extras_screened": 0,
+   "extras_fail": 0,
+   "per_story_n": {
+    "A": 24,
+    "B": 24
+   },
+   "cases": {
+    "leftturn_t10_j189a_v1_rA_tx": {
+     "true_story": "B",
+     "median_end_dist_m": {
+      "A": 3.05,
+      "B": 3.78
+     },
+     "claim": {
+      "A": "Y",
+      "B": "X"
+     },
+     "eps3 (primary)": {
+      "acc_A": 6.0,
+      "acc_B": 10.0,
+      "n_A": 24,
+      "n_B": 24,
+      "LR": 0.6363636363636364,
+      "log10_LR": -0.19629464514396822,
+      "call": "B"
+     },
+     "eps5": {
+      "acc_A": 15.0,
+      "acc_B": 20.0,
+      "n_A": 24,
+      "n_B": 24,
+      "LR": 0.761904761904762,
+      "log10_LR": -0.11809931207799444,
+      "call": "B"
+     },
+     "kernel3": {
+      "acc_A": 8.484,
+      "acc_B": 12.039,
+      "n_A": 24,
+      "n_B": 24,
+      "LR": 0.7273988104557105,
+      "log10_LR": -0.1382274134998157,
+      "call": "B"
+     },
+     "eps3 valid-only": {
+      "acc_A": 6.0,
+      "acc_B": 10.0,
+      "n_A": 21,
+      "n_B": 21,
+      "LR": 0.6363636363636364,
+      "log10_LR": -0.19629464514396822,
+      "call": "B"
+     },
+     "eps3 extra-car screened": {
+      "acc_A": 0.0,
+      "acc_B": 0.0,
+      "n_A": 0,
+      "n_B": 0,
+      "LR": 1.0,
+      "log10_LR": 0.0,
+      "call": null
+     },
+     "sim": {
+      "log10_LR": -1.6232492903979003,
+      "call": "B"
+     },
+     "fused (sim + PAN-ABC eps3)": {
+      "log10_LR": -1.8195439355418686,
+      "call": "B"
+     },
+     "fixed R3 eps3": {
+      "acc_A": 1.0,
+      "acc_B": 3.0,
+      "n_A": 8,
+      "n_B": 8,
+      "LR": 0.5,
+      "log10_LR": -0.3010299956639812,
+      "call": "B"
+     },
+     "fixed S1 eps3": {
+      "acc_A": 0.0,
+      "acc_B": 2.0,
+      "n_A": 9,
+      "n_B": 9,
+      "LR": 0.33333333333333337,
+      "log10_LR": -0.4771212547196624,
+      "call": "B"
+     }
+    },
+    "leftturn_t10_j189a_v1_rA_ty": {
+     "true_story": "A",
+     "median_end_dist_m": {
+      "A": 5.08,
+      "B": 5.65
+     },
+     "claim": {
+      "A": "Y",
+      "B": "X"
+     },
+     "eps3 (primary)": {
+      "acc_A": 0.0,
+      "acc_B": 3.0,
+      "n_A": 24,
+      "n_B": 24,
+      "LR": 0.25,
+      "log10_LR": -0.6020599913279624,
+      "call": "B"
+     },
+     "eps5": {
+      "acc_A": 6.0,
+      "acc_B": 4.0,
+      "n_A": 24,
+      "n_B": 24,
+      "LR": 1.4,
+      "log10_LR": 0.146128035678238,
+      "call": "A"
+     },
+     "kernel3": {
+      "acc_A": 4.546,
+      "acc_B": 5.641,
+      "n_A": 24,
+      "n_B": 24,
+      "LR": 0.8350664948200295,
+      "log10_LR": -0.07827894106296204,
+      "call": "B"
+     },
+     "eps3 valid-only": {
+      "acc_A": 0.0,
+      "acc_B": 3.0,
+      "n_A": 21,
+      "n_B": 21,
+      "LR": 0.25,
+      "log10_LR": -0.6020599913279624,
+      "call": "B"
+     },
+     "eps3 extra-car screened": {
+      "acc_A": 0.0,
+      "acc_B": 0.0,
+      "n_A": 0,
+      "n_B": 0,
+      "LR": 1.0,
+      "log10_LR": 0.0,
+      "call": null
+     },
+     "sim": {
+      "log10_LR": 2.1658376246901283,
+      "call": "A"
+     },
+     "fused (sim + PAN-ABC eps3)": {
+      "log10_LR": 1.5637776333621658,
+      "call": "A"
+     },
+     "fixed R3 eps3": {
+      "acc_A": 1.0,
+      "acc_B": 1.0,
+      "n_A": 8,
+      "n_B": 8,
+      "LR": 1.0,
+      "log10_LR": 0.0,
+      "call": null
+     },
+     "fixed S1 eps3": {
+      "acc_A": 2.0,
+      "acc_B": 0.0,
+      "n_A": 9,
+      "n_B": 9,
+      "LR": 2.9999999999999996,
+      "log10_LR": 0.4771212547196624,
+      "call": "A"
+     }
+    }
+   },
+   "arms": {
+    "eps3 (primary)": {
+     "flip": false,
+     "decided": 2,
+     "right": 1,
+     "wrong": 1
+    },
+    "eps5": {
+     "flip": true,
+     "decided": 2,
+     "right": 2,
+     "wrong": 0
+    },
+    "kernel3": {
+     "flip": false,
+     "decided": 2,
+     "right": 1,
+     "wrong": 1
+    },
+    "eps3 valid-only": {
+     "flip": false,
+     "decided": 2,
+     "right": 1,
+     "wrong": 1
+    },
+    "eps3 extra-car screened": {
+     "flip": false,
+     "decided": 0,
+     "right": 0,
+     "wrong": 0
+    },
+    "sim": {
+     "flip": true,
+     "decided": 2,
+     "right": 2,
+     "wrong": 0
+    },
+    "fused (sim + PAN-ABC eps3)": {
+     "flip": true,
+     "decided": 2,
+     "right": 2,
+     "wrong": 0
+    },
+    "fixed R3 eps3": {
+     "flip": false,
+     "decided": 1,
+     "right": 1,
+     "wrong": 0
+    },
+    "fixed S1 eps3": {
+     "flip": true,
+     "decided": 2,
+     "right": 2,
+     "wrong": 0
+    }
+   }
+  },
+  {
+   "pair": "leftturn_t10_j189a_v1_rB",
+   "clips": 48,
+   "gen_ok": 48,
+   "scored": 48,
+   "valid_rate": 0.9791666666666666,
+   "contact_rate": 0.8958333333333334,
+   "extras_screened": 0,
+   "extras_fail": 0,
+   "per_story_n": {
+    "A": 24,
+    "B": 24
+   },
+   "cases": {
+    "leftturn_t10_j189a_v1_rB_tx": {
+     "true_story": "A",
+     "median_end_dist_m": {
+      "A": 1.99,
+      "B": 3.66
+     },
+     "claim": {
+      "A": "X",
+      "B": "Y"
+     },
+     "eps3 (primary)": {
+      "acc_A": 17.0,
+      "acc_B": 6.0,
+      "n_A": 24,
+      "n_B": 24,
+      "LR": 2.5714285714285716,
+      "log10_LR": 0.41017446508904926,
+      "call": "A"
+     },
+     "eps5": {
+      "acc_A": 18.0,
+      "acc_B": 13.0,
+      "n_A": 24,
+      "n_B": 24,
+      "LR": 1.3571428571428572,
+      "log10_LR": 0.13262556527459096,
+      "call": "A"
+     },
+     "kernel3": {
+      "acc_A": 14.932,
+      "acc_B": 9.422,
+      "n_A": 24,
+      "n_B": 24,
+      "LR": 1.5286707449554067,
+      "log10_LR": 0.18431395431529518,
+      "call": "A"
+     },
+     "eps3 valid-only": {
+      "acc_A": 16.0,
+      "acc_B": 6.0,
+      "n_A": 23,
+      "n_B": 23,
+      "LR": 2.4285714285714284,
+      "log10_LR": 0.3853508813640171,
+      "call": "A"
+     },
+     "eps3 extra-car screened": {
+      "acc_A": 0.0,
+      "acc_B": 0.0,
+      "n_A": 0,
+      "n_B": 0,
+      "LR": 1.0,
+      "log10_LR": 0.0,
+      "call": null
+     },
+     "sim": {
+      "log10_LR": 1.380211241711606,
+      "call": "A"
+     },
+     "fused (sim + PAN-ABC eps3)": {
+      "log10_LR": 1.7903857068006552,
+      "call": "A"
+     },
+     "fixed R3 eps3": {
+      "acc_A": 3.0,
+      "acc_B": 2.0,
+      "n_A": 8,
+      "n_B": 8,
+      "LR": 1.3333333333333335,
+      "log10_LR": 0.1249387366083,
+      "call": "A"
+     },
+     "fixed S1 eps3": {
+      "acc_A": 0.0,
+      "acc_B": 0.0,
+      "n_A": 10,
+      "n_B": 10,
+      "LR": 1.0,
+      "log10_LR": 0.0,
+      "call": null
+     }
+    },
+    "leftturn_t10_j189a_v1_rB_ty": {
+     "true_story": "B",
+     "median_end_dist_m": {
+      "A": 5.58,
+      "B": 5.51
+     },
+     "claim": {
+      "A": "X",
+      "B": "Y"
+     },
+     "eps3 (primary)": {
+      "acc_A": 4.0,
+      "acc_B": 5.0,
+      "n_A": 24,
+      "n_B": 24,
+      "LR": 0.8333333333333334,
+      "log10_LR": -0.0791812460476248,
+      "call": "B"
+     },
+     "eps5": {
+      "acc_A": 4.0,
+      "acc_B": 8.0,
+      "n_A": 24,
+      "n_B": 24,
+      "LR": 0.5555555555555556,
+      "log10_LR": -0.25527250510330607,
+      "call": "B"
+     },
+     "kernel3": {
+      "acc_A": 5.601,
+      "acc_B": 6.842,
+      "n_A": 24,
+      "n_B": 24,
+      "LR": 0.8417103797640972,
+      "log10_LR": -0.0748373171790073,
+      "call": "B"
+     },
+     "eps3 valid-only": {
+      "acc_A": 4.0,
+      "acc_B": 5.0,
+      "n_A": 23,
+      "n_B": 23,
+      "LR": 0.8333333333333334,
+      "log10_LR": -0.0791812460476248,
+      "call": "B"
+     },
+     "eps3 extra-car screened": {
+      "acc_A": 0.0,
+      "acc_B": 0.0,
+      "n_A": 0,
+      "n_B": 0,
+      "LR": 1.0,
+      "log10_LR": 0.0,
+      "call": null
+     },
+     "sim": {
+      "log10_LR": -2.4608978427565478,
+      "call": "B"
+     },
+     "fused (sim + PAN-ABC eps3)": {
+      "log10_LR": -2.5400790888041724,
+      "call": "B"
+     },
+     "fixed R3 eps3": {
+      "acc_A": 1.0,
+      "acc_B": 1.0,
+      "n_A": 8,
+      "n_B": 8,
+      "LR": 1.0,
+      "log10_LR": 0.0,
+      "call": null
+     },
+     "fixed S1 eps3": {
+      "acc_A": 0.0,
+      "acc_B": 2.0,
+      "n_A": 10,
+      "n_B": 10,
+      "LR": 0.3333333333333333,
+      "log10_LR": -0.47712125471966244,
+      "call": "B"
+     }
+    }
+   },
+   "arms": {
+    "eps3 (primary)": {
+     "flip": true,
+     "decided": 2,
+     "right": 2,
+     "wrong": 0
+    },
+    "eps5": {
+     "flip": true,
+     "decided": 2,
+     "right": 2,
+     "wrong": 0
+    },
+    "kernel3": {
+     "flip": true,
+     "decided": 2,
+     "right": 2,
+     "wrong": 0
+    },
+    "eps3 valid-only": {
+     "flip": true,
+     "decided": 2,
+     "right": 2,
+     "wrong": 0
+    },
+    "eps3 extra-car screened": {
+     "flip": false,
+     "decided": 0,
+     "right": 0,
+     "wrong": 0
+    },
+    "sim": {
+     "flip": true,
+     "decided": 2,
+     "right": 2,
+     "wrong": 0
+    },
+    "fused (sim + PAN-ABC eps3)": {
+     "flip": true,
+     "decided": 2,
+     "right": 2,
+     "wrong": 0
+    },
+    "fixed R3 eps3": {
+     "flip": false,
+     "decided": 1,
+     "right": 1,
+     "wrong": 0
+    },
+    "fixed S1 eps3": {
+     "flip": false,
+     "decided": 1,
+     "right": 1,
+     "wrong": 0
+    }
+   }
+  },
+  {
+   "pair": "leftturn_t10_j189b_v0_rA",
+   "clips": 48,
+   "gen_ok": 48,
+   "scored": 48,
+   "valid_rate": 1.0,
+   "contact_rate": 0.8958333333333334,
+   "extras_screened": 0,
+   "extras_fail": 0,
+   "per_story_n": {
+    "A": 24,
+    "B": 24
+   },
+   "cases": {
+    "leftturn_t10_j189b_v0_rA_tx": {
+     "true_story": "B",
+     "median_end_dist_m": {
+      "A": 3.27,
+      "B": 2.05
+     },
+     "claim": {
+      "A": "Y",
+      "B": "X"
+     },
+     "eps3 (primary)": {
+      "acc_A": 12.0,
+      "acc_B": 14.0,
+      "n_A": 24,
+      "n_B": 24,
+      "LR": 0.8666666666666667,
+      "log10_LR": -0.06214790674884446,
+      "call": "B"
+     },
+     "eps5": {
+      "acc_A": 24.0,
+      "acc_B": 19.0,
+      "n_A": 24,
+      "n_B": 24,
+      "LR": 1.25,
+      "log10_LR": 0.09691001300805642,
+      "call": "A"
+     },
+     "kernel3": {
+      "acc_A": 15.078,
+      "acc_B": 14.259,
+      "n_A": 24,
+      "n_B": 24,
+      "LR": 1.0536317561883652,
+      "log10_LR": 0.022688851674242328,
+      "call": "A"
+     },
+     "eps3 valid-only": {
+      "acc_A": 12.0,
+      "acc_B": 14.0,
+      "n_A": 24,
+      "n_B": 24,
+      "LR": 0.8666666666666667,
+      "log10_LR": -0.06214790674884446,
+      "call": "B"
+     },
+     "eps3 extra-car screened": {
+      "acc_A": 0.0,
+      "acc_B": 0.0,
+      "n_A": 0,
+      "n_B": 0,
+      "LR": 1.0,
+      "log10_LR": 0.0,
+      "call": null
+     },
+     "sim": {
+      "log10_LR": -1.278753600952829,
+      "call": "B"
+     },
+     "fused (sim + PAN-ABC eps3)": {
+      "log10_LR": -1.3409015077016735,
+      "call": "B"
+     },
+     "fixed R3 eps3": {
+      "acc_A": 3.0,
+      "acc_B": 3.0,
+      "n_A": 8,
+      "n_B": 8,
+      "LR": 1.0,
+      "log10_LR": 0.0,
+      "call": null
+     },
+     "fixed S1 eps3": {
+      "acc_A": 2.0,
+      "acc_B": 2.0,
+      "n_A": 10,
+      "n_B": 10,
+      "LR": 1.0,
+      "log10_LR": 0.0,
+      "call": null
+     }
+    },
+    "leftturn_t10_j189b_v0_rA_ty": {
+     "true_story": "A",
+     "median_end_dist_m": {
+      "A": 7.54,
+      "B": 7.42
+     },
+     "claim": {
+      "A": "Y",
+      "B": "X"
+     },
+     "eps3 (primary)": {
+      "acc_A": 0.0,
+      "acc_B": 0.0,
+      "n_A": 24,
+      "n_B": 24,
+      "LR": 1.0,
+      "log10_LR": 0.0,
+      "call": null
+     },
+     "eps5": {
+      "acc_A": 1.0,
+      "acc_B": 0.0,
+      "n_A": 24,
+      "n_B": 24,
+      "LR": 2.0,
+      "log10_LR": 0.3010299956639812,
+      "call": "A"
+     },
+     "kernel3": {
+      "acc_A": 2.071,
+      "acc_B": 1.25,
+      "n_A": 24,
+      "n_B": 24,
+      "LR": 1.3649532824228585,
+      "log10_LR": 0.13511778724991008,
+      "call": "A"
+     },
+     "eps3 valid-only": {
+      "acc_A": 0.0,
+      "acc_B": 0.0,
+      "n_A": 24,
+      "n_B": 24,
+      "LR": 1.0,
+      "log10_LR": 0.0,
+      "call": null
+     },
+     "eps3 extra-car screened": {
+      "acc_A": 0.0,
+      "acc_B": 0.0,
+      "n_A": 0,
+      "n_B": 0,
+      "LR": 1.0,
+      "log10_LR": 0.0,
+      "call": null
+     },
+     "sim": {
+      "log10_LR": 2.4456042032735974,
+      "call": "A"
+     },
+     "fused (sim + PAN-ABC eps3)": {
+      "log10_LR": 2.4456042032735974,
+      "call": "A"
+     },
+     "fixed R3 eps3": {
+      "acc_A": 0.0,
+      "acc_B": 0.0,
+      "n_A": 8,
+      "n_B": 8,
+      "LR": 1.0,
+      "log10_LR": 0.0,
+      "call": null
+     },
+     "fixed S1 eps3": {
+      "acc_A": 0.0,
+      "acc_B": 0.0,
+      "n_A": 10,
+      "n_B": 10,
+      "LR": 1.0,
+      "log10_LR": 0.0,
+      "call": null
+     }
+    }
+   },
+   "arms": {
+    "eps3 (primary)": {
+     "flip": false,
+     "decided": 1,
+     "right": 1,
+     "wrong": 0
+    },
+    "eps5": {
+     "flip": false,
+     "decided": 2,
+     "right": 1,
+     "wrong": 1
+    },
+    "kernel3": {
+     "flip": false,
+     "decided": 2,
+     "right": 1,
+     "wrong": 1
+    },
+    "eps3 valid-only": {
+     "flip": false,
+     "decided": 1,
+     "right": 1,
+     "wrong": 0
+    },
+    "eps3 extra-car screened": {
+     "flip": false,
+     "decided": 0,
+     "right": 0,
+     "wrong": 0
+    },
+    "sim": {
+     "flip": true,
+     "decided": 2,
+     "right": 2,
+     "wrong": 0
+    },
+    "fused (sim + PAN-ABC eps3)": {
+     "flip": true,
+     "decided": 2,
+     "right": 2,
+     "wrong": 0
+    },
+    "fixed R3 eps3": {
+     "flip": false,
+     "decided": 0,
+     "right": 0,
+     "wrong": 0
+    },
+    "fixed S1 eps3": {
+     "flip": false,
+     "decided": 0,
+     "right": 0,
+     "wrong": 0
+    }
+   }
+  },
+  {
+   "pair": "tbone_t10_j189a_v0_rB",
+   "clips": 48,
+   "gen_ok": 48,
+   "scored": 48,
+   "valid_rate": 0.9375,
+   "contact_rate": 1.0,
+   "extras_screened": 0,
+   "extras_fail": 0,
+   "per_story_n": {
+    "A": 24,
+    "B": 24
+   },
+   "cases": {
+    "tbone_t10_j189a_v0_rB_tx": {
+     "true_story": "A",
+     "median_end_dist_m": {
+      "A": 3.48,
+      "B": 3.47
+     },
+     "claim": {
+      "A": "X",
+      "B": "Y"
+     },
+     "eps3 (primary)": {
+      "acc_A": 3.0,
+      "acc_B": 6.0,
+      "n_A": 24,
+      "n_B": 24,
+      "LR": 0.5714285714285715,
+      "log10_LR": -0.2430380486862944,
+      "call": "B"
+     },
+     "eps5": {
+      "acc_A": 21.0,
+      "acc_B": 19.0,
+      "n_A": 24,
+      "n_B": 24,
+      "LR": 1.0999999999999999,
+      "log10_LR": 0.04139268515822499,
+      "call": "A"
+     },
+     "kernel3": {
+      "acc_A": 10.764,
+      "acc_B": 10.79,
+      "n_A": 24,
+      "n_B": 24,
+      "LR": 0.9977944844448862,
+      "log10_LR": -0.0009589010600673073,
+      "call": "B"
+     },
+     "eps3 valid-only": {
+      "acc_A": 3.0,
+      "acc_B": 3.0,
+      "n_A": 21,
+      "n_B": 21,
+      "LR": 1.0,
+      "log10_LR": 0.0,
+      "call": null
+     },
+     "eps3 extra-car screened": {
+      "acc_A": 0.0,
+      "acc_B": 0.0,
+      "n_A": 0,
+      "n_B": 0,
+      "LR": 1.0,
+      "log10_LR": 0.0,
+      "call": null
+     },
+     "sim": {
+      "log10_LR": 1.5740312677277188,
+      "call": "A"
+     },
+     "fused (sim + PAN-ABC eps3)": {
+      "log10_LR": 1.3309932190414244,
+      "call": "A"
+     },
+     "fixed R3 eps3": {
+      "acc_A": 2.0,
+      "acc_B": 1.0,
+      "n_A": 8,
+      "n_B": 8,
+      "LR": 1.4999999999999998,
+      "log10_LR": 0.17609125905568118,
+      "call": "A"
+     },
+     "fixed S1 eps3": {
+      "acc_A": 1.0,
+      "acc_B": 2.0,
+      "n_A": 10,
+      "n_B": 10,
+      "LR": 0.6666666666666666,
+      "log10_LR": -0.17609125905568127,
+      "call": "B"
+     }
+    },
+    "tbone_t10_j189a_v0_rB_ty": {
+     "true_story": "B",
+     "median_end_dist_m": {
+      "A": 13.22,
+      "B": 13.29
+     },
+     "claim": {
+      "A": "X",
+      "B": "Y"
+     },
+     "eps3 (primary)": {
+      "acc_A": 0.0,
+      "acc_B": 0.0,
+      "n_A": 24,
+      "n_B": 24,
+      "LR": 1.0,
+      "log10_LR": 0.0,
+      "call": null
+     },
+     "eps5": {
+      "acc_A": 0.0,
+      "acc_B": 0.0,
+      "n_A": 24,
+      "n_B": 24,
+      "LR": 1.0,
+      "log10_LR": 0.0,
+      "call": null
+     },
+     "kernel3": {
+      "acc_A": 0.006,
+      "acc_B": 0.013,
+      "n_A": 24,
+      "n_B": 24,
+      "LR": 0.9931719134554944,
+      "log10_LR": -0.002975570635564357,
+      "call": "B"
+     },
+     "eps3 valid-only": {
+      "acc_A": 0.0,
+      "acc_B": 0.0,
+      "n_A": 21,
+      "n_B": 21,
+      "LR": 1.0,
+      "log10_LR": 0.0,
+      "call": null
+     },
+     "eps3 extra-car screened": {
+      "acc_A": 0.0,
+      "acc_B": 0.0,
+      "n_A": 0,
+      "n_B": 0,
+      "LR": 1.0,
+      "log10_LR": 0.0,
+      "call": null
+     },
+     "sim": {
+      "log10_LR": -0.6020599913279624,
+      "call": "B"
+     },
+     "fused (sim + PAN-ABC eps3)": {
+      "log10_LR": -0.6020599913279624,
+      "call": "B"
+     },
+     "fixed R3 eps3": {
+      "acc_A": 0.0,
+      "acc_B": 0.0,
+      "n_A": 8,
+      "n_B": 8,
+      "LR": 1.0,
+      "log10_LR": 0.0,
+      "call": null
+     },
+     "fixed S1 eps3": {
+      "acc_A": 0.0,
+      "acc_B": 0.0,
+      "n_A": 10,
+      "n_B": 10,
+      "LR": 1.0,
+      "log10_LR": 0.0,
+      "call": null
+     }
+    }
+   },
+   "arms": {
+    "eps3 (primary)": {
+     "flip": false,
+     "decided": 1,
+     "right": 0,
+     "wrong": 1
+    },
+    "eps5": {
+     "flip": false,
+     "decided": 1,
+     "right": 1,
+     "wrong": 0
+    },
+    "kernel3": {
+     "flip": false,
+     "decided": 2,
+     "right": 1,
+     "wrong": 1
+    },
+    "eps3 valid-only": {
+     "flip": false,
+     "decided": 0,
+     "right": 0,
+     "wrong": 0
+    },
+    "eps3 extra-car screened": {
+     "flip": false,
+     "decided": 0,
+     "right": 0,
+     "wrong": 0
+    },
+    "sim": {
+     "flip": true,
+     "decided": 2,
+     "right": 2,
+     "wrong": 0
+    },
+    "fused (sim + PAN-ABC eps3)": {
+     "flip": true,
+     "decided": 2,
+     "right": 2,
+     "wrong": 0
+    },
+    "fixed R3 eps3": {
+     "flip": false,
+     "decided": 1,
+     "right": 1,
+     "wrong": 0
+    },
+    "fixed S1 eps3": {
+     "flip": false,
+     "decided": 1,
+     "right": 0,
+     "wrong": 1
+    }
+   }
+  },
+  {
+   "pair": "tbone_t10_j189a_v2_rB",
+   "clips": 48,
+   "gen_ok": 48,
+   "scored": 48,
+   "valid_rate": 0.7083333333333334,
+   "contact_rate": 0.8125,
+   "extras_screened": 0,
+   "extras_fail": 0,
+   "per_story_n": {
+    "A": 24,
+    "B": 24
+   },
+   "cases": {
+    "tbone_t10_j189a_v2_rB_tx": {
+     "true_story": "A",
+     "median_end_dist_m": {
+      "A": 5.05,
+      "B": 5.18
+     },
+     "claim": {
+      "A": "X",
+      "B": "Y"
+     },
+     "eps3 (primary)": {
+      "acc_A": 1.0,
+      "acc_B": 4.0,
+      "n_A": 24,
+      "n_B": 24,
+      "LR": 0.4,
+      "log10_LR": -0.3979400086720376,
+      "call": "B"
+     },
+     "eps5": {
+      "acc_A": 5.0,
+      "acc_B": 10.0,
+      "n_A": 24,
+      "n_B": 24,
+      "LR": 0.5454545454545455,
+      "log10_LR": -0.26324143477458134,
+      "call": "B"
+     },
+     "kernel3": {
+      "acc_A": 2.282,
+      "acc_B": 4.948,
+      "n_A": 24,
+      "n_B": 24,
+      "LR": 0.5517122558103166,
+      "log10_LR": -0.25828736845902195,
+      "call": "B"
+     },
+     "eps3 valid-only": {
+      "acc_A": 1.0,
+      "acc_B": 0.0,
+      "n_A": 11,
+      "n_B": 11,
+      "LR": 2.0,
+      "log10_LR": 0.3010299956639812,
+      "call": "A"
+     },
+     "eps3 extra-car screened": {
+      "acc_A": 0.0,
+      "acc_B": 0.0,
+      "n_A": 0,
+      "n_B": 0,
+      "LR": 1.0,
+      "log10_LR": 0.0,
+      "call": null
+     },
+     "sim": {
+      "log10_LR": 1.9294189257142926,
+      "call": "A"
+     },
+     "fused (sim + PAN-ABC eps3)": {
+      "log10_LR": 1.531478917042255,
+      "call": "A"
+     },
+     "fixed R3 eps3": {
+      "acc_A": 0.0,
+      "acc_B": 1.0,
+      "n_A": 8,
+      "n_B": 8,
+      "LR": 0.5,
+      "log10_LR": -0.3010299956639812,
+      "call": "B"
+     },
+     "fixed S1 eps3": {
+      "acc_A": 0.0,
+      "acc_B": 2.0,
+      "n_A": 10,
+      "n_B": 10,
+      "LR": 0.3333333333333333,
+      "log10_LR": -0.47712125471966244,
+      "call": "B"
+     }
+    },
+    "tbone_t10_j189a_v2_rB_ty": {
+     "true_story": "B",
+     "median_end_dist_m": {
+      "A": 12.74,
+      "B": 12.91
+     },
+     "claim": {
+      "A": "X",
+      "B": "Y"
+     },
+     "eps3 (primary)": {
+      "acc_A": 0.0,
+      "acc_B": 0.0,
+      "n_A": 24,
+      "n_B": 24,
+      "LR": 1.0,
+      "log10_LR": 0.0,
+      "call": null
+     },
+     "eps5": {
+      "acc_A": 0.0,
+      "acc_B": 0.0,
+      "n_A": 24,
+      "n_B": 24,
+      "LR": 1.0,
+      "log10_LR": 0.0,
+      "call": null
+     },
+     "kernel3": {
+      "acc_A": 0.013,
+      "acc_B": 0.239,
+      "n_A": 24,
+      "n_B": 24,
+      "LR": 0.8172562524745568,
+      "log10_LR": -0.08764174813540496,
+      "call": "B"
+     },
+     "eps3 valid-only": {
+      "acc_A": 0.0,
+      "acc_B": 0.0,
+      "n_A": 11,
+      "n_B": 11,
+      "LR": 1.0,
+      "log10_LR": 0.0,
+      "call": null
+     },
+     "eps3 extra-car screened": {
+      "acc_A": 0.0,
+      "acc_B": 0.0,
+      "n_A": 0,
+      "n_B": 0,
+      "LR": 1.0,
+      "log10_LR": 0.0,
+      "call": null
+     },
+     "sim": {
+      "log10_LR": -1.9590413923210936,
+      "call": "B"
+     },
+     "fused (sim + PAN-ABC eps3)": {
+      "log10_LR": -1.9590413923210936,
+      "call": "B"
+     },
+     "fixed R3 eps3": {
+      "acc_A": 0.0,
+      "acc_B": 0.0,
+      "n_A": 8,
+      "n_B": 8,
+      "LR": 1.0,
+      "log10_LR": 0.0,
+      "call": null
+     },
+     "fixed S1 eps3": {
+      "acc_A": 0.0,
+      "acc_B": 0.0,
+      "n_A": 10,
+      "n_B": 10,
+      "LR": 1.0,
+      "log10_LR": 0.0,
+      "call": null
+     }
+    }
+   },
+   "arms": {
+    "eps3 (primary)": {
+     "flip": false,
+     "decided": 1,
+     "right": 0,
+     "wrong": 1
+    },
+    "eps5": {
+     "flip": false,
+     "decided": 1,
+     "right": 0,
+     "wrong": 1
+    },
+    "kernel3": {
+     "flip": false,
+     "decided": 2,
+     "right": 1,
+     "wrong": 1
+    },
+    "eps3 valid-only": {
+     "flip": false,
+     "decided": 1,
+     "right": 1,
+     "wrong": 0
+    },
+    "eps3 extra-car screened": {
+     "flip": false,
+     "decided": 0,
+     "right": 0,
+     "wrong": 0
+    },
+    "sim": {
+     "flip": true,
+     "decided": 2,
+     "right": 2,
+     "wrong": 0
+    },
+    "fused (sim + PAN-ABC eps3)": {
+     "flip": true,
+     "decided": 2,
+     "right": 2,
+     "wrong": 0
+    },
+    "fixed R3 eps3": {
+     "flip": false,
+     "decided": 1,
+     "right": 0,
+     "wrong": 1
+    },
+    "fixed S1 eps3": {
+     "flip": false,
+     "decided": 1,
+     "right": 0,
+     "wrong": 1
+    }
+   }
+  },
+  {
+   "pair": "tbone_t10_j189b_v2_rA",
+   "clips": 48,
+   "gen_ok": 48,
+   "scored": 48,
+   "valid_rate": 1.0,
+   "contact_rate": 1.0,
+   "extras_screened": 0,
+   "extras_fail": 0,
+   "per_story_n": {
+    "A": 24,
+    "B": 24
+   },
+   "cases": {
+    "tbone_t10_j189b_v2_rA_tx": {
+     "true_story": "B",
+     "median_end_dist_m": {
+      "A": 9.85,
+      "B": 3.67
+     },
+     "claim": {
+      "A": "Y",
+      "B": "X"
+     },
+     "eps3 (primary)": {
+      "acc_A": 4.0,
+      "acc_B": 12.0,
+      "n_A": 24,
+      "n_B": 24,
+      "LR": 0.38461538461538464,
+      "log10_LR": -0.4149733479708179,
+      "call": "B"
+     },
+     "eps5": {
+      "acc_A": 7.0,
+      "acc_B": 18.0,
+      "n_A": 24,
+      "n_B": 24,
+      "LR": 0.4210526315789474,
+      "log10_LR": -0.3756636139608853,
+      "call": "B"
+     },
+     "kernel3": {
+      "acc_A": 3.993,
+      "acc_B": 11.963,
+      "n_A": 24,
+      "n_B": 24,
+      "LR": 0.38517118172162346,
+      "log10_LR": -0.41434621398642,
+      "call": "B"
+     },
+     "eps3 valid-only": {
+      "acc_A": 4.0,
+      "acc_B": 12.0,
+      "n_A": 24,
+      "n_B": 24,
+      "LR": 0.38461538461538464,
+      "log10_LR": -0.4149733479708179,
+      "call": "B"
+     },
+     "eps3 extra-car screened": {
+      "acc_A": 0.0,
+      "acc_B": 0.0,
+      "n_A": 0,
+      "n_B": 0,
+      "LR": 1.0,
+      "log10_LR": 0.0,
+      "call": null
+     },
+     "sim": {
+      "log10_LR": -2.130333768495006,
+      "call": "B"
+     },
+     "fused (sim + PAN-ABC eps3)": {
+      "log10_LR": -2.545307116465824,
+      "call": "B"
+     },
+     "fixed R3 eps3": {
+      "acc_A": 1.0,
+      "acc_B": 1.0,
+      "n_A": 8,
+      "n_B": 8,
+      "LR": 1.0,
+      "log10_LR": 0.0,
+      "call": null
+     },
+     "fixed S1 eps3": {
+      "acc_A": 0.0,
+      "acc_B": 0.0,
+      "n_A": 10,
+      "n_B": 10,
+      "LR": 1.0,
+      "log10_LR": 0.0,
+      "call": null
+     }
+    },
+    "tbone_t10_j189b_v2_rA_ty": {
+     "true_story": "A",
+     "median_end_dist_m": {
+      "A": 9.09,
+      "B": 7.67
+     },
+     "claim": {
+      "A": "Y",
+      "B": "X"
+     },
+     "eps3 (primary)": {
+      "acc_A": 0.0,
+      "acc_B": 0.0,
+      "n_A": 24,
+      "n_B": 24,
+      "LR": 1.0,
+      "log10_LR": 0.0,
+      "call": null
+     },
+     "eps5": {
+      "acc_A": 0.0,
+      "acc_B": 0.0,
+      "n_A": 24,
+      "n_B": 24,
+      "LR": 1.0,
+      "log10_LR": 0.0,
+      "call": null
+     },
+     "kernel3": {
+      "acc_A": 0.602,
+      "acc_B": 1.477,
+      "n_A": 24,
+      "n_B": 24,
+      "LR": 0.6467613715611028,
+      "log10_LR": -0.1892559266426192,
+      "call": "B"
+     },
+     "eps3 valid-only": {
+      "acc_A": 0.0,
+      "acc_B": 0.0,
+      "n_A": 24,
+      "n_B": 24,
+      "LR": 1.0,
+      "log10_LR": 0.0,
+      "call": null
+     },
+     "eps3 extra-car screened": {
+      "acc_A": 0.0,
+      "acc_B": 0.0,
+      "n_A": 0,
+      "n_B": 0,
+      "LR": 1.0,
+      "log10_LR": 0.0,
+      "call": null
+     },
+     "sim": {
+      "log10_LR": 1.8750612633917,
+      "call": "A"
+     },
+     "fused (sim + PAN-ABC eps3)": {
+      "log10_LR": 1.8750612633917,
+      "call": "A"
+     },
+     "fixed R3 eps3": {
+      "acc_A": 0.0,
+      "acc_B": 0.0,
+      "n_A": 8,
+      "n_B": 8,
+      "LR": 1.0,
+      "log10_LR": 0.0,
+      "call": null
+     },
+     "fixed S1 eps3": {
+      "acc_A": 0.0,
+      "acc_B": 0.0,
+      "n_A": 10,
+      "n_B": 10,
+      "LR": 1.0,
+      "log10_LR": 0.0,
+      "call": null
+     }
+    }
+   },
+   "arms": {
+    "eps3 (primary)": {
+     "flip": false,
+     "decided": 1,
+     "right": 1,
+     "wrong": 0
+    },
+    "eps5": {
+     "flip": false,
+     "decided": 1,
+     "right": 1,
+     "wrong": 0
+    },
+    "kernel3": {
+     "flip": false,
+     "decided": 2,
+     "right": 1,
+     "wrong": 1
+    },
+    "eps3 valid-only": {
+     "flip": false,
+     "decided": 1,
+     "right": 1,
+     "wrong": 0
+    },
+    "eps3 extra-car screened": {
+     "flip": false,
+     "decided": 0,
+     "right": 0,
+     "wrong": 0
+    },
+    "sim": {
+     "flip": true,
+     "decided": 2,
+     "right": 2,
+     "wrong": 0
+    },
+    "fused (sim + PAN-ABC eps3)": {
+     "flip": true,
+     "decided": 2,
+     "right": 2,
+     "wrong": 0
+    },
+    "fixed R3 eps3": {
+     "flip": false,
+     "decided": 0,
+     "right": 0,
+     "wrong": 0
+    },
+    "fixed S1 eps3": {
+     "flip": false,
+     "decided": 0,
+     "right": 0,
+     "wrong": 0
+    }
+   }
+  },
+  {
+   "pair": "sideswipe_t10_j10_v1_rB",
+   "clips": 48,
+   "gen_ok": 48,
+   "scored": 48,
+   "valid_rate": 0.3958333333333333,
+   "contact_rate": 0.75,
+   "extras_screened": 0,
+   "extras_fail": 0,
+   "per_story_n": {
+    "A": 24,
+    "B": 24
+   },
+   "cases": {
+    "sideswipe_t10_j10_v1_rB_tx": {
+     "true_story": "A",
+     "median_end_dist_m": {
+      "A": 18.95,
+      "B": 13.92
+     },
+     "claim": {
+      "A": "X",
+      "B": "Y"
+     },
+     "eps3 (primary)": {
+      "acc_A": 0.0,
+      "acc_B": 0.0,
+      "n_A": 24,
+      "n_B": 24,
+      "LR": 1.0,
+      "log10_LR": 0.0,
+      "call": null
+     },
+     "eps5": {
+      "acc_A": 2.0,
+      "acc_B": 1.0,
+      "n_A": 24,
+      "n_B": 24,
+      "LR": 1.5,
+      "log10_LR": 0.17609125905568124,
+      "call": "A"
+     },
+     "kernel3": {
+      "acc_A": 0.841,
+      "acc_B": 0.313,
+      "n_A": 24,
+      "n_B": 24,
+      "LR": 1.4015032293725396,
+      "log10_LR": 0.14659410280772706,
+      "call": "A"
+     },
+     "eps3 valid-only": {
+      "acc_A": 0.0,
+      "acc_B": 0.0,
+      "n_A": 8,
+      "n_B": 8,
+      "LR": 1.0,
+      "log10_LR": 0.0,
+      "call": null
+     },
+     "eps3 extra-car screened": {
+      "acc_A": 0.0,
+      "acc_B": 0.0,
+      "n_A": 0,
+      "n_B": 0,
+      "LR": 1.0,
+      "log10_LR": 0.0,
+      "call": null
+     },
+     "sim": {
+      "log10_LR": 1.7160033436347992,
+      "call": "A"
+     },
+     "fused (sim + PAN-ABC eps3)": {
+      "log10_LR": 1.7160033436347992,
+      "call": "A"
+     },
+     "fixed R3 eps3": {
+      "acc_A": 0.0,
+      "acc_B": 0.0,
+      "n_A": 8,
+      "n_B": 8,
+      "LR": 1.0,
+      "log10_LR": 0.0,
+      "call": null
+     },
+     "fixed S1 eps3": {
+      "acc_A": 0.0,
+      "acc_B": 2.0,
+      "n_A": 10,
+      "n_B": 10,
+      "LR": 0.3333333333333333,
+      "log10_LR": -0.47712125471966244,
+      "call": "B"
+     }
+    },
+    "sideswipe_t10_j10_v1_rB_ty": {
+     "true_story": "B",
+     "median_end_dist_m": {
+      "A": 16.31,
+      "B": 11.97
+     },
+     "claim": {
+      "A": "X",
+      "B": "Y"
+     },
+     "eps3 (primary)": {
+      "acc_A": 0.0,
+      "acc_B": 0.0,
+      "n_A": 24,
+      "n_B": 24,
+      "LR": 1.0,
+      "log10_LR": 0.0,
+      "call": null
+     },
+     "eps5": {
+      "acc_A": 0.0,
+      "acc_B": 0.0,
+      "n_A": 24,
+      "n_B": 24,
+      "LR": 1.0,
+      "log10_LR": 0.0,
+      "call": null
+     },
+     "kernel3": {
+      "acc_A": 0.254,
+      "acc_B": 0.094,
+      "n_A": 24,
+      "n_B": 24,
+      "LR": 1.146503022077859,
+      "log10_LR": 0.05937520382828494,
+      "call": "A"
+     },
+     "eps3 valid-only": {
+      "acc_A": 0.0,
+      "acc_B": 0.0,
+      "n_A": 8,
+      "n_B": 8,
+      "LR": 1.0,
+      "log10_LR": 0.0,
+      "call": null
+     },
+     "eps3 extra-car screened": {
+      "acc_A": 0.0,
+      "acc_B": 0.0,
+      "n_A": 0,
+      "n_B": 0,
+      "LR": 1.0,
+      "log10_LR": 0.0,
+      "call": null
+     },
+     "sim": {
+      "log10_LR": 1.505149978319906,
+      "call": "A"
+     },
+     "fused (sim + PAN-ABC eps3)": {
+      "log10_LR": 1.505149978319906,
+      "call": "A"
+     },
+     "fixed R3 eps3": {
+      "acc_A": 1.0,
+      "acc_B": 0.0,
+      "n_A": 8,
+      "n_B": 8,
+      "LR": 2.0,
+      "log10_LR": 0.3010299956639812,
+      "call": "A"
+     },
+     "fixed S1 eps3": {
+      "acc_A": 0.0,
+      "acc_B": 0.0,
+      "n_A": 10,
+      "n_B": 10,
+      "LR": 1.0,
+      "log10_LR": 0.0,
+      "call": null
+     }
+    }
+   },
+   "arms": {
+    "eps3 (primary)": {
+     "flip": false,
+     "decided": 0,
+     "right": 0,
+     "wrong": 0
+    },
+    "eps5": {
+     "flip": false,
+     "decided": 1,
+     "right": 1,
+     "wrong": 0
+    },
+    "kernel3": {
+     "flip": false,
+     "decided": 2,
+     "right": 1,
+     "wrong": 1
+    },
+    "eps3 valid-only": {
+     "flip": false,
+     "decided": 0,
+     "right": 0,
+     "wrong": 0
+    },
+    "eps3 extra-car screened": {
+     "flip": false,
+     "decided": 0,
+     "right": 0,
+     "wrong": 0
+    },
+    "sim": {
+     "flip": false,
+     "decided": 2,
+     "right": 1,
+     "wrong": 1
+    },
+    "fused (sim + PAN-ABC eps3)": {
+     "flip": false,
+     "decided": 2,
+     "right": 1,
+     "wrong": 1
+    },
+    "fixed R3 eps3": {
+     "flip": false,
+     "decided": 1,
+     "right": 0,
+     "wrong": 1
+    },
+    "fixed S1 eps3": {
+     "flip": false,
+     "decided": 1,
+     "right": 0,
+     "wrong": 1
+    }
+   }
+  }
+ ],
+ "dev_summary_complete_pairs": {
+  "eps3 (primary)": {
+   "pairs": 2,
+   "flips": 0,
+   "decided": 2,
+   "right": 2,
+   "wrong": 0
+  },
+  "eps5": {
+   "pairs": 2,
+   "flips": 2,
+   "decided": 4,
+   "right": 4,
+   "wrong": 0
+  },
+  "kernel3": {
+   "pairs": 2,
+   "flips": 2,
+   "decided": 4,
+   "right": 4,
+   "wrong": 0
+  },
+  "eps3 valid-only": {
+   "pairs": 2,
+   "flips": 0,
+   "decided": 2,
+   "right": 2,
+   "wrong": 0
+  },
+  "eps3 extra-car screened": "not measured",
+  "sim": {
+   "pairs": 2,
+   "flips": 2,
+   "decided": 4,
+   "right": 4,
+   "wrong": 0
+  },
+  "fused (sim + PAN-ABC eps3)": {
+   "pairs": 2,
+   "flips": 2,
+   "decided": 4,
+   "right": 4,
+   "wrong": 0
+  },
+  "fixed R3 eps3": {
+   "pairs": 1,
+   "flips": 0,
+   "decided": 0,
+   "right": 0,
+   "wrong": 0
+  },
+  "fixed S1 eps3": {
+   "pairs": 2,
+   "flips": 0,
+   "decided": 3,
+   "right": 1,
+   "wrong": 2
+  }
+ },
+ "dev_complete_pairs": [
+  "leftturn_t10_j189a_v0_rA",
+  "tbone_t10_j23b_v0_rB"
+ ],
+ "heldout_summary_complete_pairs": {
+  "eps3 (primary)": {
+   "pairs": 11,
+   "flips": 2,
+   "decided": 12,
+   "right": 9,
+   "wrong": 3
+  },
+  "eps5": {
+   "pairs": 11,
+   "flips": 3,
+   "decided": 16,
+   "right": 12,
+   "wrong": 4
+  },
+  "kernel3": {
+   "pairs": 11,
+   "flips": 2,
+   "decided": 22,
+   "right": 13,
+   "wrong": 9
+  },
+  "eps3 valid-only": {
+   "pairs": 11,
+   "flips": 2,
+   "decided": 11,
+   "right": 10,
+   "wrong": 1
+  },
+  "eps3 extra-car screened": "not measured",
+  "sim": {
+   "pairs": 11,
+   "flips": 9,
+   "decided": 22,
+   "right": 20,
+   "wrong": 2
+  },
+  "fused (sim + PAN-ABC eps3)": {
+   "pairs": 11,
+   "flips": 9,
+   "decided": 22,
+   "right": 20,
+   "wrong": 2
+  },
+  "fixed R3 eps3": {
+   "pairs": 11,
+   "flips": 0,
+   "decided": 9,
+   "right": 6,
+   "wrong": 3
+  },
+  "fixed S1 eps3": {
+   "pairs": 11,
+   "flips": 1,
+   "decided": 8,
+   "right": 3,
+   "wrong": 5
+  }
+ },
+ "heldout_complete_pairs": [
+  "tbone_t10_j189a_v0_rA",
+  "leftturn_t10_j532a_v0_rA",
+  "tbone_t10_j23c_v0_rA",
+  "sideswipe_t10_j10_v1_rA",
+  "leftturn_t10_j189a_v1_rA",
+  "leftturn_t10_j189a_v1_rB",
+  "leftturn_t10_j189b_v0_rA",
+  "tbone_t10_j189a_v0_rB",
+  "tbone_t10_j189a_v2_rB",
+  "tbone_t10_j189b_v2_rA",
+  "sideswipe_t10_j10_v1_rB"
+ ],
+ "heldout_speed_sanity": {
+  "tbone_t10_j189a_v0_rA": {
+   "within_story_pairs": {
+    "agree": 110,
+    "n": 184,
+    "one_sided_sign_p": 0.004841777547665523
+   },
+   "storyA_carA": {
+    "n": 24,
+    "cap_median": 4.800000000000001,
+    "trk_median": 14.277405187859845
+   },
+   "storyB_carA": {
+    "n": 24,
+    "cap_median": 16.35,
+    "trk_median": 15.280292664219434
+   },
+   "storyA_carB": {
+    "n": 24,
+    "cap_median": 19.4,
+    "trk_median": 18.908515648971154
+   },
+   "storyB_carB": {
+    "n": 24,
+    "cap_median": 19.4,
+    "trk_median": 20.186464552272515
+   }
+  },
+  "leftturn_t10_j532a_v0_rA": {
+   "within_story_pairs": {
+    "agree": 142,
+    "n": 200,
+    "one_sided_sign_p": 1.2896006822155056e-09
+   },
+   "storyA_carA": {
+    "n": 24,
+    "cap_median": 4.699999999999999,
+    "trk_median": 12.708643218562484
+   },
+   "storyB_carA": {
+    "n": 24,
+    "cap_median": 13.2,
+    "trk_median": 15.747070966160056
+   },
+   "storyA_carB": {
+    "n": 24,
+    "cap_median": 22.75,
+    "trk_median": 22.605993705967542
+   },
+   "storyB_carB": {
+    "n": 24,
+    "cap_median": 22.75,
+    "trk_median": 24.410089484641425
+   }
+  },
+  "tbone_t10_j23c_v0_rA": {
+   "within_story_pairs": {
+    "agree": 133,
+    "n": 212,
+    "one_sided_sign_p": 0.00012710062605899422
+   },
+   "storyA_carA": {
+    "n": 24,
+    "cap_median": 4.45,
+    "trk_median": 9.104029995276905
+   },
+   "storyB_carA": {
+    "n": 24,
+    "cap_median": 15.950000000000001,
+    "trk_median": 13.176501011958027
+   },
+   "storyA_carB": {
+    "n": 24,
+    "cap_median": 19.75,
+    "trk_median": 22.198127270592757
+   },
+   "storyB_carB": {
+    "n": 24,
+    "cap_median": 19.75,
+    "trk_median": 18.35739798464484
+   }
+  },
+  "sideswipe_t10_j10_v1_rA": {
+   "within_story_pairs": {
+    "agree": 128,
+    "n": 219,
+    "one_sided_sign_p": 0.007399752522741665
+   },
+   "storyA_carA": {
+    "n": 24,
+    "cap_median": 26.200000000000003,
+    "trk_median": 21.270525410107254
+   },
+   "storyB_carA": {
+    "n": 23,
+    "cap_median": 26.6,
+    "trk_median": 24.339276419315215
+   },
+   "storyA_carB": {
+    "n": 24,
+    "cap_median": 27.5,
+    "trk_median": 20.9294388970065
+   },
+   "storyB_carB": {
+    "n": 24,
+    "cap_median": 27.5,
+    "trk_median": 22.30453466594519
+   }
+  },
+  "leftturn_t10_j189a_v1_rA": {
+   "within_story_pairs": {
+    "agree": 118,
+    "n": 168,
+    "one_sided_sign_p": 8.061935558971279e-08
+   },
+   "storyA_carA": {
+    "n": 24,
+    "cap_median": 4.5,
+    "trk_median": 8.641113022809517
+   },
+   "storyB_carA": {
+    "n": 24,
+    "cap_median": 9.95,
+    "trk_median": 9.08517008181439
+   },
+   "storyA_carB": {
+    "n": 24,
+    "cap_median": 17.6,
+    "trk_median": 16.89310041991362
+   },
+   "storyB_carB": {
+    "n": 24,
+    "cap_median": 17.6,
+    "trk_median": 18.03956145298045
+   }
+  },
+  "leftturn_t10_j189a_v1_rB": {
+   "within_story_pairs": {
+    "agree": 137,
+    "n": 192,
+    "one_sided_sign_p": 1.4621280196144146e-09
+   },
+   "storyA_carA": {
+    "n": 24,
+    "cap_median": 19.9,
+    "trk_median": 17.143585587080384
+   },
+   "storyB_carA": {
+    "n": 24,
+    "cap_median": 19.9,
+    "trk_median": 17.622263280307415
+   },
+   "storyA_carB": {
+    "n": 24,
+    "cap_median": 10.45,
+    "trk_median": 9.498205560793437
+   },
+   "storyB_carB": {
+    "n": 24,
+    "cap_median": 4.2,
+    "trk_median": 8.933858678672621
+   }
+  },
+  "leftturn_t10_j189b_v0_rA": {
+   "within_story_pairs": {
+    "agree": 125,
+    "n": 204,
+    "one_sided_sign_p": 0.000782579740553533
+   },
+   "storyA_carA": {
+    "n": 24,
+    "cap_median": 3.6500000000000004,
+    "trk_median": 13.375461295465179
+   },
+   "storyB_carA": {
+    "n": 24,
+    "cap_median": 12.15,
+    "trk_median": 13.803782576521607
+   },
+   "storyA_carB": {
+    "n": 24,
+    "cap_median": 24.0,
+    "trk_median": 20.084500479537123
+   },
+   "storyB_carB": {
+    "n": 24,
+    "cap_median": 24.0,
+    "trk_median": 23.04726238840142
+   }
+  },
+  "tbone_t10_j189a_v0_rB": {
+   "within_story_pairs": {
+    "agree": 133,
+    "n": 192,
+    "one_sided_sign_p": 4.83142458566988e-08
+   },
+   "storyA_carA": {
+    "n": 24,
+    "cap_median": 19.299999999999997,
+    "trk_median": 18.946303054063478
+   },
+   "storyB_carA": {
+    "n": 24,
+    "cap_median": 19.299999999999997,
+    "trk_median": 18.95381700598072
+   },
+   "storyA_carB": {
+    "n": 24,
+    "cap_median": 16.1,
+    "trk_median": 16.819372685900717
+   },
+   "storyB_carB": {
+    "n": 24,
+    "cap_median": 3.7,
+    "trk_median": 15.713569123180807
+   }
+  },
+  "tbone_t10_j189a_v2_rB": {
+   "within_story_pairs": {
+    "agree": 125,
+    "n": 208,
+    "one_sided_sign_p": 0.0021789859332804295
+   },
+   "storyA_carA": {
+    "n": 24,
+    "cap_median": 20.75,
+    "trk_median": 20.18605383529573
+   },
+   "storyB_carA": {
+    "n": 24,
+    "cap_median": 20.75,
+    "trk_median": 20.081905992174534
+   },
+   "storyA_carB": {
+    "n": 24,
+    "cap_median": 14.7,
+    "trk_median": 14.66340987326421
+   },
+   "storyB_carB": {
+    "n": 24,
+    "cap_median": 3.8,
+    "trk_median": 13.510353940271099
+   }
+  },
+  "tbone_t10_j189b_v2_rA": {
+   "within_story_pairs": {
+    "agree": 113,
+    "n": 168,
+    "one_sided_sign_p": 4.510117835434906e-06
+   },
+   "storyA_carA": {
+    "n": 24,
+    "cap_median": 3.4000000000000004,
+    "trk_median": 8.704418902431614
+   },
+   "storyB_carA": {
+    "n": 24,
+    "cap_median": 15.0,
+    "trk_median": 11.466305453117943
+   },
+   "storyA_carB": {
+    "n": 24,
+    "cap_median": 23.95,
+    "trk_median": 23.116181525805942
+   },
+   "storyB_carB": {
+    "n": 24,
+    "cap_median": 23.95,
+    "trk_median": 21.719406380763278
+   }
+  },
+  "sideswipe_t10_j10_v1_rB": {
+   "within_story_pairs": {
+    "agree": 97,
+    "n": 216,
+    "one_sided_sign_p": 0.9413054485363691
+   },
+   "storyA_carA": {
+    "n": 24,
+    "cap_median": 29.8,
+    "trk_median": 20.75507348402846
+   },
+   "storyB_carA": {
+    "n": 24,
+    "cap_median": 29.8,
+    "trk_median": 21.063791092615403
+   },
+   "storyA_carB": {
+    "n": 24,
+    "cap_median": 26.35,
+    "trk_median": 19.189123818174686
+   },
+   "storyB_carB": {
+    "n": 24,
+    "cap_median": 26.35,
+    "trk_median": 18.055772072578865
+   }
+  }
+ },
+ "extra_car": {
+  "gemini_screen": "not measured (402 credits depleted)",
+  "tracker_dupes_proxy_last24": {
+   "A": [
+    47,
+    264
+   ],
+   "B": [
+    31,
+    264
+   ]
+  }
+ },
+ "rewrite_status_raw": "592/592"
+}
