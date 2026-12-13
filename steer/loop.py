@@ -372,10 +372,12 @@ def rendering_problems(tr, upto=None, max_missing=0.3):
     return out
 
 
-def run_chain(pair, letter, seed, variant, cut_s=2.5, retry=False):
+def run_chain(pair, letter, seed, variant, cut_s=2.5, retry=False, keep_last=False):
+    """keep_last (V1 only): once the gate is reached, keep the rest of that step's clip (PAN's own rollout under the
+    story-arm caption, as in V0) instead of cutting and starting a neutral final clip."""
     case = C.load(pair + "_tx")
     tag = variant if variant != "V1" else f"V1c{str(cut_s).replace('.', 'p')}"
-    tag += "r" if retry else ""
+    tag += ("k" if keep_last else "") + ("r" if retry else "")
     d = OUT / pair / tag / f"{letter}_s{seed}"
     if (d / "stitched.mp4").exists():
         return d
@@ -406,6 +408,10 @@ def run_chain(pair, letter, seed, variant, cut_s=2.5, retry=False):
             g = gaps(tr, dm)
             gate_i = next((i for i, x in enumerate(g) if x is not None and x <= GATE_M), None)
             bad = rendering_problems(tr, gate_i)
+            if keep_last and gate_i is not None and not bad:  # this clip is also the ending: check all of it
+                trf = T.track_clip(None, case["truth"]["pixel_to_ground"], start=poses, frames=frames[::2], fps=fps / 2)
+                end = T.ending(trf)
+                bad = end.get("reasons", []) + [n for n in end.get("notes", []) if "more than one" in n]
             if not bad or not retry or r == 2:
                 break
             log.event("observe", f"step {step}: rendering broke ({'; '.join(bad)}); re-rolling this step", model="tracker")
@@ -414,8 +420,8 @@ def run_chain(pair, letter, seed, variant, cut_s=2.5, retry=False):
         if gate_i is not None:
             gated = True
             if variant == "V1":
-                keep = max(1, gate_i)
-        keep = min(keep, len(frames) - 1) if variant == "V1" else len(frames)
+                keep = len(frames) if keep_last else max(1, gate_i)
+        keep = min(keep, len(frames) - 1) if variant == "V1" and not (keep_last and gated) else min(keep, len(frames))
         trim(sd / "output.mp4", keep, sd / "kept.mp4")
         segs.append({"dir": str(sd), "kept_frames": keep, "t_story0": t_story, "kind": "steered" if step else "step0",
                      "min_gap_m": min([x for x in g[:keep + 1] if x is not None], default=None), "gate_frame": gate_i})
@@ -424,6 +430,9 @@ def run_chain(pair, letter, seed, variant, cut_s=2.5, retry=False):
                   f"gate {'reached at frame ' + str(gate_i) if gated else 'not reached'}",
                   output={"gaps": [None if x is None else round(x, 2) for x in g[:keep + 1:6]]}, model="tracker")
         # next start frame
+        if keep_last and gated:
+            t_story += keep / fps
+            break
         if variant == "V1":
             nxt = sd / "cut.png"
             write_png(frames[keep], nxt)
@@ -483,6 +492,15 @@ def run_chain(pair, letter, seed, variant, cut_s=2.5, retry=False):
             log.event("director", "LLM budget spent: deterministic re-timed template only")
         jdump({"caption": cap, "steered": int(cap is not base), "obs": obs, "notes": notes,
                "summary": (notes or {}).get("reason", "template")}, memo)
+    if keep_last and gated:
+        parts = [Path(x["dir"]) / "kept.mp4" for x in segs]
+        concat(parts, d / "stitched.mp4")
+        jdump({"variant": tag, "pair": pair, "story": letter, "seed": seed, "cut_s": cut_s, "segments": segs,
+               "steered_steps": steered, "retries": retries, "gated": gated, "t_story_at_final": t_story,
+               "sim_contact_t": sim.t_contact, "keep_last": True}, d / "chain.json")
+        log.event("report", f"stitched {len(parts)} segments (last step kept whole), {steered} steered steps, "
+                  f"{retries} re-rolls", output={"video": str(d / 'stitched.mp4')})
+        return d
     # final unsteered clip
     fin = d / "final"
     last = {k: (now.get(k) or poses[k]) for k in "AB"}

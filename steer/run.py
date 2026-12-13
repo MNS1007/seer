@@ -51,8 +51,9 @@ def cmd_gen(a):
             if arm == "V0":
                 return j, L.run_v0(pair, letter, seed)
             if arm.startswith("V1c"):
-                rt = arm.endswith("r")
-                return j, L.run_chain(pair, letter, seed, "V1", float(arm[3:].rstrip("r").replace("p", ".")), retry=rt)
+                fl = arm[3:].lstrip("0123456789.p")
+                return j, L.run_chain(pair, letter, seed, "V1", float(arm[3:].rstrip("kr").replace("p", ".")),
+                                      retry="r" in fl, keep_last="k" in fl)
             return j, L.run_chain(pair, letter, seed, "V2")
         except Exception as e:  # noqa: BLE001
             return j, f"ERROR {type(e).__name__}: {e}"
@@ -175,7 +176,7 @@ def cmd_score(a):
     with ProcessPoolExecutor(max_workers=a.jobs) as ex:
         rows = list(ex.map(score_one, dirs))
     (L.OUT / "scores.jsonl").write_text("".join(json.dumps(r) + "\n" for r in rows))
-    arms = [x for x in ("V0", "V1c2p5", "V1c1p0", "V1c1p0r", "V2") if any(r["arm"] == x for r in rows)]
+    arms = [x for x in ("V0", "V1c2p5", "V1c1p0", "V1c1p0r", "V1c1p0k", "V1c1p0kr", "V2") if any(r["arm"] == x for r in rows)]
     pairs = sorted({r["pair"] for r in rows})
     table, per_pair = summarize(rows, arms, pairs)
     for t in table:
