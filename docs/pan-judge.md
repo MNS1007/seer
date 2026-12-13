@@ -2,6 +2,28 @@
 
 Status log (newest first). Final table and go/no-go at the end once runs finish.
 
+## 12:05 interim: oblique re-render fix ready for the VM
+
+`carla/rerender_oblique.py` (commit "fix(carla): rebuild oblique ...") now rebuilds each spec from
+`~/seer_data/cases/<pair>_tx` (truth.json `spec` for runner/speeds, meta `junction` + the pair's speed index for the
+paths), so old pair ids work; it skips a pair if the planned pre-crash poses differ from the case's by more than 2 m
+(printed as `pre_mismatch_m`). Camera: CCTV mast 12/15/18/22 m, pitch -35/-40/-45/-50, aimed at the centroid of both
+pre-crash cars and the contact area, up to 10 framings tried per pair. FOV stays 90 by default (`FOV=100` to widen).
+
+```
+cd <carla dir on VM>
+CASES=~/seer_data/cases python3 rerender_oblique.py tbone_t10_j23b_v0_rB leftturn_t10_j189a_v0_rA tbone_t10_j23a_v0_rA \
+  tbone_t10_j189a_v0_rA tbone_t10_j23c_v0_rA sideswipe_t10_j10_v1_rA leftturn_t10_j189a_v1_rA \
+  leftturn_t10_j189b_v0_rA tbone_t10_j189a_v0_rB sideswipe_t10_j10_v1_rB
+```
+(leftturn_t10_j532a_v0_rA already exists at 8-12 m and is skipped only if its folder exists; delete it first to
+re-render it at the new height for consistency.)
+
+Early finding (dev + first held-out clips): **the seed moves PAN's endings more than the story does.** Same seed,
+different story: median 4.1 m between endings (S1, 21 seed pairs; 6 of 21 within 1 m); same story, different seed: 5.9 m
+(`python3 -m pan_judge.sensitivity`). The story signal is under the seed noise, which is why paired-seed scoring (E6)
+is tracked.
+
 ## 11:58 interim: clips running
 
 - E2 (more seeds + physics filter): S1 then S2 at K = 6 per story on the 11 held-out pairs + third dev pair
