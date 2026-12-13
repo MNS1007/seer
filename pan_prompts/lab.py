@@ -355,6 +355,31 @@ def _table(S):
               f"{s['end_err_true_m']} | {s['end_err_false_m']} | {s['flip_correct']} |")
 
 
+FRESH = ["tbone_t10_j189a_v0_rA", "leftturn_t10_j532a_v0_rA", "tbone_t10_j23c_v0_rA"]  # generated after BEST was set
+
+
+def usable(r):
+    """Valid track and no extra car seen: what the engine would keep after screening seeds."""
+    return r["valid"] and not (r.get("extras") or {}).get("extra_car", False)
+
+
+def screening(R):
+    out = {}
+    for arm in sorted({r["arm"] for r in R}):
+        g = [r for r in R if r["arm"] == arm and not r["lint_used"] and r.get("extras") and "extra_car" in r["extras"]]
+        if not g:
+            continue
+        ex = [r for r in g if r["extras"]["extra_car"]]
+        nx = [r for r in g if not r["extras"]["extra_car"]]
+        u = [r for r in g if usable(r)]
+        S = summarize(u, [arm]).get(arm, {})
+        out[arm] = {"n": len(g), "usable_pct": round(100 * len(u) / len(g)),
+                    "valid_if_extra_pct": round(100 * np.mean([r["valid"] for r in ex])) if ex else None,
+                    "valid_if_no_extra_pct": round(100 * np.mean([r["valid"] for r in nx])) if nx else None,
+                    "flips_usable": S.get("flip_correct"), "pair_flips_usable": S.get("pair_flips")}
+    return out
+
+
 def cmd_report(a):
     R = rows()
     dev = summarize([r for r in R if r["pair"] in DEV])
@@ -363,9 +388,18 @@ def cmd_report(a):
     _table(dev)
     print("\n## held-out pairs")
     _table(held)
+    fresh = summarize([r for r in R if r["pair"] in FRESH])
+    print("\n## fresh held-out pairs (generated after the pick)")
+    _table(fresh)
+    scr = {"dev": screening([r for r in R if r["pair"] in DEV]), "heldout": screening([r for r in R if r["pair"] not in DEV])}
+    print("\n## seed screening (usable = valid and no extra car)")
+    for split, d in scr.items():
+        for arm, v in d.items():
+            print(split, arm, {k: v[k] for k in ("n", "usable_pct", "valid_if_extra_pct", "valid_if_no_extra_pct", "flips_usable")})
     if a.out:
         jdump({"generated": time.strftime("%Y-%m-%d %H:%M"), "lab_clips_spent": my_spent(), "dev_pairs": DEV,
-               "arms_dev": dev, "arms_heldout": held, "rows": R}, DOCS / "prompt-lab.json")
+               "fresh_heldout_pairs": FRESH, "arms_dev": dev, "arms_heldout": held, "arms_fresh_heldout": fresh,
+               "seed_screening": scr, "rows": R}, DOCS / "prompt-lab.json")
 
 
 # ---------------------------------------------------------------- rewrite mining
