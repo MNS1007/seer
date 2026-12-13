@@ -213,7 +213,7 @@ def build(case, mode="both", pan=None, w=None):
                                 "cars stopped.", AFTER_EV).replace("in image 2", "in the image").replace(
             ", same view in both images", "")
         imgs = [after]
-    if pan:
+    if pan and pan != "rerun":  # "rerun" = V again (noise estimate), cached separately
         fr = pan_frames(case.rsplit("_", 1)[0], OBL_CLIPS if "obl" in toks else OBST_CLIPS if "obst" in toks
                         else HARD_CLIPS if "hard" in toks else CLIPS)
         sa, sb = ("B", "A") if pan == "shuf" else ("A", "B")
@@ -465,10 +465,15 @@ def score():
             row["discord_shuf_vs_V"] = discord(ms["V"], ms["shuf"], cs)
             row["discord_shuf_vs_P"] = discord(ms["P"], ms["shuf"], cs)
             sh = load_all(m, cs, mode, "sham", w)
-            if w and all(v and not v.get("failed") for v in sh.values()):
+            if all(v for v in sh.values()):
                 msh = metrics(sh, cs)
                 row["sham_posthoc"] = {k: v for k, v in msh.items() if k != "verdicts"}
                 row["discord_sham_vs_V"] = discord(ms["V"], msh, cs)
+            rr = load_all(m, cs, mode, "rerun", w)
+            if all(v for v in rr.values()):
+                mrr = metrics(rr, cs)
+                row["V_rerun_posthoc"] = {k: v for k, v in mrr.items() if k != "verdicts"}
+                row["discord_rerun_vs_V"] = discord(ms["V"], mrr, cs)
 
             row["per_case"] = {c: {"truth": truth(c), "physics": physics(c, w), **{k: ms[k]["verdicts"][c] for k in ms}}
                                for c in cs}
@@ -561,6 +566,12 @@ if __name__ == "__main__":
                 if all(r.values()):
                     mm = metrics(r, cs)
                     print(cmd, m, pan or "V", {k: mm[k] for k in ("correct", "wrong", "decided", "pair_flips")}, mm["verdicts"])
+    elif cmd == "noise":  # post-hoc: Fable V rerun + Fable sham on ns_crop and after_only
+        jobs = []
+        for mode, w in (("both", "ns_crop"), ("after_only", None)):
+            for pan in ("rerun", "sham"):
+                jobs += [("fable", c, mode, pan, w) for c in cases_of(HELDOUT_PAIRS)]
+        run_jobs(jobs, workers=10)
     elif cmd == "sham":
         run_jobs([(m, c, "both", "sham", w) for w in ("ns_w24", "w24") for m in ("astra",)
                   for c in cases_of(HELDOUT_PAIRS)], workers=8)

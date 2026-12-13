@@ -240,3 +240,8 @@ errors (Carbon, chain) the labelled replays made it worse and the shuffled ones 
 - The sham arm was added after seeing the shuffled result (post-hoc), Astra only, w24 and ns_w24.
 - V+P video (Carbon with inline clips) was not run: Carbon hit its spending cap.
 - Total API cost logged for this experiment: about $66 (Carbon's failed calls cost nothing).
+
+## Addendum 15:00 (post-hoc, before running): rerun noise and Fable sham
+
+To tell a real Fable effect from run-to-run noise: Fable V is rerun once (`rerun`, same inputs) and Fable sham is run on
+ns_crop and after_only (held-out, 88 calls). All post-hoc.
