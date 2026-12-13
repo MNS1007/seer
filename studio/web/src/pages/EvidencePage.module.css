@@ -15,3 +15,4 @@
 .why li::before { content: ""; position: absolute; left: 0; top: .6em; width: 8px; height: 1.5px; background: var(--text-soft); }
 .gt { border-top: var(--bw) solid var(--rule); padding-top: var(--s5); }
 .gtGrid { display: grid; grid-template-columns: repeat(3, 1fr) 1.1fr; gap: var(--s5); align-items: start; }
+.trace { margin-top: var(--s5); max-width: 760px; }

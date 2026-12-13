@@ -108,7 +108,6 @@ export default function VerdictPlate() {
         </div>
       )}
       <BeliefMeter p={p} interval={prior === 0.5 ? verdict?.interval || null : null} band={band} />
-      <Trace pts={pts} band={band} />
       <dl className="facts">
         <dt>Match the wreck, of readable</dt>
         <dd><i className="sw A" />{ab("A", (a) => `${Math.round(a.a)} of ${a.valid}`)}<span className="soft">/</span><i className="sw B" />{ab("B", (a) => `${Math.round(a.a)} of ${a.valid}`)}</dd>
