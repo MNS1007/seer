@@ -5,6 +5,7 @@ import Fork from "../components/Fork";
 import FocusFork from "../components/FocusFork";
 import VerdictPlate from "../components/Verdict";
 import RunPicker from "../components/RunPicker";
+import WhatIf from "../components/WhatIf";
 import s from "./CasePage.module.css";
 
 export default function CasePage() {
@@ -35,6 +36,7 @@ export default function CasePage() {
           <p className="soft">{run ? sub : "Pick a run to start."}</p>
         </div>
         <div className={s.actions}>
+          <WhatIf />
           {wreck && twin && (
             <div className={s.wreck}>
               <span>Change the wreck</span>
