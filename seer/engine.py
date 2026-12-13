@@ -3,7 +3,13 @@ Writes runs/<case_id>/<run_id>/ per the shared data contract and appends one eve
 (keys: t, stage, model, summary, input, output, latency_s, cost_usd) so the dashboard can stream it.
 
 Stage names: load, observe_aftermath, intake, prefilter, scene, director, simulate_submit, simulate_done,
-observe, judge, probe, blind_judge, report, error.
+observe, hygiene, reroll, judge, probe, blind_judge, corroborate_physics, corroborate_vlm, verdict, report, error.
+
+The decision is corroborated (seer/corroborate.py): physics (ABC) and a VLM must agree, else "refer to adjuster".
+PAN's own replays stay in verdict.json as the witness (corroboration.witness) and never decide.
+
+Hygiene (validity re-roll, same rule for every arm): a clip that is tracker-invalid or where gpt-6.3-astra (three stills) sees an
+extra vehicle is re-rolled once with seed + 1000; its ending.json gets "replaced_by" and the re-roll's "reroll_of".
 """
 import hashlib
 import json
@@ -15,10 +21,92 @@ from pathlib import Path
 
 import numpy as np
 
-from . import captions, env, judge, llm, observe, reactor, stories
+from pan_prompts import builder
+
+from . import captions, corroborate, env, judge, llm, observe, reactor, stories
 
 SEED_BASE = 1000
 ARMS = ("A", "B", "neutral", "wishful")
+CAPTION_VARIANT = "rich"
+REROLL_OFFSET = 1000
+
+
+EXTRA_CAR_MODEL = "gpt-6.3-astra"
+EXTRA_CAR_PROMPT = ("These are three frames (at 1/3, 2/3 and the end) of one generated clip from a fixed overhead "
+                    "traffic camera. The first frame of the clip showed a road junction where exactly two vehicles are on "
+                    "the road: one blue car and one red car. Is there any OTHER vehicle (car, van, truck, bus, motorbike) "
+                    "on the road in any of these frames, including one that appeared, split off, or was created when a "
+                    "car morphed or changed colour? Ignore vehicles that are parked off the road. Answer in JSON.")
+EXTRA_CAR_SCHEMA = {"type": "object", "additionalProperties": False,
+                    "properties": {"extra_vehicle": {"type": "boolean"}, "note": {"type": "string"}},
+                    "required": ["extra_vehicle", "note"]}
+
+
+def _frames_b64(mp4, fracs=(1 / 3, 2 / 3, 1.0)):
+    import base64
+    import cv2
+    cap = cv2.VideoCapture(str(mp4))
+    n = int(cap.get(cv2.CAP_PROP_FRAME_COUNT))
+    out = []
+    for f in fracs:
+        cap.set(cv2.CAP_PROP_POS_FRAMES, max(0, min(n - 1, int(round(f * (n - 1))))))
+        ok, img = cap.read()
+        if ok:
+            out.append(base64.b64encode(cv2.imencode(".png", img)[1].tobytes()).decode())
+    cap.release()
+    return out
+
+
+def astra_extra_car(mp4):
+    """gpt-6.3-astra on three stills of the clip (Responses API, strict json_schema)."""
+    import requests
+    imgs = _frames_b64(mp4)
+    content = [{"type": "input_text", "text": EXTRA_CAR_PROMPT}] + [
+        {"type": "input_image", "image_url": f"data:image/png;base64,{b}", "detail": "high"} for b in imgs]
+    body = {"model": EXTRA_CAR_MODEL, "input": [{"role": "user", "content": content}],
+            "text": {"format": {"type": "json_schema", "name": "extra_car", "strict": True, "schema": EXTRA_CAR_SCHEMA}}}
+    r = requests.post("https://api.openai.com/v1/responses", json=body, timeout=240,
+                      headers={"Authorization": f"Bearer {env.key('OPENAI_API_KEY')}"})
+    r.raise_for_status()
+    j = r.json()
+    txt = j.get("output_text") or "".join(c.get("text", "") for o in j.get("output", []) if o.get("type") == "message"
+                                           for c in o.get("content", []))
+    d = json.loads(txt)
+    u = j.get("usage") or {}
+    cost = (u.get("input_tokens") or 0) * 8.0 / 1e6 + (u.get("output_tokens") or 0) * 40.0 / 1e6
+    return {"extra_car": bool(d["extra_vehicle"]), "extra_vehicles": int(bool(d["extra_vehicle"])),
+            "extra_desc": d.get("note", ""), "model": EXTRA_CAR_MODEL, "frames": "1/3, 2/3, last",
+            "cost_usd": round(cost, 5)}
+
+
+def extra_car_check(cdir):
+    """Extra-vehicle check, cached next to the clip in the clip cache by spec hash so reruns are free.
+    gemini-4-carbon (pan_prompts.extras) was the pick but its credits ran out; gpt-6.3-astra on three stills is used
+    for every clip of a run (same rule for both stories). Returns (result | None, cached, error)."""
+    spec = json.loads((Path(cdir) / "spec.json").read_text())
+    cache_f = env.CACHE / spec["spec_hash"] / "extras_astra.json"
+    if cache_f.exists():
+        r = json.loads(cache_f.read_text())
+        (Path(cdir) / "extras.json").write_text(json.dumps(r))
+        return r, True, None
+    try:
+        r = astra_extra_car(Path(cdir) / "output.mp4")
+    except Exception as e:  # noqa: BLE001 -- unchecked, never an extra car by default
+        return None, False, f"{type(e).__name__}: {str(e)[:160]}"
+    (Path(cdir) / "extras.json").write_text(json.dumps(r))
+    if cache_f.parent.exists():
+        cache_f.write_text(json.dumps(r))
+    return r, False, None
+
+
+def director_caption(arm, sfm, seconds, story=None):
+    """7-key raw caption. Story arms: builder.build_caption(story, sfm, "rich", seconds). Controls: the builder's
+    shared blocks with the neutral / wishful events from captions.py."""
+    if arm in ("A", "B"):
+        return builder.build_caption(story, sfm, CAPTION_VARIANT, seconds)
+    shared = builder._shared(sfm, "rich", "render")
+    events = {"neutral": captions.neutral_events, "wishful": captions.wishful_events}[arm](seconds)
+    return {k: (events if k == "events" else shared[k]) for k in builder.KEYS}
 
 
 class Run:
@@ -87,8 +175,9 @@ def cached_intake(text, teller, seconds, colours, provider):
     return story, out
 
 
-def run_case(case_dir, K=4, seconds=6, arms=ARMS, control_k=1, provider="openai", probe=True,
-             probe_extra=2, max_probe_rounds=1, blind=False, run_id=None, params=None, stories_json=None):
+def run_case(case_dir, K=4, seconds=8, arms=ARMS, control_k=1, provider="openai", probe=True,
+             probe_extra=2, max_probe_rounds=1, blind=False, run_id=None, params=None, stories_json=None,
+             hygiene=True, corroborate_verdict=True):
     case = load_case(case_dir)
     run_id = run_id or time.strftime("%Y%m%d-%H%M%S")
     run = Run(env.RUNS / case["case_id"] / run_id)
@@ -151,18 +240,24 @@ def run_case(case_dir, K=4, seconds=6, arms=ARMS, control_k=1, provider="openai"
     run.event("scene", "shared start frame and scene text", input={"start": str(case["start"])},
               output={**scene, "start_sha256": reactor.sha256_file(case["start"])})
 
-    # 4 director
+    # 4 director: story arms use the prompt-lab pick (builder "rich", raw mode, full start frame); controls reuse
+    # the same shared blocks with the neutral / no-collision events, so only `events` differs between arms.
+    sfm = builder.start_frame_meta_from_case(case["meta"], case["truth"])
     caps, specs_by_arm = {}, {}
     for arm in arms:
         if arm in ("A", "B") and not prefilters[arm]["ok"]:
             continue
-        cap = captions.caption_for(arm, scene, seconds, story.get(arm))
-        errs = captions.validate(cap, seconds, story_arm=arm in ("A", "B"))
-        text = captions.serialize(cap)
-        run.event("director", f"arm {arm}: caption " + ("valid" if not errs else f"INVALID {errs}") +
-                  f", ~{captions.rough_tokens(text)} tokens", input={"arm": arm, "story": story.get(arm)},
-                  output={"caption": cap, "lint": captions.lint(text), "errors": errs,
-                          "tokens": captions.rough_tokens(text)})
+        try:
+            cap = director_caption(arm, sfm, seconds, story.get(arm))
+            errs = builder.validate(cap, seconds, story_arm=arm in ("A", "B"))
+        except ValueError as e:
+            cap, errs = None, [str(e)]
+        text = builder.serialize(cap) if cap else ""
+        run.event("director", f"arm {arm}: {CAPTION_VARIANT if arm in ('A', 'B') else arm} caption "
+                  + ("valid" if not errs else f"INVALID {errs}") + f", ~{builder.rough_tokens(text)} tokens",
+                  input={"arm": arm, "story": story.get(arm), "variant": CAPTION_VARIANT if arm in ("A", "B") else arm},
+                  output={"caption": cap, "lint": builder.lint(text), "errors": errs,
+                          "tokens": builder.rough_tokens(text)})
         if errs:
             continue
         caps[arm] = text
@@ -174,13 +269,15 @@ def run_case(case_dir, K=4, seconds=6, arms=ARMS, control_k=1, provider="openai"
                 "start_frame": {"path": str(case["start"]), "sha256": reactor.sha256_file(case["start"]), "file_id": None},
                 "params": {"K": K, "seconds": seconds, "arms": list(arms), "control_k": control_k,
                            "provider": provider, "model": reactor.MODEL, "prompt_mode": "raw", "seed_base": SEED_BASE,
-                           "judge": {**judge.PARAMS, **(params or {})}, "probe": probe, "blind": blind},
+                           "caption_variant": CAPTION_VARIANT,
+                           "judge": {**judge.PARAMS, **(params or {})}, "probe": probe, "blind": blind,
+                           "hygiene": {"on": hygiene, "reroll_offset": REROLL_OFFSET, "extra_car_model": EXTRA_CAR_MODEL}},
                 "reference_ending": ref, "truth_check_m": check}
     run.write("run.json", run_json)
 
     endings = {arm: {} for arm in caps}
 
-    def do_clip(arm, seed):
+    def make_clip(arm, seed):
         name = f"{arm}_s{seed}"
         cdir = run.dir / "clips" / name
         spec = reactor.make_spec(caps[arm], seed, seconds, case["start"])
@@ -202,6 +299,13 @@ def run_case(case_dir, K=4, seconds=6, arms=ARMS, control_k=1, provider="openai"
                 end = {"A": None, "B": None, "valid": False, "bucket": "unscorable", "error": f"observe: {e}"}
             if res.get("rewrite_status") not in (None, "raw"):
                 end["flags"] = {**end.get("flags", {}), "rewritten": True}
+            used = reactor.clip_info(cdir / "result.json").get("caption")
+            used = used if isinstance(used, str) or used is None else builder.serialize(used)
+            bad = builder.lint(used or caps[arm])
+            end["used_caption_lint"] = bad
+            if bad and arm in ("A", "B"):
+                end.update(valid=False, bucket="outcome_words",
+                           error=f"caption PAN used has outcome words {bad}; not scored")
             w, D, _ = judge.weight(end, ref, params) if end.get("valid") else (0.0, None, 0.0)
             end["D"] = None if D is None else round(D, 3)
             end["w"] = w
@@ -210,6 +314,48 @@ def run_case(case_dir, K=4, seconds=6, arms=ARMS, control_k=1, provider="openai"
                                                                                 "contact", "camera_drift_px")},
                       latency_s=round(time.time() - t1, 2))
         (cdir).mkdir(parents=True, exist_ok=True)
+        (cdir / "ending.json").write_text(json.dumps(end, indent=1, default=_np))
+        return end, cdir
+
+    def hygiene_check(arm, seed, end, cdir):
+        """Validity problems of one clip: tracker-invalid, or gpt-6.3-astra sees an extra vehicle."""
+        if not end.get("valid"):
+            return [f"tracker: {end.get('bucket')}" + (f" ({end['error']})" if end.get("error") else "")]
+        t1 = time.time()
+        ex, cached, err = extra_car_check(cdir)
+        end["extras"] = ex
+        if err:
+            run.event("hygiene", f"{arm}_s{seed}: extra-car check failed ({err}); clip kept unchecked",
+                      input={"clip": str(cdir)}, output={"error": err}, model=EXTRA_CAR_MODEL,
+                      latency_s=round(time.time() - t1, 2))
+            return []
+        run.event("hygiene", f"{arm}_s{seed}: {ex['extra_vehicles']} extra vehicle(s)" + (", cached" if cached else ""),
+                  input={"clip": str(cdir), "prompt": EXTRA_CAR_PROMPT, "frames": "1/3, 2/3, last"}, output=ex,
+                  model=ex.get("model", EXTRA_CAR_MODEL), latency_s=0 if cached else round(time.time() - t1, 2),
+                  cost_usd=0 if cached else ex.get("cost_usd"))
+        return [f"extra vehicle: {ex.get('extra_desc') or ex['extra_vehicles']}"] if ex.get("extra_car") else []
+
+    def do_clip(arm, seed):
+        """One seed with the validity re-roll: if the clip is tracker-invalid or has an extra car, re-roll once with
+        seed + REROLL_OFFSET (same rule for every arm). The re-roll keeps the original seed's slot for pairing."""
+        end, cdir = make_clip(arm, seed)
+        bad = hygiene_check(arm, seed, end, cdir)
+        if bad and hygiene:
+            seed2 = seed + REROLL_OFFSET
+            run.event("reroll", f"{arm}_s{seed}: {'; '.join(bad)}; re-rolling as {arm}_s{seed2}",
+                      input={"arm": arm, "seed": seed, "problems": bad}, output={"seed": seed2})
+            end["replaced_by"] = f"{arm}_s{seed2}"
+            end["hygiene"] = bad
+            (cdir / "ending.json").write_text(json.dumps(end, indent=1, default=_np))
+            end, cdir = make_clip(arm, seed2)
+            bad2 = hygiene_check(arm, seed2, end, cdir)
+            end["reroll_of"] = f"{arm}_s{seed}"
+            if bad2:
+                end["hygiene"] = bad2
+                if end.get("valid"):  # still an extra car after the one re-roll: drop it from scoring
+                    end.update(valid=False, bucket="extra_car", w=0.0)
+                run.event("reroll", f"{arm}_s{seed2}: still {'; '.join(bad2)}; seed counted as invalid",
+                          input={"arm": arm, "seed": seed2}, output={"problems": bad2})
         (cdir / "ending.json").write_text(json.dumps(end, indent=1, default=_np))
         endings[arm][seed] = end
         return end
@@ -262,8 +408,51 @@ def run_case(case_dir, K=4, seconds=6, arms=ARMS, control_k=1, provider="openai"
         run.event("judge", "with blind judges: " + _summary(v), output={k: v[k] for k in ("P_A", "cant_tell", "reasons",
                                                                                            "blind_judges")})
 
-    run.event("report", report_text(v, case), output={"verdict": "can't tell" if v["cant_tell"] else v["pick"]})
+    if corroborate_verdict:
+        v = run_corroboration(run, case, v, endings, ref)
+    run.event("report", report_text(v, case), output={"verdict": v.get("final") or
+                                                      ("can't tell" if v["cant_tell"] else v["pick"])})
     return run.dir, v
+
+
+def arms_lists(endings):
+    out = {arm: [endings[arm][s] for s in sorted(endings[arm])] for arm in endings}
+    for s in ("A", "B"):
+        out.setdefault(s, [])
+    return out
+
+
+def run_corroboration(run, case, v, endings, ref):
+    """Physics (ABC) + VLM decide; PAN's replays are kept as the witness. Writes verdict.json."""
+    cid = case["case_id"]
+    try:
+        phys, inp, lat = corroborate.physics_check(cid)
+    except Exception as e:  # noqa: BLE001
+        phys, inp, lat = {"P_A": 0.5, "log10_LR": 0.0, "pick": None, "eps_m": float(corroborate.EPS),
+                          "error": f"{type(e).__name__}: {str(e)[:200]}"}, {"case_id": cid}, None
+    run.event("corroborate_physics", f"physics (ABC, eps {phys['eps_m']:g} m): P(A)={phys['P_A']:.3f}, "
+              f"log10 LR={phys['log10_LR']:+.2f} -> " + (f"story {phys['pick']}" if phys["pick"] else "no pick")
+              + (f" [error {phys['error']}]" if phys.get("error") else ""),
+              input=inp, output=phys, model="planar sim (ABC)", latency_s=lat, cost_usd=0)
+    try:
+        vs, inp, lat, cost, cached = corroborate.vlm_check(cid)
+    except Exception as e:  # noqa: BLE001
+        vs, inp, lat, cost, cached = {"pick": None, "verdict": "cant_tell", "confidence": None, "reasoning": None,
+                                      "model": None, "failed": True, "error": str(e)[:200]}, {}, None, None, False
+    run.event("corroborate_vlm", f"VLM {vs.get('model')}: {vs['verdict']}"
+              + (f" ({vs['confidence']})" if vs.get("confidence") is not None else "") + (", cached" if cached else ""),
+              input=inp, output=vs, model=vs.get("model"), latency_s=lat, cost_usd=0 if cached else cost)
+    wit = corroborate.witness(v, arms_lists(endings), ref)
+    v = corroborate.apply(v, phys, vs, wit)
+    run.write("verdict.json", v)
+    c = v["corroboration"]
+    run.event("verdict", f"{'story ' + v['final'] if v['final'] in ('A', 'B') else v['final']}: physics "
+              f"{phys['pick'] or '-'}, VLM {vs['pick'] or '-'}; witness (does not decide) "
+              f"{c['witness']['votes_A']}:{c['witness']['votes_B']} -> {c['witness']['pick_or_none'] or 'no lean'}",
+              input={"physics": phys["pick"], "vlm": vs["pick"], "witness": c["witness"]["pick_or_none"]},
+              output={k: c[k] for k in ("final", "rule")} | {"witness_agrees": c["witness"]["agrees_with_final"]},
+              latency_s=0, cost_usd=0)
+    return v
 
 
 def run_blind(run, endings, aftermath, providers=("openai", "gemini")):
@@ -295,6 +484,18 @@ def _summary(v):
 
 def report_text(v, case):
     a = v["arms"]
+    if v.get("corroboration"):
+        c = v["corroboration"]
+        w = c["witness"]
+        wit = (f"The world-model witness replayed each statement ({w['votes_A']}:{w['votes_B']} paired votes for A:B"
+               + (f", leaning {w['pick_or_none']}" if w["pick_or_none"] else ", no lean")
+               + ("" if w["agrees_with_final"] is None else (", agreeing" if w["agrees_with_final"] else ", disagreeing"))
+               + "); it does not decide.")
+        if v["final"] in ("A", "B"):
+            return (f"The wreck supports driver {v['final']}'s account: physics (P(A) = {c['physics']['P_A']:.2f}) and "
+                    f"{c['vlm']['model']} agree. " + wit)
+        return (f"Refer to an adjuster: physics picks {c['physics']['pick'] or 'neither'}, {c['vlm']['model']} picks "
+                f"{c['vlm']['pick'] or 'neither'}. " + wit)
     parts = []
     for s in ("A", "B"):
         if s in a:
@@ -340,7 +541,12 @@ def rejudge(run_dir, params=None):
         if not e.exists():
             continue
         arm, seed = d.name.rsplit("_s", 1)
-        arms_endings.setdefault(arm, []).append((int(seed), json.loads(e.read_text())))
+        end = json.loads(e.read_text())
+        if end.get("replaced_by"):  # superseded by its validity re-roll
+            continue
+        if end.get("reroll_of"):  # keeps the original seed's slot
+            seed = end["reroll_of"].rsplit("_s", 1)[1]
+        arms_endings.setdefault(arm, []).append((int(seed), end))
     arms_endings = {k: [e for _, e in sorted(v)] for k, v in arms_endings.items()}
     for s in ("A", "B"):
         arms_endings.setdefault(s, [])
@@ -348,5 +554,8 @@ def rejudge(run_dir, params=None):
     v = judge.verdict(arms_endings, ref, {**rj["params"].get("judge", {}), **(params or {})},
                       physics_judge=old.get("physics_judge"), blind_judges=old.get("blind_judges"))
     v["impossible_as_told"] = old.get("impossible_as_told", [])
+    if old.get("corroboration"):
+        c = old["corroboration"]
+        v = corroborate.apply(v, c["physics"], c["vlm"], corroborate.witness(v, arms_endings, ref))
     (run_dir / "verdict.json").write_text(json.dumps(v, indent=1, default=_np))
     return v

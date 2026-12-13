@@ -208,6 +208,30 @@ def test_reactor_cache_hit_needs_no_network():
         shutil.rmtree(tmp)
 
 
+# ---------- corroboration ----------
+
+def test_corroboration_rule():
+    from seer import corroborate as C
+    assert C.decide("A", "A") == "A" and C.decide("B", "B") == "B"
+    assert C.decide("A", "B") == C.REFER
+    assert C.decide(None, "A") == C.REFER and C.decide("A", None) == C.REFER
+    ref = _end(0, 0, 0, 10, 0, 90)
+    ends = {"A": [_end(5, 0, 0, 10, 0, 90, D=4.0), _end(6, 0, 0, 10, 0, 90, D=5.0)],
+            "B": [_end(0, 1, 0, 10, 0, 90, D=1.0), {"A": None, "B": None, "valid": False, "bucket": "invalid", "D": None}]}
+    wit = C.witness({"P_A": 0.3, "cant_tell": True, "reasons": ["x"], "pick": None}, ends, ref)
+    assert (wit["votes_A"], wit["votes_B"], wit["pick_or_none"]) == (0, 1, "B")
+    assert wit["median_end_error_m"]["B"] == 0.5
+    phys = {"P_A": 0.02, "log10_LR": -1.6, "pick": "B", "eps_m": 3.0}
+    vlm = {"pick": "B", "verdict": "B", "confidence": 0.9, "reasoning": "r", "model": "m"}
+    v = C.apply({"P_A": 0.3, "cant_tell": True, "reasons": ["x"], "pick": None}, phys, vlm, wit)
+    assert v["pick"] == "B" and v["final"] == "B" and not v["cant_tell"] and v["P_A"] == 0.02
+    assert v["corroboration"]["witness"]["agrees_with_final"] is True
+    assert v["corroboration"]["witness"]["pan_only"]["P_A"] == 0.3
+    v = C.apply({"P_A": 0.3}, phys, {**vlm, "pick": None, "verdict": "cant_tell"}, wit)
+    assert v["final"] == C.REFER and v["pick"] is None and v["cant_tell"]
+    assert v["corroboration"]["witness"]["agrees_with_final"] is None
+
+
 if __name__ == "__main__":
     fails = 0
     for name, fn in list(globals().items()):
