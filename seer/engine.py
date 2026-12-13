@@ -22,8 +22,9 @@ from pathlib import Path
 import numpy as np
 
 from pan_prompts import builder
+from pan_prompts import cases as pan_cases
 
-from . import captions, corroborate, env, judge, llm, observe, reactor, stories
+from . import captions, corroborate, env, judge, llm, observe, reactor, stories, witness
 
 SEED_BASE = 1000
 ARMS = ("A", "B", "neutral", "wishful")
@@ -80,11 +81,11 @@ def astra_extra_car(mp4):
 
 
 def extra_car_check(cdir):
-    """Extra-vehicle check, cached next to the clip in the clip cache by spec hash so reruns are free.
+    """Extra-vehicle check, cached by the clip's video hash so reruns are free.
     gemini-4-carbon (pan_prompts.extras) was the pick but its credits ran out; gpt-6.3-astra on three stills is used
     for every clip of a run (same rule for both stories). Returns (result | None, cached, error)."""
-    spec = json.loads((Path(cdir) / "spec.json").read_text())
-    cache_f = env.CACHE / spec["spec_hash"] / "extras_astra.json"
+    sha = hashlib.sha256((Path(cdir) / "output.mp4").read_bytes()).hexdigest()[:24]
+    cache_f = env.CACHE / "_extras_astra" / f"{sha}.json"  # keyed by the video bytes, not the spec
     if cache_f.exists():
         r = json.loads(cache_f.read_text())
         (Path(cdir) / "extras.json").write_text(json.dumps(r))
@@ -94,8 +95,8 @@ def extra_car_check(cdir):
     except Exception as e:  # noqa: BLE001 -- unchecked, never an extra car by default
         return None, False, f"{type(e).__name__}: {str(e)[:160]}"
     (Path(cdir) / "extras.json").write_text(json.dumps(r))
-    if cache_f.parent.exists():
-        cache_f.write_text(json.dumps(r))
+    cache_f.parent.mkdir(parents=True, exist_ok=True)
+    cache_f.write_text(json.dumps(r))
     return r, False, None
 
 
@@ -179,12 +180,21 @@ def run_case(case_dir, K=4, seconds=8, arms=ARMS, control_k=1, provider="openai"
              probe_extra=2, max_probe_rounds=1, blind=False, run_id=None, params=None, stories_json=None,
              hygiene=True, corroborate_verdict=True):
     case = load_case(case_dir)
+    # eval cases (dataset claims + a pair id) use the validated pan-judge R3 pipeline: story_from_case, the pair's
+    # _tx start frame and seeds 1..K, so pan-judge's cached R3 clips are reused and the witness scores like 6/11.
+    pid = case["meta"].get("pair_id")
+    r3 = None
+    if pid and case["meta"].get("claims") and (env.CASES / f"{pid}_tx").exists() and not stories_json:
+        r3 = pan_cases.load(f"{pid}_tx")
+        case["start"] = r3["pre_crash"]
+    seed_base = 1 if r3 else SEED_BASE
     run_id = run_id or time.strftime("%Y%m%d-%H%M%S")
     run = Run(env.RUNS / case["case_id"] / run_id)
     H = case["H"]
     colours = tuple((case["meta"].get("cars", {}).get(c, {}) or {}).get("colour", d) for c, d in (("A", "blue"), ("B", "red")))
     run.event("load", f"case {case['case_id']}: K={K}, {seconds}s, arms={list(arms)}",
-              input={"case_dir": str(case["dir"]), "K": K, "seconds": seconds, "arms": list(arms)},
+              input={"case_dir": str(case["dir"]), "K": K, "seconds": seconds, "arms": list(arms),
+                     "pipeline": "pan-judge R3 (story_from_case, _tx start frame, seeds 1..K)" if r3 else "free text (LLM intake)"},
               output={"start": str(case["start"]), "aftermath": str(case["aftermath"]),
                       "reactor_spent": reactor.spent(), "reactor_budget": reactor.BUDGET})
 
@@ -223,12 +233,18 @@ def run_case(case_dir, K=4, seconds=8, arms=ARMS, control_k=1, provider="openai"
             continue
         if stories_json and s in stories_json:
             story[s] = stories_json[s]
-            out = {"provider": None, "model": None, "latency_s": 0, "cost_usd": 0, "cached": True}
+            out = {"provider": None, "model": None, "latency_s": 0, "cost_usd": 0, "cached": True, "path": "given"}
+        elif r3:
+            story[s] = pan_cases.story_from_case(r3, s, seconds)
+            out = {"provider": None, "model": "story_from_case", "latency_s": 0, "cost_usd": 0, "cached": False,
+                   "path": "story_from_case", "prompt": None}
         else:
             story[s], out = cached_intake(case[f"story_{s}"], s, seconds, colours, provider)
-        run.event("intake", f"story {s} compiled ({out.get('model') or 'given'}{', cached' if out.get('cached') else ''}); "
+            out["path"] = "llm_intake"
+        run.event("intake", f"story {s} via {out['path']} ({out.get('model') or 'given'}{', cached' if out.get('cached') else ''}); "
                   f"{len(story[s]['contradictions'])} contradiction(s)",
-                  input={"statement": case[f"story_{s}"], "prompt": out.get("prompt")}, output=story[s],
+                  input={"statement": case[f"story_{s}"], "prompt": out.get("prompt"), "path": out["path"],
+                         "claims": case["meta"].get("claims") if out["path"] == "story_from_case" else None}, output=story[s],
                   model=out.get("model"), latency_s=out.get("latency_s"), cost_usd=0 if out.get("cached") else out.get("cost_usd"))
         prefilters[s] = stories.prefilter(story[s])
         bad = [c["detail"] for c in prefilters[s]["checks"] if not c["ok"]]
@@ -242,7 +258,7 @@ def run_case(case_dir, K=4, seconds=8, arms=ARMS, control_k=1, provider="openai"
 
     # 4 director: story arms use the prompt-lab pick (builder "rich", raw mode, full start frame); controls reuse
     # the same shared blocks with the neutral / no-collision events, so only `events` differs between arms.
-    sfm = builder.start_frame_meta_from_case(case["meta"], case["truth"])
+    sfm = builder.start_frame_meta_from_case((r3 or case)["meta"], (r3 or case)["truth"])
     caps, specs_by_arm = {}, {}
     for arm in arms:
         if arm in ("A", "B") and not prefilters[arm]["ok"]:
@@ -269,21 +285,26 @@ def run_case(case_dir, K=4, seconds=8, arms=ARMS, control_k=1, provider="openai"
                 "start_frame": {"path": str(case["start"]), "sha256": reactor.sha256_file(case["start"]), "file_id": None},
                 "params": {"K": K, "seconds": seconds, "arms": list(arms), "control_k": control_k,
                            "provider": provider, "model": reactor.MODEL, "prompt_mode": "raw", "seed_base": SEED_BASE,
-                           "caption_variant": CAPTION_VARIANT,
+                           "caption_variant": CAPTION_VARIANT, "pipeline": "r3" if r3 else "free_text",
+                           "seed_base": seed_base, "witness_rule": witness.RULE_TEXT if r3 else None,
                            "judge": {**judge.PARAMS, **(params or {})}, "probe": probe, "blind": blind,
                            "hygiene": {"on": hygiene, "reroll_offset": REROLL_OFFSET, "extra_car_model": EXTRA_CAR_MODEL}},
                 "reference_ending": ref, "truth_check_m": check}
     run.write("run.json", run_json)
 
     endings = {arm: {} for arm in caps}
+    first = {arm: {} for arm in caps}  # first-roll witness endings (the R3 seed set)
 
     def make_clip(arm, seed):
         name = f"{arm}_s{seed}"
         cdir = run.dir / "clips" / name
         spec = reactor.make_spec(caps[arm], seed, seconds, case["start"])
-        run.event("simulate_submit", f"{name}: submitting", input={"arm": arm, "seed": seed, "spec_hash": reactor.spec_hash(spec)},
+        h = reactor.spec_hash(spec)
+        src = witness.r3_source(spec, pid, arm) if r3 and arm in ("A", "B") else None
+        run.event("simulate_submit", f"{name}: submitting" + (f" (pan-judge R3 clip reused: {src})" if src else ""),
+                  input={"arm": arm, "seed": seed, "spec_hash": h, "r3_source": str(src) if src else None},
                   model=reactor.MODEL)
-        res = reactor.generate(spec, cdir)
+        res = witness.copy_r3(src, cdir, spec, h) if src else reactor.generate(spec, cdir)
         if res.get("file_id") and not run_json["start_frame"]["file_id"]:
             run_json["start_frame"]["file_id"] = res["file_id"]
         run.event("simulate_done", f"{name}: {res['status']}" + (f" ({res['error']})" if res.get("error") else "")
@@ -309,17 +330,27 @@ def run_case(case_dir, K=4, seconds=8, arms=ARMS, control_k=1, provider="openai"
             w, D, _ = judge.weight(end, ref, params) if end.get("valid") else (0.0, None, 0.0)
             end["D"] = None if D is None else round(D, 3)
             end["w"] = w
+            if r3:
+                try:
+                    end["witness_ending"], end["witness_source"] = witness.track_ending(cdir, h, r3)
+                except Exception as e:  # noqa: BLE001
+                    end["witness_ending"], end["witness_source"] = {"valid": False, "reasons": [f"track: {e}"]}, "error"
             run.event("observe", f"{name}: {end['bucket']}" + (f", D={D:.2f}, match={'yes' if w else 'no'}" if D is not None else ""),
                       input={"clip": str(cdir)}, output={k: end.get(k) for k in ("A", "B", "bucket", "valid", "flags", "D", "w",
-                                                                                "contact", "camera_drift_px")},
+                                                                                "contact", "camera_drift_px",
+                                                                                "witness_ending", "witness_source")},
                       latency_s=round(time.time() - t1, 2))
         (cdir).mkdir(parents=True, exist_ok=True)
         (cdir / "ending.json").write_text(json.dumps(end, indent=1, default=_np))
         return end, cdir
 
     def hygiene_check(arm, seed, end, cdir):
-        """Validity problems of one clip: tracker-invalid, or gpt-6.3-astra sees an extra vehicle."""
-        if not end.get("valid"):
+        """Validity problems of one clip: tracker-invalid (physics/track for R3 cases, the witness scorer; else
+        seer/observe), or gpt-6.3-astra sees an extra vehicle."""
+        we = end.get("witness_ending")
+        if we is not None and not we.get("valid"):
+            return ["tracker (physics/track): " + "; ".join(we.get("reasons") or ["invalid"])]
+        if we is None and not end.get("valid"):
             return [f"tracker: {end.get('bucket')}" + (f" ({end['error']})" if end.get("error") else "")]
         t1 = time.time()
         ex, cached, err = extra_car_check(cdir)
@@ -340,6 +371,7 @@ def run_case(case_dir, K=4, seconds=8, arms=ARMS, control_k=1, provider="openai"
         seed + REROLL_OFFSET (same rule for every arm). The re-roll keeps the original seed's slot for pairing."""
         end, cdir = make_clip(arm, seed)
         bad = hygiene_check(arm, seed, end, cdir)
+        first[arm][seed] = end.get("witness_ending")
         if bad and hygiene:
             seed2 = seed + REROLL_OFFSET
             run.event("reroll", f"{arm}_s{seed}: {'; '.join(bad)}; re-rolling as {arm}_s{seed2}",
@@ -354,6 +386,8 @@ def run_case(case_dir, K=4, seconds=8, arms=ARMS, control_k=1, provider="openai"
                 end["hygiene"] = bad2
                 if end.get("valid"):  # still an extra car after the one re-roll: drop it from scoring
                     end.update(valid=False, bucket="extra_car", w=0.0)
+                if end.get("witness_ending") and end["witness_ending"].get("valid") and "extra vehicle" in bad2[0]:
+                    end["witness_ending"] = {**end["witness_ending"], "valid": False, "dropped": "extra vehicle"}
                 run.event("reroll", f"{arm}_s{seed2}: still {'; '.join(bad2)}; seed counted as invalid",
                           input={"arm": arm, "seed": seed2}, output={"problems": bad2})
         (cdir / "ending.json").write_text(json.dumps(end, indent=1, default=_np))
@@ -374,8 +408,8 @@ def run_case(case_dir, K=4, seconds=8, arms=ARMS, control_k=1, provider="openai"
 
     physics = {"prefilter": {s: prefilters[s]["ok"] for s in prefilters}}
     blind_res = {}
-    jobs = [(arm, SEED_BASE + i) for i in range(K) for arm in caps if arm in ("A", "B")]
-    jobs += [(arm, SEED_BASE + i) for i in range(control_k) for arm in caps if arm not in ("A", "B")]
+    jobs = [(arm, seed_base + i) for i in range(K) for arm in caps if arm in ("A", "B")]
+    jobs += [(arm, seed_base + i) for i in range(control_k) for arm in caps if arm not in ("A", "B")]
     simulate(jobs)
     run.write("run.json", run_json)
     v = score()
@@ -395,7 +429,7 @@ def run_case(case_dir, K=4, seconds=8, arms=ARMS, control_k=1, provider="openai"
         start = K + (rounds - 1) * probe_extra
         run.event("probe", f"grey zone (P(p_A>p_B)={v['P_A_gt_B']:.2f}, divergence p={v['divergence_p']}): "
                   f"adding {probe_extra} seeds per story", input={"round": rounds}, output={"left": left})
-        simulate([(arm, SEED_BASE + start + i) for i in range(probe_extra) for arm in ("A", "B")])
+        simulate([(arm, seed_base + start + i) for i in range(probe_extra) for arm in ("A", "B")])
         v = score()
         run.write("verdict.json", v)
         run.event("judge", f"after probe {rounds}: " + _summary(v),
@@ -409,7 +443,11 @@ def run_case(case_dir, K=4, seconds=8, arms=ARMS, control_k=1, provider="openai"
                                                                                            "blind_judges")})
 
     if corroborate_verdict:
-        v = run_corroboration(run, case, v, endings, ref)
+        r3_wit = None
+        if r3:
+            fin = {a: {sd: e.get("witness_ending") for sd, e in endings[a].items()} for a in ("A", "B") if a in endings}
+            r3_wit = witness.summarize(first, fin, pid, case["case_id"])
+        v = run_corroboration(run, case, v, endings, ref, r3_wit)
     run.event("report", report_text(v, case), output={"verdict": v.get("final") or
                                                       ("can't tell" if v["cant_tell"] else v["pick"])})
     return run.dir, v
@@ -422,7 +460,7 @@ def arms_lists(endings):
     return out
 
 
-def run_corroboration(run, case, v, endings, ref):
+def run_corroboration(run, case, v, endings, ref, r3_wit=None):
     """Physics (ABC) + VLM decide; PAN's replays are kept as the witness. Writes verdict.json."""
     cid = case["case_id"]
     try:
@@ -443,6 +481,10 @@ def run_corroboration(run, case, v, endings, ref):
               + (f" ({vs['confidence']})" if vs.get("confidence") is not None else "") + (", cached" if cached else ""),
               input=inp, output=vs, model=vs.get("model"), latency_s=lat, cost_usd=0 if cached else cost)
     wit = corroborate.witness(v, arms_lists(endings), ref)
+    if r3_wit:  # the witness numbers come from the pan-judge scorer (R3 seed set first), not seer/observe
+        r = r3_wit["r3_seed_set"]
+        wit = {**r, "with_hygiene": r3_wit["with_hygiene"], "pairs": [], "pan_only": wit["pan_only"],
+               "seer_observe": {k: wit[k] for k in ("votes_A", "votes_B", "pick_or_none", "median_end_error_m")}}
     v = corroborate.apply(v, phys, vs, wit)
     run.write("verdict.json", v)
     c = v["corroboration"]
