@@ -16,8 +16,8 @@ CASES=~/seer_data/cases python3 rerender_oblique.py tbone_t10_j23b_v0_rB lefttur
   tbone_t10_j189a_v0_rA tbone_t10_j23c_v0_rA sideswipe_t10_j10_v1_rA leftturn_t10_j189a_v1_rA \
   leftturn_t10_j189b_v0_rA tbone_t10_j189a_v0_rB sideswipe_t10_j10_v1_rB
 ```
-(leftturn_t10_j532a_v0_rA already exists at 8-12 m and is skipped only if its folder exists; delete it first to
-re-render it at the new height for consistency.)
+(leftturn_t10_j532a_v0_rA already exists at the old 8-12 m setting; add it to the list to overwrite it at the new
+height so all oblique cases share one camera rule.)
 
 Early finding (dev + first held-out clips): **the seed moves PAN's endings more than the story does.** Same seed,
 different story: median 4.1 m between endings (S1, 21 seed pairs; 6 of 21 within 1 m); same story, different seed: 5.9 m
