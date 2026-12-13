@@ -50,7 +50,7 @@ export default function Tile({ clip, tag, playing, onOpen, size = "lane", select
         {role ? <i className={`sw ${clip.arm}`} /> : <i className="sw ctl" />}
         {size === "thumb" || firstRolls ? tag.replace(", replaced", "") : tag}
       </span>
-      {!pending && (gone && size === "thumb" ? <span className={`badge ${s.badge}`}>replaced</span> : <span className={`badge ${v.kind} ${s.badge}`}>{v.label}</span>)}
+      {!pending && (gone && size === "thumb" ? <span className={`badge ${s.badge}`}>replaced</span> : v.kind === "match" || v.kind === "valid" ? null : <span className={`badge ${v.kind} ${s.badge}`}>{v.label}</span>)}
     </button>
   );
 }
