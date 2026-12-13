@@ -15,7 +15,8 @@ from pathlib import Path
 from pan_judge import score as SC
 
 DOCS = Path(__file__).resolve().parent.parent / "docs"
-ARMS = [("S0", "valid"), ("S1", "valid"), ("S1", "strict"), ("S1", "pick"), ("R3", "valid"), ("R3", "strict"), ("S2", "valid"), ("S2", "pick"),
+ARMS = [("S0", "valid"), ("S1", "valid"), ("S1", "strict"), ("S1", "screen"), ("S1", "pick"), ("R3", "valid"),
+        ("R3", "strict"), ("R3", "screen"), ("S2", "valid"), ("S2", "pick"),
         ("S4", "valid"), ("S1stop", "valid"), ("S1stop", "pick"), ("S5chain", "valid"), ("S5chain", "pick")]
 
 
@@ -114,7 +115,8 @@ def main():
     for sp in ("dev", "cal", "heldout"):
         cl = {p: v for p, v in clips.items() if split.get(p) == sp}
         cs = {p: v for p, v in sep.items() if split.get(p) == sp}
-        for strat, mode in (("S1", "valid"), ("S1", "strict"), ("R3", "valid"), ("R3", "strict"), ("S2", "valid"), ("S1stop", "valid"), ("S5chain", "valid")):
+        for strat, mode in (("S1", "valid"), ("S1", "strict"), ("S1", "screen"), ("R3", "valid"), ("R3", "strict"),
+                            ("R3", "screen"), ("S2", "valid"), ("S1stop", "valid"), ("S5chain", "valid")):
             r = SC.summarize_vote(cl, cs, strat, mode=mode)
             if r["pairs"]:
                 r["split"] = sp

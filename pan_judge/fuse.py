@@ -28,7 +28,7 @@ HELD = ["tbone_t10_j189a_v0_rA", "leftturn_t10_j532a_v0_rA", "tbone_t10_j23c_v0_
         "leftturn_t10_j189a_v1_rA", "leftturn_t10_j189a_v1_rB", "leftturn_t10_j189b_v0_rA", "tbone_t10_j189a_v0_rB",
         "tbone_t10_j189a_v2_rB", "tbone_t10_j189b_v2_rA", "sideswipe_t10_j10_v1_rB"]
 FEATS = ["full", "pos", "rel", "disp"]
-MODES = ["valid", "strict"]
+MODES = ["valid", "strict", "screen"]
 EPS = ["1.5", "3.0", "5.0"]
 WS = [0.0, 0.5, 1.0, 2.0, 4.0]
 TS = [0.0, 0.25, 0.5, 1.0, 1.5, 2.0, 3.0]
