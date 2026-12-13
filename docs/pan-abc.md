@@ -66,3 +66,11 @@ Extra-car screening: optional; if done, applied identically to both stories and 
 - Dev ABC (n = 16 per story): eps 3 calls 2 of 4 cases, both right, flips 0/2. In both pairs the _ty case gets 0
   acceptances from either story (no clip ends within 3 m of that aftermath). eps 5 and kernel: 4/4 right, flips 2/2.
   Same-rule controls on dev: fixed S1 caption 1/4 right, 2 wrong; fixed R3 0/2 decided.
+
+## 14:05 generation order changed for throughput (N rule unchanged)
+
+Reactor latency rose to 35-105 s per clip (sessions shared with a demo run), about 4 clips/min, so 528 held-out clips
+would not finish by the deadline. Generation now runs in two passes: draws 0-2 (N = 12 per story) for all 11 pairs in
+pair order, then draws 3-5 (to N = 24). Draws are deterministic per (pair, draw), so pass 1 is a prefix of the protocol
+sample, not a different one. Pairs are reported at whatever N they reach (matched cells), and the report states N.
+Decided after scoring one held-out pair (tbone_t10_j189a_v0_rA); the change is about coverage, not the rule.
