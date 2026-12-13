@@ -55,7 +55,7 @@ def one(d):
     d = Path(d)
     try:
         spec = json.loads((d / "spec.json").read_text())
-        case = RL.load_case(spec.get("start_case"))
+        case = RL.load_case(spec.get("start_case") or sorted(RL.pairs()[d.parts[-3]])[0])
         start = case["truth"]["pre"]
         if (d / "chain.json").exists():
             start = json.loads((d / "chain.json").read_text())["poses"]

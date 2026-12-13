@@ -140,7 +140,7 @@ def print_votes(votes):
             cells = []
             for cid, c in sorted(pp["cases"].items()):
                 cells.append(f"{c['true']}: {c['votes']['A']}-{c['votes']['B']} ({c['abstain']}) p={c['sign_p']}")
-            print(f"| {r['split']} | {r['strategy']} | {pp['pair_id']} | {cells[0]} | {cells[1]} | {pp['outcome']} |")
+            print(f"| {r['split']} | {key.split(' ', 1)[1]} | {pp['pair_id']} | {cells[0]} | {cells[1]} | {pp['outcome']} |")
 
 
 if __name__ == "__main__":
