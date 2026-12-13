@@ -2,6 +2,42 @@
 
 Status log (newest first). Final table and go/no-go at the end once runs finish.
 
+## 14:25 PAN as auditor (no new clips): it catches nothing it was chosen to catch; the one "catch" is bias
+
+Physics = sim ABC eps 3 m. Full table: `python3 -m pan_judge.audit` -> docs/pan-judge-audit.json.
+Tune = dev + calibration. On tune, physics makes **0 errors** (34/34 overhead, 26/26 oblique), so the rule can only
+be chosen to "flag the fewest correct calls". Held-out physics has 2 errors out of 22 overhead cases (and 2 of 18
+oblique). Both are the same pair: sideswipe_t10_j10_v1, the `_ty` case of rA and of rB.
+
+| View | Auditor (no call -> accept physics) | Held-out decided | Acc. on decided | Wrong verdicts (rate over all) | Physics errors caught | Correct calls flagged |
+|---|---|---|---|---|---|---|
+| overhead | physics only | 22/22 (100%) | 0.909 | 2 (0.091) | - | - |
+| overhead | **S1 vote (chosen on tune)** | 22/22 (100%) | 0.909 | 2 (0.091) | 0/2 | 0 |
+| overhead | S1 median-D (not chosen; post-hoc) | 12/22 (55%) | 1.000 | 0 (0) | 2/2 | 8 |
+| overhead | R3 median-D (not chosen; R3 clips on 6 held-out pairs) | 19/22 (86%) | 0.947 | 1 (0.045) | 1/2 | 2 |
+| overhead | R3 vote | 22/22 (100%) | 0.909 | 2 (0.091) | 0/2 | 0 |
+| oblique | physics only | 18/18 (100%) | 0.889 | 2 (0.111) | - | - |
+| oblique | **S1 vote (chosen on tune)** | 16/18 (89%) | 0.875 | 2 (0.111) | 0/2 | 2 |
+| oblique | S1 median-D | 13/18 (72%) | 0.846 | 2 (0.111) | 0/2 | 5 |
+
+Flag variant (PAN has no call -> flag): it catches the 2 errors on every rule, but only by flagging most cases
+(overhead S1 vote decides 7/22; R3 vote 2/22; oblique S1 vote 2/18). That is abstention, not auditing.
+
+- **Chosen rule, held-out:** the S1 vote auditor changes nothing overhead and flags 2 correct calls oblique. It
+  catches 0 of the 2 physics errors.
+- **Why median-D "catches" both overhead errors.** On the sideswipe pair, physics picks the same story for both
+  truths (rA: B, B; rB: A, A). PAN also picks one story for both truths (overhead: A, A and B, B; oblique: B, B and
+  A, A). Neither flips. Overhead PAN happens to pick the other story than physics, so it "catches" the `_ty` error and
+  flags the correct `_tx` call. Oblique PAN agrees with physics and catches nothing. With n = 2 errors from one pair,
+  this is noise. The flagged correct calls (8) outnumber the caught errors (2).
+- **Margin does not separate physics-right from physics-wrong cases.**
+  - Overhead S1 vote share: right cases median 0.70 (range 0.50-1.00, n = 26); wrong cases 0.75 and 0.67.
+  - Overhead S1 median-D gap: right median 2.0 m (0.1-8.6); wrong 3.8 and 11.3.
+  - Oblique vote share: right median 0.62; wrong 0.67 and 0.75.
+  - In every case the wrong cases sit inside the right cases' range.
+
+**Verdict:** as an auditor of the physics verdict, PAN adds no measurable value on this data.
+
 ## 14:12 protocol (written before any auditor or VLM result was seen): PAN-as-auditor and PAN vs VLM head-to-head
 
 - Physics verdict: sim ABC at eps 3 m, t = 0 (the tuned physics arm; sign of log((accA+1)/(accB+1)), tie = no verdict).
