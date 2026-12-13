@@ -46,7 +46,7 @@ def sample_story(case, letter, rng):
             cars[R]["actions"] = [{"t0": 0, "t1": 99, "type": "speed", "value": vr},
                                   {"t0": j(0.2, 0.8), "t1": 99, "type": "steer_to", "value": j(6, 20), "within": 1e9}]
         else:
-            yr = j(-25, 0) if kind == "leftturn" else j(-8, 8)  # CARLA yaw grows clockwise: left = negative
+            yr = j(-50, -10) if kind == "leftturn" else j(-8, 8)  # CARLA yaw grows clockwise: left = negative
             cars[R]["actions"] = [{"t0": 0, "t1": 99, "type": "speed", "value": vr},
                                   {"t0": 0, "t1": 99, "type": "yaw_rate", "value": yr}]
     else:
