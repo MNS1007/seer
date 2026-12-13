@@ -2,7 +2,7 @@
 
 Status log (newest first). Final table and go/no-go at the end once runs finish.
 
-## 13:58 bias-correction search on dev + calibration: one rule frozen before held-out
+## 13:44 bias-correction search on dev + calibration: one rule frozen before held-out
 
 `python3 -m pan_judge.search` ranks 252 rules (7 features x 2 filters x 6 statistics x 3 debias options) on the
 22 complete dev+cal (pair, arm) groups: oblique S1 13, overhead R3 6, overhead S1 3. Selection: correct flips minus
@@ -23,7 +23,7 @@ twice the wrong flips, then cases right minus wrong. Full ranking in docs/pan-ju
 - Frozen in `pan_judge/search.py` (FROZEN, FROZEN_CF) and committed before `--apply`. It is applied once, after R3
   K=8 finishes on the 6 held-out pairs that lacked it (96 clips, 2 Reactor sessions).
 
-## FINAL (13:50): summary, recommendation, reproduce
+## FINAL (draft 13:41; updated below): summary, recommendation, reproduce
 
 **Recommendation: no-go for PAN as the judge or auditor. Physics (sim ABC) decides; a VLM reading the aftermath is
 the better check; PAN supplies the rendered video of each story.**
@@ -76,7 +76,7 @@ python3 -m pan_judge.sensitivity ; python3 -m pan_judge.overlay_check 1 out.png
 CARLA oblique re-render (integrator only, CARLA VM): `CASES=~/seer_data/cases python3 carla/rerender_oblique.py <pairs>`,
 then rsync to data/cases_oblique/. This is done; j23c pairs and tbone_t10_j189a_v2_rB failed.
 
-## 13:45 head-to-head (protocol: 13:39 note): physics + VLM beats physics + PAN outright
+## 13:41 head-to-head (protocol: 13:39 note, commit 13:39; VLM file mtime 13:39:28): physics + VLM beats physics + PAN outright
 
 Held-out overhead, the frozen 22 cases. VLM verdicts are read-only from the VLM agent's docs/vlm-baseline.json
 (file of 13:39, sha256 in docs/pan-judge-vs-vlm.json). The VLMs see pre_crash.png, aftermath.png and both
@@ -216,7 +216,7 @@ overclaim. What PAN does give reliably is the visual: on the held-out pairs it r
 with contact in 80-90% of clips. Remaining time: one top-up round (oblique to K = 12 on undecided pairs, within the
 1200-clip budget), then the final table at 3:00.
 
-## 13:15 interim: clip budget moved to the oblique arm
+## 13:06 interim: clip budget moved to the oblique arm
 
 - Oblique re-render (integrator, VM): 22 of 25 pairs. Held-out on oblique = 9 of the frozen 11 (missing
   tbone_t10_j23c_v0_rA: no matching spec; tbone_t10_j189a_v2_rB: car hidden at every framing); calibration = 13 of 14
@@ -228,7 +228,7 @@ with contact in 80-90% of clips. Remaining time: one top-up round (oblique to K 
 - R3 (rich captions, overhead) stopped at 179 clips (about 11 pairs at K = 8) to free Reactor sessions; reported with its n.
 - Sim ABC re-run on the oblique cases (they are re-simulated, rest poses differ by centimetres): runs/pan_judge/abc_oblique.json.
 
-## 13:10 interim: oblique view looks like the strongest PAN lever; please run the oblique re-render
+## 12:59 interim: oblique view looks like the strongest PAN lever; please run the oblique re-render
 
 With car-size gates loosened for the oblique camera (`pan_judge/paths.py`; car bodies project wider on the ground
 plane; same tracker otherwise; stills still 1.3 m rest error), the one oblique pair (leftturn_t10_j532a_v0_rA, 12 m,
@@ -244,7 +244,7 @@ story, and cars come to rest in frame (strict 94% vs 55%). **Request to the inte
 VM (`CASES=~/seer_data/cases python3 rerender_oblique.py <pairs>`), ideally for the 11 held-out + 14 calibration pairs,
 rsync to data/cases_oblique/; I will generate and score them (budget is there).
 
-## 13:00 interim: PAN-alone results are final (S1 arm); fusion with R3 clips in progress
+## 12:57 interim: PAN-alone results are final (S1 arm); fusion with R3 clips in progress
 
 **Held-out, PAN alone (S1, K = 10 paired seeds, 11 pairs, 219 clips; frozen rule):**
 
