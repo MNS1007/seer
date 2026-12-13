@@ -4,11 +4,13 @@ Colours on every slide: story A is blue, story B is orange, ground truth is gree
 - In the CARLA images, car A is a blue car and car B is a **red** car.
 - In charts and the UI, story B is drawn orange.
 
+**Timing:** the slides sum to 180 s. The live version is the `docs/pitch.md` script, 2:30, played over slides 1, 2, 3, 5 and 6. Slides 4, 7, 8 and 9 take the last 30 s, or go in the submitted deck only.
+
 Every number below comes from `docs/insurance.md`, where its source is listed. Fill in `[TBD]` from the eval run, and never round up.
 
 ---
 
-## 1. Hook: "Two drivers, two stories, no dashcam" (15 s)
+## 1. Hook: "Two drivers, two stories, no dashcam" (10 s)
 - **Visual:** the real aftermath photo in the centre, with two speech bubbles.
   - Blue: "I'd stopped. He swerved into me."
   - Red: "She pulled out right in front of me."
@@ -46,18 +48,18 @@ statements + aftermath photo
    │
  [Judge · math + blind judges] ─► P(A) with interval, or "can't tell"
 ```
-- **Message:** the LLMs write and read, PAN2 imagines, and the numbers decide. No model sees both the stories and the verdict alone.
+- **Message:** the LLMs write and read, PAN2 imagines, and the numbers decide. The models never decide the verdict alone, and the blind judges never see the stories.
 - **Why PAN2:** the input is a photo of the real scene plus a structured caption, so each story gets imagined in *this* intersection, many times.
 
 ## 5. Where the world model breaks: physics lab honesty slide (20 s)
-- From gate 1, measured on a CARLA frame:
-  - PAN2 follows the story's driving most of the time.
-  - It rarely renders contact (0 to 1 of 4 clips).
+- From gate 1 (`docs/gate1.md`), n=4 clips on one CARLA frame, which was not itself a car-to-car crash:
+  - 2 of 4 clips followed the story fully and 2 partly.
+  - Contact was rendered in 0 to 1 of 4 clips.
   - Endings depend on clip length.
-- We tested strategies against CARLA ground truth (S0 plain caption … S3 sim-written caption with physics-checked best-of-K).
-  - Table: end-position error, contact rate, story accuracy per strategy: `[TBD from docs/physics-lab.md]`.
+- Strategies tested against CARLA ground truth (S0 plain caption … S3 sim-written caption with physics-checked best-of-K): `[TBD from docs/physics-lab.md]`.
+  - Table: end-position error, contact rate, story accuracy per strategy.
 - Failure atlas, as rates per crash type: car vanished, car duplicated, no contact, kept driving, first-frame pop `[TBD]`.
-- **Message:** "We measure where it breaks, and Seer abstains there."
+- **Message:** "We measure where it breaks, and Seer abstains there." `[confirm with engine: invalid clips excluded, can't-tell rule]`
 
 ## 6. Eval results (15 s)
 - Ground truth: crashes we staged in CARLA. Each case has a true story and a simulated false story, and the false story's aftermath is rendered too.
@@ -80,7 +82,7 @@ statements + aftermath photo
   - Verisk Liability Navigator does liability from structured facts.
   - Arbitration Forums handles the disputes.
 - **Prior art we build on:** Kimbrough 2004 (Monte Carlo over competing scenarios) and NFI MC-Crash.
-- **Our angle:** a general world model, many seeds per story, scored against the real wreck, with abstention, measured on ground truth.
+- **Our angle:** many seeds per story, scored against the real wreck, with abstention, and an accuracy number measured on ground truth. The USAA '035 patent already compares generated simulations, so the angle is not "generative video" alone.
 - Never say "first".
 
 ## 8. Roadmap (10 s)
