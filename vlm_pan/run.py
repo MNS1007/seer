@@ -363,7 +363,7 @@ def discord(base, arm, cases):
 def load_all(name, cases, mode, pan, w):
     out = {}
     for c in cases:
-        if pan is None and w is None:
+        if pan is None and w is None and base_path(name, c, mode).exists():
             p = base_path(name, c, mode)
         else:
             p = CACHE / tag(name, c, mode, pan, w)
