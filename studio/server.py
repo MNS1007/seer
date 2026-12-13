@@ -226,12 +226,14 @@ def norm_ending(e: Optional[dict]) -> dict:
         valid = None if flag is None else flag in ("valid", "scorable", "ok", "no_contact")
     if flag is None and valid is not None:
         flag = "valid" if valid else "invalid"
-    rest = e.get("rest") or e.get("poses") or e.get("cars") or {}
+    rest = e.get("rest") or e.get("poses") or e.get("cars") or e
     out_rest = {}
     for car in ("A", "B"):
         r = rest.get(car) if isinstance(rest, dict) else None
         if isinstance(r, dict) and r.get("x") is not None and r.get("y") is not None:
             out_rest[car] = {"x": r.get("x"), "y": r.get("y"), "yaw": r.get("yaw")}
+        elif isinstance(r, dict) and isinstance(r.get("ground"), (list, tuple)) and len(r["ground"]) >= 2:
+            out_rest[car] = {"x": r["ground"][0], "y": r["ground"][1], "yaw": r.get("heading_deg")}
     match = e.get("match")
     if match is None:
         match = e.get("w")
@@ -239,9 +241,40 @@ def norm_ending(e: Optional[dict]) -> dict:
             "D": e.get("D", e.get("distance")), "raw": e}
 
 
+def norm_spec(raw: Optional[dict], cdir: Optional[Path] = None) -> dict:
+    """spec.json in either shape (engine: caption/frame_path/frame_sha256/prompt_mode; older studio:
+    prompt/start_frame/mode) -> {prompt, mode, seed, seconds, start_frame:{path,sha256,file_id}, ...}."""
+    raw = dict(raw or {})
+    if not raw:
+        return {}
+    sf = dict(raw.get("start_frame") or {})
+    if raw.get("frame_path"):
+        sf.setdefault("path", raw["frame_path"])
+    if raw.get("frame_sha256"):
+        sf.setdefault("sha256", raw["frame_sha256"])
+    if cdir is not None and not sf.get("file_id"):
+        gen = read_json(cdir / "gen.json") or {}
+        sf["file_id"] = gen.get("file_id") or raw.get("file_id")
+    p = sf.get("path")
+    if p and Path(p).is_absolute():
+        try:
+            sf["path"] = rel(Path(p))
+        except ValueError:
+            pass
+    out = dict(raw)
+    out.update(prompt=raw.get("prompt", raw.get("caption")), mode=raw.get("mode", raw.get("prompt_mode")),
+               start_frame=sf)
+    for k in ("seed", "seconds"):
+        try:
+            out[k] = int(raw[k])
+        except (KeyError, TypeError, ValueError):
+            pass
+    return out
+
+
 def clip_info(cdir: Path, case: str, run: str) -> dict:
     arm, seed = arm_of(cdir.name)
-    spec = read_json(cdir / "spec.json", {}) or {}
+    spec = norm_spec(read_json(cdir / "spec.json", {}), cdir)
     result = read_json(cdir / "result.json")
     clip = {}
     if result:
@@ -347,8 +380,10 @@ def full_run(case: str, run: str) -> dict:
     return {
         "summary": run_summary(case, run, d), "run": rj, "verdict": read_json(d / "verdict.json"),
         "events": read_events(d), "clips": list_clips(d, case, run), "case": case_p,
-        "stories": {"A": stories.get("A") or (case_p or {}).get("story_A"),
-                    "B": stories.get("B") or (case_p or {}).get("story_B")},
+        "stories": {k: (stories.get(k) if isinstance(stories.get(k), str) else None)
+                    or (case_p or {}).get(f"story_{k}") or (json.dumps(stories[k]) if stories.get(k) else None)
+                    for k in ("A", "B")},
+        "story_json": {k: v for k, v in stories.items() if isinstance(v, dict)},
         "captions": rj.get("captions") or {}, "start_frame": start_frame_info(rj, d),
     }
 
@@ -423,13 +458,13 @@ def sse(kind: str, data: Any) -> str:
 
 
 @app.get("/api/runs/{case}/{run}/stream")
-async def stream(case: str, run: str, request: Request):
+async def stream(case: str, run: str, request: Request, skip: int = 0):
     """Tails events.jsonl (complete lines only) and announces clips once last_frame.png exists,
     re-announcing when ending.json lands; verdict.json changes are pushed too."""
     d = run_dir(case, run)
 
     async def gen():
-        offset, buf = 0, b""
+        offset, buf, to_skip = 0, b"", max(0, skip)
         clip_state: dict[str, tuple] = {}
         verdict_m = None
         yield sse("run", full_run(case, run)["summary"])
@@ -452,7 +487,9 @@ async def stream(case: str, run: str, request: Request):
                     *lines, buf = buf.split(b"\n")
                     for line in lines:
                         line = line.strip()
-                        if line:
+                        if line and to_skip > 0:
+                            to_skip -= 1
+                        elif line:
                             try:
                                 yield sse("event", json.loads(line))
                                 sent = True
@@ -602,6 +639,20 @@ def _studio_run(label: str) -> Path:
     return d
 
 
+WIRE_KEYS = ("model", "frame_sha256", "frame_path", "caption", "seed", "seconds", "prompt_mode")
+
+
+def to_wire(n: dict) -> dict:
+    """Studio's normalised spec -> the engine's spec shape (seer.reactor.make_spec)."""
+    sf = n.get("start_frame") or {}
+    fp = _resolve_frame(sf.get("path")) if sf.get("path") else None
+    if fp is None:
+        raise HTTPException(400, "a start frame is required")
+    return {"model": "reactor/fast-pan2", "frame_sha256": sha256(fp), "frame_path": str(fp),
+            "caption": n["prompt"], "seed": int(n["seed"]), "seconds": int(n["seconds"]),
+            "prompt_mode": n.get("mode") or "raw"}
+
+
 def _gen_worker(d: Path, specs: list[dict]) -> None:
     try:
         client, src = reactor_client()
@@ -609,34 +660,35 @@ def _gen_worker(d: Path, specs: list[dict]) -> None:
         _event(d, stage="simulate", model="reactor/fast-pan2", summary=f"failed: {e.detail}", input=None,
                output={"error": e.detail}, latency_s=0, cost_usd=0)
         return
-    frames: dict[str, Optional[str]] = {}
     for spec in specs:
         t0 = time.time()
         cdir = d / "clips" / f"{spec['arm']}_s{spec['seed']}"
         cdir.mkdir(parents=True, exist_ok=True)
-        (cdir / "spec.json").write_text(json.dumps(spec, indent=2))
+        wire = to_wire(spec)
+        extras = {k: spec.get(k) for k in ("arm", "parent", "op", "created", "lint") if spec.get(k) is not None}
+        status, err, rs = "ok", None, None
         try:
-            fp = spec.get("start_frame", {}).get("path")
-            if fp and fp not in frames:
-                frames[fp] = client.upload(str(_resolve_frame(fp)))
-            fid = frames.get(fp) if fp else None
-            gen = client.submit(spec["prompt"], spec["seconds"], spec["seed"], fid, spec["mode"] == "raw")
-            gen = client.wait_for(gen)
-            clip = client.download(gen, cdir)
-            spec["start_frame"]["file_id"] = fid
-            spec["generation_id"] = gen.get("id")
-            (cdir / "spec.json").write_text(json.dumps(spec, indent=2))
-            _event(d, stage="simulate", model="reactor/fast-pan2",
-                   summary=f"{cdir.name} done, rewrite_status={clip.get('rewrite_status')}",
-                   input={"seed": spec["seed"], "seconds": spec["seconds"], "mode": spec["mode"]},
-                   output={"clip": cdir.name, "rewrite_status": clip.get("rewrite_status")},
-                   latency_s=round(time.time() - t0, 2), cost_usd=None)
+            if src == "seer.reactor":
+                res = client.generate(wire, cdir, force=spec.get("op") == "recreate")
+                status, err, rs = res.get("status"), res.get("error"), res.get("rewrite_status")
+                if res.get("file_id") or res.get("gen_id"):
+                    (cdir / "gen.json").write_text(json.dumps({"gen_id": res.get("gen_id"), "file_id": res.get("file_id"), "t": time.time()}))
+            else:
+                fid = client.upload(wire["frame_path"])
+                gen = client.wait_for(client.submit(wire["caption"], wire["seconds"], wire["seed"], fid, wire["prompt_mode"] == "raw"))
+                rs = client.download(gen, cdir).get("rewrite_status")
+                (cdir / "gen.json").write_text(json.dumps({"gen_id": gen.get("id"), "file_id": fid, "t": time.time()}))
         except Exception as e:  # moderation / quota / network: a clip status, not a crash
-            (cdir / "ending.json").write_text(json.dumps({"valid": False, "flag": "generation_failed",
-                                                          "error": str(e)[:500]}))
-            _event(d, stage="simulate", model="reactor/fast-pan2", summary=f"{cdir.name} failed",
-                   input={"seed": spec["seed"]}, output={"error": str(e)[:500]},
-                   latency_s=round(time.time() - t0, 2), cost_usd=None)
+            status, err = "error", str(e)[:500]
+        on_disk = read_json(cdir / "spec.json") or {}
+        (cdir / "spec.json").write_text(json.dumps({**wire, **on_disk, **extras}, indent=1))
+        if status not in ("ok", "cached"):
+            (cdir / "ending.json").write_text(json.dumps({"valid": False, "bucket": f"generation_{status}", "error": err}))
+        _event(d, stage="simulate", model="reactor/fast-pan2",
+               summary=f"{cdir.name} {'done' if status in ('ok', 'cached') else 'failed'} ({status}), rewrite_status={rs}",
+               input={"seed": wire["seed"], "seconds": wire["seconds"], "mode": wire["prompt_mode"], "client": src},
+               output={"clip": cdir.name, "status": status, "rewrite_status": rs, "error": err},
+               latency_s=round(time.time() - t0, 2), cost_usd=None)
 
 
 def _launch(specs: list[dict], label: str, dry_run: bool, parent: Optional[str] = None) -> dict:
@@ -645,8 +697,9 @@ def _launch(specs: list[dict], label: str, dry_run: bool, parent: Optional[str] 
         if s["arm"] in ("A", "B") and not lint_res["banned_ok"]:
             raise HTTPException(400, f"caption for story arm {s['arm']} has outcome words: {lint_res['banned_words']}")
         s["lint"] = lint_res
+    wires = [to_wire(s) for s in specs]
     if dry_run:
-        return {"dry_run": True, "specs": specs}
+        return {"dry_run": True, "specs": specs, "wire": wires}
     with _lock:
         if _spent["clips"] + len(specs) > CLIP_BUDGET:
             raise HTTPException(429, f"studio clip budget reached ({_spent['clips']}/{CLIP_BUDGET}); "
@@ -666,7 +719,7 @@ def _frame_meta(path: Optional[str]) -> dict:
     p = _resolve_frame(path)
     if not p:
         return {}
-    return {"path": rel(p), "sha256": sha256(p), "file_id": None}
+    return {"path": rel(p), "sha256": sha256(p), "file_id": None}  # file_id is set at upload time
 
 
 def _caption_from_plain(prompt: str, seconds: int, image: Optional[str] = None) -> str:
@@ -722,7 +775,10 @@ def _clip_dir_from_id(clip_id: str) -> Path:
 def _spec_of(cdir: Path) -> dict:
     spec = read_json(cdir / "spec.json")
     if spec:
-        return dict(spec)
+        spec = norm_spec(spec, cdir)
+        spec.pop("spec_hash", None)
+        spec.setdefault("arm", arm_of(cdir.name)[0])
+        return spec
     # older clips (gate 1): rebuild from result.json
     info = clip_info(cdir, "", "")
     r = info["result"] or {}
