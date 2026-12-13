@@ -41,7 +41,8 @@ VARIANTS = {
     "rich_fine": ("rich", "fine", "render"),       # P1+P2 with 1 s slices (ladder R4)
     "rich_cctv": ("rich", "physics", "cctv"),      # P3: real traffic-camera footage
     "rich_fine_cctv": ("rich", "fine", "cctv"),
-    "rich_nomeet": ("rich", "physics_nomeet", "render"),  # ablation: rich, but never says the cars meet
+    "rich_nomeet": ("rich", "physics_nomeet", "render"),
+    "rich_turn": ("rich", "physics_turn", "render"),  # R3 + nose direction before/after each slice (turns)  # ablation: rich, but never says the cars meet
     "outcome": ("rich", "outcome", "render"),      # NOT a story arm: describes contact, never pool
 }
 
@@ -161,7 +162,7 @@ def kinematics(story, sfm, seconds, dt=0.1):
     pre = sfm["pre"]
     st = {k: dict(pre[k]) for k in "AB"}
     path = {k: [] for k in "AB"}
-    meet = None
+    meet, closest = None, None
     for i in range(int(seconds / dt) + 1):
         t = i * dt
         for k in "AB":
@@ -169,14 +170,17 @@ def kinematics(story, sfm, seconds, dt=0.1):
         d = math.hypot(st["A"]["x"] - st["B"]["x"], st["A"]["y"] - st["B"]["y"])
         if meet is None and d < 3.5:
             meet = {"t": t, "x": (st["A"]["x"] + st["B"]["x"]) / 2, "y": (st["A"]["y"] + st["B"]["y"]) / 2}
+        if closest is None or d < closest[0]:
+            closest = (d, {"t": t, "x": (st["A"]["x"] + st["B"]["x"]) / 2, "y": (st["A"]["y"] + st["B"]["y"]) / 2})
         for k in "AB":
             car = story["cars"].get(k) or {}
             v = _speed_at(car, t) / 2.23694
             act = _act_at(car, t)
             o = st["B" if k == "A" else "A"]
-            if act == "turn_left":
+            turned = (st[k]["yaw"] - pre[k]["yaw"] + 180) % 360 - 180
+            if act == "turn_left" and turned > -90:  # a junction turn is about 90 deg, then straight
                 st[k]["yaw"] -= 30 * dt
-            elif act == "turn_right":
+            elif act == "turn_right" and turned < 90:
                 st[k]["yaw"] += 30 * dt
             elif act in ("swerve_left", "swerve_right", "change_lane_left", "change_lane_right") or act == "steer_toward":
                 want = math.degrees(math.atan2(o["y"] - st[k]["y"], o["x"] - st[k]["x"]))
@@ -185,6 +189,8 @@ def kinematics(story, sfm, seconds, dt=0.1):
                 st[k]["yaw"] += max(-rate * dt, min(rate * dt, err))
             st[k]["x"] += v * dt * math.cos(math.radians(st[k]["yaw"]))
             st[k]["y"] += v * dt * math.sin(math.radians(st[k]["yaw"]))
+    if meet is None and closest and closest[0] < 10.0:
+        meet = closest[1]  # both accounts say the cars meet; constant-speed paths only come close
     return path, meet
 
 
@@ -312,21 +318,26 @@ def events_coarse(story, sfm, seconds):
     ]
 
 
-def _traj(sfm, path, t0, t1, compact=False):
-    _, x0, y0, _ = _pos(path, t0)
-    _, x1, y1, _ = _pos(path, t1)
+def _traj(sfm, path, t0, t1, compact=False, turn=False):
+    _, x0, y0, h0 = _pos(path, t0)
+    _, x1, y1, h1 = _pos(path, t1)
+    nose = ""
+    if turn and abs((h1 - h0 + 180) % 360 - 180) >= 20:
+        d0, d1 = screen_dir(sfm, x0, y0, h0), screen_dir(sfm, x1, y1, h1)
+        if d0 != d1:
+            nose = f"; its nose swings from pointing {d0} to pointing {d1} in the frame"
     r0, r1 = region(sfm, x0, y0), region(sfm, x1, y1)
     d = math.hypot(x1 - x0, y1 - y0)
     if d < 1.0:
-        return f"stays almost still in the {r0} of the frame"
+        return f"stays almost still in the {r0} of the frame" + nose
     head = math.degrees(math.atan2(y1 - y0, x1 - x0))
     mv = f"moves about {round(d)} m toward the {screen_dir(sfm, x0, y0, head)} of the frame"
     if compact:
-        return mv + f", to the {r1}"
-    return mv + (f", from the {r0} to the {r1}" if r0 != r1 else f", staying in the {r0}")
+        return mv + f", to the {r1}" + nose
+    return mv + (f", from the {r0} to the {r1}" if r0 != r1 else f", staying in the {r0}") + nose
 
 
-def events_physics(story, sfm, seconds, fine=False, outcome=False, compact=False, nomeet=False):
+def events_physics(story, sfm, seconds, fine=False, outcome=False, compact=False, nomeet=False, turn=False):
     """Speeds in km/h, trajectories in image terms, mass/momentum language. Lint-clean unless outcome=True."""
     cars = {k: (story.get("cars") or {}).get(k) or {} for k in "AB"}
     path, meet = kinematics(story, sfm, seconds)
@@ -363,8 +374,8 @@ def events_physics(story, sfm, seconds, fine=False, outcome=False, compact=False
                 act = act or {"action": "hold"}
                 same = i > 0 and act is prev.get(k)
                 prev[k] = act
-                acts.append((k, (f"keeps the same input; {_traj(sfm, path[k], a, b, compact)}." if same else
-                                 f"{act_phrase(cars.get(k, {}), act)}; {_traj(sfm, path[k], a, b, compact)}.")))
+                acts.append((k, (f"keeps the same input; {_traj(sfm, path[k], a, b, compact, turn)}." if same else
+                                 f"{act_phrase(cars.get(k, {}), act)}; {_traj(sfm, path[k], a, b, compact, turn)}.")))
             if i == 0:
                 desc = (f"{nm['A'].capitalize()} {act_phrase(cars.get('A', {}), _main_action(cars.get('A', {})))}, while "
                         f"{nm['B']} {act_phrase(cars.get('B', {}), _main_action(cars.get('B', {})))}.")
@@ -418,12 +429,12 @@ def build_caption(story_json, start_frame_meta, variant="rich", seconds=8):
         events = events_coarse(story_json, start_frame_meta, seconds)
     else:
         events = events_physics(story_json, start_frame_meta, seconds, fine=evk == "fine", outcome=evk == "outcome",
-                                nomeet=evk == "physics_nomeet")
+                                nomeet=evk == "physics_nomeet", turn=evk == "physics_turn")
     out = {k: (events if k == "events" else cap[k]) for k in KEYS}
     errs = validate(out, seconds, story_arm=variant != "outcome")
     if errs and evk != "coarse" and all(e.startswith("too long") for e in errs):
         events = events_physics(story_json, start_frame_meta, seconds, fine=evk == "fine", outcome=evk == "outcome",
-                                compact=True, nomeet=evk == "physics_nomeet")
+                                compact=True, nomeet=evk == "physics_nomeet", turn=evk == "physics_turn")
         out = {k: (events if k == "events" else cap[k]) for k in KEYS}
         errs = validate(out, seconds, story_arm=variant != "outcome")
     if errs:
