@@ -88,7 +88,7 @@ def todo(root):
             if "filters" in j:
                 continue
         out.append(str(d))
-    return sorted(out)
+    return sorted(out, key=lambda d: (Path(d).parts[-2] != "S1", d))  # vote arm (S1) first
 
 
 def main():
