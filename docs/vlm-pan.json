@@ -2249,6 +2249,76 @@
     ],
     "changed": 8
    },
+   "sham_posthoc": {
+    "cases": 22,
+    "decided": 22,
+    "decided_pct": 100.0,
+    "correct": 22,
+    "wrong": 0,
+    "acc_on_decided": 1.0,
+    "acc_on_decided_wilson": [
+     0.851,
+     1.0
+    ],
+    "acc_all": 1.0,
+    "wrong_rate": 0.0,
+    "wrong_rate_wilson": [
+     0.0,
+     0.149
+    ],
+    "pairs": 11,
+    "pair_flips": 11,
+    "pair_flips_wilson": [
+     0.741,
+     1.0
+    ],
+    "wrong_flips": 0,
+    "mean_conf": 0.781
+   },
+   "discord_sham_vs_V": {
+    "right_to_wrong": [],
+    "right_to_abstain": [],
+    "not_right_to_right": [
+     "leftturn_t10_j189a_v1_rA_ty",
+     "leftturn_t10_j189b_v0_rA_ty",
+     "tbone_t10_j189b_v2_rA_ty"
+    ],
+    "changed": 3
+   },
+   "V_rerun_posthoc": {
+    "cases": 22,
+    "decided": 22,
+    "decided_pct": 100.0,
+    "correct": 18,
+    "wrong": 4,
+    "acc_on_decided": 0.818,
+    "acc_on_decided_wilson": [
+     0.615,
+     0.927
+    ],
+    "acc_all": 0.818,
+    "wrong_rate": 0.182,
+    "wrong_rate_wilson": [
+     0.073,
+     0.385
+    ],
+    "pairs": 11,
+    "pair_flips": 7,
+    "pair_flips_wilson": [
+     0.354,
+     0.848
+    ],
+    "wrong_flips": 0,
+    "mean_conf": 0.77
+   },
+   "discord_rerun_vs_V": {
+    "right_to_wrong": [
+     "leftturn_t10_j189a_v1_rB_ty"
+    ],
+    "right_to_abstain": [],
+    "not_right_to_right": [],
+    "changed": 1
+   },
    "per_case": {
     "tbone_t10_j189a_v0_rA_tx": {
      "truth": "B",
@@ -2879,6 +2949,72 @@
      "sideswipe_t10_j10_v1_rB_ty"
     ],
     "changed": 2
+   },
+   "sham_posthoc": {
+    "cases": 22,
+    "decided": 22,
+    "decided_pct": 100.0,
+    "correct": 21,
+    "wrong": 1,
+    "acc_on_decided": 0.955,
+    "acc_on_decided_wilson": [
+     0.782,
+     0.992
+    ],
+    "acc_all": 0.955,
+    "wrong_rate": 0.045,
+    "wrong_rate_wilson": [
+     0.008,
+     0.218
+    ],
+    "pairs": 11,
+    "pair_flips": 10,
+    "pair_flips_wilson": [
+     0.623,
+     0.984
+    ],
+    "wrong_flips": 0,
+    "mean_conf": 0.78
+   },
+   "discord_sham_vs_V": {
+    "right_to_wrong": [
+     "leftturn_t10_j189a_v1_rA_ty"
+    ],
+    "right_to_abstain": [],
+    "not_right_to_right": [],
+    "changed": 1
+   },
+   "V_rerun_posthoc": {
+    "cases": 22,
+    "decided": 22,
+    "decided_pct": 100.0,
+    "correct": 22,
+    "wrong": 0,
+    "acc_on_decided": 1.0,
+    "acc_on_decided_wilson": [
+     0.851,
+     1.0
+    ],
+    "acc_all": 1.0,
+    "wrong_rate": 0.0,
+    "wrong_rate_wilson": [
+     0.0,
+     0.149
+    ],
+    "pairs": 11,
+    "pair_flips": 11,
+    "pair_flips_wilson": [
+     0.741,
+     1.0
+    ],
+    "wrong_flips": 0,
+    "mean_conf": 0.794
+   },
+   "discord_rerun_vs_V": {
+    "right_to_wrong": [],
+    "right_to_abstain": [],
+    "not_right_to_right": [],
+    "changed": 0
    },
    "per_case": {
     "tbone_t10_j189a_v0_rA_tx": {

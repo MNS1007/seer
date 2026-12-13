@@ -255,3 +255,17 @@ Carbon's equal-travel row is omitted (only 1 of 5 pairs complete before the spen
 
 To tell a real Fable effect from run-to-run noise: Fable V is rerun once (`rerun`, same inputs) and Fable sham is run on
 ns_crop and after_only (held-out, 88 calls). All post-hoc.
+
+### Rerun noise and Fable sham: results (post-hoc)
+
+| Fable, held-out | V | V rerun | V+P | V+shuffled | sham |
+|---|---|---|---|---|---|
+| ns_crop | 22 (0w), 11 flips | 22 (0w), 11 (0 verdicts changed vs V) | 19 (3w), 8 | 21 (1w), 10 | 21 (1w), 10 |
+| after_only | 19 (3w), 8 | 18 (4w), 7 (1 changed vs V) | 17 (5w), 6 | 19 (3w), 8 | 22 (0w), 11 |
+
+- Run-to-run noise for Fable V is 0 to 1 case of 22, so V+P's 3-case drop on ns_crop is larger than rerun noise.
+  It is still a single run of 11 pairs.
+- In both conditions the correctly labelled PAN endings are Fable's **worst** arm, below the shuffled and sham arms.
+  So where PAN's predicted endings have any effect on Fable, it is slightly negative.
+- Caution: in after_only, sham is not a pure placebo. Its 8 first frames are views of the start scene, which puts back
+  the pre-crash image that after_only removes; that is why sham scores 22/22 there.
