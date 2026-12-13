@@ -1,6 +1,6 @@
-# Two drivers, two stories
+# Seer
 
-A crash with no dashcam leaves two conflicting stories and one aftermath photo.
+Seer replays both drivers' versions of a crash. A crash with no dashcam leaves two conflicting stories and one aftermath photo.
 This project turns each driver's story into a timed world-model caption, rolls it
 forward with FastPAN2 from a reconstructed pre-crash frame, and compares the
 simulated endings with the real aftermath to report which story the wreck
