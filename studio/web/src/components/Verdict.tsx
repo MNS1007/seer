@@ -78,7 +78,7 @@ export default function VerdictPlate() {
   let big = "Waiting for replays";
   let sub = "Replays of both stories land here as they finish.";
   if (verdict && cant) { big = "Seer can't tell"; sub = "Neither story lands clearly closer to the real wreck."; }
-  else if (verdict && pick) { big = `The wreck supports story ${pick}`; sub = `${pct(Math.max(p!, 1 - p!))} for story ${pick}, with the interval clear of the can't-tell band.`; }
+  else if (verdict && pick) { big = `The wreck supports story ${pick}`; sub = `${pct(Math.max(p!, 1 - p!))} for story ${pick}. Open the evidence page to see why.`; }
   else if (p != null) {
     big = Math.abs(p - 0.5) < 0.1 ? "Too close to call yet" : `Leaning toward story ${pick}`;
     sub = "Not settled. Seer stops when the interval clears the can't-tell band, or says it can't tell.";
