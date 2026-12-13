@@ -2,7 +2,7 @@
 
 Research notes for the pitch. Every number carries its source URL. Labels:
 - **[verified]**: we opened the page and read the sentence ourselves.
-- **[search summary]**: it came from a search-result summary and we did not open the page.
+- **[search summary]**: it came from a search-result summary and we did not open the page. Which URL backs which sentence is our own inference.
 - **[unverified]**: no source found, or the figure is our own estimate.
 
 Vendor figures are the vendors' own claims.
@@ -79,10 +79,10 @@ We say "we found no public product", not "first".
 **Read of the market:** large carriers are patenting adjacent pieces: witness-to-simulation, synthetic scenario video, and corroboration across parties. That shows demand. It also means Seer's claim is about the method and the measurement, not the idea.
 
 **What Seer adds over this prior art**, as we pitch it:
-- **General world model, not a hand-built animation.** FastPAN2 imagines the motion from a photo of the real scene plus a caption.
+- **A general video world model.** FastPAN2 rolls the motion forward from a photo of the real scene plus a caption, rather than reconstructing the crash from case data. The USAA '035 patent also uses a generative engine, so this point alone is not the difference.
 - **Many seeds per story.** The output is a distribution, not one animation.
 - **Scored against the real wreck,** with an explicit "can't tell" rule.
-- **Measured on staged ground truth (CARLA).** No one in this list publishes an accuracy number for story-vs-wreck.
+- **Measured on staged ground truth (CARLA).** We found no published accuracy number for story-vs-wreck from the patents or products above. MC-Crash is validated against test crashes, but for impact speed, not for choosing between stories.
 
 ## 3. Where Seer plugs in
 
