@@ -208,6 +208,7 @@ def score_dir(d, cases_cache):
     from physics import track as T
     job = json.loads((d / "job.json").read_text())
     frames, fps = T.read_frames(d / "output.mp4")
+    frames, fps = frames[::2], fps / 2  # 12 fps is enough for endings/contact and halves tracking time
     Hm = np.asarray(job["pixel_to_ground"], float)
     if frames:
         fh, fw = frames[0].shape[:2]
