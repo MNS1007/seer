@@ -409,11 +409,14 @@ def files(path: str):
 
 @app.get("/api/health")
 def health():
-    src = None
-    for p in (CODE_ROOT / "seer" / "reactor.py", ROOT / "seer" / "reactor.py"):
-        if p.exists():
-            src = "seer.reactor"
-            break
+    import importlib.util
+    for p in (str(CODE_ROOT), str(ROOT)):
+        if p not in sys.path:
+            sys.path.append(p)
+    try:
+        src = "seer.reactor" if importlib.util.find_spec("seer.reactor") else None
+    except Exception:
+        src = None
     return {"ok": True, "root": str(ROOT), "cases": CASES.is_dir(), "runs": RUNS.is_dir(),
             "reactor_client": src or "pan2", "keys": {k: bool(os.environ.get(k)) for k in
             ("REACTOR_API_KEY", "GEMINI_API_KEY", "GOOGLE_API_KEY", "ANTHROPIC_API_KEY", "OPENAI_API_KEY")},
@@ -555,14 +558,14 @@ def eval_table(include_fixtures: bool = False):
         pick = None if cant or pa is None else ("A" if pa >= 0.5 else "B")
         outcome = ("abstain" if cant else "no truth" if truth is None else
                    "correct" if pick == truth else "wrong")
-        rows.append({"case_id": c, "run_id": r, "crash_type": meta.get("crash_type"),
+        rows.append({"mtime": (d / "verdict.json").stat().st_mtime, "case_id": c, "run_id": r, "crash_type": meta.get("crash_type"),
                      "separable": meta.get("separable"), "true_story": truth, "P_A": pa,
                      "interval": v.get("interval"), "cant_tell": cant, "pick": pick, "outcome": outcome,
                      "reasons": v.get("reasons", []), "divergence_p": v.get("divergence_p"), "fixture": fixture})
     # latest run per case only
     latest: dict[str, dict] = {}
     for row in rows:
-        latest[row["case_id"]] = row if row["case_id"] not in latest or row["run_id"] > latest[row["case_id"]]["run_id"] else latest[row["case_id"]]
+        latest[row["case_id"]] = row if row["case_id"] not in latest or row["mtime"] > latest[row["case_id"]]["mtime"] else latest[row["case_id"]]
     rows_l = list(latest.values())
     sep = [x for x in rows_l if x["separable"] is not False and x["true_story"]]
     insep = [x for x in rows_l if x["separable"] is False]
@@ -665,13 +668,13 @@ def _gen_worker(d: Path, specs: list[dict]) -> None:
         cdir = d / "clips" / f"{spec['arm']}_s{spec['seed']}"
         cdir.mkdir(parents=True, exist_ok=True)
         wire = to_wire(spec)
-        extras = {k: spec.get(k) for k in ("arm", "parent", "op", "created", "lint") if spec.get(k) is not None}
+        extras = {k: spec.get(k) for k in ("arm", "lint_arm", "parent", "op", "created", "lint") if spec.get(k) is not None}
         status, err, rs = "ok", None, None
         try:
             if src == "seer.reactor":
                 res = client.generate(wire, cdir, force=spec.get("op") == "recreate")
                 status, err, rs = res.get("status"), res.get("error"), res.get("rewrite_status")
-                if res.get("file_id") or res.get("gen_id"):
+                if res.get("file_id") and not (cdir / "gen.json").exists():
                     (cdir / "gen.json").write_text(json.dumps({"gen_id": res.get("gen_id"), "file_id": res.get("file_id"), "t": time.time()}))
             else:
                 fid = client.upload(wire["frame_path"])
@@ -693,9 +696,10 @@ def _gen_worker(d: Path, specs: list[dict]) -> None:
 
 def _launch(specs: list[dict], label: str, dry_run: bool, parent: Optional[str] = None) -> dict:
     for s in specs:
-        lint_res = lint_caption(s["prompt"], story_arm=s["arm"] in ("A", "B"))
-        if s["arm"] in ("A", "B") and not lint_res["banned_ok"]:
-            raise HTTPException(400, f"caption for story arm {s['arm']} has outcome words: {lint_res['banned_words']}")
+        story = s.get("lint_arm", s["arm"])  # forks/continues of a story arm keep its rule
+        lint_res = lint_caption(s["prompt"], story_arm=story in ("A", "B"))
+        if story in ("A", "B") and not lint_res["banned_ok"]:
+            raise HTTPException(400, f"caption for story arm {story} has outcome words: {lint_res['banned_words']}")
         s["lint"] = lint_res
     wires = [to_wire(s) for s in specs]
     if dry_run:
@@ -814,6 +818,7 @@ async def fork(req: Request):
     if b.get("start_frame"):
         spec["start_frame"] = _frame_meta(b["start_frame"])
     spec.update(created=time.time(), parent=b["clip"], op="fork")
+    spec["lint_arm"] = spec.get("arm")
     if spec.get("arm") in ("A", "B"):
         spec["arm"] = f"fork{spec['arm']}"  # forks are experiments, not story arms of a case
     return _launch([spec], f"fork {b['clip']}", bool(b.get("dry_run")), parent=b["clip"])
@@ -831,7 +836,7 @@ async def cont(req: Request):
     spec = {"model": "reactor/fast-pan2", "arm": "continue", "seed": int(b.get("seed", parent.get("seed") or 1)),
             "seconds": int(b.get("seconds", 5)), "mode": b.get("mode", parent.get("mode", "raw")),
             "prompt": b.get("prompt") or parent.get("prompt"), "start_frame": _frame_meta(rel(lf)),
-            "created": time.time(), "parent": b["clip"], "op": "continue"}
+            "created": time.time(), "parent": b["clip"], "op": "continue", "lint_arm": parent.get("arm")}
     return _launch([spec], f"continue {b['clip']}", bool(b.get("dry_run")), parent=b["clip"])
 
 
@@ -859,7 +864,7 @@ SIM_VIEW = os.environ.get("SEER_SIM_VIEW", "http://localhost:8080")
 def sim_status():
     try:
         with urllib.request.urlopen(SIM_VIEW, timeout=1.0) as r:
-            return {"up": True, "url": SIM_VIEW, "status": r.status}
+            return {"up": True, "url": SIM_VIEW, "stream": SIM_VIEW.rstrip("/") + "/stream", "status": r.status}
     except Exception as e:
         return {"up": False, "url": SIM_VIEW, "error": type(e).__name__,
                 "hint": "ssh -L 8080:localhost:8080 <vm> then run carla/live_view.py on the VM"}
