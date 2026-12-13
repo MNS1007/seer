@@ -9,7 +9,9 @@
 Arms (all story arms; same template for both stories of a pair, generated from the _tx start frame):
   R0   rewrite mode, short plain prompt (one sentence per driver)
   R1   rewrite mode, medium plain prompt (layout + speeds + inputs + brake to a stop)
-  R2   raw mode, PAN's own rewritten caption from the R1 clip with the same story/seed
+  R2   raw mode, PAN's own rewritten caption from the R1 seed-1 clip, rendered with seeds 1..k
+       (R1 seed s == R2 seed s is pixel-identical: rewrite mode is rewrite -> raw render, so R2 fixes the
+       caption and varies only the render seed)
   R3   raw, builder variant "rich" (layout in image terms, models/masses, km/h, physics wording)
   R4   raw, builder variant "rich_fine" (1 s slices, image-space trajectories)
   S1   raw, builder variant "base" (physics-lab S1-style reference)
@@ -128,7 +130,7 @@ def make_job(pid, arm, letter, seed, seconds):
     if kind in ("short", "medium"):
         cap = B.plain_prompt(story, sfm, kind, seconds)
     elif kind == "harvest":
-        src = LAB / pid / (f"R1@{seconds}" if sec else "R1") / f"{letter}_s{seed}" / "result.json"
+        src = LAB / pid / (f"R1@{seconds}" if sec else "R1") / f"{letter}_s1" / "result.json"
         r = _reactor()
         cap = r.clip_info(src).get("caption") if src.exists() else None
         if not cap:
