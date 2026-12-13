@@ -7,7 +7,8 @@ impulse-momentum crash model (restitution + limited tangential friction at one c
 
 Story params per car: {"x","y","yaw","speed", "actions": [{"t0","t1","type","value"}],
   "mass", "length", "width"}  action types: speed (set m/s), brake (decel m/s^2),
-  accel (m/s^2), yaw_rate (deg/s). After first contact both drivers brake (post_brake).
+  accel (m/s^2), yaw_rate (deg/s), steer_to (turn toward the other car at up to value deg/s,
+  only once the gap is under "within" m). After first contact both drivers brake (post_brake).
 """
 import math
 
@@ -68,7 +69,7 @@ class Car:
         self.I = self.m * (self.L ** 2 + self.W ** 2) / 12
         self.actions = s.get("actions", [])
 
-    def drive(self, t, dt):
+    def drive(self, t, dt, other=None):
         f, _ = _rot(self.yaw)
         sp = float(self.v @ f)
         for a in self.actions:
@@ -82,6 +83,11 @@ class Car:
                     sp += val * dt
                 elif k == "yaw_rate":
                     self.yaw += math.radians(val) * dt
+                elif k == "steer_to" and other is not None:
+                    d = other.p - self.p
+                    if np.linalg.norm(d) < a.get("within", 1e9):
+                        err = (math.atan2(d[1], d[0]) - self.yaw + math.pi) % (2 * math.pi) - math.pi
+                        self.yaw += float(np.clip(err, -math.radians(val) * dt, math.radians(val) * dt))
         self.v = sp * _rot(self.yaw)[0]  # rolling: velocity follows heading
         self.w = 0.0
 
@@ -106,11 +112,12 @@ def simulate(A, B, e=0.2, mu=0.75, mu_c=0.5, yaw_k=1.2, dt=0.005, t_max=20.0, sa
         if t >= next_s - 1e-9:
             traj.append({"t": round(t, 3), "A": a.pose(), "B": b.pose()})
             next_s += sample
-        for c in cars.values():
+        for c, o in ((a, b), (b, a)):
             if contact and post_brake:
                 c.slide(mu, dt, yaw_k)
             else:
-                c.drive(t, dt)
+                c.drive(t, dt, o)
+        for c in cars.values():
             c.p = c.p + c.v * dt
             c.yaw += c.w * dt
         ca, cb = corners(a.p, a.yaw, a.L, a.W), corners(b.p, b.yaw, b.L, b.W)
