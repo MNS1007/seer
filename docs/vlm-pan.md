@@ -118,3 +118,24 @@ Reported separately from the degraded-evidence conditions.
   `vlm_pan.gen_obstacle` (R3 + one sentence giving the parked van's colour, place in the frame and distance to the nearest
   car, from its start-frame pose only), K = 4 per story, seeds 1-4, no tracker filter (the tracker is not validated with
   a third vehicle), Reactor concurrency 2.
+
+## Calibration screening result and selection (14:12, before any held-out run of these conditions)
+
+V only, accuracy over all calibration cases / pair flips (wrong verdicts in brackets):
+
+| Condition | Astra | Fable |
+|---|---|---|
+| full (baseline) | 28/28, 14/14 | 28/28, 14/14 |
+| w96 / w48 aftermath | 28/28, 14/14 / 28/28, 14/14 | - |
+| w24 aftermath | 25/28, 11/14 (0 wrong) | 27/28, 13/14 (1 wrong) |
+| nospeed | 28/28, 14/14 | - |
+| crop | 26/28, 12/14 | 28/28, 14/14 |
+| lo160 both stills | 28/28, 14/14 | - |
+| obl | 26/26, 13/13 | - |
+| ns_crop | 25/28, 11/14 (0) | 25/28, 11/14 (3 wrong) |
+| **ns_w24** | **14/28, 4/14 (0 wrong, 14 abstain)** | 25/28, 11/14 (3 wrong) |
+| obl_ns | 26/26, 13/13 | 24/26, 11/13 (2 wrong) |
+
+Selected for held-out by the 14:05 rule: **w24, ns_crop, ns_w24** (obl_ns misses: Fable 92% and 85% flips).
+Gemini outage window: HTTP 402 from about 13:50 to about 14:10; Carbon is back and is being run on held-out and on
+the calibration screen for the selected conditions.
