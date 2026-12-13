@@ -1,0 +1,199 @@
+/* Seer Studio design tokens.
+   Light (frost) is the default; dark (fjord) via [data-theme="dark"] or the OS setting.
+   Load the fonts once in the page head:
+   <link rel="preconnect" href="https://fonts.googleapis.com">
+   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+   <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Grenze:wght@700&display=swap" rel="stylesheet">
+*/
+
+:root {
+  /* ---- brand constants (never change between themes) ---- */
+  --frost: #E6E7E1;
+  --fjord: #1C2A30;
+  --ink: #263238;
+  --ink-soft: #4E5B5E;
+  --hairline: #9AA39E;
+
+  /* ---- surfaces ---- */
+  --bg: var(--frost);           /* page */
+  --plate: #EFF0EB;             /* the one raised surface: verdict plate, open inspector */
+  --well: #DADCD5;              /* sunken: image wells, meter track, queued tiles */
+  --scrim: rgba(38, 50, 56, .55);
+
+  /* ---- text ---- */
+  --text: var(--ink);
+  --text-soft: var(--ink-soft); /* secondary text; hairline is never used for text */
+  --text-on-ink: var(--frost);
+
+  /* ---- rules ---- */
+  --rule: var(--hairline);                 /* 1px structural rules */
+  --rule-strong: var(--ink);               /* imagination corner ticks, focus */
+  --measure: var(--hairline);              /* dashed measurement lines */
+
+  /* ---- roles: A always blue, B always rust, truth always lichen ---- */
+  --A: #2F5D8C;
+  --B: #A2401F;
+  --truth: #5F7B3B;
+  --A-wash: rgba(47, 93, 140, .10);       /* row highlight for a hovered A seed */
+  --B-wash: rgba(162, 64, 31, .10);
+  --truth-wash: rgba(95, 123, 59, .12);   /* revealed ground-truth chip */
+  --A-cloud: rgba(47, 93, 140, .16);       /* heatmap clouds and meter end zones */
+  --B-cloud: rgba(162, 64, 31, .16);
+  --undecided: #C9CCC4;                    /* can't-tell band on the meter */
+
+  /* ---- clip validity (status, never a role colour) ---- */
+  --state-ok: var(--ink);                  /* valid: plain ink outline */
+  --state-warn: #745814;                   /* still moving, no contact: ochre text */
+  --state-bad: #7A2E3A;                    /* car vanished, blocked: wine text + strike */
+
+  /* ---- type ---- */
+  --font-display: "Grenze", Georgia, serif;           /* 700 only, headings + verdict */
+  --font-ui: "Barlow", "Helvetica Neue", Arial, sans-serif;
+  --font-raw: ui-monospace, "SF Mono", Menlo, monospace; /* raw caption JSON in the inspector only */
+
+  /* scale: 16px floor for anything a judge must read; 14px only for tile tags and table meta */
+  --fs-meta: 14px;
+  --fs-body: 16px;
+  --fs-lead: 18px;
+  --fs-h3: 20px;      /* Barlow 600 */
+  --fs-h2: 26px;      /* Grenze */
+  --fs-h1: 34px;      /* Grenze, wordmark */
+  --fs-verdict: 44px; /* Grenze, verdict sentence, one line at 500px */
+  --fs-numeral: 52px; /* Barlow 500 tabular, meter end numerals */
+  --fs-raw: 12.5px;
+
+  --lh-tight: 1.1;
+  --lh-ui: 1.35;
+  --lh-read: 1.5;
+
+  --w-regular: 400;
+  --w-medium: 500;
+  --w-semi: 600;
+  --track-display: .005em;
+
+  /* ---- spacing (4px base) ---- */
+  --s1: 4px;
+  --s2: 8px;
+  --s3: 12px;
+  --s4: 16px;
+  --s5: 24px;
+  --s6: 32px;
+  --s7: 48px;
+  --s8: 64px;
+
+  /* ---- radii: hierarchy, not one value everywhere ---- */
+  --r-frame: 2px;    /* images, tiles: photographic, near-square */
+  --r-control: 4px;  /* buttons, inputs, tabs */
+  --r-plate: 6px;    /* the verdict plate and dialogs */
+  --r-pill: 999px;   /* validity badges and the truth chip only */
+
+  /* ---- borders ---- */
+  --bw: 1px;
+  --bw-role: 3px;          /* the coloured edge that marks a story */
+  --bw-truth: 2px;         /* solid lichen frame around real evidence */
+  --tick: 14px;            /* imagination corner tick length */
+  --dash: 4px 4px;         /* measurement dash rhythm (SVG stroke-dasharray) */
+
+  /* ---- elevation: none. Separation comes from surface tone and rules. ---- */
+  --shadow: none;
+  --shadow-dialog: 0 0 0 1px var(--rule), 0 24px 48px rgba(28, 42, 48, .18); /* dialogs only */
+
+  /* ---- motion ---- */
+  --ease-out: cubic-bezier(.2, .7, .2, 1);
+  --ease-needle: cubic-bezier(.34, 1.2, .4, 1); /* slight settle, like a galvanometer */
+  --t-quick: 140ms;   /* hover, press, focus */
+  --t-land: 280ms;    /* a tile arriving (opacity only) */
+  --t-needle: 700ms;  /* belief meter needle */
+  --t-reveal: 420ms;  /* ground-truth reveal */
+
+  --focus: 0 0 0 2px var(--bg), 0 0 0 4px var(--ink);
+
+  color-scheme: light;
+}
+
+/* ---- dark: fjord ---- */
+:root[data-theme="dark"] {
+  --bg: var(--fjord);
+  --plate: #24363D;
+  --well: #152126;
+  --scrim: rgba(10, 18, 22, .7);
+
+  --text: #E6E7E1;
+  --text-soft: #A7B2AF;
+  --text-on-ink: var(--fjord);
+
+  --rule: #4A5B5F;
+  --rule-strong: #C9CEC8;
+  --measure: #6D7D80;
+
+  --A: #8FB3D9;
+  --B: #E88A63;
+  --truth: #9DB872;
+  --A-wash: rgba(143, 179, 217, .12);
+  --B-wash: rgba(232, 138, 99, .12);
+  --truth-wash: rgba(157, 184, 114, .14);
+  --A-cloud: rgba(143, 179, 217, .22);
+  --B-cloud: rgba(232, 138, 99, .22);
+  --undecided: #34474E;
+
+  --state-ok: #E6E7E1;
+  --state-warn: #D9B66A;
+  --state-bad: #E39AA6;
+
+  --focus: 0 0 0 2px var(--bg), 0 0 0 4px #E6E7E1;
+  --shadow-dialog: 0 0 0 1px var(--rule), 0 24px 48px rgba(0, 0, 0, .4);
+  color-scheme: dark;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: var(--fjord);
+    --plate: #24363D;
+    --well: #152126;
+    --scrim: rgba(10, 18, 22, .7);
+    --text: #E6E7E1;
+    --text-soft: #A7B2AF;
+    --text-on-ink: var(--fjord);
+    --rule: #4A5B5F;
+    --rule-strong: #C9CEC8;
+    --measure: #6D7D80;
+    --A: #8FB3D9;
+    --B: #E88A63;
+    --truth: #9DB872;
+    --A-wash: rgba(143, 179, 217, .12);
+    --B-wash: rgba(232, 138, 99, .12);
+    --truth-wash: rgba(157, 184, 114, .14);
+    --A-cloud: rgba(143, 179, 217, .22);
+    --B-cloud: rgba(232, 138, 99, .22);
+    --undecided: #34474E;
+    --state-ok: #E6E7E1;
+    --state-warn: #D9B66A;
+    --state-bad: #E39AA6;
+    --focus: 0 0 0 2px var(--bg), 0 0 0 4px #E6E7E1;
+    --shadow-dialog: 0 0 0 1px var(--rule), 0 24px 48px rgba(0, 0, 0, .4);
+    color-scheme: dark;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --t-quick: 0ms;
+    --t-land: 0ms;
+    --t-needle: 0ms;
+    --t-reveal: 0ms;
+  }
+}
+
+/* base type, so any page that links tokens.css starts right */
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-ui);
+  font-size: var(--fs-body);
+  line-height: var(--lh-ui);
+  font-weight: var(--w-regular);
+  font-variant-numeric: tabular-nums;
+  -webkit-font-smoothing: antialiased;
+}

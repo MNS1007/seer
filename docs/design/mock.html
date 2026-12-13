@@ -1,0 +1,499 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Seer Studio, Case tab mock</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Grenze:wght@700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="./tokens.css">
+<script>
+  // ?theme=dark renders the fjord theme (used for the dark screenshot)
+  const t = new URLSearchParams(location.search).get("theme");
+  if (t) document.documentElement.dataset.theme = t;
+</script>
+<style>
+/* ===================================================================== base */
+* { box-sizing: border-box; }
+h1, h2, h3, p, ul, dl, dd, figure { margin: 0; padding: 0; }
+img { display: block; max-width: 100%; }
+button { font: inherit; color: inherit; }
+:focus-visible { outline: none; box-shadow: var(--focus); }
+.soft { color: var(--text-soft); }
+
+/* role swatches: the coloured mark that carries identity next to ink text */
+.sw { display: inline-block; width: 12px; height: 12px; border-radius: 1px; vertical-align: -1px; }
+.sw.A { background: var(--A); }
+.sw.B { background: var(--B); border-radius: 0; transform: rotate(45deg) scale(.85); }
+.sw.truth { background: none; width: 14px; height: 14px; vertical-align: -2px;
+  -webkit-mask: var(--star) center/contain no-repeat; mask: var(--star) center/contain no-repeat; background-color: var(--truth); }
+:root { --star: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 1.5l3.1 6.6 7.2.9-5.3 5 1.4 7.1L12 17.6l-6.4 3.5L7 14 1.7 9l7.2-.9z'/%3E%3C/svg%3E"); }
+
+/* ===================================================================== app shell */
+.app { width: 100%; min-height: 100vh; padding: 0 var(--s6) var(--s5); display: grid;
+  grid-template-rows: auto auto 1fr auto; }
+
+.top { display: flex; align-items: center; gap: var(--s6); height: 68px; border-bottom: var(--bw) solid var(--rule); }
+.mark { display: flex; align-items: baseline; gap: var(--s2); }
+.mark h1 { font: var(--w-semi) var(--fs-h1)/1 var(--font-display); font-weight: 700; letter-spacing: var(--track-display); }
+.mark span { font-size: var(--fs-lead); color: var(--text-soft); }
+
+.tabs { display: flex; gap: var(--s1); height: 100%; }
+.tabs button { background: none; border: 0; padding: 0 var(--s3); font-size: var(--fs-body); font-weight: var(--w-medium);
+  color: var(--text-soft); border-bottom: 2px solid transparent; margin-bottom: -1px; cursor: pointer;
+  transition: color var(--t-quick) var(--ease-out); }
+.tabs button:hover { color: var(--text); }
+.tabs button[aria-selected="true"] { color: var(--text); border-bottom-color: var(--rule-strong); }
+
+.receipt { margin-left: auto; display: flex; align-items: center; gap: var(--s5); font-size: var(--fs-body); }
+.receipt .cell { display: flex; flex-direction: column; line-height: 1.2; }
+.receipt .cell b { font-weight: var(--w-semi); font-size: var(--fs-lead); }
+.receipt .cell span { color: var(--text-soft); font-size: var(--fs-meta); }
+.receipt .vs { width: 1px; align-self: stretch; margin: 14px 0; background: var(--rule); }
+
+/* ===================================================================== case bar */
+.casebar { display: flex; align-items: center; gap: var(--s5); padding: var(--s3) 0 var(--s4); }
+.casebar h2 { font: 700 var(--fs-h2)/1.1 var(--font-display); letter-spacing: var(--track-display); }
+.casebar p { font-size: var(--fs-body); color: var(--text-soft); margin-top: 2px; }
+.casebar .actions { margin-left: auto; display: flex; gap: var(--s3); align-items: center; }
+
+/* buttons: ink, never a role colour */
+.btn { height: 44px; padding: 0 var(--s5); border-radius: var(--r-control); font-weight: var(--w-semi); font-size: var(--fs-body);
+  cursor: pointer; transition: background var(--t-quick) var(--ease-out), color var(--t-quick) var(--ease-out); }
+.btn.primary { background: var(--text); color: var(--bg); border: var(--bw) solid var(--text); }
+.btn.primary:hover { background: var(--text-soft); border-color: var(--text-soft); }
+.btn.secondary { background: transparent; border: var(--bw) solid var(--text); }
+.btn.secondary:hover { background: var(--well); }
+.btn.quiet { background: none; border: 0; padding: 0 var(--s2); text-decoration: underline; text-underline-offset: 4px;
+  text-decoration-color: var(--rule); font-weight: var(--w-medium); }
+.btn.quiet:hover { text-decoration-color: var(--text); }
+.btn[disabled] { opacity: .45; cursor: default; }
+
+/* ===================================================================== case grid */
+.case { display: grid; grid-template-columns: 1fr 500px; gap: var(--s6); min-height: 0; }
+.stage { display: grid; grid-template-rows: auto 1fr; gap: var(--s5); min-width: 0; }
+
+/* ===================================================================== fork */
+.fork { position: relative; display: grid; grid-template-columns: 1fr 320px 1fr; column-gap: 56px; }
+.fan { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; overflow: visible; }
+.fan path { fill: none; stroke-width: 1.5; }
+.fan .A { stroke: var(--A); opacity: .55; }
+.fan .B { stroke: var(--B); opacity: .55; }
+
+.lane { display: grid; grid-template-rows: auto 1fr; gap: var(--s3); position: relative; z-index: 1; }
+.statement { padding-left: var(--s3); border-left: var(--bw-role) solid var(--c); min-height: 76px; }
+.statement h3 { font-size: var(--fs-body); font-weight: var(--w-semi); display: flex; align-items: center; gap: var(--s2); }
+.statement p { font-size: var(--fs-lead); line-height: 1.4; margin-top: 2px; max-width: 46ch; }
+.lane.A { --c: var(--A); }
+.lane.B { --c: var(--B); }
+.lane.B .statement { border-left: 0; border-right: var(--bw-role) solid var(--c); padding: 0 var(--s3) 0 0; text-align: right; }
+.lane.B .statement h3 { justify-content: flex-end; }
+.lane.B .statement p { margin-left: auto; }
+
+.seeds { display: grid; grid-template-columns: 1fr 1fr; grid-auto-rows: min-content; gap: 10px; align-content: start; }
+
+/* seed tile: PAN output = imagination, framed by ink corner ticks; story by a coloured top edge + letter */
+.tile { position: relative; aspect-ratio: 1248 / 704; border-radius: var(--r-frame); background: var(--well); cursor: pointer; }
+.tile img { width: 100%; height: 100%; object-fit: cover; border-radius: var(--r-frame); }
+.tile::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: var(--bw-role); background: var(--c); z-index: 2;
+  border-radius: var(--r-frame) var(--r-frame) 0 0; }
+.tile::after { content: ""; position: absolute; inset: -5px; pointer-events: none; z-index: 2;
+  --k: var(--rule-strong);
+  background:
+    linear-gradient(var(--k), var(--k)) left top / var(--tick) 1.5px no-repeat,
+    linear-gradient(var(--k), var(--k)) left top / 1.5px var(--tick) no-repeat,
+    linear-gradient(var(--k), var(--k)) right top / var(--tick) 1.5px no-repeat,
+    linear-gradient(var(--k), var(--k)) right top / 1.5px var(--tick) no-repeat,
+    linear-gradient(var(--k), var(--k)) left bottom / var(--tick) 1.5px no-repeat,
+    linear-gradient(var(--k), var(--k)) left bottom / 1.5px var(--tick) no-repeat,
+    linear-gradient(var(--k), var(--k)) right bottom / var(--tick) 1.5px no-repeat,
+    linear-gradient(var(--k), var(--k)) right bottom / 1.5px var(--tick) no-repeat;
+  opacity: 0; transition: opacity var(--t-quick) var(--ease-out); }
+.tile:hover::after, .tile:focus-visible::after, .tile.selected::after { opacity: 1; }
+.tile .tag { position: absolute; left: 6px; bottom: 6px; z-index: 3; display: flex; align-items: center; gap: 6px;
+  background: var(--bg); color: var(--text); padding: 2px 8px 2px 6px; border-radius: var(--r-control);
+  font-size: var(--fs-meta); font-weight: var(--w-semi); line-height: 20px; }
+.tile .badge { position: absolute; right: 6px; bottom: 6px; z-index: 3; background: var(--bg);
+  padding: 0 9px; border-radius: var(--r-pill); font-size: var(--fs-meta); font-weight: var(--w-medium); line-height: 22px;
+  border: var(--bw) solid currentColor; color: var(--state-ok); }
+.tile .badge.match { color: var(--text); border-color: var(--truth); box-shadow: inset 0 0 0 1px var(--truth); }
+.tile .badge.match::before { content: ""; display: inline-block; width: 11px; height: 11px; margin-right: 5px; vertical-align: -1px;
+  background: var(--truth); -webkit-mask: var(--star) center/contain no-repeat; mask: var(--star) center/contain no-repeat; }
+.tile .badge.warn { color: var(--state-warn); }
+.tile .badge.bad { color: var(--state-bad); text-decoration: line-through; }
+.tile .dist { position: absolute; left: 6px; top: 9px; z-index: 3; font-size: var(--fs-meta); font-weight: var(--w-medium);
+  background: var(--bg); padding: 0 6px; border-radius: var(--r-control); line-height: 20px; }
+
+/* not landed yet: start frame washed out under the well, a hairline progress rule */
+.tile.pending img { opacity: .22; filter: grayscale(1); }
+.tile.pending .state { position: absolute; inset: 0; display: grid; place-content: center; text-align: center; z-index: 3;
+  font-size: var(--fs-body); color: var(--text-soft); font-weight: var(--w-medium); }
+.tile.pending .progress { position: absolute; left: 10px; right: 10px; bottom: 10px; height: 2px; background: var(--rule); z-index: 3; }
+.tile.pending .progress i { display: block; height: 100%; background: var(--text); width: var(--p, 0%); }
+.tile.queued::before { opacity: .35; }
+
+/* spine: the real frames. Start frame plain ink, real wreck in solid lichen */
+.spine { display: flex; flex-direction: column; justify-content: space-between; gap: var(--s4); position: relative; z-index: 1; padding-top: 4px; }
+.frame figcaption { font-size: var(--fs-body); font-weight: var(--w-semi); margin-bottom: 6px; display: flex; align-items: baseline; gap: var(--s2); }
+.frame figcaption span { font-weight: var(--w-regular); color: var(--text-soft); }
+.frame .img { border-radius: var(--r-frame); overflow: hidden; border: var(--bw) solid var(--rule-strong); aspect-ratio: 1248/704; }
+.frame .img img { width: 100%; height: 100%; object-fit: cover; }
+.frame.truth .img { border: var(--bw-truth) solid var(--truth); }
+.frame.truth figcaption { gap: 6px; }
+.frame .note { font-size: var(--fs-meta); color: var(--text-soft); margin-top: 6px; }
+
+/* ===================================================================== lower row: heatmap + overlay */
+.lower { display: grid; grid-template-columns: 1fr 340px; gap: var(--s6); min-height: 0; border-top: var(--bw) solid var(--rule); padding-top: var(--s3); }
+.panel-h { display: flex; align-items: baseline; gap: var(--s3); margin-bottom: var(--s3); }
+.panel-h h3 { font: 700 var(--fs-h3)/1.1 var(--font-display); letter-spacing: var(--track-display); }
+.panel-h p { font-size: var(--fs-body); color: var(--text-soft); }
+
+.heat { display: grid; grid-template-columns: 1fr 230px; gap: var(--s5); }
+.map { width: 100%; height: 216px; display: block; background: var(--well); border-radius: var(--r-frame); }
+.map .road { fill: var(--bg); }
+.map .kerb { fill: none; stroke: var(--rule); stroke-width: 1; }
+.map .lane-mark { stroke: var(--rule); stroke-width: 1; stroke-dasharray: 6 8; }
+.map .cloudA { fill: var(--A-cloud); stroke: var(--A); stroke-width: 1; stroke-dasharray: var(--dash); }
+.map .cloudB { fill: var(--B-cloud); stroke: var(--B); stroke-width: 1; stroke-dasharray: var(--dash); }
+.map .dotA { fill: var(--A); stroke: var(--well); stroke-width: 2; }
+.map .dotB { fill: var(--B); stroke: var(--well); stroke-width: 2; }
+.map .star { fill: var(--truth); stroke: var(--well); stroke-width: 2; }
+.map .measure { stroke: var(--measure); stroke-width: 1.25; stroke-dasharray: var(--dash); fill: none; }
+.map text { font: var(--w-medium) 16px var(--font-ui); fill: var(--text); }
+.map text.soft { fill: var(--text-soft); font-weight: var(--w-regular); }
+.map .halo { paint-order: stroke; stroke: var(--well); stroke-width: 4px; stroke-linejoin: round; }
+
+.readout { display: flex; flex-direction: column; gap: var(--s3); font-size: var(--fs-body); }
+.readout .row { display: grid; grid-template-columns: 20px 1fr auto; align-items: baseline; gap: var(--s2);
+  padding-bottom: var(--s2); border-bottom: var(--bw) dashed var(--measure); }
+.readout .row b { font-weight: var(--w-semi); font-size: var(--fs-lead); }
+.readout .legend { display: flex; flex-direction: column; gap: 4px; color: var(--text-soft); font-size: var(--fs-meta); margin-top: auto; }
+.readout .legend span { display: flex; align-items: center; gap: var(--s2); }
+.shape { width: 12px; height: 12px; display: inline-block; border: 1.5px solid var(--text); }
+.shape.circle { border-radius: 50%; }
+.shape.tri { border: 0; width: 0; height: 0; border-left: 7px solid transparent; border-right: 7px solid transparent; border-bottom: 12px solid var(--text); }
+
+.overlay-compare .stack { position: relative; aspect-ratio: 1248/704; border-radius: var(--r-frame); overflow: hidden; border: var(--bw-truth) solid var(--truth); }
+.overlay-compare .stack img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.overlay-compare .stack img.top { clip-path: inset(0 0 0 52%); }
+.overlay-compare .seam { position: absolute; top: 0; bottom: 0; left: 52%; width: 0; border-left: 2px solid var(--bg); z-index: 2; }
+.overlay-compare .seam::after { content: ""; position: absolute; top: 50%; left: -9px; width: 16px; height: 28px; margin-top: -14px;
+  background: var(--bg); border: var(--bw) solid var(--rule-strong); border-radius: var(--r-control); }
+.overlay-compare .ends { display: flex; justify-content: space-between; font-size: var(--fs-meta); color: var(--text-soft); margin-top: 6px; }
+.overlay-compare .ends b { color: var(--text); font-weight: var(--w-semi); }
+
+/* ===================================================================== verdict plate */
+.verdict { background: var(--plate); border-radius: var(--r-plate); padding: var(--s5) var(--s5) var(--s4);
+  display: flex; flex-direction: column; gap: var(--s4); border: var(--bw) solid var(--rule); min-height: 0; }
+.verdict .status { display: flex; align-items: center; gap: var(--s2); font-size: var(--fs-body); color: var(--text-soft); }
+.verdict .status .live { width: 8px; height: 8px; border-radius: 50%; background: var(--text); animation: pulse 1.6s var(--ease-out) infinite; }
+@keyframes pulse { 50% { opacity: .25; } }
+.verdict .big { font: 700 var(--fs-verdict)/1.02 var(--font-display); letter-spacing: var(--track-display); }
+.verdict .sub { font-size: var(--fs-lead); line-height: 1.4; color: var(--text-soft); max-width: 36ch; margin-top: 6px; }
+
+/* belief meter: A end left, B end right, can't-tell band in the middle */
+.meter-wrap { display: grid; gap: 6px; }
+.meter-ends { display: flex; justify-content: space-between; align-items: flex-end; }
+.meter-ends .end { display: flex; flex-direction: column; }
+.meter-ends .end.B { align-items: flex-end; }
+.meter-ends .num { font-size: var(--fs-numeral); font-weight: var(--w-medium); line-height: 1; letter-spacing: -.01em; }
+.meter-ends .who { font-size: var(--fs-body); font-weight: var(--w-semi); display: flex; align-items: center; gap: 6px; }
+.meter { position: relative; height: 30px; border-radius: var(--r-control); background: var(--well); }
+.meter .sideA, .meter .sideB { position: absolute; top: 0; bottom: 0; }
+.meter .sideA { left: 0; width: 35%; background: var(--A-cloud); border-left: 4px solid var(--A); border-radius: var(--r-control) 0 0 var(--r-control); }
+.meter .sideB { right: 0; width: 35%; background: var(--B-cloud); border-right: 4px solid var(--B); border-radius: 0 var(--r-control) var(--r-control) 0; }
+.meter .band { position: absolute; top: 0; bottom: 0; left: 35%; width: 30%;
+  background: repeating-linear-gradient(135deg, transparent 0 6px, var(--undecided) 6px 7px); }
+.meter .interval { position: absolute; top: 9px; height: 12px; border: 1.5px solid var(--text); border-top: 0; border-bottom: 0; }
+.meter .interval::before { content: ""; position: absolute; left: 0; right: 0; top: 5px; border-top: 1.5px solid var(--text); }
+.meter .needle { position: absolute; top: -8px; bottom: -8px; width: 3px; margin-left: -1.5px; background: var(--text); border-radius: 2px;
+  transition: left var(--t-needle) var(--ease-needle); }
+.meter-scale { position: relative; height: 18px; white-space: nowrap; font-size: var(--fs-meta); color: var(--text-soft); }
+.meter-scale span { position: absolute; transform: translateX(-50%); }
+.meter-scale span:first-child { transform: none; }
+.meter-scale span:last-child { transform: translateX(-100%); }
+
+/* trace: where the needle has been, one step per landed clip, newest at the bottom */
+.trace { width: 100%; height: 132px; display: block; }
+.trace .grid { stroke: var(--rule); stroke-width: 1; }
+.trace .bandfill { fill: url(#hatch); }
+.trace .path { fill: none; stroke: var(--text); stroke-width: 2; stroke-linejoin: round; }
+.trace .ptA { fill: var(--A); stroke: var(--plate); stroke-width: 2; }
+.trace .ptB { fill: var(--B); stroke: var(--plate); stroke-width: 2; }
+.trace text { font: 400 14px var(--font-ui); fill: var(--text-soft); }
+
+.facts { display: grid; grid-template-columns: 1fr auto; font-size: var(--fs-body); }
+.facts dt, .facts dd { padding: 9px 0; border-bottom: var(--bw) solid var(--rule); }
+.facts dt { color: var(--text-soft); display: flex; align-items: center; gap: var(--s2); }
+.facts dd { font-weight: var(--w-semi); text-align: right; display: flex; align-items: center; justify-content: flex-end; gap: 6px; }
+.facts dt:last-of-type, .facts dd:last-of-type { border-bottom: 0; }
+
+.reveal { margin-top: auto; display: flex; align-items: center; gap: var(--s4); padding-top: var(--s4); border-top: var(--bw) solid var(--rule-strong); }
+.reveal p { font-size: var(--fs-body); color: var(--text-soft); line-height: 1.35; }
+.chip.truth { display: inline-flex; align-items: center; gap: var(--s2); height: 44px; padding: 0 var(--s4) 0 var(--s3);
+  border-radius: var(--r-pill); border: var(--bw-truth) solid var(--truth); background: var(--truth-wash);
+  font-weight: var(--w-semi); font-size: var(--fs-lead); }
+
+/* ===================================================================== timeline */
+.timeline { margin-top: var(--s4); display: grid; grid-template-columns: 190px 1fr; gap: var(--s5); align-items: start; }
+.timeline .panel-h { display: block; margin: 0; padding-top: var(--s2); }
+.timeline .panel-h p { font-size: var(--fs-meta); margin-top: 4px; line-height: 1.35; }
+.steps { display: grid; grid-template-columns: repeat(8, 1fr); gap: 0; list-style: none; padding: 0; margin: 0; }
+.ev { position: relative; padding: var(--s2) var(--s4) 0 0; border-top: 2px solid var(--text); cursor: pointer; }
+.ev + .ev { padding-left: var(--s3); }
+.ev .stage { font-weight: var(--w-semi); font-size: var(--fs-body); display: flex; gap: 6px; align-items: baseline; }
+.ev .stage em { font-style: normal; color: var(--text-soft); font-weight: var(--w-regular); font-size: var(--fs-meta); }
+.ev .sum { font-size: var(--fs-meta); line-height: 1.35; margin-top: 2px; color: var(--text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.ev .model { font-size: var(--fs-meta); color: var(--text-soft); margin-top: 1px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.ev.running { border-top-color: var(--text); }
+.ev.running::before { content: ""; position: absolute; top: -2px; left: 0; height: 2px; width: 100%;
+  background: repeating-linear-gradient(90deg, var(--bg) 0 6px, transparent 6px 12px); animation: crawl 1s linear infinite; }
+@keyframes crawl { to { background-position: 12px 0; } }
+.ev.waiting { border-top: 2px dashed var(--rule); }
+.ev.waiting .stage, .ev.waiting .sum { color: var(--text-soft); }
+.ev.probe .sum { color: var(--text); }
+
+@media (prefers-reduced-motion: reduce) {
+  .verdict .status .live, .ev.running::before { animation: none; }
+}
+</style>
+</head>
+<body>
+<div class="app">
+
+  <!-- top bar -->
+  <header class="top">
+    <div class="mark"><h1>Seer</h1><span>Studio</span></div>
+    <nav class="tabs" role="tablist" aria-label="Studio views">
+      <button role="tab" aria-selected="true">Case</button>
+      <button role="tab" aria-selected="false">Sim lab</button>
+      <button role="tab" aria-selected="false">Clip library</button>
+      <button role="tab" aria-selected="false">Eval</button>
+      <button role="tab" aria-selected="false">Physics lab</button>
+      <button role="tab" aria-selected="false">Failure atlas</button>
+    </nav>
+    <div class="receipt" aria-label="Cost so far">
+      <div class="cell"><b>51 s</b><span>elapsed</span></div>
+      <div class="cell"><b>4 of 12</b><span>clips landed</span></div>
+      <div class="cell"><b>$0.48</b><span>spent</span></div>
+      <i class="vs" aria-hidden="true"></i>
+      <div class="cell"><b>Days, $5k+</b><span>reconstruction expert</span></div>
+    </div>
+  </header>
+
+  <!-- case bar -->
+  <section class="casebar">
+    <div>
+      <h2>Case 07: side-street T-bone</h2>
+      <p>Held-out CARLA case. Two drivers, one wreck, no dashcam.</p>
+    </div>
+    <div class="actions">
+      <button class="btn quiet">Adjuster exhibit (PDF)</button>
+      <button class="btn secondary">Change one detail</button>
+      <button class="btn primary" disabled>Replaying both stories</button>
+    </div>
+  </section>
+
+  <div class="case">
+    <div class="stage">
+
+      <!-- the fork -->
+      <section class="fork" aria-label="Each story replayed from the same start frame">
+        <svg class="fan" id="fan" aria-hidden="true"></svg>
+
+        <div class="lane A">
+          <div class="statement">
+            <h3><i class="sw A"></i>Story A, the blue car's driver</h3>
+            <p>&ldquo;I was already in the junction. The red car came through without slowing down.&rdquo;</p>
+          </div>
+          <div class="seeds" id="seedsA">
+            <div class="tile" tabindex="0"><img src="assets/a-seed-1.jpg" alt="Story A, seed 1, last frame">
+              <span class="dist">9.8 m off</span>
+              <span class="tag"><i class="sw A"></i>A1</span><span class="badge">valid</span></div>
+            <div class="tile" tabindex="0"><img src="assets/a-seed-2.jpg" alt="Story A, seed 2, last frame">
+              <span class="tag"><i class="sw A"></i>A2</span><span class="badge warn">still moving</span></div>
+            <div class="tile pending" tabindex="0"><img src="assets/start.jpg" alt="">
+              <span class="state">Rendering</span><span class="progress" style="--p:64%"><i></i></span>
+              <span class="tag"><i class="sw A"></i>A3</span></div>
+            <div class="tile pending queued"><img src="assets/start.jpg" alt=""><span class="state">Queued</span><span class="tag"><i class="sw A"></i>A4</span></div>
+            <div class="tile pending queued"><img src="assets/start.jpg" alt=""><span class="state">Queued</span><span class="tag"><i class="sw A"></i>A5</span></div>
+            <div class="tile pending queued"><img src="assets/start.jpg" alt=""><span class="state">Queued</span><span class="tag"><i class="sw A"></i>A6</span></div>
+          </div>
+        </div>
+
+        <div class="spine">
+          <figure class="frame start" id="startFrame">
+            <figcaption>Start frame <span>1.6 s before impact</span></figcaption>
+            <div class="img"><img src="assets/start.jpg" alt="Pre-crash frame sent to FastPAN2"></div>
+            <p class="note">Same frame for every replay. Click to see exactly what PAN was given.</p>
+          </figure>
+          <figure class="frame truth">
+            <figcaption><i class="sw truth"></i>Real wreck <span>where the cars stopped</span></figcaption>
+            <div class="img"><img src="assets/aftermath.jpg" alt="Real aftermath"></div>
+          </figure>
+        </div>
+
+        <div class="lane B">
+          <div class="statement">
+            <h3>Story B, the red car's driver<i class="sw B"></i></h3>
+            <p>&ldquo;The blue car pulled out of the side street without stopping.&rdquo;</p>
+          </div>
+          <div class="seeds" id="seedsB">
+            <div class="tile selected" tabindex="0"><img src="assets/b-seed-1.jpg" alt="Story B, seed 1, last frame">
+              <span class="dist">2.1 m off</span>
+              <span class="tag"><i class="sw B"></i>B1</span><span class="badge match">matches wreck</span></div>
+            <div class="tile" tabindex="0"><img src="assets/b-seed-2.jpg" alt="Story B, seed 2, last frame">
+              <span class="tag"><i class="sw B"></i>B2</span><span class="badge warn">no contact</span></div>
+            <div class="tile pending" tabindex="0"><img src="assets/start.jpg" alt="">
+              <span class="state">Rendering</span><span class="progress" style="--p:38%"><i></i></span>
+              <span class="tag"><i class="sw B"></i>B3</span></div>
+            <div class="tile pending queued"><img src="assets/start.jpg" alt=""><span class="state">Queued</span><span class="tag"><i class="sw B"></i>B4</span></div>
+            <div class="tile pending queued"><img src="assets/start.jpg" alt=""><span class="state">Queued</span><span class="tag"><i class="sw B"></i>B5</span></div>
+            <div class="tile pending queued"><img src="assets/start.jpg" alt=""><span class="state">Queued</span><span class="tag"><i class="sw B"></i>B6</span></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- lower row -->
+      <section class="lower">
+        <div>
+          <div class="panel-h"><h3>Where the cars stopped</h3><p>Top-down. Each mark is one car where it stopped in one replay.</p></div>
+          <div class="heat">
+            <svg class="map" viewBox="0 -10 680 216" role="img"
+                 aria-label="Rest positions: story B replays end near where the real cars stopped; story A replays end about 10 metres short">
+              <rect class="road" x="0" y="72" width="680" height="88"/>
+              <rect class="road" x="404" y="0" width="64" height="76"/>
+              <path class="kerb" d="M0 72 H404 V0 M468 0 V72 H680 M0 160 H680"/>
+              <line class="lane-mark" x1="0" y1="116" x2="680" y2="116"/>
+              <ellipse class="cloudA" cx="150" cy="124" rx="86" ry="24"/>
+              <circle class="dotA" cx="118" cy="128" r="7"/>
+              <path class="dotA" d="M178 112 l8 14 h-16z"/>
+              <ellipse class="cloudB" cx="440" cy="100" rx="48" ry="24"/>
+              <circle class="dotB" cx="446" cy="112" r="7"/>
+              <path class="dotB" d="M452 82 l8 14 h-16z"/>
+              <line class="measure" x1="126" y1="127" x2="420" y2="103"/>
+              <text class="soft halo" x="262" y="104">9.8 m</text>
+              <path class="star" transform="translate(422 100) scale(1.1)" d="M0 -11 l3.1 6.6 7.2.9 -5.3 5 1.4 7.1 -6.4 -3.5 -6.4 3.5 1.4 -7.1 -5.3 -5 7.2 -.9z"/>
+              <path class="star" transform="translate(436 46) scale(1.1)" d="M0 -11 l3.1 6.6 7.2.9 -5.3 5 1.4 7.1 -6.4 -3.5 -6.4 3.5 1.4 -7.1 -5.3 -5 7.2 -.9z"/>
+              <polyline class="measure" points="410,92 380,50 428,46" style="stroke-dasharray:none"/>
+              <line class="measure" x1="380" y1="50" x2="370" y2="38" style="stroke-dasharray:none"/>
+              <text class="halo" x="300" y="32">Real rest, both cars</text>
+              <text class="halo" x="72" y="92">A replays</text>
+              <text class="halo" x="498" y="140">B replays</text>
+            </svg>
+            <div class="readout">
+              <div class="row"><i class="sw A"></i><span>A median miss</span><b>9.8 m</b></div>
+              <div class="row"><i class="sw B"></i><span>B median miss</span><b>2.1 m</b></div>
+              <div class="row"><i class="sw truth"></i><span>Match radius</span><b>3.0 m</b></div>
+              <div class="legend">
+                <span><i class="shape circle"></i>blue car</span>
+                <span><i class="shape tri"></i>red car</span>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="overlay-compare">
+          <div class="panel-h"><h3>Imagined vs real</h3><p>B1</p></div>
+          <div class="stack">
+            <img src="assets/aftermath.jpg" alt="Real aftermath">
+            <img class="top" src="assets/b-seed-1.jpg" alt="B1 last frame">
+            <span class="seam" aria-hidden="true"></span>
+          </div>
+          <div class="ends"><span><b>Real wreck</b></span><span><b>B1</b> last frame</span></div>
+        </div>
+      </section>
+    </div>
+
+    <!-- verdict -->
+    <aside class="verdict" id="verdict" aria-live="polite">
+      <div>
+        <div class="status"><i class="live" aria-hidden="true"></i>4 of 12 clips in, still replaying</div>
+        <p class="big" style="margin-top:10px">Leaning toward story B</p>
+        <p class="sub">Not settled. Seer stops once the interval clears the can't-tell band, or says it can't tell.</p>
+      </div>
+
+      <div class="meter-wrap" aria-label="Belief: 31 percent story A, 69 percent story B">
+        <div class="meter-ends">
+          <div class="end A"><span class="num">31%</span><span class="who"><i class="sw A"></i>Story A</span></div>
+          <div class="end B"><span class="num">69%</span><span class="who">Story B<i class="sw B"></i></span></div>
+        </div>
+        <div class="meter">
+          <div class="sideA"></div><div class="band"></div><div class="sideB"></div>
+          <div class="interval" style="left:48%; width:38%"></div>
+          <div class="needle" style="left:69%"></div>
+        </div>
+        <div class="meter-scale"><span style="left:0">A certain</span><span style="left:50%">can't tell</span><span style="left:100%">B certain</span></div>
+      </div>
+
+      <svg class="trace" viewBox="0 0 450 132" aria-label="Belief after each clip, newest at the bottom">
+        <defs><pattern id="hatch" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+          <line x1="0" y1="0" x2="0" y2="7" stroke="var(--undecided)" stroke-width="1.5"/></pattern></defs>
+        <!-- x = 450 * P(B), so A stays on the left; one row per landed clip -->
+        <rect class="bandfill" x="157.5" y="0" width="135" height="112"/>
+        <line class="grid" x1="0" y1="0" x2="0" y2="112"/><line class="grid" x1="225" y1="0" x2="225" y2="112"/><line class="grid" x1="450" y1="0" x2="450" y2="112"/>
+        <polyline class="path" points="225,10 270,36 230,62 279,88"/>
+        <circle class="ptA" cx="225" cy="10" r="5.5"/><text x="8" y="15">A1</text>
+        <circle class="ptB" cx="270" cy="36" r="5.5"/><text x="8" y="41">B1</text>
+        <circle class="ptA" cx="230" cy="62" r="5.5"/><text x="8" y="67">A2</text>
+        <circle class="ptB" cx="279" cy="88" r="5.5"/><text x="8" y="93">B2</text>
+        <text x="292" y="93" style="fill:var(--text)">now</text>
+        <text x="0" y="130">Needle after each clip</text>
+      </svg>
+
+      <dl class="facts">
+        <dt>Endings within 3 m of the real rest</dt><dd><i class="sw A"></i>0 of 2 <span class="soft">/</span> <i class="sw B"></i>1 of 2</dd>
+        <dt>Stories end in different places</dt><dd>not yet, p = 0.21</dd>
+        <dt>Momentum check</dt><dd>fits B, unsure</dd>
+        <dt>Blind judges, Claude and GPT</dt><dd>B and B</dd>
+        <dt>Prior</dt><dd>50 / 50</dd>
+      </dl>
+
+      <div class="reveal">
+        <button class="btn secondary">Reveal ground truth</button>
+        <p>Ask the room to pick A or B first.</p>
+      </div>
+    </aside>
+  </div>
+
+  <!-- reasoning timeline -->
+  <section class="timeline">
+    <div class="panel-h"><h3>How Seer got here</h3><p>Open a step for its prompt, output, latency and cost.</p></div>
+    <ol class="steps">
+      <li class="ev"><div class="stage">Intake <em>1</em></div><div class="sum">Disputed: who entered first</div><div class="model">Claude, 4.2 s</div></li>
+      <li class="ev"><div class="stage">Physics check <em>2</em></div><div class="sum">Both stories physically possible</div><div class="model">code, 0.1 s</div></li>
+      <li class="ev"><div class="stage">Director <em>3</em></div><div class="sum">12 captions, no outcome words</div><div class="model">Claude, 6.8 s</div></li>
+      <li class="ev running"><div class="stage">Simulate <em>4</em></div><div class="sum">4 back, 2 rendering</div><div class="model">FastPAN2, about 13 s a clip</div></li>
+      <li class="ev running"><div class="stage">Observe <em>5</em></div><div class="sum">Read 4 endings</div><div class="model">CV and Gemini</div></li>
+      <li class="ev"><div class="stage">Judge <em>6</em></div><div class="sum">P(A) 0.31, not settled</div><div class="model">scoring, 2 blind judges</div></li>
+      <li class="ev waiting probe"><div class="stage">Probe <em>7</em></div><div class="sum">Next: test "never stopped"</div><div class="model">waiting</div></li>
+      <li class="ev waiting"><div class="stage">Report <em>8</em></div><div class="sum">Adjuster exhibit</div><div class="model">waiting</div></li>
+    </ol>
+  </section>
+</div>
+
+<script>
+  // Fan lines: from the start frame's side edge to each row of seed tiles.
+  function drawFan() {
+    const fork = document.querySelector(".fork"), svg = document.getElementById("fan");
+    const fr = fork.getBoundingClientRect(), s = document.querySelector("#startFrame .img").getBoundingClientRect();
+    const y0 = s.top + s.height / 2 - fr.top;
+    let d = "";
+    for (const side of ["A", "B"]) {
+      const tiles = [...document.querySelectorAll(`#seeds${side} .tile`)];
+      const rows = [...new Set(tiles.map((t) => Math.round(t.getBoundingClientRect().top)))];
+      const x0 = (side === "A" ? s.left : s.right) - fr.left;
+      for (const top of rows) {
+        const t = tiles.find((el) => Math.round(el.getBoundingClientRect().top) === top).getBoundingClientRect();
+        const inner = side === "A" ? tiles.filter((el) => Math.round(el.getBoundingClientRect().top) === top).pop().getBoundingClientRect().right
+                                   : t.left;
+        const x1 = inner - fr.left, y1 = t.top + t.height / 2 - fr.top, mx = (x0 + x1) / 2;
+        d += `<path class="${side}" d="M${x0} ${y0} C${mx} ${y0} ${mx} ${y1} ${x1} ${y1}"/>`;
+      }
+    }
+    svg.innerHTML = d;
+  }
+  addEventListener("load", drawFan); addEventListener("resize", drawFan);
+</script>
+</body>
+</html>
