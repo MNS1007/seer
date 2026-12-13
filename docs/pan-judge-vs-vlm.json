@@ -1,0 +1,253 @@
+{
+ "vlm_file": "/Users/mns/developer/pan2-setup/.claude/worktrees/agent-a8da6293b7b902e8d/docs/vlm-baseline.json",
+ "vlm_sha256": "206e2472eef1f32ee24e06c90ca8f6fed19827366f42e80ee50474024230995e",
+ "pan_rule_chosen_on_tune": "S1 vote",
+ "physics_only": {
+  "n": 22,
+  "decided": 22,
+  "decided_pct": 100.0,
+  "acc_decided": 0.909,
+  "wrong": 2,
+  "wrong_rate_all": 0.091
+ },
+ "auditors": {
+  "S1 vote / no-call accept": {
+   "n": 22,
+   "decided": 22,
+   "right": 20,
+   "wrong": 2,
+   "phys_errors": 2,
+   "errors_caught": 0,
+   "correct_flagged": 0,
+   "pan_coverage": 7,
+   "decided_pct": 100.0,
+   "acc_decided": 0.909,
+   "wrong_rate_all": 0.091,
+   "alone_pair_flips": [
+    1,
+    11
+   ]
+  },
+  "S1 vote / no-call flag": {
+   "n": 22,
+   "decided": 7,
+   "right": 7,
+   "wrong": 0,
+   "phys_errors": 2,
+   "errors_caught": 2,
+   "correct_flagged": 13,
+   "pan_coverage": 7,
+   "decided_pct": 31.8,
+   "acc_decided": 1.0,
+   "wrong_rate_all": 0.0,
+   "alone_pair_flips": [
+    1,
+    11
+   ]
+  },
+  "S1 median-D / no-call accept": {
+   "n": 22,
+   "decided": 12,
+   "right": 12,
+   "wrong": 0,
+   "phys_errors": 2,
+   "errors_caught": 2,
+   "correct_flagged": 8,
+   "pan_coverage": 22,
+   "decided_pct": 54.5,
+   "acc_decided": 1.0,
+   "wrong_rate_all": 0.0,
+   "alone_pair_flips": [
+    3,
+    11
+   ]
+  },
+  "S1 median-D / no-call flag": {
+   "n": 22,
+   "decided": 12,
+   "right": 12,
+   "wrong": 0,
+   "phys_errors": 2,
+   "errors_caught": 2,
+   "correct_flagged": 8,
+   "pan_coverage": 22,
+   "decided_pct": 54.5,
+   "acc_decided": 1.0,
+   "wrong_rate_all": 0.0,
+   "alone_pair_flips": [
+    3,
+    11
+   ]
+  },
+  "R3 median-D / no-call accept": {
+   "n": 22,
+   "decided": 19,
+   "right": 18,
+   "wrong": 1,
+   "phys_errors": 2,
+   "errors_caught": 1,
+   "correct_flagged": 2,
+   "pan_coverage": 10,
+   "decided_pct": 86.4,
+   "acc_decided": 0.947,
+   "wrong_rate_all": 0.045,
+   "alone_pair_flips": [
+    3,
+    11
+   ]
+  },
+  "R3 median-D / no-call flag": {
+   "n": 22,
+   "decided": 7,
+   "right": 7,
+   "wrong": 0,
+   "phys_errors": 2,
+   "errors_caught": 2,
+   "correct_flagged": 13,
+   "pan_coverage": 10,
+   "decided_pct": 31.8,
+   "acc_decided": 1.0,
+   "wrong_rate_all": 0.0,
+   "alone_pair_flips": [
+    3,
+    11
+   ]
+  },
+  "VLM astra / no-call accept": {
+   "n": 22,
+   "decided": 20,
+   "right": 20,
+   "wrong": 0,
+   "phys_errors": 2,
+   "errors_caught": 2,
+   "correct_flagged": 0,
+   "pan_coverage": 22,
+   "decided_pct": 90.9,
+   "acc_decided": 1.0,
+   "wrong_rate_all": 0.0,
+   "alone_pair_flips": [
+    11,
+    11
+   ]
+  },
+  "VLM astra / no-call flag": {
+   "n": 22,
+   "decided": 20,
+   "right": 20,
+   "wrong": 0,
+   "phys_errors": 2,
+   "errors_caught": 2,
+   "correct_flagged": 0,
+   "pan_coverage": 22,
+   "decided_pct": 90.9,
+   "acc_decided": 1.0,
+   "wrong_rate_all": 0.0,
+   "alone_pair_flips": [
+    11,
+    11
+   ]
+  },
+  "VLM carbon / no-call accept": {
+   "n": 22,
+   "decided": 20,
+   "right": 20,
+   "wrong": 0,
+   "phys_errors": 2,
+   "errors_caught": 2,
+   "correct_flagged": 0,
+   "pan_coverage": 22,
+   "decided_pct": 90.9,
+   "acc_decided": 1.0,
+   "wrong_rate_all": 0.0,
+   "alone_pair_flips": [
+    11,
+    11
+   ]
+  },
+  "VLM carbon / no-call flag": {
+   "n": 22,
+   "decided": 20,
+   "right": 20,
+   "wrong": 0,
+   "phys_errors": 2,
+   "errors_caught": 2,
+   "correct_flagged": 0,
+   "pan_coverage": 22,
+   "decided_pct": 90.9,
+   "acc_decided": 1.0,
+   "wrong_rate_all": 0.0,
+   "alone_pair_flips": [
+    11,
+    11
+   ]
+  },
+  "VLM fable / no-call accept": {
+   "n": 22,
+   "decided": 20,
+   "right": 20,
+   "wrong": 0,
+   "phys_errors": 2,
+   "errors_caught": 2,
+   "correct_flagged": 0,
+   "pan_coverage": 22,
+   "decided_pct": 90.9,
+   "acc_decided": 1.0,
+   "wrong_rate_all": 0.0,
+   "alone_pair_flips": [
+    11,
+    11
+   ]
+  },
+  "VLM fable / no-call flag": {
+   "n": 22,
+   "decided": 20,
+   "right": 20,
+   "wrong": 0,
+   "phys_errors": 2,
+   "errors_caught": 2,
+   "correct_flagged": 0,
+   "pan_coverage": 22,
+   "decided_pct": 90.9,
+   "acc_decided": 1.0,
+   "wrong_rate_all": 0.0,
+   "alone_pair_flips": [
+    11,
+    11
+   ]
+  },
+  "VLM majority3 / no-call accept": {
+   "n": 22,
+   "decided": 20,
+   "right": 20,
+   "wrong": 0,
+   "phys_errors": 2,
+   "errors_caught": 2,
+   "correct_flagged": 0,
+   "pan_coverage": 22,
+   "decided_pct": 90.9,
+   "acc_decided": 1.0,
+   "wrong_rate_all": 0.0,
+   "alone_pair_flips": [
+    11,
+    11
+   ]
+  },
+  "VLM majority3 / no-call flag": {
+   "n": 22,
+   "decided": 20,
+   "right": 20,
+   "wrong": 0,
+   "phys_errors": 2,
+   "errors_caught": 2,
+   "correct_flagged": 0,
+   "pan_coverage": 22,
+   "decided_pct": 90.9,
+   "acc_decided": 1.0,
+   "wrong_rate_all": 0.0,
+   "alone_pair_flips": [
+    11,
+    11
+   ]
+  }
+ }
+}

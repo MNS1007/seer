@@ -2,6 +2,38 @@
 
 Status log (newest first). Final table and go/no-go at the end once runs finish.
 
+## 13:45 head-to-head (protocol: 13:39 note): physics + VLM beats physics + PAN outright
+
+Held-out overhead, the frozen 22 cases. VLM verdicts are read-only from the VLM agent's docs/vlm-baseline.json
+(file of 13:39, sha256 in docs/pan-judge-vs-vlm.json). The VLMs see pre_crash.png, aftermath.png and both
+statements, and are never shown truth. `python3 -m pan_judge.audit_vlm`.
+
+| Auditor | No-call policy | Decided | Acc. on decided | Wrong verdicts (rate over 22) | Physics errors caught | Correct calls flagged | Auditor-alone pair flips |
+|---|---|---|---|---|---|---|---|
+| none (physics only) | - | 22/22 | 0.909 | 2 (0.091) | - | - | - |
+| PAN S1 vote (chosen on tune) | accept | 22/22 (100.0%) | 0.909 | 2 (0.091) | 0/2 | 0 | 1/11 |
+| PAN S1 vote (chosen on tune) | flag | 7/22 (31.8%) | 1.0 | 0 (0.0) | 2/2 | 13 | 1/11 |
+| PAN S1 median-D (post-hoc) | accept | 12/22 (54.5%) | 1.0 | 0 (0.0) | 2/2 | 8 | 3/11 |
+| PAN S1 median-D (post-hoc) | flag | 12/22 (54.5%) | 1.0 | 0 (0.0) | 2/2 | 8 | 3/11 |
+| PAN R3 median-D (post-hoc) | accept | 19/22 (86.4%) | 0.947 | 1 (0.045) | 1/2 | 2 | 3/11 |
+| PAN R3 median-D (post-hoc) | flag | 7/22 (31.8%) | 1.0 | 0 (0.0) | 2/2 | 13 | 3/11 |
+| VLM astra | accept | 20/22 (90.9%) | 1.0 | 0 (0.0) | 2/2 | 0 | 11/11 |
+| VLM astra | flag | 20/22 (90.9%) | 1.0 | 0 (0.0) | 2/2 | 0 | 11/11 |
+| VLM carbon | accept | 20/22 (90.9%) | 1.0 | 0 (0.0) | 2/2 | 0 | 11/11 |
+| VLM carbon | flag | 20/22 (90.9%) | 1.0 | 0 (0.0) | 2/2 | 0 | 11/11 |
+| VLM fable | accept | 20/22 (90.9%) | 1.0 | 0 (0.0) | 2/2 | 0 | 11/11 |
+| VLM fable | flag | 20/22 (90.9%) | 1.0 | 0 (0.0) | 2/2 | 0 | 11/11 |
+| VLM majority3 | accept | 20/22 (90.9%) | 1.0 | 0 (0.0) | 2/2 | 0 | 11/11 |
+| VLM majority3 | flag | 20/22 (90.9%) | 1.0 | 0 (0.0) | 2/2 | 0 | 11/11 |
+
+- **Every VLM, used alone, flips 11/11 held-out pairs.** Used as auditor, each one catches both physics errors
+  (the sideswipe pair) and flags 0 correct calls: 20/22 decided, 0 wrong. The 2 caught cases go to review. A
+  VLM-alone verdict would get them right too.
+- PAN, by the rule chosen on dev+cal (S1 vote): 0 of 2 errors caught, and 1/11 pair flips alone. Post-hoc PAN rules
+  catch the 2 errors only by flagging 8 or 13 correct calls, and that catch is story bias (13:40 note).
+- On this data a still-image VLM reading the aftermath does better than PAN at every role measured here: judge,
+  auditor, and tie-breaker. PAN's distinct contribution is the generated video of each story, not the decision.
+
 ## 13:40 PAN as auditor (no new clips): it catches nothing it was chosen to catch; the one "catch" is bias
 
 Physics = sim ABC eps 3 m. Full table: `python3 -m pan_judge.audit` -> docs/pan-judge-audit.json.
