@@ -367,7 +367,8 @@ def load_all(name, cases, mode, pan, w):
             p = base_path(name, c, mode)
         else:
             p = CACHE / tag(name, c, mode, pan, w)
-        out[c] = json.loads(p.read_text()) if p.exists() else None
+        r = json.loads(p.read_text()) if p.exists() else None
+        out[c] = None if (r is None or r.get("failed")) else r  # failed calls count as missing, never as cant_tell
     return out
 
 
@@ -468,8 +469,7 @@ def score():
                 msh = metrics(sh, cs)
                 row["sham_posthoc"] = {k: v for k, v in msh.items() if k != "verdicts"}
                 row["discord_sham_vs_V"] = discord(ms["V"], msh, cs)
-                print(f"  sham  correct {msh['correct']} wrong {msh['wrong']} dec {msh['decided_pct']}% flips "
-                      f"{msh['pair_flips']}/{msh['pairs']} conf {msh['mean_conf']}")
+
             row["per_case"] = {c: {"truth": truth(c), "physics": physics(c, w), **{k: ms[k]["verdicts"][c] for k in ms}}
                                for c in cs}
             row["physics_alone"] = metrics({c: {"verdict": physics(c, w) or "cant_tell"} for c in cs}, cs)
@@ -485,6 +485,10 @@ def score():
                 print(f"  {k:5s} correct {t['correct']} wrong {t['wrong']} dec {t['decided_pct']}% acc_dec "
                       f"{t['acc_on_decided']} {t['acc_on_decided_wilson']} flips {t['pair_flips']}/{t['pairs']} "
                       f"{t['pair_flips_wilson']} wflips {t['wrong_flips']} conf {t['mean_conf']}")
+            if "sham_posthoc" in row:
+                t = row["sham_posthoc"]
+                print(f"  sham  correct {t['correct']} wrong {t['wrong']} dec {t['decided_pct']}% flips "
+                      f"{t['pair_flips']}/{t['pairs']} conf {t['mean_conf']}")
             print("  P vs V", {k: v for k, v in row["discord_P_vs_V"].items()})
             print("  seer w/o PAN", {k: row["seer_without_pan"][k] for k in ("decided", "correct", "wrong", "refer_pct")},
                   "with PAN", {k: row["seer_with_pan"][k] for k in ("decided", "correct", "wrong", "refer_pct")})
