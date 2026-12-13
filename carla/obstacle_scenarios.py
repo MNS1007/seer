@@ -1,0 +1,309 @@
+"""Obstacle stress test: the same X/Y pairs as build_dataset.py plus a parked white van that, in one
+variant only, sits in the post-contact path of one car. Runs ON the VM next to the CARLA server.
+
+  python3 obstacle_scenarios.py [N_PAIRS] [OUT_DIR]     # default 6 pairs, ~/seer_data/cases_obstacle
+  PAIRS=id1,id2 (default: pairs that already passed build_dataset.py)
+
+Per pair: (1) run X and Y without the van to see where each car goes after contact; (2) place the van
+broadside across the post-contact path of the car that travels furthest, at a point the other variant's
+cars never come near; (3) run X and Y again with the van, keep the pair only if the van changes that
+car's rest position (> 2 m) and is untouched before the car-car contact. The van is in pre_crash.png.
+The 2-car planar sim knows nothing about it, by construction. Never calls load_world.
+"""
+import json
+import math
+import os
+import sys
+import time
+
+import carla
+import numpy as np
+
+import build_dataset as B
+import scenarios as S
+
+OBS_MODEL, OBS_COLOUR = "vehicle.mercedes.sprinter", "255,255,255"
+VAN_L, VAN_W = 2.95, 1.0          # half extents (m)
+FRACS = (0.4, 0.55, 0.3, 0.7)    # where along the post-contact path to put the van
+MIN_TRAVEL = float(os.environ.get("MIN_TRAVEL", 4.0))   # m a car must travel after contact
+MIN_CLEAR = float(os.environ.get("MIN_CLEAR", 3.2))     # m from van to every car position it must not touch
+BRAKE_DELAY = int(os.environ.get("BRAKE_DELAY", 20))  # ticks the drivers coast after contact before braking
+
+
+class CarProxy:
+    """Car wrapper: run_episode brakes both cars on the contact tick; here the brake lands BRAKE_DELAY
+    ticks later (drivers react after ~1 s), so the cars travel far enough after contact for a van to matter."""
+    def __init__(self, a, ow):
+        self._a, self._ow = a, ow
+
+    def __getattr__(self, k):
+        return getattr(self._a, k)
+
+    def apply_control(self, ctrl):
+        self._ow.pending.append((len(self._ow.ticks) + BRAKE_DELAY, self._a, ctrl))
+
+
+class SensorProxy:
+    """Collision sensor wrapper: contacts with the van are logged apart, so run_episode's car-car
+    contact test still means car-car."""
+    def __init__(self, a, ow):
+        self._a, self._ow = a, ow
+
+    def __getattr__(self, k):
+        return getattr(self._a, k)
+
+    def listen(self, cb):
+        ow = self._ow
+
+        def f(ev):
+            if ow.obstacle is not None and ev.other_actor.id == ow.obstacle.id:
+                ow.obs_events.append(ev.frame)
+                return
+            cb(ev)
+        self._a.listen(f)
+
+
+class ObsWorld:
+    """World proxy that spawns the van right after run_episode clears old vehicles."""
+    def __init__(self, world, obs):
+        self._w, self._obs, self.obstacle, self.obs_events, self.ticks = world, obs, None, [], []
+        self.pending = []
+
+    def __getattr__(self, k):
+        return getattr(self._w, k)
+
+    def tick(self, *a):
+        now = len(self.ticks)
+        for due, actor, ctrl in [p for p in self.pending if p[0] <= now]:
+            actor.apply_control(ctrl)
+        self.pending = [p for p in self.pending if p[0] > now]
+        fr = self._w.tick(*a)
+        self.ticks.append(fr)
+        return fr
+
+    def try_spawn_actor(self, b, tf):
+        if self.obstacle is None and self._obs:
+            o = self._obs
+            vb = self._w.get_blueprint_library().find(OBS_MODEL)
+            if vb.has_attribute("color"):
+                vb.set_attribute("color", OBS_COLOUR)
+            vb.set_attribute("role_name", "obstacle")
+            for dz in (0.3, 0.8, 1.5):
+                self.obstacle = self._w.try_spawn_actor(
+                    vb, carla.Transform(carla.Location(o["x"], o["y"], o["z"] + dz), carla.Rotation(yaw=o["yaw"])))
+                if self.obstacle is not None:
+                    break
+            if self.obstacle is None:
+                raise RuntimeError("obstacle spawn failed")
+            self.obstacle.apply_control(carla.VehicleControl(throttle=0.0, brake=1.0, hand_brake=True))
+        a = self._w.try_spawn_actor(b, tf)
+        return None if a is None else CarProxy(a, self)
+
+    def spawn_actor(self, b, tf, attach_to=None):
+        if isinstance(attach_to, CarProxy):
+            attach_to = attach_to._a
+        a = self._w.spawn_actor(b, tf, attach_to=attach_to) if attach_to is not None else self._w.spawn_actor(b, tf)
+        return SensorProxy(a, self) if b.id == "sensor.other.collision" else a
+
+
+def run_obs(world, bp, spec, spawns, cam_tf, variant, obs):
+    ow = ObsWorld(world, obs)
+    r = B.run_episode(ow, bp, spec, spawns, cam_tf, variant)
+    if ow.obstacle is not None and r.get("ok"):
+        t = ow.obstacle.get_transform()
+        r["obs_rest"] = dict(x=t.location.x, y=t.location.y, yaw=t.rotation.yaw)
+        # tick index of first van contact (ticks[0] is run_episode's t0, ticks[i+1] is loop tick i)
+        first = min(ow.obs_events) if ow.obs_events else None
+        r["obs_first_tick"] = None if first is None else next(
+            (i - 1 for i, fr in enumerate(ow.ticks) if fr >= first), None)
+    return r
+
+
+def van_box(o):
+    return B.car_box(o["x"], o["y"], o["yaw"], L=VAN_L, Wd=VAN_W)
+
+
+def dist_pts_to_box(pts, o):
+    """Min distance from points to the van rectangle."""
+    c, s = math.cos(math.radians(o["yaw"])), math.sin(math.radians(o["yaw"]))
+    best = 1e9
+    for x, y in pts:
+        dx, dy = x - o["x"], y - o["y"]
+        a, b = c * dx + s * dy, -s * dx + c * dy
+        ex, ey = max(0.0, abs(a) - VAN_L), max(0.0, abs(b) - VAN_W)
+        best = min(best, math.hypot(ex, ey))
+    return best
+
+
+def post_path(log, hit, L):
+    return [(r[L]["x"], r[L]["y"]) for r in log[hit:]]
+
+
+def path_len(p):
+    return sum(math.hypot(p[i + 1][0] - p[i][0], p[i + 1][1] - p[i][1]) for i in range(len(p) - 1))
+
+
+def candidates(base):
+    """Van placements in the post-contact path of one car in one variant, clear of everything else."""
+    out = []
+    for V in ("X", "Y"):
+        other = "Y" if V == "X" else "X"
+        r = base[V]
+        for L in "AB":
+            pp = post_path(r["log"], r["hit"], L)
+            D = path_len(pp)
+            if D < MIN_TRAVEL:
+                continue
+            for fr in FRACS:
+                acc, i = 0.0, 0
+                while i < len(pp) - 1 and acc < fr * D:
+                    acc += math.hypot(pp[i + 1][0] - pp[i][0], pp[i + 1][1] - pp[i][1]); i += 1
+                j = min(len(pp) - 1, i + 3)
+                hx, hy = pp[j][0] - pp[max(0, i - 3)][0], pp[j][1] - pp[max(0, i - 3)][1]
+                n = math.hypot(hx, hy)
+                if n < 0.2:
+                    continue
+                hx, hy = hx / n, hy / n
+                o = dict(x=pp[i][0] + hx * 2.4, y=pp[i][1] + hy * 2.4,
+                         yaw=math.degrees(math.atan2(hy, hx)) + 90.0)
+                excl = [(q[K]["x"], q[K]["y"]) for q in base[other]["log"] for K in "AB"]
+                excl += [(q[K]["x"], q[K]["y"]) for q in r["log"][:r["hit"] + 1] for K in "AB"]
+                clear = dist_pts_to_box(excl, o)
+                if clear < MIN_CLEAR:
+                    continue
+                out.append(dict(variant=V, car=L, frac=fr, post_travel_m=round(D, 2), clearance_m=round(clear, 2), **o))
+    out.sort(key=lambda c: (-c["post_travel_m"], abs(c["frac"] - 0.45)))
+    return out
+
+
+def ground_z(world, x, y, z0):
+    try:
+        p = world.ground_projection(carla.Location(x, y, z0 + 5.0), 20.0)
+        if p is not None:
+            return p.location.z
+    except (RuntimeError, AttributeError):
+        pass
+    return z0
+
+
+def main():
+    n_pairs = int(sys.argv[1]) if len(sys.argv) > 1 else 6
+    out = os.path.expanduser(sys.argv[2] if len(sys.argv) > 2 else "~/seer_data/cases_obstacle")
+    os.makedirs(out, exist_ok=True)
+    have = sorted({d[:-3] for d in os.listdir(os.path.expanduser("~/seer_data/cases")) if d[-3:] in ("_tx", "_ty")})
+    want = [p for p in os.environ.get("PAIRS", "").split(",") if p] or have
+    client = carla.Client("localhost", 2000); client.set_timeout(60)
+    world = client.get_world()
+    town = world.get_map().name.split("/")[-1]
+    s = world.get_settings(); orig = world.get_settings()
+    s.synchronous_mode = True; s.fixed_delta_seconds = B.DT
+    s.substepping = True; s.max_substep_delta_time = 0.01; s.max_substeps = 10
+    world.apply_settings(s)
+    log = open(os.path.join(out, "..", "obstacle_log.jsonl"), "a")
+    try:
+        m, bp = world.get_map(), world.get_blueprint_library()
+        specs = {x["pair_id"]: x for x in S.matrix(m, town="t10" if "Town10" in town else town.lower())}
+        # tbone first: the side-street car is shoved furthest after contact
+        order = sorted([p for p in want if p in specs], key=lambda p: (not p.startswith("tbone"), p))
+        done = 0
+        for pid in order:
+            if done >= n_pairs:
+                break
+            if os.path.exists(os.path.join(out, pid + "_tx")):
+                print("exists", pid); done += 1; continue
+            t0 = time.time()
+            spec, rec = specs[pid], dict(pair_id=pid)
+            pl = B.plan(m, spec)
+            if pl is None or not pl["cams"]:
+                continue
+            base = {}
+            for V in ("X", "Y"):
+                r = run_obs(world, bp, spec, pl["spawns"], pl["cams"][0], V, None)
+                if not r["ok"]:
+                    break
+                base[V] = r
+            if len(base) < 2:
+                rec["why"] = "baseline run failed"; print(json.dumps(rec), flush=True); log.write(json.dumps(rec) + "\n"); continue
+            cands = candidates(base)
+            rec["n_cands"] = len(cands)
+            why = "no clear van placement"
+            for cand in cands[:3]:
+                cand["z"] = ground_z(world, cand["x"], cand["y"], pl["z0"])
+                # camera: keep the van in frame too
+                must = []
+                for V in ("X", "Y"):
+                    for L in "AB":
+                        p = base[V]["pre"][L]; must += B.car_box(p["x"], p["y"], p["yaw"])
+                        p = base[V]["rest"][L]; must += [(p["x"], p["y"])]
+                c = pl["center"]
+                must += [(c[0] + dx, c[1] + dy) for dx in (-7, 7) for dy in (-7, 7)] + van_box(cand)
+                cams = B.choose_cameras(c, pl["z0"], must)
+                if not cams:
+                    why = "van not framable"; continue
+                for cam_tf in cams:
+                    pl["cam_tf"] = cam_tf
+                    runs, why, retry = {}, None, False
+                    for V in ("X", "Y"):
+                        try:
+                            r = run_obs(world, bp, spec, pl["spawns"], cam_tf, V, cand)
+                        except RuntimeError as e:
+                            why = f"{V}: {e}"; break
+                        if not r["ok"]:
+                            why = f"{V}: {r['why']}"; break
+                        bad = B.check(pl, r)
+                        if bad:
+                            why, retry = f"{V}: {bad[0]}", bad[1]; break
+                        runs[V] = r
+                    if not retry:
+                        break
+                if why:
+                    continue
+                V, L, oth = cand["variant"], cand["car"], "Y" if cand["variant"] == "X" else "X"
+                ft = runs[V].get("obs_first_tick")
+                shift = {v: {K: round(math.hypot(runs[v]["rest"][K]["x"] - base[v]["rest"][K]["x"],
+                                                 runs[v]["rest"][K]["y"] - base[v]["rest"][K]["y"]), 2) for K in "AB"}
+                         for v in ("X", "Y")}
+                dpre = max(math.hypot(runs["X"]["pre"][K]["x"] - runs["Y"]["pre"][K]["x"],
+                                      runs["X"]["pre"][K]["y"] - runs["Y"]["pre"][K]["y"]) for K in "AB")
+                if ft is None:
+                    why = "van never touched"; continue
+                if ft < runs[V]["hit"]:
+                    why = "van touched before car-car contact"; continue
+                if runs[oth].get("obs_first_tick") is not None:
+                    why = "van touched in both variants"; continue
+                if shift[V][L] < 2.0:
+                    why = f"van did not change outcome ({shift[V][L]} m)"; continue
+                if dpre > 0.3:
+                    why = f"pre states differ {dpre:.2f} m"; continue
+                ids = B.write_cases(out, spec, pl, runs, town, "heldout")
+                Hg = B.ground_to_pixel_H(pl["cam_tf"], pl["z0"])
+                for cid, meta, truth in ids:
+                    d = os.path.join(out, cid)
+                    uv = B.project(Hg, cand["x"], cand["y"])
+                    meta["brake_delay_s"] = BRAKE_DELAY * B.DT
+                    meta["obstacle"] = dict(kind="parked van", model=OBS_MODEL, colour="white",
+                                            pose=dict(x=round(cand["x"], 3), y=round(cand["y"], 3), yaw=round(cand["yaw"], 2)),
+                                            pixel=[round(uv[0], 1), round(uv[1], 1)],
+                                            blocks_variant=V, blocks_car=L,
+                                            rest_shift_vs_no_obstacle_m=shift,
+                                            no_obstacle_rest={v: {K: B.xyy(base[v]["rest"][K]) for K in "AB"} for v in ("X", "Y")})
+                    truth["obstacle_rest"] = {k: round(v, 3) for k, v in runs[meta["truth_variant"]]["obs_rest"].items()}
+                    json.dump(meta, open(f"{d}/meta.json", "w"), indent=1)
+                    json.dump(truth, open(f"{d}/truth.json", "w"), indent=1)
+                rec.update(cases=[i[0] for i in ids], cand=cand, shift=shift, first_van_tick=ft, hit=runs[V]["hit"])
+                done += 1
+                break
+            if why:
+                rec["why"] = why
+            rec["secs"] = round(time.time() - t0, 1)
+            print(json.dumps(rec), flush=True)
+            log.write(json.dumps(rec) + "\n"); log.flush()
+    finally:
+        for old in world.get_actors().filter("vehicle.*"):
+            old.destroy()
+        orig.synchronous_mode = False
+        world.apply_settings(orig)
+
+
+if __name__ == "__main__":
+    main()
