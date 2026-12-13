@@ -1,11 +1,15 @@
 """Re-run given dataset pairs with a low, oblique CCTV-style camera. Runs ON the VM next to CARLA.
 
   python3 rerender_oblique.py PAIR_ID [PAIR_ID ...]          # -> ~/seer_data/cases_oblique/<case_id>/
-  OUT=~/seer_data/cases_oblique DEV_PAIRS=id1,id2 python3 rerender_oblique.py ...
+  OUT=~/seer_data/cases_oblique CASES=~/seer_data/cases DEV_PAIRS=id1,id2 python3 rerender_oblique.py ...
+  HEIGHTS=12,15,18,22 PITCHES=-35,-40,-45,-50 FOV=90   # camera sweep (defaults shown)
+
+The spec is rebuilt from CASES/<pair>_tx (truth.json spec + meta junction), so pair ids from older scenarios.py
+runs still work; the run is skipped if the planned pre-crash poses differ from the case's by more than 2 m.
 
 Same scenario spec, spawns and variants as build_dataset.py (it imports plan/run_episode/check/write_cases),
-only the camera differs: 8-12 m high, pitched 25-40 deg down, aimed at the planned contact point, so the cars
-are several times larger than in the 21-28 m / 62 deg overhead view. Each episode is re-simulated, so rest
+only the camera differs: 12-22 m high, pitched 35-50 deg down, aimed at the centroid of both pre-crash cars and the
+contact area: a CCTV-mast view, lower and more oblique than the 21-28 m / 62 deg overhead view. Each episode is re-simulated, so rest
 poses can differ by a few cm from data/cases; truth.json in the oblique folder is self-consistent
 (pixel_to_ground is the oblique camera's ground homography). meta.json gets camera.preset = "oblique".
 Never calls load_world.
@@ -21,13 +25,18 @@ import carla
 import build_dataset as B
 import scenarios as S
 
-HEIGHTS = (9.0, 8.0, 10.0, 12.0)
-PITCHES = (-30.0, -25.0, -35.0, -40.0)
+HEIGHTS = tuple(float(x) for x in os.environ.get("HEIGHTS", "12,15,18,22").split(","))
+PITCHES = tuple(float(x) for x in os.environ.get("PITCHES", "-35,-40,-45,-50").split(","))
+B.FOV = float(os.environ.get("FOV", B.FOV))   # also used for the camera blueprint, K() and meta.json
 YAWS = (0, 90, 180, 270, 45, 135, 225, 315)
 
 
-def oblique_cameras(center, z0, must, n=6):
-    """Candidate oblique framings, lowest/flattest first, that keep `must` (ground points) in frame."""
+def oblique_cameras(center, z0, must, n=10):
+    """Candidate oblique framings, lowest/flattest first, that keep `must` (ground points) in frame.
+    Aimed at the centroid of `must` (both pre-crash cars + the contact area), not the contact point alone."""
+    cx = sum(p[0] for p in must) / len(must)
+    cy = sum(p[1] for p in must) / len(must)
+    center = (cx, cy, center[2])
     out = []
     for z in HEIGHTS:
         for pitch in PITCHES:
@@ -36,6 +45,29 @@ def oblique_cameras(center, z0, must, n=6):
                 if B.inside(B.ground_to_pixel_H(tf, z0), must, 40):
                     out.append(tf)
     return out[:n]
+
+
+def spec_from_case(specs, case_dir):
+    """Rebuild a pair's spec from its own case files: paths from any matrix entry with the same kind, junction and
+    speed index (the junction layout fixes the two paths), runner and speeds from truth.json's spec. Needed because
+    the runner letter in matrix() alternates differently now, so old pair_ids are not found by name."""
+    meta = json.load(open(os.path.join(case_dir, "meta.json")))
+    ts = json.load(open(os.path.join(case_dir, "truth.json")))["spec"]
+    vi = meta["pair_id"].split("_v")[-1].split("_")[0]
+    for x in specs.values():
+        if x["kind"] == ts["kind"] and str(x["junction"]) == str(meta["junction"]) and x["pair_id"].split("_v")[-1].split("_")[0] == vi:
+            return dict(x, pair_id=meta["pair_id"], runner=ts["runner"], v_main=ts["v_main"], v_run=ts["v_run"])
+    return None
+
+
+def pre_mismatch(spec, pl, case_dir):
+    """Max distance (m) between the planned pre-crash poses and the case's logged pre poses."""
+    t = json.load(open(os.path.join(case_dir, "truth.json")))
+    pts = must_points(spec, pl)
+    planned = [((p[0][0] + p[3][0]) / 2, (p[0][1] + p[3][1]) / 2) for p in (pts[0:4], pts[4:8])]
+    R, O = spec["runner"], "B" if spec["runner"] == "A" else "A"
+    want = [(t["pre"][O]["x"], t["pre"][O]["y"]), (t["pre"][R]["x"], t["pre"][R]["y"])]
+    return max(math.hypot(a[0] - b[0], a[1] - b[1]) for a, b in zip(planned, want))
 
 
 def must_points(spec, pl):
@@ -58,6 +90,7 @@ def main():
     if not ids:
         sys.exit(__doc__)
     out = os.path.expanduser(os.environ.get("OUT", "~/seer_data/cases_oblique"))
+    cases_in = os.path.expanduser(os.environ.get("CASES", "~/seer_data/cases"))
     os.makedirs(out, exist_ok=True)
     dev = set(filter(None, os.environ.get("DEV_PAIRS", "leftturn_t10_j189a_v0_rA,tbone_t10_j23b_v0_rB,"
                                                          "tbone_t10_j23a_v0_rA").split(",")))
@@ -80,10 +113,17 @@ def main():
         for pid in ids:
             t0 = time.time()
             rec = dict(pair_id=pid)
+            case_dir = os.path.join(cases_in, pid + "_tx")
             spec = specs.get(pid)
+            if os.path.exists(case_dir):
+                spec = spec_from_case(specs, case_dir) or spec
             pl = B.plan(m, spec) if spec else None
+            if pl is not None and os.path.exists(case_dir):
+                rec["pre_mismatch_m"] = round(pre_mismatch(spec, pl, case_dir), 2)
+                if rec["pre_mismatch_m"] > 2.0:
+                    pl = None
             if pl is None:
-                rec["why"] = "unknown pair_id or no plan"
+                rec["why"] = "no matching spec/plan" + (f" (pre mismatch {rec['pre_mismatch_m']} m)" if "pre_mismatch_m" in rec else "")
                 print(json.dumps(rec), flush=True); log.write(json.dumps(rec) + "\n"); continue
             cams = oblique_cameras(pl["center"], pl["z0"], must_points(spec, pl))
             why = "no oblique framing keeps both cars in view"
