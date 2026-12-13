@@ -1,0 +1,111 @@
+# PAN as judge: can FastPAN2's own replays pick the true story?
+
+Status log (newest first). Final table and go/no-go at the end once runs finish.
+
+## 12:15 interim: self-consistency vote arm running (priority)
+
+- New arm (user request): S1 at K = 10 paired seeds (seed k used for story A and story B from the same start frame) on
+  3 dev + 11 held-out pairs. Each seed votes for the story whose ending is closer to the aftermath (frozen feature
+  `full`, valid-only; a seed abstains if either clip is invalid). Call only if the one-sided exact sign test on the
+  non-abstaining votes gives p < 0.1 (8/10 -> 0.055, 7/10 -> 0.17, 6/7 -> 0.063, 5/5 -> 0.031), else "can't tell".
+  Code: `pan_judge.score.vote_decision`, table from `python3 -m pan_judge.report`.
+- Early read (K = 6, partly scored): no pair called on dev (0/3, all can't tell); on held-out, cases do get called, but
+  e.g. tbone_t10_j189a_v0_rA votes A 5-1 when B is true and A 6-0 when A is true: high agreement there is PAN's story bias
+  (one story's endings sit nearer the wreck area whatever the truth), not evidence. Agreement vs correctness is
+  tracked per case for the calibration line.
+- Throughput: the laptop is at load average ~380, so clip scoring (not Reactor) is the bottleneck; scorer now runs
+  10 single-threaded workers with S1 first. The concurrent-session quota (5 across all agents) refused 6 clips;
+  they are requeued automatically (never charged).
+- Queue after S1 K = 10: E5 chain (dev), E4 fill (dev), S2 K = 6 (held-out), E3 oblique on the one oblique pair.
+
+## 12:05 interim: oblique re-render fix ready for the VM
+
+`carla/rerender_oblique.py` (commit "fix(carla): rebuild oblique ...") now rebuilds each spec from
+`~/seer_data/cases/<pair>_tx` (truth.json `spec` for runner/speeds, meta `junction` + the pair's speed index for the
+paths), so old pair ids work; it skips a pair if the planned pre-crash poses differ from the case's by more than 2 m
+(printed as `pre_mismatch_m`). Camera: CCTV mast 12/15/18/22 m, pitch -35/-40/-45/-50, aimed at the centroid of both
+pre-crash cars and the contact area, up to 10 framings tried per pair. FOV stays 90 by default (`FOV=100` to widen).
+
+```
+cd <carla dir on VM>
+CASES=~/seer_data/cases python3 rerender_oblique.py tbone_t10_j23b_v0_rB leftturn_t10_j189a_v0_rA tbone_t10_j23a_v0_rA \
+  tbone_t10_j189a_v0_rA tbone_t10_j23c_v0_rA sideswipe_t10_j10_v1_rA leftturn_t10_j189a_v1_rA \
+  leftturn_t10_j189b_v0_rA tbone_t10_j189a_v0_rB sideswipe_t10_j10_v1_rB
+```
+(leftturn_t10_j532a_v0_rA already exists at the old 8-12 m setting; add it to the list to overwrite it at the new
+height so all oblique cases share one camera rule.)
+
+Early finding (dev + first held-out clips): **the seed moves PAN's endings more than the story does.** Same seed,
+different story: median 4.1 m between endings (S1, 21 seed pairs; 6 of 21 within 1 m); same story, different seed: 5.9 m
+(`python3 -m pan_judge.sensitivity`). The story signal is under the seed noise, which is why paired-seed scoring (E6)
+is tracked.
+
+## 11:58 interim: clips running
+
+- E2 (more seeds + physics filter): S1 then S2 at K = 6 per story on the 11 held-out pairs + third dev pair
+  (288 clips, `python3 -m pan_judge.gen`), scored in parallel as they land (`python3 -m pan_judge.score_clips --watch`).
+  Picker frozen on dev before held-out scoring: tracker-valid + cars meet + no per-frame jump over 3 m (24 fps).
+  On dev the picker removes few clips (S1 26 -> similar), and "pick" rows did not beat plain valid on dev
+  (S1 pick full 0/3 vs valid 1/3), so it is reported as a secondary row only.
+- Dev zero-clip control: the S2 captions' own sim rest poses alone flip 2/2 dev pairs (end error 3.9 m true vs 8.5 m false),
+  while PAN rendering those captions lands 9.3 m / 10.3 m. On dev, S2's flips are inherited from the sim.
+- E4 (S1 wording + 8-10 s "both drivers brake to a stop and stay stopped"): 36 clips on the 3 dev pairs.
+- E5 (chaining): Reactor's minimum clip is 5 s but time to contact is about 2.5 s, so clip 1 cannot end at contact.
+  Workaround: clip 2 starts from each S1 clip's own frame 0.3 s before its cars first meet (from its own track, never the
+  aftermath) with one shared contact-moment caption; about 36 clips on the 3 dev pairs.
+- E3: re-render script committed; `data/cases_oblique/` not present yet. Tracker gate ready
+  (`python3 -m pan_judge.track_check <dir>`; overhead set: pre 0.70 m, rest 0.41 m median error).
+- E6 (declared now, before held-out results are read): seed-paired comparison, i.e. per seed the sign of
+  D(story A seed s) - D(story B seed s), majority over seeds; exploratory row only.
+
+## 11:50 interim: E1 done (zero new clips), scoring rule frozen before any held-out clip is scored
+
+E1 (`python3 -m pan_judge.e1`, rows in `docs/pan-judge-e1.json`): the 2 dev pairs' existing clips
+(S0 3 seeds, S1 6, S2 6, S4 3 per story) re-scored pairwise. About 370 feature x aggregate x filter
+configurations on n = 2 pairs, so any 2/2 is expected by chance (25% per pair for random picks): hypotheses only.
+
+| Strategy | Clips | full / median / valid | disp / median / valid | pos | head | rel (between cars) | mid |
+|---|---|---|---|---|---|---|---|
+| S0 | 12 | 0/2 (1 no call) | 1/2 (1 no call) | 0/2 | 0/2 | 0/2 | 1/2 |
+| S1 | 24 | 1/2 (1 wrong flip) | 2/2 | 1/2 | 0/2 (2 wrong) | 0/2 | 1/2 |
+| S2 (outcome caption) | 24 | 2/2 | 2/2 | 2/2 | 2/2 | 0/2 | 1/2 |
+| S4 | 12 | 0/2 (1 no call) | 0/2 | 0/2 | 0/2 | 0/2 | 0/2 |
+
+`disp` is per-car position error divided by that car's true travel from the pre-crash pose (min 3 m):
+algebraically (e - pre) - (t - pre) = e - t, so it is position error that weights the car that barely moved more.
+Not a direction feature. Relative pose between the cars alone (`rel`) carries no signal on dev.
+"err T/F" in the JSON is the max over the two cars (why S0 reads about 21 m vs the lab's 13.7 m mean-car figure).
+
+**Frozen for held-out (committed before any held-out clip is scored):**
+- Primary: feature `full` (playbook D), aggregate median, clips = tracker-valid only, min 2 valid per story, else no call.
+- Secondary (dev-chosen): feature `disp`, median, valid only.
+- Arms reported separately, never pooled: S1 (story-only physics wording: the "PAN judges" arm) and S2
+  (sim-written outcome caption). S2 gets a zero-clip control: the same flip rule on the caption's own `sim_rest`;
+  if that alone flips, an S2 win belongs to the sim, not PAN.
+- Held-out pairs (fixed rule: the 4 in the re-render request, then next alphabetically per type):
+  tbone_t10_j189a_v0_rA, leftturn_t10_j532a_v0_rA, tbone_t10_j23c_v0_rA, sideswipe_t10_j10_v1_rA,
+  leftturn_t10_j189a_v1_rA, leftturn_t10_j189a_v1_rB, leftturn_t10_j189b_v0_rA, tbone_t10_j189a_v0_rB,
+  tbone_t10_j189a_v2_rB, tbone_t10_j189b_v2_rA, sideswipe_t10_j10_v1_rB (11 pairs). Third dev pair:
+  tbone_t10_j23a_v0_rA. `sideswipe_t10_j10_v0_rA` (separable: false) is excluded from accuracy.
+
+## 11:55 interim: oblique re-render request (E3) is ready for the VM
+
+`carla/rerender_oblique.py` re-runs given pairs with the same spec, spawns and X/Y variants as
+`carla/build_dataset.py` (stream/carla version: it imports `plan`, `run_episode`, `check`, `write_cases`),
+with only the camera changed: 9 m (then 8, 10, 12 m) above the junction, pitched 30 deg down (then 25, 35, 40),
+aimed at the planned contact point, first of 8 yaws that keeps both pre-crash cars and +-6 m around the contact
+point in frame; falls back to the next framing if a car is hidden or out of frame (same `check` as the dataset).
+`truth.json` gets the oblique camera's `pixel_to_ground`; `meta.json` gets `camera.preset = "oblique"`.
+
+Run on the VM (from the folder with build_dataset.py and scenarios.py):
+
+```
+cd ~/seer/carla   # wherever build_dataset.py lives on the VM
+python3 rerender_oblique.py leftturn_t10_j189a_v0_rA tbone_t10_j23b_v0_rB \
+    tbone_t10_j189a_v0_rA leftturn_t10_j532a_v0_rA tbone_t10_j23c_v0_rA sideswipe_t10_j10_v1_rA
+# then, from the laptop:
+rsync -av <vm>:~/seer_data/cases_oblique/ /Users/mns/developer/pan2-setup/data/cases_oblique/
+```
+
+First two ids are the dev pairs, the other four are held-out (2 T-bone, 1 left turn, 1 sideswipe).
+Any further pairs can be appended; each pair is two CARLA episodes (about 20-40 s).
