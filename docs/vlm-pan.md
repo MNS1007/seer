@@ -1,6 +1,7 @@
 # PAN as a tool for the reasoner: does showing a VLM FastPAN2's replays help it pick the true story?
 
-Status: protocol fixed before any V+P call (13:58). Results are added below it after the runs.
+Status: protocol committed before any V+P call (commit b3de890, 13:45; first V+P call 13:46). Results are added
+below it after the runs. Section times below are commit times from `git log`.
 
 ## Starting point (known before this protocol)
 
@@ -70,7 +71,10 @@ Models: gpt-6.3-astra (effort high, the client default; images sent at the API d
 gemini-4-carbon (default thinking). Fable only if time. Cache: runs/vlm_pan/ (one json per call).
 Never shown to any model: truth.json, false_aftermath.png, clip.mp4, meta.json beyond car colours.
 
-## Addendum 14:05 (before any screening call and before any held-out V+P result was read)
+## Addendum (commit 02cb6a1, 13:53; before any screening call)
+
+At this point Astra's full-evidence V+P verdicts (22/22) had been printed and read; no degraded-condition V+P
+result existed yet.
 
 The w24 rule above picked W = 24 (Astra calibration 96 px 28/28, 48 px 28/28, 24 px 25/28), so the low-res arm has
 little headroom. More degradations, each applied identically to V, V+P and shuffled:
@@ -103,7 +107,9 @@ then PAN replays (prompt builder "rich", K = 4 per story, Reactor concurrency 2)
 (not only V failures, so the comparison is not selected on V's errors; V-failure pairs reported as a subset).
 Reported separately from the degraded-evidence conditions.
 
-## Addendum 14:20 (Gemini outage; more calibration conditions; held-out V+P results not yet read)
+## Addendum (commit 6ec7b44, 14:03; Gemini outage; more calibration conditions)
+
+At this point only full-evidence V+P results (Astra) had been read; no degraded-condition held-out V+P result was read.
 
 - gemini-4-carbon returns HTTP 402 (prepaid credits used up) since about 13:50; every Carbon call after that failed
   (195 records, moved to runs/vlm_pan/failed_carbon_402/, never scored). **Second model is now claude-fable-5-2**
@@ -119,7 +125,7 @@ Reported separately from the degraded-evidence conditions.
   car, from its start-frame pose only), K = 4 per story, seeds 1-4, no tracker filter (the tracker is not validated with
   a third vehicle), Reactor concurrency 2.
 
-## Calibration screening result and selection (14:12, before any held-out run of these conditions)
+## Calibration screening result and selection (commit 4db1fc1, 14:12, before any held-out run of these conditions)
 
 V only, accuracy over all calibration cases / pair flips (wrong verdicts in brackets):
 
@@ -140,14 +146,14 @@ Selected for held-out by the 14:05 rule: **w24, ns_crop, ns_w24** (obl_ns misses
 Gemini outage window: HTTP 402 from about 13:50 to about 14:10; Carbon is back and is being run on held-out and on
 the calibration screen for the selected conditions.
 
-## Addendum 14:35: post-hoc placebo arm (added after seeing that shuffled = V+P under ns_w24 / w24 for Astra)
+## Addendum (commit 6132dcc, 14:25): post-hoc placebo arm (added after seeing that shuffled = V+P under ns_w24 / w24 for Astra)
 
 `sham`: identical prompt and PAN wording, but each of the 8 replays is shown at its **first** frame (the start of the
 PAN clip, before any motion), so the model gets 8 extra sharp views of the scene in PAN's rendering but no predicted
 ending. Astra only, ns_w24 and w24, held-out. Labelled post-hoc. If sham recovers as much as V+P, the gain comes from
 extra images / scene reference, not from what PAN predicts.
 
-## Addendum 14:45: hard sets (each reported separately, never pooled with held-out)
+## Addendum (commits 6f3aceb 14:28, 5da144c 14:35): hard sets (each reported separately, never pooled with held-out)
 
 - Cache keys include the condition (`obst`, `hard`), so obstacle calls never reuse main-dataset entries with the same
   case id; images are read from data/cases_obstacle/ (checked: the built image paths point there).
@@ -159,13 +165,15 @@ extra images / scene reference, not from what PAN predicts.
   pair flips the key one; V-failure pairs reported as a subset, but all pairs are run.
 - **Post-hoc placebo `sham`** (14:35) result on held-out is reported with the main table.
 
-## Results (15:05). Numbers from docs/vlm-pan.json (`python3 -m vlm_pan.run score`)
+## Results (commit f9b0118, 14:58; revised after review). Numbers from docs/vlm-pan.json (`python3 -m vlm_pan.run score`)
 
-**Answer: no. PAN's replays do not measurably help a frontier VLM pick the true story.** Where adding replays
-helps (Astra on a blurred aftermath), the shuffled-label control and the post-hoc sham placebo (replay *first* frames,
-with no predicted ending) help exactly as much. So the gain comes from showing 8 extra images, not from what PAN predicts
-for each story. Where the model does follow the labels (Fable), PAN's labelled replays push it toward the wrong story
-more often than the right one.
+**Answer: no. PAN's replays, shown as last-frame stills, do not measurably help a frontier VLM pick the true
+story** (the inline-video arm was never run). Where adding replays helps (Astra on a blurred aftermath), the
+shuffled-label control and the post-hoc sham placebo (replay *first* frames, so no predicted ending) help exactly as
+much. So the gain comes from the extra images and/or the added prompt paragraph (sham carries both), not from what PAN
+predicts for each story. Astra's whole V shortfall was abstention (0 wrong), so sham, not V, is the fair baseline for
+it, and V+P = sham. For Fable, V+P vs shuffled has no consistent direction (+2, -2, -1, -2 cases across w24, ns_crop,
+ns_w24, after_only); differences are 1 to 3 cases and not significant at n = 22.
 
 ### Held-out (11 frozen pairs, 22 cases). Cell = correct / 22 (wrong, abstain), pair flips / 11
 
@@ -184,18 +192,19 @@ more often than the right one.
 
 Wilson 95% on pair flips, ns_w24 / astra: V 0.10-0.57, V+P 0.74-1.00, shuffled 0.74-1.00, sham 0.74-1.00 (the
 V -> V+P jump is real, but the controls make the same jump). Accuracy on decided calls is 1.00 for Astra in every arm
-except after_only. Mean confidence drops slightly with replays (for example full / astra 0.97 -> 0.96).
+except after_only and the ns_crop shuffled arm (1 wrong). Mean confidence drops slightly with replays (for example full / astra 0.97 -> 0.96).
 
 - **Do-no-harm on clean evidence:** 0 of 44 calls changed (Astra and Fable). PAN neither helps nor hurts at ceiling.
 - **Astra:** every gain (w24 +4, ns_w24 +10, after_only +6) is abstentions turned into right calls, and the shuffled
   labels give the same gain (0 verdicts changed between V+P and shuffled under w24 and ns_w24). Its reasoning in the
   shuffled arm credits "statement B's replays" for the true story even when those images are story A's: the replays
   are used as after-the-fact support, not as evidence.
-- **Fable:** replays hurt under ns_crop (3 right -> wrong), ns_w24 (1 wrong, 2 abstain) and after_only (5 right ->
-  wrong, 3 wrong -> right). Fable does follow the labels (8 verdicts change under after_only when they are shuffled),
-  and the correctly labelled replays are the *worse* arm (17 vs 19 right). This matches pan-judge: one story's endings
-  sit nearer the wreck for both truths, so the replays carry a story bias rather than a signal.
-- **Carbon:** not in the held-out table. The 402 outage ran 13:50-14:10. From about 14:50 the project hit its
+- **Fable:** V+P scores below V under ns_crop (3 right -> wrong), ns_w24 (1 wrong, 2 abstain) and after_only (5
+  right -> wrong, 3 wrong -> right), and above V under w24 (+1). The labels do move some verdicts (8 change under
+  after_only when shuffled), but the direction is not consistent across conditions, and these are 1 to 3 case
+  differences at n = 22 (see the rerun-noise addendum). Consistent with pan-judge (story text moves PAN's endings less
+  than the seed does), there is no sign of a usable per-story signal.
+- **Carbon:** not in the held-out table, and its equal-travel row (only 1 pair complete) is left out. The 402 outage ran 13:50-14:10. From about 14:50 the project hit its
   monthly spending cap (HTTP 429), so Carbon's held-out arms are incomplete; failed calls are never scored.
 
 ### Product-level row (secondary): verdict only when the VLM and physics ABC (eps 3 m) agree, else refer
@@ -231,6 +240,7 @@ Where Seer with PAN refers less (Astra), the shuffled and sham arms would do the
 
 V is at ceiling on every hard set for Astra and Fable, so there is no room for PAN to help. On the one place with
 errors (Carbon, chain) the labelled replays made it worse and the shuffled ones better: n = 2 pairs, an anecdote.
+Carbon's equal-travel row is omitted (only 1 of 5 pairs complete before the spending cap).
 
 ### Caveats
 
