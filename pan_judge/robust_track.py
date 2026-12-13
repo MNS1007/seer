@@ -1,4 +1,8 @@
-"""Track-by-association ending extraction that ignores extra cars PAN adds.
+"""Track-by-association ending extraction that ignores extra cars PAN adds. REJECTED, kept for the record.
+
+Result (12:30): it turned 10 of 12 invalid seeds on the first dev pair valid, but on visual check of the rescued
+endings the blue car had really vanished and the growing gate latched onto background blobs (a shop awning, a
+crosswalk). Invalidations in these clips come from vanished/recoloured cars, not from extra cars stealing the match.
 
   python3 -m pan_judge.robust_track [--root runs/physics_lab] [--workers 4] [--only-invalid]
 
