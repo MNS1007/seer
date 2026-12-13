@@ -38,7 +38,8 @@ export default function CorroborationRows({ c, done }: { c: Corroboration; done:
       <div className={s.row}>
         <div className={s.who}><b>Witness</b><span>FastPAN2</span></div>
         <div className={s.what}>
-          {w ? <p className={s.main}>{w.pick && <i className={`sw ${w.pick}`} />}{w.text}</p> : <p className={s.wait}>{done ? "Not recorded for this run" : "Replaying both stories"}</p>}
+          {w ? <p className={s.main} title={w.tip}>{w.pick && <i className={`sw ${w.pick}`} />}{w.text}</p> : <p className={s.wait}>{done ? "Not recorded for this run" : "Replaying both stories"}</p>}
+          {w?.detail && <p className={s.detail} title={w.tip}>{w.detail}</p>}
           <p className={s.note}>What the witness says.{w && final && final !== "refer" ? (w.pick ? (w.pick === final ? " It agrees with the verdict." : " It disagrees with the verdict.") : " It does not decide.") : ""}</p>
         </div>
       </div>

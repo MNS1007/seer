@@ -50,7 +50,8 @@ export type Side = "A" | "B";
 export interface Corroboration {
   physics?: { P_A?: number | null; log10_LR?: number | null; pick?: Side | null; accepted?: { A?: number; B?: number }; n_per_story?: number } | null;
   vlm?: { pick?: Side | null; confidence?: number | null; reasoning?: string | null; model?: string | null } | null;
-  witness?: { votes_A?: number; votes_B?: number; pick_or_none?: Side | null; agrees_with_final?: boolean | null } | null;
+  witness?: { votes_A?: number; votes_B?: number; pick_or_none?: Side | null; agrees_with_final?: boolean | null;
+    seed_set?: string; median_D?: { A?: number | null; B?: number | null }; n_valid?: { A?: number; B?: number }; perm_p?: number | null } | null;
   final?: Side | "refer" | null;
   rule?: string | null;
 }
