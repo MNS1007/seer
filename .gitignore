@@ -1,0 +1,9 @@
+__pycache__/
+*.pyc
+.env
+# generated media and local notes
+runs/
+carla_out/
+research/
+PLAYBOOK.md
+*.mp4
