@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
 import { useRun } from "../lib/run";
-import { hygieneNotes, replacedBy, armClips, carName, isStory, tagOf, validity, type Validity } from "../lib/clips";
+import { hygieneNotes, replacedBy, rerollOf, armClips, carName, isStory, tagOf, validity, type Validity } from "../lib/clips";
 import type { Clip } from "../lib/types";
 import { useInspector } from "./Inspector";
 import RerollToggle from "./RerollToggle";
@@ -11,7 +11,7 @@ import Scrub from "./Scrub";
 import s from "./FocusFork.module.css";
 
 const RANK: Record<Validity, number> = { match: 0, valid: 1, warn: 2, observing: 3, bad: 4, pending: 5 };
-const best = (list: Clip[]) => [...list].sort((a, b) => +!!replacedBy(a) - +!!replacedBy(b) || RANK[validity(a).kind] - RANK[validity(b).kind] || (a.seed ?? 0) - (b.seed ?? 0))[0];
+const best = (list: Clip[], first = false) => [...list].sort((a, b) => (first ? +!!rerollOf(a) - +!!rerollOf(b) : +!!replacedBy(a) - +!!replacedBy(b)) || RANK[validity(a).kind] - RANK[validity(b).kind] || (a.seed ?? 0) - (b.seed ?? 0))[0];
 
 /**
  * Focus view: one replay of each story plays large, side by side; the other seeds wait in a
@@ -19,7 +19,7 @@ const best = (list: Clip[]) => [...list].sort((a, b) => +!!replacedBy(a) - +!!re
  * No fan lines here: the role-coloured top edges and the A-left, B-right layout carry the fork.
  */
 export default function FocusFork() {
-  const { run, clips, allClips } = useRun();
+  const { run, clips, allClips, firstRolls } = useRun();
   const { open } = useInspector();
   const why = (n: string) => hygieneNotes(allClips.find((c) => c.name === n) || ({} as any));
   const nav = useNavigate();
@@ -29,7 +29,7 @@ export default function FocusFork() {
   const [pick, setPick] = useState<Record<string, string | null>>({ A: null, B: null });
 
   const lists = useMemo(() => ({ A: armClips(clips, "A"), B: armClips(clips, "B") }), [clips]);
-  const focus = (arm: "A" | "B") => lists[arm].find((c) => c.name === pick[arm]) || best(lists[arm]);
+  const focus = (arm: "A" | "B") => lists[arm].find((c) => c.name === pick[arm]) || best(lists[arm], firstRolls);
   const fA = focus("A"), fB = focus("B");
   // a new run resets the choice
   useEffect(() => setPick({ A: null, B: null }), [run?.summary.case_id, run?.summary.run_id]);

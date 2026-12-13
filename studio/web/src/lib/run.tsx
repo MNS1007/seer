@@ -1,6 +1,6 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { api, post } from "./api";
-import { replacedBy } from "./clips";
+import { replacedBy, rerollOf } from "./clips";
 import type { Clip, EngineEvent, RunPayload, RunSummary, Verdict } from "./types";
 
 type Status = "idle" | "live" | "finished" | "error";
@@ -13,6 +13,8 @@ interface RunState {
   clips: Clip[];
   allClips: Clip[];
   rerolled: number;
+  /** The witness scored the first rolls (R3 runs): show those, hide the re-rolls. */
+  firstRolls: boolean;
   showRerolled: boolean;
   setShowRerolled: (b: boolean) => void;
   events: EngineEvent[];
@@ -125,11 +127,13 @@ export function RunProvider({ children }: { children: ReactNode }) {
   }, [key, run, openRun, refreshRuns]);
 
   const allClips = useMemo(() => [...clipMap.values()], [clipMap]);
-  const rerolled = useMemo(() => allClips.filter((c) => replacedBy(c)).length, [allClips]);
-  const clips = useMemo(() => (showRerolled ? allClips : allClips.filter((c) => !replacedBy(c))), [allClips, showRerolled]);
+  const firstRolls = !!verdict?.corroboration?.witness?.seed_set;
+  const hidden = useCallback((c: Clip) => (firstRolls ? !!rerollOf(c) : !!replacedBy(c)), [firstRolls]);
+  const rerolled = useMemo(() => allClips.filter(hidden).length, [allClips, hidden]);
+  const clips = useMemo(() => (showRerolled ? allClips : allClips.filter((c) => !hidden(c))), [allClips, showRerolled, hidden]);
 
   const value: RunState = {
-    runs, key, run, clips, allClips, rerolled, showRerolled, setShowRerolled, events, verdict, status, notice, prior, revealed,
+    runs, key, run, clips, allClips, rerolled, firstRolls, showRerolled, setShowRerolled, events, verdict, status, notice, prior, revealed,
     setPrior, setRevealed, openRun, refreshRuns, replay, setNotice,
   };
   return <Ctx.Provider value={value}>{children}</Ctx.Provider>;
