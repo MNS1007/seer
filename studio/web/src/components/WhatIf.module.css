@@ -1,0 +1,55 @@
+/* compact ask form: sits in the Case page controls bar */
+.ask { display: flex; align-items: center; gap: var(--s3); position: relative; }
+.ask input[type="text"] { flex: 1; min-width: 0; height: 52px; font-size: var(--fs-lead); padding: 0 var(--s4); }
+.ask :global(.btn) { height: 52px; }
+.who { display: flex; border: var(--bw) solid var(--rule); border-radius: var(--r-control); padding: 2px; }
+.who button { display: inline-flex; align-items: center; gap: 6px; background: none; border: 0; height: 44px; font-size: var(--fs-lead); padding: 0 var(--s3);
+  border-radius: 3px; font-weight: var(--w-semi); color: var(--text-soft); cursor: pointer; }
+.who button[aria-checked="true"] { color: var(--text); box-shadow: inset 0 -2px 0 var(--text); }
+.who button:focus-visible { outline: 2px solid var(--rule-strong); outline-offset: 1px; }
+.err { position: absolute; top: 100%; left: 0; margin-top: 4px; font-size: var(--fs-meta); color: var(--state-bad); white-space: nowrap; }
+
+/* the answer: a large panel over the page */
+dialog.dialog { width: min(1760px, 95vw); }
+.wrap { display: flex; flex-direction: column; gap: var(--s5); padding: var(--s5) var(--s6) var(--s6); }
+.head { display: flex; align-items: flex-start; gap: var(--s5); }
+.head > div { flex: 1; min-width: 0; }
+.head h2 { font-size: var(--fs-h1); line-height: var(--lh-tight); text-wrap: balance; }
+.head p { margin-top: 4px; font-size: var(--fs-lead); }
+
+.steps { list-style: none; margin: 0; padding: 0 0 var(--s3); display: flex; gap: var(--s6); border-bottom: var(--bw) solid var(--rule); }
+.steps li { display: flex; align-items: baseline; gap: var(--s2); font-size: var(--fs-body); color: var(--text-soft); padding-bottom: 6px; }
+.steps li small { font-size: var(--fs-meta); font-variant-numeric: tabular-nums; }
+.steps li[data-state="done"] { color: var(--text); }
+.steps li[data-state="running"] { color: var(--text); font-weight: var(--w-semi);
+  background: repeating-linear-gradient(90deg, var(--text) 0 6px, transparent 6px 11px) bottom / 22px 2px repeat-x;
+  animation: crawl 900ms linear infinite; }
+.steps li[data-state="failed"] { color: var(--state-bad); text-decoration: line-through; }
+.steps .clock { margin-left: auto; color: var(--text); font-weight: var(--w-semi); font-variant-numeric: tabular-nums; }
+@keyframes crawl { to { background-position: 22px 100%; } }
+@media (prefers-reduced-motion: reduce) { .steps li[data-state="running"] { animation: none; } }
+
+.error { color: var(--state-bad); font-size: var(--fs-lead); }
+
+.pair { display: grid; grid-template-columns: 1fr 1fr 300px; gap: var(--s5); align-items: start; }
+.side { display: flex; flex-direction: column; gap: var(--s5); padding-top: 38px; }
+.side figure { margin: 0; }
+.pane { margin: 0; display: flex; flex-direction: column; gap: var(--s2); min-width: 0; }
+.pane figcaption { display: flex; align-items: center; gap: var(--s2); font-size: var(--fs-h3); font-weight: var(--w-semi); }
+.pane figcaption span { font-size: var(--fs-body); font-weight: var(--w-regular); color: var(--text-soft); }
+.screen { position: relative; aspect-ratio: 1248/704; border-radius: var(--r-frame); overflow: hidden; background: var(--well);
+  border-top: 4px solid var(--c); }
+.screen video { display: block; width: 100%; height: 100%; object-fit: cover; }
+.wait { position: absolute; inset: 0; display: grid; place-items: center; color: var(--text-soft); font-weight: var(--w-medium); }
+.rule { position: absolute; left: 0; right: 0; bottom: 0; height: 2px; background: var(--rule); overflow: hidden; }
+.rule::after { content: ""; position: absolute; inset: 0; width: 30%; background: var(--text); animation: slide 1.4s ease-in-out infinite; }
+@keyframes slide { from { transform: translateX(-100%); } to { transform: translateX(340%); } }
+@media (prefers-reduced-motion: reduce) { .rule::after { animation: none; width: 100%; opacity: .4; } }
+
+.read { display: grid; grid-template-columns: auto 1fr; column-gap: var(--s3); align-items: baseline;
+  padding-top: var(--s2); border-top: var(--bw) dashed var(--measure); }
+.read b { font-size: var(--fs-numeral); font-weight: var(--w-medium); line-height: 1; font-variant-numeric: tabular-nums; }
+.read span { font-size: var(--fs-lead); }
+.read small { grid-column: 2; font-size: var(--fs-body); color: var(--text-soft); font-variant-numeric: tabular-nums; }
+
+.verdict { font: 700 var(--fs-h2)/1.15 var(--font-display); letter-spacing: var(--track-display); max-width: 40ch; text-wrap: balance; }

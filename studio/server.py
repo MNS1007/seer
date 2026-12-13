@@ -25,6 +25,8 @@ Data root (cases + runs) defaults to the main repo; override with SEER_ROOT.
     POST /api/replay                       start studio/replay.py on a finished run
     GET  /api/sim/status                   is the CARLA MJPEG reachable on localhost:8080
     POST /api/sim/scenario                 shells out to $SEER_SIM_CMD (pluggable)
+    POST /api/whatif                       edit one story ("what if the red car did 40 mph"), render one FastPAN2 clip
+    GET  /api/whatif/{case}/{run}/{id}     poll: stage rewrite / render / measure / done, clip urls, distances
     GET  /files/<path under root>          raw files (range requests work, so videos seek)
 """
 from __future__ import annotations
@@ -898,6 +900,236 @@ async def sim_scenario(req: Request):
         parsed = None
     return {"ran": True, "returncode": p.returncode, "stdout": out[-4000:], "json": parsed,
             "stderr": p.stderr[-2000:], "seconds": round(time.time() - t0, 1)}
+
+
+# ----------------------------------------------------------------------------- what if (cross-examine the witness)
+# POST /api/whatif {case?, run, story, change} -> {id}; GET /api/whatif/{case}/{run}/{id} polls status.json.
+# Stages: rewrite (gpt edits the story JSON) -> render (one FastPAN2 clip, fixed seed) -> measure (observer).
+# The id is a hash of (case, run, story, change), so asking the same question again reuses the stored answer.
+
+WHATIF_SECONDS = 5
+WHATIF_SEED = 1000
+WHATIF_STAGES = [("rewrite", "Rewriting the story"), ("render", "Rendering with FastPAN2"), ("measure", "Measuring the ending")]
+_whatif_threads: dict[str, threading.Thread] = {}
+_obs_cache: dict[str, Any] = {}
+
+WHATIF_PROMPT = """You edit one driver's account of a two-car incident, already compiled into a structured story for a
+simulator. Car A is the {col_a} car and car B is the {col_b} car, whoever is telling the story (so "the {col_b} car"
+always means cars.B). Apply ONLY the change below; keep everything the change does not touch.
+The simulation starts at a still frame about 2.5 s before the cars' paths meet and now lasts {seconds} s: give each
+car timed actions from 0 to {seconds} with no gaps. Allowed actions: {actions}.
+"value" is a speed in mph for cruise/accelerate/pull_out/turn_*, otherwise null. Keep speed_mph (speed at the start
+frame) consistent with the actions' values. If the change is about stopping or waiting, use stop / wait / brake.
+Describe only what each driver does. Never use outcome words (collide, crash, hit, impact, strike, spin, rest,
+damage, wreck) anywhere. Return JSON with exactly the same shape as the story.
+
+Story (driver {teller}'s account):
+{story}
+
+Change to apply: "{change}"
+"""
+
+
+def _seer():
+    for p in (str(CODE_ROOT), str(ROOT)):
+        if p not in sys.path:
+            sys.path.insert(0, p)
+    from seer import captions as c, engine as e, judge as j, llm as l, observe as o, reactor as r, stories as st  # type: ignore
+    from pan_prompts import builder as b  # type: ignore
+    return {"captions": c, "engine": e, "judge": j, "llm": l, "observe": o, "reactor": r, "stories": st, "builder": b}
+
+
+def _whatif_dir(case: str, run: str, wid: str) -> Path:
+    if not re.fullmatch(r"[0-9a-f]{12}", wid):
+        raise HTTPException(400, "bad what-if id")
+    return run_dir(case, run) / "whatif" / wid
+
+
+def _case_of_run(run: str, case: Optional[str]) -> str:
+    if case:
+        return case
+    hits = [c for c, r, _ in iter_runs() if r == run]
+    if len(hits) != 1:
+        raise HTTPException(400, "give the case as well as the run" if hits else "run not found")
+    return hits[0]
+
+
+def _status(d: Path, **kw) -> dict:
+    st = read_json(d / "status.json", {}) or {}
+    st.update(kw)
+    tmp = d / "status.json.tmp"
+    tmp.write_text(json.dumps(st, indent=1, default=str))
+    tmp.replace(d / "status.json")
+    return st
+
+
+def _metres(end: dict, ref: dict) -> tuple[Optional[float], dict]:
+    """Mean ground distance (m) from each car's final position to where it stopped in the real wreck."""
+    per = {}
+    for c in ("A", "B"):
+        e, r = (end or {}).get(c), (ref or {}).get(c)
+        if e and r and e.get("ground") and r.get("ground"):
+            per[c] = round(((e["ground"][0] - r["ground"][0]) ** 2 + (e["ground"][1] - r["ground"][1]) ** 2) ** 0.5, 2)
+    if len(per) < 2:
+        return None, per
+    return round(sum(per.values()) / 2, 2), per
+
+
+def _observer(m: dict, case_dir: str):
+    if case_dir not in _obs_cache:
+        case = m["engine"].load_case(case_dir)
+        start = m["observe"].load_image(case["start"])
+        ex = m["observe"].distractor_mask(start, case["H"], pre=case["truth"].get("pre"),
+                                          aftermath_img=m["observe"].load_image(case["aftermath"]))
+        _obs_cache[case_dir] = (case, start, ex)
+    return _obs_cache[case_dir]
+
+
+def _original_clip(d: Path, story: str, ref: dict, case: str, run: str) -> Optional[dict]:
+    """The story's replay the Case page shows large: matching, else valid, else any clip with a video."""
+    rank = {"match": 0, "valid": 1, "warn": 2}
+    best = None
+    for cdir in sorted((d / "clips").glob(f"{story}_s*")):
+        if not (cdir / "output.mp4").exists():
+            continue
+        end = read_json(cdir / "ending.json", {}) or {}
+        kind = "match" if end.get("w") else "valid" if end.get("bucket") == "scorable" else \
+            "warn" if end.get("valid") else "bad"
+        key = (rank.get(kind, 3), cdir.name)
+        if best is None or key < best[0]:
+            best = (key, cdir, end)
+    if not best:
+        return None
+    _, cdir, end = best
+    m, per = _metres(end, ref)
+    return {"name": cdir.name, "clip_url": url(cdir / "output.mp4"), "last_frame_url": url(cdir / "last_frame.png"),
+            "distance_m": m, "per_car_m": per, "bucket": end.get("bucket"), "D": end.get("D"),
+            "seconds": (read_json(cdir / "spec.json", {}) or {}).get("seconds")}
+
+
+def _whatif_worker(d: Path, case: str, run: str, story: str, change: str) -> None:
+    t_all = time.time()
+    try:
+        m = _seer()
+        rd = run_dir(case, run)
+        rj = read_json(rd / "run.json", {}) or {}
+        case_dir = (rj.get("inputs") or {}).get("case_dir") or str(CASES / case)
+        cs, start_img, exclude = _observer(m, case_dir)
+        colours = tuple((cs["meta"].get("cars", {}).get(c, {}) or {}).get("colour", dflt) for c, dflt in (("A", "blue"), ("B", "red")))
+        ref = rj.get("reference_ending") or m["observe"].observe_image(m["observe"].load_image(cs["aftermath"]), cs["H"], exclude)
+        original = _original_clip(rd, story, ref, case, run)
+        _status(d, original=original)
+
+        # 1 rewrite: base = the run's compiled story, else the cached intake of the statement
+        t0 = time.time()
+        _status(d, stage="rewrite")
+        base = (rj.get("stories") or {}).get(story)
+        if not base:
+            base, _ = m["engine"].cached_intake(cs[f"story_{story}"], story, WHATIF_SECONDS, colours, "openai")
+        edited = read_json(d / "edited_story.json")
+        llm_meta = {"cached": True}
+        if not edited:
+            prompt = WHATIF_PROMPT.format(col_a=colours[0], col_b=colours[1], seconds=WHATIF_SECONDS, teller=story,
+                                          actions=", ".join(m["captions"].ACTIONS), change=change,
+                                          story=json.dumps({k: base.get(k) for k in ("teller", "crash_type", "signal_claims", "cars",
+                                                                                      "claimed_impact_side", "contradictions")}))
+            os.environ.setdefault("SEER_OPENAI_EFFORT", os.environ.get("WHATIF_OPENAI_EFFORT", "low"))
+            out = m["llm"].json_call(prompt, provider="openai", stage="whatif", max_tokens=4000)
+            if out.get("provider") != "openai" or not out.get("data"):
+                raise RuntimeError(f"story rewrite failed: {(out.get('error') or 'no JSON')[:300]}")
+            edited = m["stories"].normalise(out["data"], story, WHATIF_SECONDS, colours)
+            llm_meta = {k: out.get(k) for k in ("model", "latency_s", "cost_usd")}
+            (d / "edited_story.json").write_text(json.dumps(edited, indent=1))
+        sfm = m["builder"].start_frame_meta_from_case(cs["meta"], cs["truth"])
+        try:
+            cap = m["builder"].build_caption(edited, sfm, "rich", WHATIF_SECONDS)
+        except ValueError as e:
+            raise RuntimeError(f"caption invalid: {e}")
+        text = m["builder"].serialize(cap)
+        bad = m["captions"].lint(text)
+        if bad:
+            raise RuntimeError(f"caption has outcome words {bad}")
+        try:
+            base_text = m["builder"].serialize(m["builder"].build_caption(m["stories"].normalise(base, story, WHATIF_SECONDS, colours),
+                                                                          sfm, "rich", WHATIF_SECONDS))
+        except ValueError:
+            base_text = None
+        if base_text == text:
+            raise RuntimeError("the change did not alter the story; try saying it another way")
+        (d / "caption.json").write_text(json.dumps(cap, indent=1))
+        _status(d, edited_story=edited, caption=cap, lint=bad, timings={"rewrite_s": round(time.time() - t0, 1)}, llm=llm_meta)
+
+        # 2 render
+        t0 = time.time()
+        _status(d, stage="render")
+        rx = m["reactor"]
+        spec = rx.make_spec(text, WHATIF_SEED, WHATIF_SECONDS, cs["start"])
+        cdir = d / "clip"
+        res = rx.generate(spec, cdir)
+        if res["status"] not in ("ok", "cached"):
+            raise RuntimeError(f"FastPAN2 {res['status']}: {res.get('error')}")
+        st = read_json(d / "status.json", {}) or {}
+        _status(d, render={k: res.get(k) for k in ("status", "spec_hash", "gen_id", "latency_s", "rewrite_status")},
+                clip_url=url(cdir / "output.mp4"), last_frame_url=url(cdir / "last_frame.png"),
+                timings={**st.get("timings", {}), "render_s": round(time.time() - t0, 1)})
+
+        # 3 measure: the same observer as the engine's per-clip ending
+        t0 = time.time()
+        _status(d, stage="measure")
+        end = m["observe"].observe_clip(cdir, cs["H"], start_img=start_img, exclude=exclude)
+        w, D, _ = m["judge"].weight(end, ref, (rj.get("params") or {}).get("judge")) if end.get("valid") else (0.0, None, 0.0)
+        end["D"], end["w"] = (None if D is None else round(D, 3)), w
+        (cdir / "ending.json").write_text(json.dumps(end, indent=1, default=lambda o: o.item() if hasattr(o, "item") else str(o)))
+        dist, per = _metres(end, ref)
+        st = read_json(d / "status.json", {}) or {}
+        _status(d, stage="done", distance_to_wreck_m=dist, per_car_m=per, bucket=end.get("bucket"), match=bool(w), D=end["D"],
+                original_distance_m=(original or {}).get("distance_m"),
+                timings={**st.get("timings", {}), "measure_s": round(time.time() - t0, 1), "total_s": round(time.time() - t_all, 1)})
+    except Exception as e:  # noqa: BLE001 -- a status for the UI, never a crash
+        _status(d, stage="error", error=str(e)[:500])
+
+
+@app.post("/api/whatif")
+async def whatif(req: Request):
+    b = await req.json()
+    run = str(b.get("run") or "").strip()
+    story = str(b.get("story") or "").upper()
+    change = re.sub(r"\s+", " ", str(b.get("change") or "")).strip()
+    if story not in ("A", "B") or not run or not change:
+        raise HTTPException(400, "need run, story A or B, and a change")
+    if len(change) > 300:
+        raise HTTPException(400, "keep the change under 300 characters")
+    case = _case_of_run(run, b.get("case"))
+    wid = hashlib.sha256(json.dumps([case, run, story, change.lower().rstrip(".?!")]).encode()).hexdigest()[:12]
+    d = _whatif_dir(case, run, wid)
+    d.mkdir(parents=True, exist_ok=True)
+    st = read_json(d / "status.json", {}) or {}
+    with _lock:
+        alive = _whatif_threads.get(str(d))
+        if st.get("stage") != "done" and not (alive and alive.is_alive()):
+            _status(d, id=wid, case=case, run=run, story=story, change=change, created=time.time(), stage="queued",
+                    error=None, stages=[{"key": k, "label": lbl} for k, lbl in WHATIF_STAGES])
+            t = threading.Thread(target=_whatif_worker, args=(d, case, run, story, change), daemon=True)
+            _whatif_threads[str(d)] = t
+            t.start()
+    return {"id": wid, "case": case, "run": run, "poll": f"/api/whatif/{case}/{run}/{wid}"}
+
+
+@app.get("/api/whatif/{case}/{run}/{wid}")
+def whatif_status(case: str, run: str, wid: str):
+    d = _whatif_dir(case, run, wid)
+    st = read_json(d / "status.json")
+    if st is None:
+        raise HTTPException(404, "what-if not found")
+    return st
+
+
+@app.get("/api/whatif/{case}/{run}")
+def whatif_list(case: str, run: str):
+    root = run_dir(case, run) / "whatif"
+    items = [read_json(p / "status.json") for p in sorted(root.iterdir())] if root.is_dir() else []
+    items = [i for i in items if i]
+    return sorted(items, key=lambda i: -(i.get("created") or 0))
 
 
 # ----------------------------------------------------------------------------- React SPA
