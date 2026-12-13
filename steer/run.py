@@ -178,10 +178,11 @@ def cmd_score(a):
     (L.OUT / "scores.jsonl").write_text("".join(json.dumps(r) + "\n" for r in rows))
     arms = [x for x in ("V0", "V1c2p5", "V1c1p0", "V1c1p0r", "V1c1p0k", "V1c1p0kr", "V2") if any(r["arm"] == x for r in rows)]
     pairs = sorted({r["pair"] for r in rows})
-    table, per_pair = summarize(rows, arms, pairs)
+    trows = [r for r in rows if not a.seeds or r["seed"] in a.seeds]  # matched seeds across arms for the table
+    table, per_pair = summarize(trows, arms, pairs)
     for t in table:
         print(json.dumps(t))
-    out = {"pairs": pairs, "table": table, "per_pair_case_correct": per_pair,
+    out = {"pairs": pairs, "seeds": a.seeds, "table": table, "per_pair_case_correct": per_pair,
            "clips_charged": L.ledger_count("ledger.jsonl"), "llm_calls": L.ledger_count("llm_ledger.jsonl"),
            "rows": rows}
     L.jdump(out, DOCS / "steering.json")
@@ -221,6 +222,7 @@ def main():
     s = sub.add_parser("score")
     s.add_argument("--pairs", nargs="*")
     s.add_argument("--jobs", type=int, default=4)
+    s.add_argument("--seeds", nargs="*", type=int)
     h = sub.add_parser("sheet")
     h.add_argument("--pair", required=True)
     h.add_argument("--seed", type=int, default=1)
