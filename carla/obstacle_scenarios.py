@@ -1,14 +1,16 @@
-"""Obstacle stress test: the same X/Y pairs as build_dataset.py plus a parked white van that, in one
-variant only, sits in the post-contact path of one car. Runs ON the VM next to the CARLA server.
+"""Stress-test pairs for Seer: the same X/Y pairs as build_dataset.py plus something the 2-car planar sim does not
+model. Runs ON the VM next to the CARLA server. Never calls load_world. Results: docs/obstacles.md.
 
   python3 obstacle_scenarios.py [N_PAIRS] [OUT_DIR]     # default 6 pairs, ~/seer_data/cases_obstacle
   PAIRS=id1,id2 (default: pairs that already passed build_dataset.py)
 
-Per pair: (1) run X and Y without the van to see where each car goes after contact; (2) place the van
-broadside across the post-contact path of the car that travels furthest, at a point the other variant's
-cars never come near; (3) run X and Y again with the van, keep the pair only if the van changes that
-car's rest position (> 2 m) and is untouched before the car-car contact. The van is in pre_crash.png.
-The 2-car planar sim knows nothing about it, by construction. Never calls load_world.
+MODE=van (default): (1) run X and Y without the van to see where each car goes after contact; (2) place a parked
+white van broadside across the post-contact path of one car in one variant, at a spot the other variant's cars never
+come near (MIN_CLEAR); (3) rerun both and keep the pair only if the van changes that car's rest pose (> MIN_SHIFT) and
+is untouched before the car-car contact. BRAKE_DELAY (ticks) defers the post-contact brake so cars travel far enough.
+MODE=chain: a black van drives straight (CHAIN_V m/s) and hits the wreck in one variant only (second impact).
+MODE=equal: no obstacle; sweep BRAKE_DELAY (DELAYS) and/or runner speed (VRUNS) for pairs whose per-car travel
+differs by < EQ_TOL m between X and Y while the rest poses still differ (> 3 m or 45 deg).
 """
 import json
 import math
