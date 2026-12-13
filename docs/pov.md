@@ -70,3 +70,41 @@ python3 pov/gen.py --print            # captions only, no requests
 SEER_CLIP_BUDGET=3000 python3 pov/gen.py   # 24 clips, concurrency 2, cached by spec hash
 python3 pov/reel.py                   # runs/pov/pov_blue.mp4, runs/pov/pov_red.mp4
 ```
+
+## T-bone, red driver's seat
+
+Case `tbone_t10_j189a_v0_rA_tx`. The red driver (story B) is telling the truth: the blue sedan pulled out of
+the side street on the red coupe's right without stopping. Story A (blue driver): stopped at the line, then
+crept out at about 4 mph, and the red car steered toward it.
+
+- Video: `/Users/mns/developer/pan2-setup/runs/pov/pov_tbone_red.mp4` (main checkout, gitignored).
+- Driver-seat renders: `data/pov/tbone_t10_j189a_v0_rA/` from `python3 pov.py tbone_t10_j189a_v0_rA` in `~/obs`
+  on the VM (the script is not in this repo; same camera as the left-turn renders, no `load_world`). Run X is
+  the true run (hit frame 43, as in `truth.json`); the real clip is 74 frames, 3.7 s.
+- Captions: `pov/gen.py --pair tbone_t10_j189a_v0_rA --views red`, same template, new scene text and motions
+  (A: view swings right, `pan_right`, blue creeps near the side-street mouth; B: view straight, blue crosses
+  right to left). 8 s, raw, seeds 1 to 3: 6 clips, all `ok`, no revision.
+- Picks: A s2, B s2 (`PICKS` in `pov/reel.py`).
+
+![tbone red, 3.2 s](../pov/stills/pov_tbone_red_t3p2.jpg)
+
+All seeds (rows A s1 to s3, B s1 to s3, then the real view, 0 to 5 s):
+
+![tbone red seeds](../pov/stills/seeds_tbone_red.jpg)
+
+**Honest read: B matches the real view better, but this is weaker than `pov_red.mp4`.** All three B seeds keep
+the view straight down the road, with the tower block ahead, and the blue sedan crosses side-on into the lane
+in front of the bonnet. That is the real clip's view and geometry, although the real contact is further right
+and earlier. A s2 and s3 swing the view right toward the arcaded corner building, which the real view never
+does. That camera swing is the only thing that separates the stories. In every A seed the blue sedan still
+drives out into the lane side-on at speed, not creeping at the line as the caption says, and A s1 barely
+swings, so it looks almost the same as B. The start frame (a car side-on in a side-street mouth) pulls
+FastPAN2 toward a pull-out whatever the caption says, as from the left-turn blue seat. The broadside-versus-
+nose-on cue that made `pov_red.mp4` strong is missing here. Same caveats as above: one case, three seeds,
+judged by eye, hand-written captions.
+
+```bash
+SEER_CLIP_BUDGET=5000 python3 pov/gen.py --pair tbone_t10_j189a_v0_rA --views red
+python3 pov/reel.py --pair tbone_t10_j189a_v0_rA --views red --sheet pov/stills/seeds_tbone_red.jpg \
+    --still 3.2:pov/stills/pov_tbone_red_t3p2.jpg
+```
