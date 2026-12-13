@@ -113,10 +113,11 @@ def detect(bgr, Hm, k, ignore=None, prev=None, gate_m=6.0):
     if prev is not None:
         cands.sort(key=lambda b: math.hypot(b["x"] - prev["x"], b["y"] - prev["y"]))
         if math.hypot(cands[0]["x"] - prev["x"], cands[0]["y"] - prev["y"]) > gate_m:
-            return None, len(cands)
+            return None, 0
     else:
         cands.sort(key=lambda b: -b["px"])
-    return cands[0], len(cands)
+    c0 = cands[0]  # duplicates: same-colour car-sized blobs within 10 m of the tracked car
+    return c0, sum(1 for b in cands if math.hypot(b["x"] - c0["x"], b["y"] - c0["y"]) < 10)
 
 
 def track_image(path_or_bgr, Hm, start=None, ignore=None):
