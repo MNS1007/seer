@@ -6,6 +6,7 @@ python3 tools/teaser.py <pair> <arm> [out.mp4]
 
 Writes a 1920x1080 mp4 (and a 960 px gif next to it) for the X post and the deck.
 """
+import os
 import subprocess
 import sys
 import textwrap
@@ -89,7 +90,8 @@ def main():
     out = Path(sys.argv[3]) if len(sys.argv) > 3 else ROOT / "runs/teaser" / f"{pair}_{arm}.mp4"
     out.parent.mkdir(parents=True, exist_ok=True)
     case = ROOT / "data/cases" / f"{pair}_tx"
-    clips = ROOT / "runs/prompt_lab" / pair / arm
+    # TEASER_LAB=physics_lab reads the pan-judge clips instead of the prompt lab's
+    clips = ROOT / "runs" / os.environ.get("TEASER_LAB", "prompt_lab") / pair / arm
     bg = out.with_suffix(".bg.png")
     wy = background(case, bg)
 
