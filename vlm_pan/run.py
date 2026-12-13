@@ -489,6 +489,27 @@ def score():
             print("  seer w/o PAN", {k: row["seer_without_pan"][k] for k in ("decided", "correct", "wrong", "refer_pct")},
                   "with PAN", {k: row["seer_with_pan"][k] for k in ("decided", "correct", "wrong", "refer_pct")})
             print("  shuf vs P", {k: v for k, v in row["discord_shuf_vs_P"].items()})
+    out["hard_sets"] = {}
+    for sname, pairs, w in (("obstacle", OBST_PAIRS, "obst"), ("chain", HARD_PAIRS, "hard"), ("equal_travel", EQ_PAIRS, "hard")):
+        pairs = [q for q in pairs if (HARD_CLIPS / q).exists() or w == "obst"]
+        for m in ("astra", "fable", "carbon"):
+            arms = {}
+            for pan in (None, "P", "shuf"):
+                ok = [q for q in pairs if all((r := load_all(m, cases_of([q]), "both", pan, w)).values())
+                      and not any(v.get("failed") for v in r.values())]
+                arms[pan or "V"] = ok
+            common = [q for q in pairs if all(q in v for v in arms.values())]
+            if not common:
+                continue
+            cs = cases_of(common)
+            ms = {k: metrics(load_all(m, cs, "both", None if k == "V" else k, w), cs) for k in arms}
+            row = {k: {kk: vv for kk, vv in v.items() if kk != "verdicts"} for k, v in ms.items()}
+            row["pairs_used"] = common
+            row["discord_P_vs_V"] = discord(ms["V"], ms["P"], cs)
+            row["per_case"] = {c: {"truth": truth(c), **{k: ms[k]["verdicts"][c] for k in ms}} for c in cs}
+            out["hard_sets"][f"{sname}/{m}"] = row
+            print(f"[{sname} / {m}] pairs {len(common)} " + " | ".join(
+                f"{k} {row[k]['correct']}c {row[k]['wrong']}w flips {row[k]['pair_flips']}/{row[k]['pairs']}" for k in ms))
     out["cost_usd"] = round(out["cost_usd"], 3)
     OUT_JSON.write_text(json.dumps(out, indent=1))
     print("calibration", out["calibration"].keys(), "chosen", out["chosen_level"], "cost", out["cost_usd"])
