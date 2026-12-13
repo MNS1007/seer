@@ -214,6 +214,7 @@ def generate(spec, out_dir, force=False, on_event=None):
         info = clip_info(out_dir / "result.json")
         meta = json.loads((cdir / "gen.json").read_text()) if (cdir / "gen.json").exists() else {}
         return {"status": "cached", "cached": True, "spec_hash": h, "gen_id": meta.get("gen_id"),
+                "file_id": meta.get("file_id"),
                 "latency_s": 0.0, "error": None, "rewrite_status": info.get("rewrite_status")}
     if spent() >= BUDGET:
         return {"status": "budget", "cached": False, "spec_hash": h, "gen_id": None, "latency_s": 0.0,
