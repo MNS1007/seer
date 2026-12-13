@@ -10,3 +10,7 @@
 .views { display: flex; border: var(--bw) solid var(--rule); border-radius: var(--r-control); padding: 2px; margin-right: var(--s3); }
 .views button { background: none; border: 0; height: 36px; padding: 0 var(--s4); border-radius: 3px; font-weight: var(--w-medium); color: var(--text-soft); cursor: pointer; }
 .views button[aria-selected="true"] { background: var(--text); color: var(--bg); }
+.wreck { display: flex; align-items: center; gap: var(--s2); margin-right: var(--s3); font-weight: var(--w-medium); }
+.views button, .wreck span { white-space: nowrap; }
+.bar > div:first-child { min-width: 0; }
+.bar > div:first-child p { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
