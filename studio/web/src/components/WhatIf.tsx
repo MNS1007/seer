@@ -69,8 +69,12 @@ export default function WhatIf() {
 
   // ?whatif=<id> reopens a stored answer (demo deep link)
   useEffect(() => {
-    const id = new URLSearchParams(location.search).get("whatif");
+    const q = new URLSearchParams(location.search);
+    const id = q.get("whatif");
     if (id && caseId && runId) {
+      // open once, then drop the param so switching runs does not reopen it
+      q.delete("whatif");
+      history.replaceState(null, "", location.pathname + (q.toString() ? "?" + q.toString() : "") + location.hash);
       api<WhatIfStatus>(`/api/whatif/${caseId}/${runId}/${id}`).then((x) => setStory(x.story)).catch(() => {});
       poll(caseId, runId, id); dlg.current?.showModal();
     }
