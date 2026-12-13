@@ -2,6 +2,22 @@
 
 Status log (newest first). Final table and go/no-go at the end once runs finish.
 
+## 13:10 interim: oblique view looks like the strongest PAN lever; please run the oblique re-render
+
+With car-size gates loosened for the oblique camera (`pan_judge/paths.py`; car bodies project wider on the ground
+plane; same tracker otherwise; stills still 1.3 m rest error), the one oblique pair (leftturn_t10_j532a_v0_rA, 12 m,
+30 deg, S1 wording adapted to "pole-mounted camera", 18 clips) scores:
+
+| Same pair | Clips | Valid % | Strict-valid % | Contact % | End err true / false (m) | Median-D flip | Votes (truth B) | Votes (truth A) |
+|---|---|---|---|---|---|---|---|---|
+| Overhead S1 | 20 | 95 | 55 | 85 | 7.16 / 7.75 | correct | A-B 1-8 (wrong way) | 5-4 |
+| Oblique S1 | 18 | 100 | 94 | 61 | 5.60 / 7.86 | correct | 3-5 | 7-1 (p = 0.035) |
+
+n = 1 pair, so an anecdote, but it is the first arm where the votes move with the truth instead of sticking to one
+story, and cars come to rest in frame (strict 94% vs 55%). **Request to the integrator:** run the 12:05 command on the
+VM (`CASES=~/seer_data/cases python3 rerender_oblique.py <pairs>`), ideally for the 11 held-out + 14 calibration pairs,
+rsync to data/cases_oblique/; I will generate and score them (budget is there).
+
 ## 13:00 interim: PAN-alone results are final (S1 arm); fusion with R3 clips in progress
 
 **Held-out, PAN alone (S1, K = 10 paired seeds, 11 pairs, 219 clips; frozen rule):**
