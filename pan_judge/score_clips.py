@@ -47,6 +47,8 @@ def add_filters(d):
 
 
 def score_one(d):
+    import cv2
+    cv2.setNumThreads(1)  # one thread per worker: OpenCV's own pool oversubscribes a shared machine
     from pan_judge import paths
     from physics import run_lab as RL
     paths.apply()
