@@ -45,7 +45,20 @@ def log(msg):
 
 def jdump(obj, path):
     Path(path).parent.mkdir(parents=True, exist_ok=True)
-    Path(path).write_text(json.dumps(obj, indent=1, default=lambda o: o.item() if hasattr(o, "item") else str(o)))
+    Path(path).write_text(json.dumps(_clean(obj), indent=1, allow_nan=False, default=lambda o: o.item() if hasattr(o, "item") else str(o)))
+
+
+def _clean(o):
+    """NaN/inf -> None and numpy scalars -> python, so the JSON parses in a browser."""
+    if isinstance(o, dict):
+        return {k: _clean(v) for k, v in o.items()}
+    if isinstance(o, (list, tuple)):
+        return [_clean(v) for v in o]
+    if hasattr(o, "item") and not hasattr(o, "__len__"):
+        o = o.item()
+    if isinstance(o, float) and not math.isfinite(o):
+        return None
+    return o
 
 
 def safe_cases():
@@ -60,7 +73,10 @@ def safe_cases():
 def pairs():
     by = defaultdict(list)
     for cid in list_cases():
-        m = json.loads((ROOT / "data/cases" / cid / "meta.json").read_text())
+        try:
+            m = json.loads((ROOT / "data/cases" / cid / "meta.json").read_text())
+        except (OSError, ValueError):
+            continue
         by[m.get("pair_id", cid)].append(cid)
     return dict(sorted(by.items()))
 
@@ -115,10 +131,12 @@ def cmd_abc(a):
         rows.append(row)
         log(f"abc {cid}: true {truth} " + " ".join(f"eps{e}:{v['acc_A']}/{v['acc_B']}" for e, v in out["lr"].items()))
     summ = {}
-    for eps in rows[0]["lr"] if rows else []:
-        cs = [r["correct"][eps] for r in rows]
-        summ[eps] = {"correct": sum(1 for x in cs if x), "wrong": sum(1 for x in cs if x is False),
-                     "cant_tell": sum(1 for x in cs if x is None), "n": len(cs)}
+    for split in ("dev", "heldout", "all"):
+        for eps in rows[0]["lr"] if rows else []:
+            cs = [r["correct"][eps] for r in rows if split == "all" or r["split"] == split]
+            k, w = sum(1 for x in cs if x), sum(1 for x in cs if x is False)
+            summ.setdefault(split, {})[eps] = {"correct": k, "wrong": w, "cant_tell": sum(1 for x in cs if x is None), "n": len(cs),
+                                               "wilson90_of_called": _wilson(k, k + w)}
     jdump({"n_samples_per_story": a.n, "rows": rows, "summary": summ}, LAB / "abc.json")
     log(json.dumps(summ))
 
@@ -366,6 +384,11 @@ def cmd_score(a):
     log(f"{len(allrows)} rows (incl. {len(s3)} S3 picks)")
 
 
+def _md(v):
+    v = [float(x) for x in v if x is not None and math.isfinite(float(x))]
+    return round(float(np.median(v)), 3) if v else None
+
+
 def _group(rows, strat):
     g = defaultdict(list)
     for r in rows:
@@ -409,24 +432,32 @@ def summarize(rows):
             if r["physics"]["contact"]:
                 if r["physics"]["Jp"] is not None: Jp.append(r["physics"]["Jp"])
                 if r["physics"]["JE"] is not None: JE.append(r["physics"]["JE"])
-        correct = wrong = tell = 0
         cases = {}
         for cid, d in per_case.items():
             truth = next(pc["true_story"] for r in R for c2, pc in r["per_case"].items() if c2 == cid)
             if d["A"] and d["B"]:
-                pick = "A" if np.median(d["A"]) < np.median(d["B"]) else "B"
-                ok = pick == truth
-                correct += ok; wrong += not ok
-                cases[cid] = {"pick": pick, "truth": truth, "median_D": {k: float(np.median(v)) for k, v in d.items()}}
+                mD = {k: float(np.median(v)) for k, v in d.items()}
+                pick = "A" if mD["A"] < mD["B"] else "B"
+                cases[cid] = {"pick": pick, "truth": truth, "correct": pick == truth, "median_D": mD,
+                              "margin_D": mD["B" if truth == "A" else "A"] - mD[truth], "n_valid": {k: len(v) for k, v in d.items()}}
             else:
-                tell += 1
-                cases[cid] = {"pick": None, "truth": truth}
-        md = lambda v: round(float(np.median(v)), 3) if v else None
+                cases[cid] = {"pick": None, "truth": truth, "correct": None}
+        # _tx/_ty share the clips, so a strategy that always prefers one story scores exactly 50%:
+        # the honest unit is the pair -- does the pick flip with the truth?
+        pair_res = {}
+        for cid, v in cases.items():
+            pair_res.setdefault(cid.rsplit("_t", 1)[0], []).append(v["correct"])
+        pairs_flip = {p: (None if None in v else all(v)) for p, v in pair_res.items()}
+        md = _md
         out[strat] = {"clips": len(R), "valid_rate": round(len(valid) / len(R), 3) if R else None,
                       "contact_rate": round(np.mean([r["physics"]["contact"] for r in R]), 3) if R else None,
                       "median_end_err_true_story_m": md(true_err), "median_heading_err_true_story_deg": md(true_h),
                       "median_Jp": md(Jp), "median_JE": md(JE), "median_spatial_iou": md(siou), "median_spatiotemporal_iou": md(stiou),
-                      "story_accuracy": {"correct": correct, "wrong": wrong, "no_call": tell, "wilson90": _wilson(correct, correct + wrong)},
+                      "n_valid_true_story_endings": len(true_err) // 2,
+                      "story_accuracy_cases": {"correct": sum(1 for v in cases.values() if v["correct"]),
+                                               "wrong": sum(1 for v in cases.values() if v["correct"] is False),
+                                               "no_call": sum(1 for v in cases.values() if v["correct"] is None)},
+                      "pairs_flip_correct": pairs_flip,
                       "match_rate_3m": {cid: v for cid, v in match.items()}, "cases": cases,
                       "outcome_caption": any(r.get("outcome_caption") for r in R)}
     return out
@@ -456,7 +487,7 @@ def _track_summary(j):
     je = [r["carla_truth_physics"]["JE"] for r in rows if r.get("carla_truth_physics", {}).get("JE") is not None]
     jpt = [r["carla_tracked_physics"]["Jp"] for r in rows if (r.get("carla_tracked_physics") or {}).get("Jp") is not None]
     jet = [r["carla_tracked_physics"]["JE"] for r in rows if (r.get("carla_tracked_physics") or {}).get("JE") is not None]
-    md = lambda v: round(float(np.median(v)), 3) if v else None
+    md = _md
     return {"cases": len(rows), "aftermath_found": f"{len(aft)}/{2 * len(rows)}", "aftermath_median_err_m": md(aft),
             "aftermath_max_err_m": round(max(aft), 3) if aft else None,
             "clip_median_track_err_m": md(clip), "carla_log_contact_rate": md([r.get("carla_truth_physics", {}).get("contact", False) for r in rows]),
