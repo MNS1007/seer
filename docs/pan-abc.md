@@ -14,7 +14,7 @@ A draw samples the story's unknowns from the prior ranges physics/abc.py uses, m
 | other car's speed | both | narrated mph x U(0.85, 1.15) | km/h + mph, distances per slice, meet time |
 | runner's speed | X (and sideswipe Y, where the runner holds its lane) | narrated mph x U(0.8, 1.2) | same |
 | runner's creep speed | Y (left turn, T-bone) | 4 mph x U(0.5, 1.5) | same |
-| onset of the steer / lane change | other car in Y; runner in sideswipe X | U(0.2, 0.8) s | action split time |
+| onset of the steer / lane change | other car in Y; runner in sideswipe X | U(0.2, 0.8) s (abc.py uses this range only for the sideswipe X steer; in Y it steers from t = 0 with a sampled convergence distance) | discrete: the first slice says "swerves" or "keeps driving straight" depending on whether the onset falls before its midpoint |
 
 Physics-only unknowns (friction, restitution, pose jitter, yaw rate, steer target) are left to PAN's seed.
 Draw d uses the same uniforms for story A and story B (common random numbers), so shared unknowns match.
@@ -30,14 +30,16 @@ Contact = the scorer's physics contact flag.
 
 **Acceptance (primary, no tuning).** A clip is accepted for a case iff it is tracker-valid, made contact, and both
 cars' tracked end positions are within eps = 3 m of that case's observed rest positions (same rule as physics/abc.py).
-Invalid clips count as rejections (n is all generated clips of that story). LR_A/B = ((acc_A + 1)/(n_A + 2)) /
+Invalid clips count as rejections. LR is computed over (draw, seed) cells generated and scored for both stories, so
+n_A = n_B as in physics/abc.py. Equal acceptance counts (including 0 and 0) are no call (amended before any held-out
+clip was scored: unequal n made 0/24 vs 0/23 a spurious call). LR_A/B = ((acc_A + 1)/(n_A + 2)) /
 ((acc_B + 1)/(n_B + 2)), as in physics/abc.py. Pick A if LR > 1, B if LR < 1, no call if LR = 1.
 
 **Pair flip (key metric).** A pair flips correctly if the _tx case and the _ty case (same clips, different observed
 aftermath) are both called correctly. Also reported: cases decided, cases right, wrong calls.
 
 **Secondary (labelled as such):** eps = 5 m; kernel acceptance w = contact * exp(-d^2 / (2 * 3^2)), d = max per-car
-end distance, LR = (sum w_A + 1)/(n_A + 2) over (sum w_B + 1)/(n_B + 2); valid-only denominators; fusion
+end distance, LR = (sum w_A + 1)/(n_A + 2) over (sum w_B + 1)/(n_B + 2); valid-only denominators (cells where both stories' clips are tracker-valid); the kernel arm always makes a call; fusion
 log LR_fused = log LR_PAN-ABC + log LR_sim (naive Bayes, w = 1, no tuning; LR_sim from runs/pan_judge/abc_all.json,
 eps 3, n = 300 per story).
 
