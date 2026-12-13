@@ -1,0 +1,18 @@
+.page { display: flex; flex-direction: column; gap: var(--s6); padding: var(--s5) 0 var(--s7); }
+.head { display: flex; align-items: flex-end; gap: var(--s6); justify-content: space-between; flex-wrap: wrap; }
+.head p { margin-top: 4px; max-width: 80ch; }
+.actions { display: flex; align-items: center; gap: var(--s5); flex-wrap: wrap; }
+.cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); gap: var(--s6) var(--s5); }
+.two { display: grid; grid-template-columns: 1fr 1fr; gap: var(--s7); align-items: start; }
+.block { display: flex; flex-direction: column; gap: var(--s4); }
+.mjpeg { width: 100%; aspect-ratio: 16/9; object-fit: contain; background: var(--well); border-radius: var(--r-frame); }
+.sub { display: flex; gap: var(--s1); }
+.sub button { background: none; border: 0; border-bottom: 2px solid transparent; padding: var(--s2) var(--s3); font-weight: var(--w-medium); color: var(--text-soft); cursor: pointer; font-size: var(--fs-body); }
+.sub button[aria-selected="true"] { color: var(--text); border-bottom-color: var(--text); }
+.nums { display: grid; grid-template-columns: repeat(6, 1fr); border-top: 2px solid var(--text); }
+.nums div { padding: var(--s4) var(--s4) var(--s4) 0; display: flex; flex-direction: column; gap: 4px; }
+.nums div + div { padding-left: var(--s4); border-left: var(--bw) solid var(--rule); }
+.nums b { font-size: 40px; font-weight: var(--w-medium); line-height: 1.05; font-variant-numeric: tabular-nums; }
+.nums span { color: var(--text-soft); }
+.group { display: flex; flex-direction: column; gap: var(--s4); padding-top: var(--s4); border-top: var(--bw) solid var(--rule); }
+.groupHead { display: flex; align-items: baseline; gap: var(--s3); }

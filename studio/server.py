@@ -1,7 +1,11 @@
 """Seer Studio: one FastAPI app that reads the shared data contract and serves the dashboard.
 
-Run from the repo root:
+Run from the repo root (after `npm run build` in studio/web):
+    python3 -m studio.server            # port $STUDIO_PORT, default 8765
     python3 -m uvicorn studio.server:app --port 8765
+
+The React dashboard (studio/web/dist) is served at / with an SPA fallback; the old
+vanilla page stays at /legacy.
 
 Data root (cases + runs) defaults to the main repo; override with SEER_ROOT.
 
@@ -48,7 +52,8 @@ CODE_ROOT = HERE.parent
 ROOT = Path(os.environ.get("SEER_ROOT", "/Users/mns/developer/pan2-setup")).resolve()
 CASES = ROOT / "data" / "cases"
 RUNS = ROOT / "runs"
-STATIC = HERE / "static"
+STATIC = HERE / "static"          # legacy vanilla page, served at /legacy
+WEB_DIST = HERE / "web" / "dist"  # React build (npm run build in studio/web)
 ARMS = ("A", "B", "neutral", "wishful")
 CAPTION_KEYS = ("video_style", "lighting", "perspective_view", "subjects_lifecycle",
                 "init_frame_visual_description", "events", "quality")
@@ -394,8 +399,8 @@ app = FastAPI(title="Seer Studio")
 app.mount("/static", StaticFiles(directory=STATIC), name="static")
 
 
-@app.get("/")
-def index():
+@app.get("/legacy")
+def legacy():
     return FileResponse(STATIC / "index.html", headers={"Cache-Control": "no-store"})
 
 
@@ -893,3 +898,28 @@ async def sim_scenario(req: Request):
         parsed = None
     return {"ran": True, "returncode": p.returncode, "stdout": out[-4000:], "json": parsed,
             "stderr": p.stderr[-2000:], "seconds": round(time.time() - t0, 1)}
+
+
+# ----------------------------------------------------------------------------- React SPA
+# Registered last so /api, /files, /static and /legacy always win.
+
+@app.get("/{path:path}")
+def spa(path: str):
+    if path.startswith(("api/", "files/")):
+        raise HTTPException(404, "not found")
+    index_html = WEB_DIST / "index.html"
+    if not index_html.is_file():
+        return JSONResponse({"detail": "React build missing: run `npm install && npm run build` in studio/web, "
+                                       "or open /legacy"}, status_code=503)
+    f = (WEB_DIST / path).resolve()
+    if path and f.is_file() and WEB_DIST.resolve() in f.parents:
+        # hashed assets can be cached; everything else stays fresh
+        cache = "public, max-age=31536000, immutable" if path.startswith("assets/") else "no-cache"
+        return FileResponse(f, headers={"Cache-Control": cache})
+    return FileResponse(index_html, headers={"Cache-Control": "no-store"})
+
+
+if __name__ == "__main__":
+    import uvicorn
+
+    uvicorn.run(app, host=os.environ.get("STUDIO_HOST", "127.0.0.1"), port=int(os.environ.get("STUDIO_PORT", "8765")))
