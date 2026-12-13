@@ -52,3 +52,17 @@ eps 3, n = 300 per story).
    in pair order and scored as they land; partial results report which pairs are complete.
 
 Extra-car screening: optional; if done, applied identically to both stories and reported as a secondary row.
+
+## 14:00 dev sanity (2 dev pairs, 64 clips, all generated raw)
+
+- **Within a story, the captioned speed moves PAN a little.** Same story, car and seed, two draws with different
+  captioned speeds (±15-20%): the faster caption gives the faster tracked car (first 2 s) in 58 of 92 pairs on
+  leftturn_t10_j189a_v0_rA (one-sided sign p = 0.008) and 37 of 64 on tbone_t10_j23b_v0_rB (p = 0.13).
+- **PAN ignores "creeps forward slowly".** The runner's captioned speed in the Y story is about 4 mph (creep), in the
+  X story 13-18 mph. Tracked median: 13.3 vs 13.5 mph (left turn, runner A), 13.2 mph against a 4.6 mph caption
+  (T-bone, runner B). The between-story contrast that should separate the stories is the one PAN drops.
+- Valid 100% / 84%, contact 100% / 94%. Extra-car screen not measured: the Gemini key returns 402 (credits depleted),
+  so the screened row is empty, not zero.
+- Dev ABC (n = 16 per story): eps 3 calls 2 of 4 cases, both right, flips 0/2. In both pairs the _ty case gets 0
+  acceptances from either story (no clip ends within 3 m of that aftermath). eps 5 and kernel: 4/4 right, flips 2/2.
+  Same-rule controls on dev: fixed S1 caption 1/4 right, 2 wrong; fixed R3 0/2 decided.
