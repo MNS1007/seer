@@ -103,11 +103,22 @@ def load_clips(root, strategies=None, robust=False):
             fr = json.loads((f.parent / "track.json").read_text())["frames"][-5:]
             strict = all(r.get("A") and r.get("B") for r in fr)
         out[pid][strat].append({"dir": str(f.parent), "story": j["story"], "seed": j["seed"], "valid": bool(e.get("valid")),
-                                "strict": strict,
+                                "strict": strict, "extras": _extras(f.parent),
                                 "both": e.get("A") is not None and e.get("B") is not None,
                                 "A": e.get("A"), "B": e.get("B"), "contact": bool((j.get("physics") or {}).get("contact")),
                                 "pick": j.get("pick"), "filters": j.get("filters")})
     return out
+
+
+def _extras(d):
+    f = d / "extras.json"
+    if not f.exists():
+        return None
+    try:
+        j = json.loads(f.read_text())
+    except ValueError:
+        return None
+    return j.get("extra_vehicles", 1) == 0 and j.get("blue_same_throughout") and j.get("red_same_throughout")
 
 
 def clip_ok(c, mode):
@@ -115,6 +126,8 @@ def clip_ok(c, mode):
         return c["valid"]
     if mode == "strict":  # post-hoc (12:35, found by looking at a clip, aftermath-blind): both cars seen in the
         return c["strict"]  # last 5 frames and neither moved more than 0.5 m over the tail (a car leaving frame fails)
+    if mode == "screen":  # prompt lab's screen: tracker-valid and no extra / morphing car per the video model
+        return c["valid"] and c.get("extras") is True
     if mode == "both":
         return c["both"]
     if mode == "valid_contact":
