@@ -48,6 +48,15 @@ def jdump(obj, path):
     Path(path).write_text(json.dumps(obj, indent=1, default=lambda o: o.item() if hasattr(o, "item") else str(o)))
 
 
+def safe_cases():
+    """Load every case, skipping ones being rewritten by the dataset builder right now."""
+    for cid in list_cases():
+        try:
+            yield cid, load_case(cid)
+        except (OSError, ValueError, KeyError) as e:
+            log(f"skip {cid}: {e}")
+
+
 def pairs():
     by = defaultdict(list)
     for cid in list_cases():
@@ -73,8 +82,7 @@ def cmd_sim(a):
         err = M.end_error(r["rest"], c["truth"]["rest"])
         rows.append({"case": c["id"], "kind": "exact speeds", "contact": r["contact"] is not None,
                      "pos_m": {k: err[k]["pos_m"] for k in "AB"}, "heading_deg": {k: err[k]["heading_deg"] for k in "AB"}})
-    for cid in list_cases():  # contract cases: true story's typical sim draw (story params only)
-        c = load_case(cid)
+    for cid, c in safe_cases():  # contract cases: true story's typical sim draw (story params only)
         L = c["meta"]["true_story"]
         r = S.nominal_sim(c, L)
         err = M.end_error(r["rest"], c["truth"]["rest"])
@@ -97,8 +105,7 @@ def cmd_sim(a):
 
 def cmd_abc(a):
     rows = []
-    for cid in list_cases():
-        c = load_case(cid)
+    for cid, c in safe_cases():
         out, SA, SB = story_abc.abc_case(c, n=a.n)
         truth = c["meta"]["true_story"]
         row = {"case": cid, "crash_type": c["meta"]["crash_type"], "split": c["meta"].get("split"), "true_story": truth,
@@ -119,8 +126,7 @@ def cmd_abc(a):
 # ---------------------------------------------------------------- tracker validation
 def cmd_track(a):
     rows = []
-    for cid in list_cases():
-        c = load_case(cid)
+    for cid, c in safe_cases():
         t, Hm = c["truth"], c["truth"]["pixel_to_ground"]
         dims, ms = dims_masses(c)
         row = {"case": cid}
