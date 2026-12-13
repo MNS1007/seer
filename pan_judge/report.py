@@ -76,6 +76,11 @@ def main():
                 if r["clips"]:
                     r.update(split=sp, arm=f"{strat} {mode}")
                     rows.append(r)
+        for strat in ("S1", "S2"):  # E6 exploratory: seed-paired comparison
+            r = SC.summarize(cl, cs, [strat], "full", "paired", "valid")
+            if r["clips"]:
+                r.update(split=sp, arm=f"{strat} valid seed-paired (E6)")
+                rows.append(r)
     best = {s: best_clips({p: v for p, v in clips.items() if split.get(p) == "heldout"}, sep, s, "valid")
             for s in ("S1", "S2", "S1stop", "S5chain")}
     out = {"rows": rows, "best_clips_heldout": best, "excluded_non_separable": sorted(set(cases) - set(sep))}

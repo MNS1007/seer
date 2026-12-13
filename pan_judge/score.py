@@ -143,7 +143,16 @@ def pair_decision(clips, cases, feature="full", agg="median", mode="valid", min_
             e = {k: c[k] for k in "AB"}
             return d_disp(e, cs["rest"], cs["pre"]) if feature == "disp" else f(e, cs["rest"])
         ds = {s: [dist(c) for c in by[s]] for s in "AB"}
-        sc = {s: float(AGG[agg](ds[s])) for s in "AB"}
+        if agg == "paired":  # E6: same seed for both stories, median of per-seed differences
+            sa = {c["seed"]: dist(c) for c in by["A"]}
+            diffs = [sa[c["seed"]] - dist(c) for c in by["B"] if c["seed"] in sa]
+            if len(diffs) < min_n:
+                res["outcome"] = "no call"
+                return res
+            m = float(np.median(diffs))
+            sc = {"A": m, "B": -m}
+        else:
+            sc = {s: float(AGG[agg](ds[s])) for s in "AB"}
         pick = min(sc, key=sc.get)
         T = cs["true_story"]; Fs = "B" if T == "A" else "A"
         picks[suf] = pick
