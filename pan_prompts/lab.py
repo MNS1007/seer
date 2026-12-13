@@ -198,7 +198,10 @@ def score_dir(d, cases_cache):
     Hm = np.asarray(job["pixel_to_ground"], float)
     if frames:
         fh, fw = frames[0].shape[:2]
-        ref = cv2.imread(job["frame"])
+        fr = Path(job["frame"])
+        if not fr.exists():  # scoring on another machine: remap the laptop path
+            fr = ROOT / fr.relative_to("/Users/mns/developer/pan2-setup")
+        ref = cv2.imread(str(fr))
         rh, rw = ref.shape[:2]
         if (fh, fw) != (rh, rw):  # video at a different size than the start frame
             Hm = Hm @ np.linalg.inv(np.diag([fw / rw, fh / rh, 1.0]))

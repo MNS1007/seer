@@ -5,12 +5,13 @@ which are the mph figures in story_A.txt / story_B.txt). Nothing from the afterm
 """
 import json
 import math
+import os
 from collections import defaultdict
 from pathlib import Path
 
 from pan_prompts import builder as B
 
-ROOT = Path("/Users/mns/developer/pan2-setup")
+ROOT = Path(os.environ.get("PROMPT_LAB_ROOT", "/Users/mns/developer/pan2-setup"))  # override on a scoring box
 CASES = ROOT / "data" / "cases"
 MPH = 2.23694
 
