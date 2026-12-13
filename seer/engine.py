@@ -3,7 +3,10 @@ Writes runs/<case_id>/<run_id>/ per the shared data contract and appends one eve
 (keys: t, stage, model, summary, input, output, latency_s, cost_usd) so the dashboard can stream it.
 
 Stage names: load, observe_aftermath, intake, prefilter, scene, director, simulate_submit, simulate_done,
-observe, hygiene, reroll, judge, probe, blind_judge, report, error.
+observe, hygiene, reroll, judge, probe, blind_judge, corroborate_physics, corroborate_vlm, verdict, report, error.
+
+The decision is corroborated (seer/corroborate.py): physics (ABC) and a VLM must agree, else "refer to adjuster".
+PAN's own replays stay in verdict.json as the witness (corroboration.witness) and never decide.
 
 Hygiene (validity re-roll, same rule for every arm): a clip that is tracker-invalid or where gemini-4-carbon sees an
 extra vehicle is re-rolled once with seed + 1000; its ending.json gets "replaced_by" and the re-roll's "reroll_of".
@@ -20,7 +23,7 @@ import numpy as np
 
 from pan_prompts import builder, extras
 
-from . import captions, env, judge, llm, observe, reactor, stories
+from . import captions, corroborate, env, judge, llm, observe, reactor, stories
 
 SEED_BASE = 1000
 ARMS = ("A", "B", "neutral", "wishful")
@@ -124,7 +127,7 @@ def cached_intake(text, teller, seconds, colours, provider):
 
 def run_case(case_dir, K=4, seconds=8, arms=ARMS, control_k=1, provider="openai", probe=True,
              probe_extra=2, max_probe_rounds=1, blind=False, run_id=None, params=None, stories_json=None,
-             hygiene=True):
+             hygiene=True, corroborate_verdict=True):
     case = load_case(case_dir)
     run_id = run_id or time.strftime("%Y%m%d-%H%M%S")
     run = Run(env.RUNS / case["case_id"] / run_id)
@@ -354,8 +357,51 @@ def run_case(case_dir, K=4, seconds=8, arms=ARMS, control_k=1, provider="openai"
         run.event("judge", "with blind judges: " + _summary(v), output={k: v[k] for k in ("P_A", "cant_tell", "reasons",
                                                                                            "blind_judges")})
 
-    run.event("report", report_text(v, case), output={"verdict": "can't tell" if v["cant_tell"] else v["pick"]})
+    if corroborate_verdict:
+        v = run_corroboration(run, case, v, endings, ref)
+    run.event("report", report_text(v, case), output={"verdict": v.get("final") or
+                                                      ("can't tell" if v["cant_tell"] else v["pick"])})
     return run.dir, v
+
+
+def arms_lists(endings):
+    out = {arm: [endings[arm][s] for s in sorted(endings[arm])] for arm in endings}
+    for s in ("A", "B"):
+        out.setdefault(s, [])
+    return out
+
+
+def run_corroboration(run, case, v, endings, ref):
+    """Physics (ABC) + VLM decide; PAN's replays are kept as the witness. Writes verdict.json."""
+    cid = case["case_id"]
+    try:
+        phys, inp, lat = corroborate.physics_check(cid)
+    except Exception as e:  # noqa: BLE001
+        phys, inp, lat = {"P_A": 0.5, "log10_LR": 0.0, "pick": None, "eps_m": float(corroborate.EPS),
+                          "error": f"{type(e).__name__}: {str(e)[:200]}"}, {"case_id": cid}, None
+    run.event("corroborate_physics", f"physics (ABC, eps {phys['eps_m']:g} m): P(A)={phys['P_A']:.3f}, "
+              f"log10 LR={phys['log10_LR']:+.2f} -> " + (f"story {phys['pick']}" if phys["pick"] else "no pick")
+              + (f" [error {phys['error']}]" if phys.get("error") else ""),
+              input=inp, output=phys, model="planar sim (ABC)", latency_s=lat, cost_usd=0)
+    try:
+        vs, inp, lat, cost, cached = corroborate.vlm_check(cid)
+    except Exception as e:  # noqa: BLE001
+        vs, inp, lat, cost, cached = {"pick": None, "verdict": "cant_tell", "confidence": None, "reasoning": None,
+                                      "model": None, "failed": True, "error": str(e)[:200]}, {}, None, None, False
+    run.event("corroborate_vlm", f"VLM {vs.get('model')}: {vs['verdict']}"
+              + (f" ({vs['confidence']})" if vs.get("confidence") is not None else "") + (", cached" if cached else ""),
+              input=inp, output=vs, model=vs.get("model"), latency_s=lat, cost_usd=0 if cached else cost)
+    wit = corroborate.witness(v, arms_lists(endings), ref)
+    v = corroborate.apply(v, phys, vs, wit)
+    run.write("verdict.json", v)
+    c = v["corroboration"]
+    run.event("verdict", f"{'story ' + v['final'] if v['final'] in ('A', 'B') else v['final']}: physics "
+              f"{phys['pick'] or '-'}, VLM {vs['pick'] or '-'}; witness (does not decide) "
+              f"{c['witness']['votes_A']}:{c['witness']['votes_B']} -> {c['witness']['pick_or_none'] or 'no lean'}",
+              input={"physics": phys["pick"], "vlm": vs["pick"], "witness": c["witness"]["pick_or_none"]},
+              output={k: c[k] for k in ("final", "rule")} | {"witness_agrees": c["witness"]["agrees_with_final"]},
+              latency_s=0, cost_usd=0)
+    return v
 
 
 def run_blind(run, endings, aftermath, providers=("openai", "gemini")):
@@ -387,6 +433,18 @@ def _summary(v):
 
 def report_text(v, case):
     a = v["arms"]
+    if v.get("corroboration"):
+        c = v["corroboration"]
+        w = c["witness"]
+        wit = (f"The world-model witness replayed each statement ({w['votes_A']}:{w['votes_B']} paired votes for A:B"
+               + (f", leaning {w['pick_or_none']}" if w["pick_or_none"] else ", no lean")
+               + ("" if w["agrees_with_final"] is None else (", agreeing" if w["agrees_with_final"] else ", disagreeing"))
+               + "); it does not decide.")
+        if v["final"] in ("A", "B"):
+            return (f"The wreck supports driver {v['final']}'s account: physics (P(A) = {c['physics']['P_A']:.2f}) and "
+                    f"{c['vlm']['model']} agree. " + wit)
+        return (f"Refer to an adjuster: physics picks {c['physics']['pick'] or 'neither'}, {c['vlm']['model']} picks "
+                f"{c['vlm']['pick'] or 'neither'}. " + wit)
     parts = []
     for s in ("A", "B"):
         if s in a:
@@ -445,5 +503,8 @@ def rejudge(run_dir, params=None):
     v = judge.verdict(arms_endings, ref, {**rj["params"].get("judge", {}), **(params or {})},
                       physics_judge=old.get("physics_judge"), blind_judges=old.get("blind_judges"))
     v["impossible_as_told"] = old.get("impossible_as_told", [])
+    if old.get("corroboration"):
+        c = old["corroboration"]
+        v = corroborate.apply(v, c["physics"], c["vlm"], corroborate.witness(v, arms_endings, ref))
     (run_dir / "verdict.json").write_text(json.dumps(v, indent=1, default=_np))
     return v
