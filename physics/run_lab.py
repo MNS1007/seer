@@ -389,6 +389,10 @@ def _md(v):
     return round(float(np.median(v)), 3) if v else None
 
 
+def _mean(v):
+    return round(float(np.mean([bool(x) for x in v])), 3) if v else None
+
+
 def _group(rows, strat):
     g = defaultdict(list)
     for r in rows:
@@ -506,10 +510,10 @@ def _track_summary(j):
     md = _md
     return {"cases": len(rows), "aftermath_found": f"{len(aft)}/{2 * len(rows)}", "aftermath_median_err_m": md(aft),
             "aftermath_max_err_m": round(max(aft), 3) if aft else None,
-            "clip_median_track_err_m": md(clip), "carla_log_contact_rate": md([r.get("carla_truth_physics", {}).get("contact", False) for r in rows]),
+            "clip_median_track_err_m": md(clip), "carla_log_contact_rate": _mean([(r.get("carla_truth_physics") or {}).get("contact", False) for r in rows]),
             "carla_log_median_Jp": md(jp), "carla_log_median_JE": md(je),
             "carla_tracked_median_Jp": md(jpt), "carla_tracked_median_JE": md(jet),
-            "carla_tracked_contact_rate": md([(r.get("carla_tracked_physics") or {}).get("contact", False) for r in rows])}
+            "carla_tracked_contact_rate": _mean([(r.get("carla_tracked_physics") or {}).get("contact", False) for r in rows])}
 
 
 def main():
