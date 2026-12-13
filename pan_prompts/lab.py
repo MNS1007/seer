@@ -15,6 +15,7 @@ Arms (all story arms; same template for both stories of a pair, generated from t
   S1   raw, builder variant "base" (physics-lab S1-style reference)
   CC   raw, "rich_cctv" (real traffic-camera wording)       CF  raw, "rich_fine_cctv"
   ZM   raw, "rich" on a cropped + upscaled start frame (cars larger; homography remapped)
+  RN   raw, "rich_nomeet": R3 without the sentences saying the cars arrive at one spot / meet (ablation)
   any arm can take a length suffix: R3@12 = 12 s clip.
 Clips: /Users/mns/developer/pan2-setup/runs/prompt_lab/<pair>/<arm>/<story>_s<seed>/ (gitignored).
 Endings come from physics/track.py on every frame; nothing from the aftermath goes into a caption.
@@ -44,7 +45,7 @@ SIGMA_POS, SIGMA_H = 3.5, 45.0
 CAR_DIMS = {"vehicle.tesla.model3": (4.79, 2.16, 1850.0), "vehicle.audi.tt": (4.18, 1.99, 1400.0)}
 ARMS = {"R0": ("rewrite", "short"), "R1": ("rewrite", "medium"), "R2": ("raw", "harvest"),
         "R3": ("raw", "rich"), "R4": ("raw", "rich_fine"), "S1": ("raw", "base"), "CC": ("raw", "rich_cctv"),
-        "CF": ("raw", "rich_fine_cctv"), "ZM": ("raw", "rich")}
+        "CF": ("raw", "rich_fine_cctv"), "ZM": ("raw", "rich"), "RN": ("raw", "rich_nomeet")}
 _lk = threading.Lock()
 
 
@@ -52,9 +53,21 @@ def log(m):
     print(time.strftime("%H:%M:%S"), m, flush=True)
 
 
+def _clean(o):
+    if isinstance(o, dict):
+        return {k: _clean(v) for k, v in o.items()}
+    if isinstance(o, (list, tuple)):
+        return [_clean(v) for v in o]
+    if hasattr(o, "item") and not hasattr(o, "__len__"):
+        o = o.item()
+    if isinstance(o, float) and not math.isfinite(o):
+        return None
+    return o
+
+
 def jdump(o, p):
     Path(p).parent.mkdir(parents=True, exist_ok=True)
-    Path(p).write_text(json.dumps(o, indent=1, default=lambda x: x.item() if hasattr(x, "item") else str(x)))
+    Path(p).write_text(json.dumps(_clean(o), indent=1, allow_nan=False, default=str))
 
 
 def _reactor():
@@ -122,6 +135,9 @@ def make_job(pid, arm, letter, seed, seconds):
             return None
         if not isinstance(cap, str):
             cap = json.dumps(cap, separators=(",", ":"), ensure_ascii=False)
+        if B.lint(cap):
+            log(f"skip harvested caption with outcome words {B.lint(cap)}: {src}")
+            return None
     else:
         cap = B.serialize(B.build_caption(story, sfm, kind, seconds))
     d = LAB / pid / arm / f"{letter}_s{seed}"
@@ -224,29 +240,47 @@ def all_dirs():
     return sorted(p.parent for p in LAB.glob("*/*/*/output.mp4"))
 
 
-def cmd_score(a):
+def _score_one(d):
     cache = {}
 
     def cc(cid):
         if cid not in cache:
             cache[cid] = C.load(cid)
         return cache[cid]
-    n = 0
+    try:
+        r = score_dir(Path(d), cc)
+        return f"scored {Path(d).relative_to(LAB)} valid={r['valid']} contact={r['contact']}"
+    except Exception as e:  # noqa: BLE001
+        return f"score fail {d}: {e}"
+
+
+def cmd_score(a):
+    from concurrent.futures import ProcessPoolExecutor
+    todo = []
     for d in all_dirs():
         if (d / "score.json").exists() and not a.force:
             continue
         if "result" not in json.loads((d / "job.json").read_text()):
             continue  # still being written
-        try:
-            score_dir(d, cc)
-            n += 1
-        except Exception as e:  # noqa: BLE001
-            log(f"score fail {d}: {e}")
-    log(f"scored {n} new clips")
+        todo.append(str(d))
+    with ProcessPoolExecutor(a.workers) as ex:
+        for m in ex.map(_score_one, todo):
+            log(m)
+    log(f"scored {len(todo)} clips")
 
 
 def rows():
-    return [json.loads((d / "score.json").read_text()) for d in all_dirs() if (d / "score.json").exists()]
+    out = []
+    for d in all_dirs():
+        if not (d / "score.json").exists():
+            continue
+        r = json.loads((d / "score.json").read_text())
+        j = json.loads((d / "job.json").read_text())
+        used = j.get("used_caption") or j["caption"]
+        r["lint_used"] = B.lint(used if isinstance(used, str) else json.dumps(used))  # full words, current list
+        r["dir"] = str(d)
+        out.append(r)
+    return out
 
 
 def _md(v):
@@ -259,8 +293,13 @@ def summarize(R, arms=None):
     by = defaultdict(list)
     for r in R:
         by[r["arm"]].append(r)
-    for arm, g in sorted(by.items()):
+    for arm, g0 in sorted(by.items()):
         if arms and arm not in arms:
+            continue
+        tainted = [r for r in g0 if r["lint_used"]]
+        g = [r for r in g0 if not r["lint_used"]]  # outcome-word rule: metrics on clean clips only
+        if not g:
+            out[arm] = {"clips": len(g0), "tainted": len(tainted)}
             continue
         et, ef = [], []
         flips, called = {}, 0
@@ -286,11 +325,11 @@ def summarize(R, arms=None):
             flips[pid] = ("no call" if any(p is None for p, _ in picks.values())
                           else "flip correct" if all(ok) else "flip wrong" if not any(ok) else "same pick")
         n = len(g)
-        out[arm] = {"clips": n, "pairs": pairs, "valid_pct": round(100 * sum(r["valid"] for r in g) / n),
+        out[arm] = {"clips": len(g0), "clean_clips": n, "tainted": len(tainted),
+                    "tainted_words": sorted({w for r in tainted for w in r["lint_used"]}),
+                    "tainted_dirs": [r["dir"] for r in tainted], "pairs": pairs, "valid_pct": round(100 * sum(r["valid"] for r in g) / n),
                     "contact_pct": round(100 * sum(r["contact"] for r in g) / n),
                     "contact_valid_pct": round(100 * sum(r["contact"] and r["valid"] for r in g) / n),
-                    "lint_used_pct": round(100 * sum(bool(r["lint_used"]) for r in g) / n),
-                    "lint_words": sorted({w for r in g for w in r["lint_used"]}),
                     "end_err_true_m": _md(et), "end_err_false_m": _md(ef), "n_valid": sum(r["valid"] for r in g),
                     "pair_flips": flips,
                     "flip_correct": f"{sum(v == 'flip correct' for v in flips.values())}/{len(flips)}",
@@ -301,11 +340,15 @@ def summarize(R, arms=None):
 def cmd_report(a):
     R = rows()
     S = summarize(R)
-    print("| arm | clips | valid | contact | contact&valid | outcome words in used caption | end err true (m) | end err false (m) | pair flips |")
+    print("| arm | clips (clean) | tainted: outcome words in used caption | valid | contact | contact&valid | "
+          "end err true (m) | end err false (m) | pair flips correct |")
     print("|---|---|---|---|---|---|---|---|---|")
     for arm, s in S.items():
-        print(f"| {arm} | {s['clips']} | {s['valid_pct']}% | {s['contact_pct']}% | {s['contact_valid_pct']}% | "
-              f"{s['lint_used_pct']}% {s['lint_words'] or ''} | {s['end_err_true_m']} | {s['end_err_false_m']} | "
+        if "valid_pct" not in s:
+            print(f"| {arm} | {s['clips']} (0) | {s['tainted']} | - | - | - | - | - | - |")
+            continue
+        print(f"| {arm} | {s['clips']} ({s['clean_clips']}) | {s['tainted']} {s['tainted_words'] or ''} | {s['valid_pct']}% | "
+              f"{s['contact_pct']}% | {s['contact_valid_pct']}% | {s['end_err_true_m']} | {s['end_err_false_m']} | "
               f"{s['flip_correct']} |")
     if a.out:
         jdump({"generated": time.strftime("%Y-%m-%d %H:%M"), "lab_clips_spent": my_spent(), "arms": S, "rows": R},
@@ -390,6 +433,7 @@ def main():
     g.add_argument("--dry", action="store_true")
     s = sp.add_parser("score")
     s.add_argument("--force", action="store_true")
+    s.add_argument("--workers", type=int, default=5)
     r = sp.add_parser("report")
     r.add_argument("--out", action="store_true")
     sp.add_parser("mine")
