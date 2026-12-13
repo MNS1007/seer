@@ -60,7 +60,8 @@ seat; only one matches what the camera saw."
 Caveats: one case, three seeds per cell, judged by eye. The captions are hand-written and tell the model where
 each car goes and that they meet, so the replays follow the statements by design. The B match comes from B's
 claim (a left turn across the lane) being the true geometry. It is not evidence that the model figured out who
-was right. The PAN meeting time (2.5 to 3 s) is later than the real one (2.15 s). Blue B s3 bends the ego A-pillar oddly at the moment of contact; it can read as a crumple or as an artefact.
+was right. The PAN meeting time (2.5 to 3 s) is later than the real one (2.15 s). After contact (about 6 s on), red B s2 smears part of the blue sedan red, a colour-identity artefact; the
+legible part of every replay is the approach and the meeting moment. Blue B s3 bends the ego A-pillar oddly at the moment of contact; it can read as a crumple or as an artefact.
 
 ## Commands
 
