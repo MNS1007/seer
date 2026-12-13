@@ -868,7 +868,7 @@ SIM_VIEW = os.environ.get("SEER_SIM_VIEW", "http://localhost:8080")
 @app.get("/api/sim/status")
 def sim_status():
     try:
-        with urllib.request.urlopen(SIM_VIEW, timeout=1.0) as r:
+        with urllib.request.urlopen(SIM_VIEW, timeout=5.0) as r:
             return {"up": True, "url": SIM_VIEW, "stream": SIM_VIEW.rstrip("/") + "/stream", "status": r.status}
     except Exception as e:
         return {"up": False, "url": SIM_VIEW, "error": type(e).__name__,
