@@ -158,3 +158,85 @@ extra images / scene reference, not from what PAN predicts.
   per car between X and Y). Same models, arms and clip rule (runs/pan_hard/<pair>/R3/). Metrics as for held-out, with
   pair flips the key one; V-failure pairs reported as a subset, but all pairs are run.
 - **Post-hoc placebo `sham`** (14:35) result on held-out is reported with the main table.
+
+## Results (15:05). Numbers from docs/vlm-pan.json (`python3 -m vlm_pan.run score`)
+
+**Answer: no. PAN's replays do not measurably help a frontier VLM pick the true story.** Where adding replays
+helps (Astra on a blurred aftermath), the shuffled-label control and the post-hoc sham placebo (replay *first* frames,
+with no predicted ending) help exactly as much. So the gain comes from showing 8 extra images, not from what PAN predicts
+for each story. Where the model does follow the labels (Fable), PAN's labelled replays push it toward the wrong story
+more often than the right one.
+
+### Held-out (11 frozen pairs, 22 cases). Cell = correct / 22 (wrong, abstain), pair flips / 11
+
+| Condition / model | V | V+P | V+shuffled | sham (post-hoc) | P vs V: right->wrong / right->abstain / not right->right | shuffled vs P: verdicts changed |
+|---|---|---|---|---|---|---|
+| full / astra | 22 (0w, 0ab), 11 | 22 (0w, 0ab), 11 | 22 (0w, 0ab), 11 | - | 0 / 0 / 0 | 0 |
+| full / fable | 22 (0w, 0ab), 11 | 22 (0w, 0ab), 11 | 22 (0w, 0ab), 11 | - | 0 / 0 / 0 | 0 |
+| w24 / astra | 18 (0w, 4ab), 7 | 22 (0w, 0ab), 11 | 22 (0w, 0ab), 11 | 22 (0w, 0ab), 11 | 0 / 0 / 4 | 0 |
+| w24 / fable | 21 (1w, 0ab), 10 | 22 (0w, 0ab), 11 | 20 (0w, 2ab), 9 | - | 0 / 0 / 1 | 2 |
+| ns_crop / astra | 21 (0w, 1ab), 10 | 20 (0w, 2ab), 9 | 21 (1w, 0ab), 10 | - | 0 / 1 / 0 | 2 |
+| ns_crop / fable | 22 (0w, 0ab), 11 | 19 (3w, 0ab), 8 | 21 (1w, 0ab), 10 | - | 3 / 0 / 0 | 2 |
+| ns_w24 / astra | 12 (0w, 10ab), 3 | 22 (0w, 0ab), 11 | 22 (0w, 0ab), 11 | 22 (0w, 0ab), 11 | 0 / 0 / 10 | 0 |
+| ns_w24 / fable | 21 (1w, 0ab), 10 | 18 (2w, 2ab), 8 | 19 (2w, 1ab), 8 | - | 1 / 2 / 0 | 1 |
+| after_only / astra (secondary) | 11 (3w, 8ab), 2 | 17 (3w, 2ab), 6 | 17 (2w, 3ab), 6 | - | 0 / 0 / 6 | 2 |
+| after_only / fable (secondary) | 19 (3w, 0ab), 8 | 17 (5w, 0ab), 6 | 19 (3w, 0ab), 8 | - | 5 / 0 / 3 | 8 |
+
+Wilson 95% on pair flips, ns_w24 / astra: V 0.10-0.57, V+P 0.74-1.00, shuffled 0.74-1.00, sham 0.74-1.00 (the
+V -> V+P jump is real, but the controls make the same jump). Accuracy on decided calls is 1.00 for Astra in every arm
+except after_only. Mean confidence drops slightly with replays (for example full / astra 0.97 -> 0.96).
+
+- **Do-no-harm on clean evidence:** 0 of 44 calls changed (Astra and Fable). PAN neither helps nor hurts at ceiling.
+- **Astra:** every gain (w24 +4, ns_w24 +10, after_only +6) is abstentions turned into right calls, and the shuffled
+  labels give the same gain (0 verdicts changed between V+P and shuffled under w24 and ns_w24). Its reasoning in the
+  shuffled arm credits "statement B's replays" for the true story even when those images are story A's: the replays
+  are used as after-the-fact support, not as evidence.
+- **Fable:** replays hurt under ns_crop (3 right -> wrong), ns_w24 (1 wrong, 2 abstain) and after_only (5 right ->
+  wrong, 3 wrong -> right). Fable does follow the labels (8 verdicts change under after_only when they are shuffled),
+  and the correctly labelled replays are the *worse* arm (17 vs 19 right). This matches pan-judge: one story's endings
+  sit nearer the wreck for both truths, so the replays carry a story bias rather than a signal.
+- **Carbon:** not in the held-out table. The 402 outage ran 13:50-14:10. From about 14:50 the project hit its
+  monthly spending cap (HTTP 429), so Carbon's held-out arms are incomplete; failed calls are never scored.
+
+### Product-level row (secondary): verdict only when the VLM and physics ABC (eps 3 m) agree, else refer
+
+Physics alone: 20/22 right, 2 wrong (reads the truth.json rest poses, so it is never degraded). Neither Seer row makes
+a wrong call on any held-out condition, apart from one ns_crop / fable call with PAN.
+
+| Condition / model | Seer without PAN: decided / right / wrong / refer | Seer with PAN |
+|---|---|---|
+| full / astra, fable | 20 / 20 / 0 / 9% | 20 / 20 / 0 / 9% |
+| w24 / astra | 18 / 18 / 0 / 18% | 20 / 20 / 0 / 9% |
+| w24 / fable | 19 / 19 / 0 / 14% | 20 / 20 / 0 / 9% |
+| ns_crop / astra | 19 / 19 / 0 / 14% | 18 / 18 / 0 / 18% |
+| ns_crop / fable | 20 / 20 / 0 / 9% | 19 / 18 / 1 / 14% |
+| ns_w24 / astra | 11 / 11 / 0 / 50% | 20 / 20 / 0 / 9% |
+| ns_w24 / fable | 19 / 19 / 0 / 14% | 16 / 16 / 0 / 27% |
+| after_only / astra | 10 / 10 / 0 / 55% | 15 / 15 / 0 / 32% |
+| after_only / fable | 17 / 17 / 0 / 23% | 15 / 15 / 0 / 32% |
+
+Where Seer with PAN refers less (Astra), the shuffled and sham arms would do the same, so that is not credit to PAN.
+
+### Hard sets (reported separately; correct / cases (wrong), pair flips)
+
+| Set / model | V | V+P | V+shuffled |
+|---|---|---|---|
+| obstacle (3 pairs) / astra | 6/6, 3/3 | 6/6, 3/3 | 6/6, 3/3 |
+| obstacle / fable | 6/6, 3/3 | 6/6, 3/3 | 6/6, 3/3 |
+| chain (2 pairs) / astra | 4/4, 2/2 | 4/4, 2/2 | 4/4, 2/2 |
+| chain / fable | 4/4, 2/2 | 4/4, 2/2 | 4/4, 2/2 |
+| chain / carbon | 3/4 (1w), 1/2 | 2/4 (2w), 0/2 | 4/4, 2/2 |
+| equal travel (5 pairs) / astra | 10/10, 5/5 | 10/10, 5/5 | 9/10 (1w), 4/5 |
+| equal travel / fable | 10/10, 5/5 | 10/10, 5/5 | 10/10, 5/5 |
+
+V is at ceiling on every hard set for Astra and Fable, so there is no room for PAN to help. On the one place with
+errors (Carbon, chain) the labelled replays made it worse and the shuffled ones better: n = 2 pairs, an anecdote.
+
+### Caveats
+
+- Held-out is 11 pairs; Wilson intervals are wide. The degradation was chosen on calibration, then held-out was run once.
+- nospeed: the replays were made from the full statements, so in ns_* conditions V+P has speed information the V
+  text lacks; even so, shuffled and sham match V+P for Astra.
+- The sham arm was added after seeing the shuffled result (post-hoc), Astra only, w24 and ns_w24.
+- V+P video (Carbon with inline clips) was not run: Carbon hit its spending cap.
+- Total API cost logged for this experiment: about $66 (Carbon's failed calls cost nothing).
