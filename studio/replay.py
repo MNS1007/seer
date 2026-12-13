@@ -93,9 +93,9 @@ def main() -> int:
             if isinstance(t, (int, float)):
                 prev_t = t
             name = clip_named(ev, names)
-            if name:
-                stage = (ev.get("stage") or "").lower()
-                copy_clip(name, with_ending=stage not in ("simulate", "generate"))
+            stage = (ev.get("stage") or "").lower()
+            if name and "submit" not in stage:  # a clip lands when it is done, not when submitted
+                copy_clip(name, with_ending=not stage.startswith(("simulate", "generate")))
             ev = dict(ev, replayed=True)
             out.write(json.dumps(ev) + "\n")
             out.flush()
