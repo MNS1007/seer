@@ -30,7 +30,8 @@ def main():
     ap.add_argument("--strategies", nargs="+", default=["S1", "R3"])
     ap.add_argument("--workers", type=int, default=6)
     a = ap.parse_args()
-    dirs = sorted(p.parent for s in a.strategies for p in Path(a.root).glob(f"*/{s}/*/output.mp4"))
+    dirs = sorted(p.parent for s in a.strategies for p in Path(a.root).glob(f"*/{s}/*/output.mp4")
+                  if "rewrite_status" in json.loads((p.parent / "spec.json").read_text()))  # download finished
     with ThreadPoolExecutor(a.workers) as ex:
         for d, r in ex.map(one, dirs):
             if r != "cached":
