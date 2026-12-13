@@ -1,0 +1,3 @@
+.scrub { display: flex; align-items: center; gap: var(--s3); min-width: 480px; }
+.scrub input { flex: 1; }
+.time { font-variant-numeric: tabular-nums; width: 48px; text-align: right; color: var(--text-soft); }

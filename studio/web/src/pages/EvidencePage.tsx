@@ -2,10 +2,14 @@ import { useRun } from "../lib/run";
 import { caseTitle, carName } from "../lib/clips";
 import RestMap, { useRestStats } from "../components/RestMap";
 import Overlay from "../components/Overlay";
+import { Trace } from "../components/Verdict";
+import { beliefTrace, greyBand } from "../lib/clips";
+import { useMemo } from "react";
 import s from "./EvidencePage.module.css";
 
 export default function EvidencePage() {
-  const { run, verdict, revealed, setRevealed } = useRun();
+  const { run, verdict, revealed, setRevealed, events, clips } = useRun();
+  const pts = useMemo(() => beliefTrace(events, clips, verdict), [events, clips, verdict]);
   const { miss, tol } = useRestStats();
   const cs = run?.case || {};
   const t = cs.truth || {}, m = cs.meta || {};
@@ -33,6 +37,10 @@ export default function EvidencePage() {
                 <span><svg width="14" height="14"><polygon points="7,1 8.8,5.2 13,5.6 9.8,8.4 10.8,12.8 7,10.6 3.2,12.8 4.2,8.4 1,5.6 5.2,5.2" fill="none" stroke="currentColor" strokeDasharray="2 1.5" /></svg>where the false story ends, in CARLA</span>
               </div>
             </div>
+          </div>
+          <div className={s.trace}>
+            <div className="panel-h"><h2>How the belief moved</h2><p>P(A) after each replay was read; left is story A, right is story B.</p></div>
+            <Trace pts={pts} band={greyBand(verdict)} />
           </div>
         </section>
         <section>

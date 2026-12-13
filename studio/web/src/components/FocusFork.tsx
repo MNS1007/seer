@@ -1,0 +1,93 @@
+import { useEffect, useMemo, useRef, useState } from "react";
+import { useLocation, useNavigate } from "react-router-dom";
+import { useRun } from "../lib/run";
+import { armClips, carName, isStory, tagOf, validity, type Validity } from "../lib/clips";
+import type { Clip } from "../lib/types";
+import { useInspector } from "./Inspector";
+import Tile from "./Tile";
+import Statement from "./Statement";
+import Scrub from "./Scrub";
+import s from "./FocusFork.module.css";
+
+const RANK: Record<Validity, number> = { match: 0, valid: 1, warn: 2, observing: 3, bad: 4, pending: 5 };
+const best = (list: Clip[]) => [...list].sort((a, b) => RANK[validity(a).kind] - RANK[validity(b).kind] || (a.seed ?? 0) - (b.seed ?? 0))[0];
+
+/**
+ * Focus view: one replay of each story plays large, side by side; the other seeds wait in a
+ * strip either side of the two real frames. Clicking a seed swaps it into focus.
+ * No fan lines here: the role-coloured top edges and the A-left, B-right layout carry the fork.
+ */
+export default function FocusFork() {
+  const { run, clips } = useRun();
+  const { open } = useInspector();
+  const nav = useNavigate();
+  const { search } = useLocation();
+  const root = useRef<HTMLDivElement>(null);
+  const [playing, setPlaying] = useState(true);
+  const [pick, setPick] = useState<Record<string, string | null>>({ A: null, B: null });
+
+  const lists = useMemo(() => ({ A: armClips(clips, "A"), B: armClips(clips, "B") }), [clips]);
+  const focus = (arm: "A" | "B") => lists[arm].find((c) => c.name === pick[arm]) || best(lists[arm]);
+  const fA = focus("A"), fB = focus("B");
+  // a new run resets the choice
+  useEffect(() => setPick({ A: null, B: null }), [run?.summary.case_id, run?.summary.run_id]);
+
+  const cs = run?.case;
+  const story = run?.story_json || {};
+  const who = (arm: "A" | "B") => `Story ${arm}, the ${carName(cs, story[arm]?.teller || arm)}'s driver`;
+
+  const hero = (arm: "A" | "B", c?: Clip) => (
+    <figure className={s.hero} data-hero={arm}>
+      {c ? <Tile key={c.name} clip={c} tag={tagOf(c, clips)} playing={playing} onOpen={open} size="hero" />
+        : <div className={s.waiting}>Replays of story {arm} land here</div>}
+    </figure>
+  );
+  const strip = (arm: "A" | "B") => (
+    <div className={`${s.strip} ${s["strip" + arm]}`} data-strip={arm} aria-label={`Story ${arm} replays`}>
+      {lists[arm].map((c) => (
+        <Tile key={c.name} clip={c} tag={tagOf(c, clips)} playing={playing} size="thumb"
+          selected={c.name === (arm === "A" ? fA : fB)?.name}
+          onOpen={() => setPick((p) => ({ ...p, [arm]: c.name }))} />
+      ))}
+    </div>
+  );
+  const controls = clips.filter((c) => !isStory(c.arm)).sort((a, b) => a.arm.localeCompare(b.arm) || (a.seed ?? 0) - (b.seed ?? 0));
+
+  return (
+    <div className={s.wrap} ref={root}>
+      <div className={s.statements}>
+        <Statement arm="A" who={who("A")} text={run?.stories?.A} />
+        <Statement arm="B" who={who("B")} text={run?.stories?.B} />
+      </div>
+      <div className={s.heroes}>
+        {hero("A", fA)}
+        {hero("B", fB)}
+      </div>
+      <div className={s.lower}>
+        {strip("A")}
+        <figure className="frame">
+          <figcaption>Start frame <span>sent to every replay</span></figcaption>
+          <button className="img" onClick={() => open(null)} title="See exactly what PAN was given">
+            {run?.start_frame?.url || cs?.pre_crash ? <img src={run?.start_frame?.url || cs?.pre_crash || ""} alt="Start frame sent to FastPAN2" /> : null}
+          </button>
+        </figure>
+        <figure className="frame truth">
+          <figcaption><i className="sw truth" />Real wreck <span>where the cars stopped</span></figcaption>
+          <button className="img" onClick={() => nav({ pathname: "/evidence", search })} title="Compare on the evidence page">
+            {cs?.aftermath ? <img src={cs.aftermath} alt="Real aftermath" /> : null}
+          </button>
+        </figure>
+        {strip("B")}
+      </div>
+      <div className={s.foot}>
+        {controls.length > 0 && (
+          <div className={s.controls}>
+            <span className={s.ctlLabel}>Controls<small>no story, to check the model isn't guessing</small></span>
+            {controls.map((c) => <div key={c.name} className={s.ctlTile}><Tile clip={c} tag={tagOf(c, clips)} playing={playing} onOpen={open} size="thumb" /></div>)}
+          </div>
+        )}
+        <Scrub scope={root} playing={playing} setPlaying={setPlaying} />
+      </div>
+    </div>
+  );
+}
