@@ -281,11 +281,11 @@ def _first_action(car):
 
 
 def _main_action(car):
-    """The action that defines the story for this car (the first non-stop one)."""
-    for a in car.get("actions") or []:
-        if a.get("action") not in ("stop", "wait"):
-            return a
-    return _first_action(car)
+    """The action that defines the story for this car (the longest non-stop one)."""
+    acts = [a for a in car.get("actions") or [] if a.get("action") not in ("stop", "wait")]
+    if not acts:
+        return _first_action(car)
+    return max(acts, key=lambda a: float(a.get("t1", 1e3)) - float(a.get("t0", 0)))
 
 
 def events_coarse(story, sfm, seconds):
