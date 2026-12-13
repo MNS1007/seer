@@ -26,6 +26,9 @@ OBL_CLIPS = env.RUNS / "pan_judge_oblique"  # arm O1 (S1 wording, pole-mounted v
 OBL_CASES = CASES.parent / "cases_oblique"
 OBST_CASES = CASES.parent / "cases_obstacle"
 OBST_CLIPS = env.RUNS / "vlm_pan_obstacle"  # vlm_pan.gen_obstacle: R3 + van sentence, K = 4, all seeds used
+HARD_CASES = CASES.parent / "cases_hard"
+HARD_CLIPS = env.RUNS / "pan_hard"  # CARLA agent's clips (R3 + moving-van sentence), arm dir R3van
+HARD_PAIRS = ["tbone_t10_j189a_v0_rB_chain", "leftturn_t10_j189b_v1_rB_chain"]
 OBST_PAIRS = ["tbone_t10_j189a_v0_rB", "tbone_t10_j189a_v2_rB", "tbone_t10_j189b_v2_rA"]
 OUT_JSON = Path(__file__).resolve().parents[1] / "docs" / "vlm-pan.json"
 
@@ -82,6 +85,11 @@ def pan_frames(pair, root=None):
     if root == OBST_CLIPS:  # no tracker validation on obstacle clips: all K seeds, same seeds for both stories
         fr = {L: [last_frame(root / pair / "R3" / f"{L}_s{k}") for k in range(1, K + 1)] for L in "AB"}
         return {"seeds": list(range(1, K + 1)), **fr}
+    if root == HARD_CLIPS:  # K lowest seeds with both stories' clips present (no tracker filter)
+        dd = root / pair / "R3van"
+        ok = sorted(k for k in range(1, 40) if all((dd / f"{L}_s{k}" / "output.mp4").exists() for L in "AB"))[:K]
+        assert len(ok) == K, (pair, ok)
+        return {"seeds": ok, **{L: [last_frame(dd / f"{L}_s{k}") for k in ok] for L in "AB"}}
     for f in ((root or CLIPS) / pair / "S1").glob("*/ending.json"):
         if "round" in f.parent.name:
             continue
@@ -179,7 +187,7 @@ def build(case, mode="both", pan=None, w=None):
     | 'nospeed' (speeds removed from statements) | 'crop' (aftermath cropped to the cars) | 'lo160' (both stills
     160 px) | 'obl' (oblique-camera stills and oblique PAN replays) | 'ns_crop' (nospeed + crop). Applied identically to V, P and shuf."""
     toks = set({"nospeed": "ns"}.get(t, t) for t in (w or "").split("_") if t)
-    d = (OBL_CASES if "obl" in toks else OBST_CASES if "obst" in toks else CASES) / case
+    d = (OBL_CASES if "obl" in toks else OBST_CASES if "obst" in toks else HARD_CASES if "hard" in toks else CASES) / case
     meta = json.loads((d / "meta.json").read_text())
     cols = {k: meta["cars"][k]["colour"] for k in ("A", "B")}
     stories = {k: (d / f"story_{k}.txt").read_text().strip() for k in ("A", "B")}
@@ -204,7 +212,8 @@ def build(case, mode="both", pan=None, w=None):
             ", same view in both images", "")
         imgs = [after]
     if pan:
-        fr = pan_frames(case.rsplit("_", 1)[0], OBL_CLIPS if "obl" in toks else OBST_CLIPS if "obst" in toks else CLIPS)
+        fr = pan_frames(case.rsplit("_", 1)[0], OBL_CLIPS if "obl" in toks else OBST_CLIPS if "obst" in toks
+                        else HARD_CLIPS if "hard" in toks else CLIPS)
         sa, sb = ("B", "A") if pan == "shuf" else ("A", "B")
         if pan == "sham":  # post-hoc placebo: same wording, but each replay shown at its FIRST frame (no motion)
             fr = {L: [first_frame(f.parent) for f in fr[L]] for L in "AB"}
@@ -218,7 +227,7 @@ def build(case, mode="both", pan=None, w=None):
 
 
 def truth(case):
-    for root in (CASES, OBST_CASES):  # scoring only
+    for root in (CASES, OBST_CASES, HARD_CASES):  # scoring only (obstacle ids repeat main ids; truths checked equal)
         if (root / case).exists():
             return json.loads((root / case / "meta.json").read_text())["true_story"]
 
@@ -514,6 +523,17 @@ if __name__ == "__main__":
             jobs += [(m, c, "both", pan, "obst") for m in ms for pan in (None, "P", "shuf") for c in cases_of(OBST_PAIRS)]
         jobs += [("carbon", c, "both", None, w) for w in SCREEN2 for c in cases_for(CALIB_PAIRS, w)]
         run_jobs(jobs)
+    elif cmd == "hard":
+        cs = cases_of(HARD_PAIRS)
+        pans = (None,) if len(sys.argv) < 3 else (None, "P", "shuf")
+        ms = ("astra", "fable", "carbon")
+        run_jobs([(m, c, "both", pan, "hard") for m in ms for pan in pans for c in cs])
+        for m in ms:
+            for pan in pans:
+                r = load_all(m, cs, "both", pan, "hard")
+                if all(r.values()):
+                    mm = metrics(r, cs)
+                    print("hard", m, pan or "V", {k: mm[k] for k in ("correct", "wrong", "decided", "pair_flips")}, mm["verdicts"])
     elif cmd == "sham":
         run_jobs([(m, c, "both", "sham", w) for w in ("ns_w24", "w24") for m in ("astra",)
                   for c in cases_of(HELDOUT_PAIRS)], workers=8)
