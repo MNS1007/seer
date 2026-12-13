@@ -235,6 +235,8 @@ def cmd_score(a):
     for d in all_dirs():
         if (d / "score.json").exists() and not a.force:
             continue
+        if "result" not in json.loads((d / "job.json").read_text()):
+            continue  # still being written
         try:
             score_dir(d, cc)
             n += 1
@@ -310,6 +312,49 @@ def cmd_report(a):
               DOCS / "prompt-lab.json")
 
 
+# ---------------------------------------------------------------- rewrite mining
+MINE_TERMS = ["converge", "clos", "gap", "toward", "directly", "path", "brak", "stop", "momentum", "accelerat",
+              "swerv", "turn", "cross", "inch", "creep", "speed", "mph", "km/h", "contact", "touch", "meet", "same spot",
+              "yellow", "slow", "sharp", "rapid", "as the clip ends", "collid", "crash", "hit", "impact"]
+
+
+def cmd_mine(a):
+    """PAN's own rewritten captions (rewrite arms): which phrases go with contact / valid clips?"""
+    R = []
+    for d in all_dirs():
+        j = json.loads((d / "job.json").read_text())
+        if j["mode"] != "rewrite" or not (d / "score.json").exists() or not j.get("used_caption"):
+            continue
+        s = json.loads((d / "score.json").read_text())
+        try:
+            cap = json.loads(j["used_caption"])
+            ev = cap.get("events", [])
+        except ValueError:
+            cap, ev = {}, []
+        txt = " ".join(e.get("event_description", "") + " " + " ".join(x.get("action", "") for x in e.get("contained_actions", []))
+                       for e in ev).lower()
+        R.append({"dir": str(d), "contact": s["contact"], "valid": s["valid"], "n_events": len(ev), "events_text": txt,
+                  "len": len(j["used_caption"]), "lint": s["lint_used"]})
+    out = {"n": len(R), "terms": {}}
+    base_c = np.mean([r["contact"] for r in R]) if R else None
+    for t in MINE_TERMS:
+        w = [r for r in R if t in r["events_text"]]
+        wo = [r for r in R if t not in r["events_text"]]
+        if w and wo:
+            out["terms"][t] = {"n_with": len(w), "contact_with": round(float(np.mean([r["contact"] for r in w])), 2),
+                               "contact_without": round(float(np.mean([r["contact"] for r in wo])), 2),
+                               "valid_with": round(float(np.mean([r["valid"] for r in w])), 2),
+                               "valid_without": round(float(np.mean([r["valid"] for r in wo])), 2)}
+    for ne in sorted({r["n_events"] for r in R}):
+        g = [r for r in R if r["n_events"] == ne]
+        out.setdefault("by_n_events", {})[ne] = {"n": len(g), "contact": round(float(np.mean([r["contact"] for r in g])), 2),
+                                                 "valid": round(float(np.mean([r["valid"] for r in g])), 2)}
+    out["base_contact"] = base_c
+    out["outcome_words_in_rewrites"] = sum(bool(r["lint"]) for r in R)
+    jdump(out, LAB / "mine.json")
+    print(json.dumps({k: v for k, v in out.items()}, indent=1, default=str)[:4000])
+
+
 # ---------------------------------------------------------------- contact sheets
 def sheet(d, n=6):
     d = Path(d)
@@ -347,6 +392,7 @@ def main():
     s.add_argument("--force", action="store_true")
     r = sp.add_parser("report")
     r.add_argument("--out", action="store_true")
+    sp.add_parser("mine")
     sh = sp.add_parser("sheet")
     sh.add_argument("dirs", nargs="+")
     a = ap.parse_args()
@@ -356,6 +402,8 @@ def main():
         cmd_score(a)
     elif a.cmd == "report":
         cmd_report(a)
+    elif a.cmd == "mine":
+        cmd_mine(a)
     else:
         for d in a.dirs:
             print(sheet(d))
