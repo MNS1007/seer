@@ -43,7 +43,10 @@ def main():
     ap.add_argument("--k", type=int, default=6)
     ap.add_argument("--budget", type=int, default=680, help="cap on total submitted clips under runs/physics_lab")
     ap.add_argument("--dry", action="store_true")
+    ap.add_argument("--workers", type=int, default=3, help="parallel Reactor sessions (account limit is 5 in total)")
     a = ap.parse_args()
+    from concurrent.futures import ThreadPoolExecutor
+    RL.ThreadPoolExecutor = lambda max_workers=3: ThreadPoolExecutor(max_workers=a.workers)
     paths.apply()
     RL.log(f"requeued {requeue(RL.LAB)} quota-refused clips")
     RL.BUDGET = a.budget
