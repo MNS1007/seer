@@ -2,6 +2,19 @@
 
 Status log (newest first). Final table and go/no-go at the end once runs finish.
 
+## 12:40 interim: go bar written down before the last held-out pairs are scored
+
+- **Go bar (fixed now):** PAN can be Seer's judge if, on held-out pairs with all S1 clips scored, either the S1 vote
+  arm or the frozen median-D rule reaches a pair-flip Wilson 95% lower bound above 0.25 (chance for a random picker is
+  25% per pair) with zero wrong flips. Otherwise no-go for PAN as the judge; PAN stays the visualiser.
+- New post-hoc filter `strict` (found by looking at a clip, aftermath-blind): both cars seen in the last 5 frames and
+  neither moved more than 0.5 m over the tail. Only 54% of held-out S1 clips pass it vs 92% "valid": in about 40% of
+  "valid" clips at least one car is still moving or has just left the frame at the end, so the tail pose is not a rest
+  pose. Reported next to the frozen rule, labelled post-hoc.
+- "Cases right" is not an accuracy: every no-flip pair scores 1 of 2 by construction.
+- Prompt-lab builder for the vote arm: its doc is interim with no chosen variant (rich arms 0/1-0/2 flips on dev);
+  not run, scoring backlog would not clear in time.
+
 ## 12:30 interim: extra cars, robust tracker (rejected), partial vote results
 
 - **Extra cars do not invalidate seeds in this scorer.** Over the 242 clips scored by 12:20, 42 had a second
