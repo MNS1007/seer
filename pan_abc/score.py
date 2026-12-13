@@ -144,7 +144,12 @@ def pair_report(pid, sims):
            "per_story_n": {L: sum(c["story"] == L for c in scored) for L in "AB"}, "cases": {}, "arms": {}}
     for cid in cases:
         truth = json.loads((CASES / cid / "meta.json").read_text())["true_story"]
-        cr = {"true_story": truth}
+        cr = {"true_story": truth, "median_end_dist_m": {}, "claim": {}}
+        mm = json.loads((CASES / cid / "meta.json").read_text())
+        for L in "AB":  # diagnostic: how close this story's clips end to this case's aftermath (contact clips only)
+            ds = sorted(d for c in scored if c["story"] == L and contact(c) for d in [dist(c, cid)] if d is not None)
+            cr["median_end_dist_m"][L] = round(ds[len(ds) // 2], 2) if ds else None
+            cr["claim"][L] = mm["claims"][L]
         for arm, kw in ARMS.items():
             cr[arm] = case_lr(scored, cid, **kw)
             cr[arm]["call"] = call(cr[arm]["log10_LR"])
