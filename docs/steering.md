@@ -110,8 +110,8 @@ Why it fails (contact sheet `docs/steering.png`, bottom block: tbone seed 2, row
 - **The neutral final clip (V1c1p0, V1c2p5) is the worst arm.** Told nothing about motion, PAN drives the cars through
   each other and off the frame (top block of the sheet).
 
-**What does work: validity re-roll on the single shot (V0r).** It re-rolls a seed when the tracker loses a car or sees
-a duplicate. It costs 7 extra clips out of 40 and takes tracker-valid to 40/40 with 0 extra cars. Votes go 35/5 with no
+**Validity re-roll on the single shot (V0r) fixes validity (separation unchanged; see Recommendation).** It re-rolls a seed when the tracker loses a car or sees
+a duplicate. It costs 7 extra clips out of 40 and takes tracker-valid to 40/40 with 0 duplicate subject cars. Votes go 35/5 with no
 abstentions, against 33/5/2. Decided cases stay 3/4 with 0 wrong.
 
 Caveat on pairing: a re-rolled seed uses seed+1000r, so that story's clip is not strictly same-seed paired with the
