@@ -10,6 +10,7 @@ a 3-frame contact sheet (a replay, the side by side, the corroboration card).
 """
 import json
 import math
+import re
 import shutil
 import subprocess
 import sys
@@ -71,7 +72,7 @@ def ellipsize(text, f, width):
 
 
 def wrap_px(text, f, width):
-    words, lines, cur = text.split(), [], ""
+    words, lines, cur = text.split(" "), [], ""
     for w in words:
         t = f"{cur} {w}".strip()
         if f.getlength(t) <= width:
@@ -199,13 +200,14 @@ def card_statement(run, s, n_valid, n_total, out):
     marker(d, s, M + 14, 214, 13)
     d.text((M + 46, 180), f"Driver {s}'s statement", font=head(64), fill=COL[s])
     d.text((M + 46, 262), f"the {run['colours'][s]} car's driver", font=body(28), fill=SOFT)
-    q = body(46)
-    lines = wrap_px(f"“{run['statements'][s]}”", q, W - 2 * M - 120)
-    y = 360
+    q = body(50)
+    text = re.sub(r"(\d) (mph|km/h|kph|m)\b", "\\1\u00a0\\2", run["statements"][s])
+    lines = wrap_px(f"“{text}”", q, W - 2 * M - 120)
+    y = 380
     for line in lines[:7]:
         d.text((M + 46, y), line, font=q, fill=INK)
-        y += 64
-    note = f"Next: FastPAN2 replays this account. {n_valid} of {n_total} replays were usable."
+        y += 70
+    note = f"Next: FastPAN2's replay of this account. Usable replays: {n_valid} of {n_total} seeds."
     d.text((M + 46, H - 150), note, font=body(26), fill=SOFT)
     footer(d, run["case_id"])
     im.save(out)
@@ -226,20 +228,44 @@ def replay_bg(run, s, clip, i, n, out):
     im.save(out)
 
 
-def draw_cars(d, x0, y0, w, h, poses, outline):
-    """Box outline and marker for each car's rest position; poses in 1248x704 pixels."""
-    sx, sy = w / SRC_W, h / SRC_H
+def draw_cars(d, x0, y0, w, h, poses, outline, crop=(0, 0, SRC_W, SRC_H)):
+    """Box outline and marker for each car's rest position; poses in 1248x704 pixels, crop in the same space."""
+    cx0, cy0, cx1, cy1 = crop
+    sx, sy = w / (cx1 - cx0), h / (cy1 - cy0)
+    tx = lambda x, y: (x0 + (x - cx0) * sx, y0 + (y - cy0) * sy)
     for c in "AB":
         p = (poses or {}).get(c)
         if not p:
             continue
         if p.get("box_px"):
-            pts = [(x0 + bx * sx, y0 + by * sy) for bx, by in p["box_px"]]
+            pts = [tx(bx, by) for bx, by in p["box_px"]]
             d.line(pts + pts[:1], fill=outline, width=6)
             d.line(pts + pts[:1], fill=COL[c], width=3)
         if p.get("px"):
-            cx, cy = x0 + p["px"][0] * sx, y0 + p["px"][1] * sy
-            marker(d, c, cx, cy, 9, outline="#FFFFFF")
+            marker(d, c, *tx(*p["px"]), 10, outline="#FFFFFF")
+
+
+def rest_crop(pose_sets, aspect, pad=90, min_w=560):
+    """One crop shared by all three panels: holds every detected car with padding, at the panel aspect.
+    None when it would not fit inside the frame (then panels show the whole frame)."""
+    xs, ys = [], []
+    for poses in pose_sets:
+        for c in "AB":
+            p = (poses or {}).get(c) or {}
+            for x, y in p.get("box_px") or ([p["px"]] if p.get("px") else []):
+                xs.append(x)
+                ys.append(y)
+    if not xs:
+        return None
+    x0, x1, y0, y1 = min(xs) - pad, max(xs) + pad, min(ys) - pad, max(ys) + pad
+    w = max(x1 - x0, (y1 - y0) * aspect, min_w)
+    h = w / aspect
+    if w > SRC_W or h > SRC_H:
+        return None
+    cx, cy = (x0 + x1) / 2, (y0 + y1) / 2
+    left = min(max(cx - w / 2, 0), SRC_W - w)
+    top = min(max(cy - h / 2, 0), SRC_H - h)
+    return (round(left), round(top), round(left + w), round(top + h))
 
 
 def card_rest(run, best, out):
@@ -249,38 +275,44 @@ def card_rest(run, best, out):
            font=body(28), fill=SOFT)
     gap = 28
     pw = (W - 2 * M - 2 * gap) // 3
-    ph = round(pw * SRC_H / SRC_W)
-    y0 = 300
     panels = [("A", best.get("A")), ("T", None), ("B", best.get("B"))]
-    for k, (s, clip) in enumerate(panels):
+    srcs = []
+    for s, clip in panels:
+        if s == "T":
+            srcs.append((run["case_dir"] / "aftermath.png", run["ref"]))
+        elif clip and (clip["dir"] / "last_frame.png").exists():
+            srcs.append((clip["dir"] / "last_frame.png", clip["ending"]))
+        else:
+            srcs.append((None, None))
+    ph = 520
+    crop = rest_crop([p for _, p in srcs], pw / ph)
+    if crop is None:
+        ph, crop = round(pw * SRC_H / SRC_W), (0, 0, SRC_W, SRC_H)
+    y0 = max(290, 200 + (H - 70 - 200 - (ph + 180)) // 2 + 60)
+    for k, ((s, clip), (img, poses)) in enumerate(zip(panels, srcs)):
         x0 = M + k * (pw + gap)
         lab = {"A": "Driver A's replay ends", "B": "Driver B's replay ends", "T": "The real wreck"}[s]
         marker(d, s, x0 + 10, y0 - 30, 9)
         d.text((x0 + 30, y0 - 50), lab, font=body(30, 600), fill=COL[s])
-        if s == "T":
-            img, poses = run["case_dir"] / "aftermath.png", run["ref"]
-        elif clip and (clip["dir"] / "last_frame.png").exists():
-            img, poses = clip["dir"] / "last_frame.png", clip["ending"]
-        else:
-            img, poses = None, None
         d.rectangle([x0 - 3, y0 - 3, x0 + pw + 2, y0 + ph + 2], outline=COL[s], width=3)
         if img:
-            im.paste(fit(img, pw, ph), (x0, y0))
-            draw_cars(d, x0, y0, pw, ph, poses, "#FFFFFF")
+            im.paste(Image.open(img).convert("RGB").crop(crop).resize((pw, ph), Image.LANCZOS), (x0, y0))
+            draw_cars(d, x0, y0, pw, ph, poses, "#FFFFFF", crop)
         else:
             d.rectangle([x0, y0, x0 + pw - 1, y0 + ph - 1], fill=SHADE)
             d.text((x0 + pw // 2, y0 + ph // 2), "no replay", anchor="mm", font=body(24), fill=SOFT)
         sub = "CARLA ground truth" if s == "T" else (
             f"seed {clip['seed']}" + ("" if clip["valid"] else ", closest attempt, not a clean replay") if clip else "")
         d.text((x0, y0 + ph + 16), sub, font=body(22), fill=SOFT)
-    ly = y0 + ph + 110
+    zoom = "Same crop in all three panels. " if crop != (0, 0, SRC_W, SRC_H) else ""
+    ly = y0 + ph + 80
     x = M
     for c in "AB":
         marker(d, c, x + 10, ly + 15, 9)
         t = f"{run['colours'][c].capitalize()} car (driver {c})"
         d.text((x + 32, ly), t, font=body(26), fill=INK)
         x += 32 + body(26).getlength(t) + 60
-    d.text((x, ly), "Outlines are the detected car footprints.", font=body(26), fill=SOFT)
+    d.text((x, ly), zoom + "Outlines are the detected car footprints.", font=body(26), fill=SOFT)
     footer(d, run["case_id"])
     im.save(out)
 
@@ -302,7 +334,7 @@ def card_corroboration(run, out):
         im.save(out)
         return
     side = lambda x: x if x in ("A", "B") else None
-    lw, x1, y = 300, M + 320, 300
+    x1, y = M + 320, 340
     rowf, labf, notef = body(40, 600), body(30, 600), body(26)
 
     def row(label, sub, pick, main, note=None):
