@@ -2,6 +2,23 @@
 
 Status log (newest first). Final table and go/no-go at the end once runs finish.
 
+## 12:30 interim: extra cars, robust tracker (rejected), partial vote results
+
+- **Extra cars do not invalidate seeds in this scorer.** Over the 242 clips scored by 12:20, 42 had a second
+  same-colour car-sized blob near the end (noted, not invalidating: the tracker follows the blob nearest our car's
+  previous pose and ignores the rest). All 30 invalid seeds were "car not visible at the end" (30) and/or "missing
+  in >30% of frames" (22): our car vanished, recoloured or left the frame.
+- Tried anyway: track-by-association with a gate that grows while the car is missing (`pan_judge/robust_track.py`).
+  Valid rate on the first dev pair's invalid seeds went 0/12 -> 10/12, but visual check of two rescued S1 endings
+  showed the blue car had really vanished and the tracker latched onto a shop awning / a crosswalk. Rejected; not used
+  in any row. Valid rate stays as measured by the frozen tracker.
+- Partial vote results (S1, K up to 10, 175 of 280 clips scored): dev 0/3 called (all can't tell);
+  held-out 1/7 correct flips called (leftturn_t10_j189a_v1_rA: 2-7 with B true, 7-2 with A true, p = 0.09 each),
+  6/7 can't tell, 0 wrong. Cases called: 4 of 14, all 4 right. Median-D rule (no gate): 3/7 held-out flips,
+  4 no-flip, 0 wrong.
+- S2 held-out generation dropped (S2's flips are inherited from the sim, per the zero-clip control; CPU for scoring
+  is the bottleneck). Remaining queue: S1 fill, E3 oblique (1 pair), E5 chain (dev), E4 fill (dev).
+
 ## 12:15 interim: self-consistency vote arm running (priority)
 
 - New arm (user request): S1 at K = 10 paired seeds (seed k used for story A and story B from the same start frame) on
