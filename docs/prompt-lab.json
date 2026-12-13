@@ -1,6 +1,6 @@
 {
- "generated": "2026-12-13 12:41",
- "lab_clips_spent": 336,
+ "generated": "2026-12-13 13:01",
+ "lab_clips_spent": 440,
  "dev_pairs": [
   "leftturn_t10_j189a_v0_rA",
   "tbone_t10_j23b_v0_rB"
@@ -416,13 +416,38 @@
    "n_extras_checked": 16,
    "flip_correct": "2/2",
    "median_used_len": 4019.5
+  },
+  "ZM@12": {
+   "clips": 16,
+   "clean_clips": 16,
+   "tainted": 0,
+   "tainted_words": [],
+   "tainted_dirs": [],
+   "pairs": [
+    "leftturn_t10_j189a_v0_rA",
+    "tbone_t10_j23b_v0_rB"
+   ],
+   "valid_pct": 94,
+   "contact_pct": 100,
+   "contact_valid_pct": 94,
+   "end_err_true_m": 4.99,
+   "end_err_false_m": 7.13,
+   "n_valid": 15,
+   "pair_flips": {
+    "leftturn_t10_j189a_v0_rA": "flip correct",
+    "tbone_t10_j23b_v0_rB": "same pick"
+   },
+   "extra_car_pct": 25,
+   "n_extras_checked": 16,
+   "flip_correct": "1/2",
+   "median_used_len": 4023.5
   }
  },
  "arms_heldout": {
   "R1": {
-   "clips": 22,
-   "clean_clips": 13,
-   "tainted": 9,
+   "clips": 48,
+   "clean_clips": 31,
+   "tainted": 17,
    "tainted_words": [
     "collide",
     "collides",
@@ -436,60 +461,80 @@
     "/Users/mns/developer/pan2-setup/runs/prompt_lab/leftturn_t10_j23a_v0_rA/R1/A_s1",
     "/Users/mns/developer/pan2-setup/runs/prompt_lab/leftturn_t10_j23a_v0_rA/R1/A_s4",
     "/Users/mns/developer/pan2-setup/runs/prompt_lab/leftturn_t10_j23a_v0_rA/R1/B_s2",
+    "/Users/mns/developer/pan2-setup/runs/prompt_lab/leftturn_t10_j532a_v0_rA/R1/A_s2",
     "/Users/mns/developer/pan2-setup/runs/prompt_lab/sideswipe_t10_j10_v1_rA/R1/A_s3",
+    "/Users/mns/developer/pan2-setup/runs/prompt_lab/tbone_t10_j189a_v0_rA/R1/A_s3",
+    "/Users/mns/developer/pan2-setup/runs/prompt_lab/tbone_t10_j189a_v0_rA/R1/B_s2",
+    "/Users/mns/developer/pan2-setup/runs/prompt_lab/tbone_t10_j189a_v0_rA/R1/B_s4",
     "/Users/mns/developer/pan2-setup/runs/prompt_lab/tbone_t10_j189a_v0_rB/R1/A_s1",
     "/Users/mns/developer/pan2-setup/runs/prompt_lab/tbone_t10_j189a_v0_rB/R1/A_s2",
     "/Users/mns/developer/pan2-setup/runs/prompt_lab/tbone_t10_j189a_v0_rB/R1/A_s4",
     "/Users/mns/developer/pan2-setup/runs/prompt_lab/tbone_t10_j189a_v0_rB/R1/B_s1",
-    "/Users/mns/developer/pan2-setup/runs/prompt_lab/tbone_t10_j189a_v0_rB/R1/B_s2"
+    "/Users/mns/developer/pan2-setup/runs/prompt_lab/tbone_t10_j189a_v0_rB/R1/B_s2",
+    "/Users/mns/developer/pan2-setup/runs/prompt_lab/tbone_t10_j23c_v0_rA/R1/A_s1",
+    "/Users/mns/developer/pan2-setup/runs/prompt_lab/tbone_t10_j23c_v0_rA/R1/B_s1",
+    "/Users/mns/developer/pan2-setup/runs/prompt_lab/tbone_t10_j23c_v0_rA/R1/B_s2",
+    "/Users/mns/developer/pan2-setup/runs/prompt_lab/tbone_t10_j23c_v0_rA/R1/B_s4"
    ],
    "pairs": [
     "leftturn_t10_j23a_v0_rA",
+    "leftturn_t10_j532a_v0_rA",
     "sideswipe_t10_j10_v1_rA",
-    "tbone_t10_j189a_v0_rB"
+    "tbone_t10_j189a_v0_rA",
+    "tbone_t10_j189a_v0_rB",
+    "tbone_t10_j23c_v0_rA"
    ],
-   "valid_pct": 54,
-   "contact_pct": 62,
-   "contact_valid_pct": 38,
-   "end_err_true_m": 10.49,
-   "end_err_false_m": 9.88,
-   "n_valid": 7,
+   "valid_pct": 68,
+   "contact_pct": 58,
+   "contact_valid_pct": 39,
+   "end_err_true_m": 8.91,
+   "end_err_false_m": 9.34,
+   "n_valid": 21,
    "pair_flips": {
     "leftturn_t10_j23a_v0_rA": "same pick",
+    "leftturn_t10_j532a_v0_rA": "same pick",
     "sideswipe_t10_j10_v1_rA": "same pick",
-    "tbone_t10_j189a_v0_rB": "same pick"
+    "tbone_t10_j189a_v0_rA": "same pick",
+    "tbone_t10_j189a_v0_rB": "same pick",
+    "tbone_t10_j23c_v0_rA": "same pick"
    },
-   "extra_car_pct": 38,
-   "n_extras_checked": 13,
-   "flip_correct": "0/3",
-   "median_used_len": 3331.0
+   "extra_car_pct": 26,
+   "n_extras_checked": 31,
+   "flip_correct": "0/6",
+   "median_used_len": 3487.0
   },
   "R3": {
-   "clips": 19,
-   "clean_clips": 19,
+   "clips": 48,
+   "clean_clips": 48,
    "tainted": 0,
    "tainted_words": [],
    "tainted_dirs": [],
    "pairs": [
     "leftturn_t10_j23a_v0_rA",
+    "leftturn_t10_j532a_v0_rA",
     "sideswipe_t10_j10_v1_rA",
-    "tbone_t10_j189a_v0_rB"
+    "tbone_t10_j189a_v0_rA",
+    "tbone_t10_j189a_v0_rB",
+    "tbone_t10_j23c_v0_rA"
    ],
-   "valid_pct": 84,
-   "contact_pct": 79,
-   "contact_valid_pct": 74,
-   "end_err_true_m": 9.32,
-   "end_err_false_m": 9.75,
-   "n_valid": 16,
+   "valid_pct": 81,
+   "contact_pct": 83,
+   "contact_valid_pct": 75,
+   "end_err_true_m": 5.29,
+   "end_err_false_m": 7.66,
+   "n_valid": 39,
    "pair_flips": {
     "leftturn_t10_j23a_v0_rA": "same pick",
+    "leftturn_t10_j532a_v0_rA": "same pick",
     "sideswipe_t10_j10_v1_rA": "same pick",
-    "tbone_t10_j189a_v0_rB": "same pick"
+    "tbone_t10_j189a_v0_rA": "same pick",
+    "tbone_t10_j189a_v0_rB": "same pick",
+    "tbone_t10_j23c_v0_rA": "flip correct"
    },
-   "extra_car_pct": 37,
-   "n_extras_checked": 19,
-   "flip_correct": "0/3",
-   "median_used_len": 3898.0
+   "extra_car_pct": 35,
+   "n_extras_checked": 48,
+   "flip_correct": "1/6",
+   "median_used_len": 3961.5
   },
   "RT": {
    "clips": 16,
@@ -517,6 +562,39 @@
    "median_used_len": 4028.0
   },
   "ZM": {
+   "clips": 48,
+   "clean_clips": 48,
+   "tainted": 0,
+   "tainted_words": [],
+   "tainted_dirs": [],
+   "pairs": [
+    "leftturn_t10_j23a_v0_rA",
+    "leftturn_t10_j532a_v0_rA",
+    "sideswipe_t10_j10_v1_rA",
+    "tbone_t10_j189a_v0_rA",
+    "tbone_t10_j189a_v0_rB",
+    "tbone_t10_j23c_v0_rA"
+   ],
+   "valid_pct": 75,
+   "contact_pct": 98,
+   "contact_valid_pct": 75,
+   "end_err_true_m": 5.18,
+   "end_err_false_m": 5.56,
+   "n_valid": 36,
+   "pair_flips": {
+    "leftturn_t10_j23a_v0_rA": "flip correct",
+    "leftturn_t10_j532a_v0_rA": "same pick",
+    "sideswipe_t10_j10_v1_rA": "no call",
+    "tbone_t10_j189a_v0_rA": "same pick",
+    "tbone_t10_j189a_v0_rB": "flip correct",
+    "tbone_t10_j23c_v0_rA": "flip correct"
+   },
+   "extra_car_pct": 23,
+   "n_extras_checked": 48,
+   "flip_correct": "3/6",
+   "median_used_len": 3969.0
+  },
+  "ZM@12": {
    "clips": 16,
    "clean_clips": 16,
    "tainted": 0,
@@ -526,20 +604,20 @@
     "leftturn_t10_j23a_v0_rA",
     "tbone_t10_j189a_v0_rB"
    ],
-   "valid_pct": 75,
+   "valid_pct": 100,
    "contact_pct": 100,
-   "contact_valid_pct": 75,
-   "end_err_true_m": 6.72,
-   "end_err_false_m": 7.39,
-   "n_valid": 12,
+   "contact_valid_pct": 100,
+   "end_err_true_m": 5.67,
+   "end_err_false_m": 7.81,
+   "n_valid": 16,
    "pair_flips": {
-    "leftturn_t10_j23a_v0_rA": "flip correct",
-    "tbone_t10_j189a_v0_rB": "flip correct"
+    "leftturn_t10_j23a_v0_rA": "same pick",
+    "tbone_t10_j189a_v0_rB": "same pick"
    },
-   "extra_car_pct": 12,
+   "extra_car_pct": 44,
    "n_extras_checked": 16,
-   "flip_correct": "2/2",
-   "median_used_len": 3967.0
+   "flip_correct": "0/2",
+   "median_used_len": 3971.0
   }
  },
  "rows": [
@@ -5988,6 +6066,342 @@
    }
   },
   {
+   "pair": "leftturn_t10_j189a_v0_rA",
+   "arm": "ZM@12",
+   "story": "A",
+   "seed": 1,
+   "seconds": 12,
+   "mode": "raw",
+   "rewrite_status": "raw",
+   "valid": true,
+   "reasons": [],
+   "contact": true,
+   "Jp": 0.3469587217440556,
+   "JE": 0.0,
+   "lint_used": [],
+   "used_len": 4031,
+   "per_case": {
+    "leftturn_t10_j189a_v0_rA_tx": {
+     "true_story": "B",
+     "D": 8.354695981953288,
+     "pos_m": 4.9528926288274775
+    },
+    "leftturn_t10_j189a_v0_rA_ty": {
+     "true_story": "A",
+     "D": 5.494380003929887,
+     "pos_m": 5.436472273557086
+    }
+   },
+   "moved_m": {
+    "A": 11.83,
+    "B": 24.81
+   },
+   "dir": "/Users/mns/developer/pan2-setup/runs/prompt_lab/leftturn_t10_j189a_v0_rA/ZM@12/A_s1",
+   "extras": {
+    "extra_vehicles": 0,
+    "extra_desc": "none",
+    "blue_same_throughout": true,
+    "red_same_throughout": true,
+    "max_cars_visible": 2,
+    "extra_car": false,
+    "model": "gemini-4-carbon"
+   }
+  },
+  {
+   "pair": "leftturn_t10_j189a_v0_rA",
+   "arm": "ZM@12",
+   "story": "A",
+   "seed": 2,
+   "seconds": 12,
+   "mode": "raw",
+   "rewrite_status": "raw",
+   "valid": true,
+   "reasons": [],
+   "contact": true,
+   "Jp": 0.2008090395994989,
+   "JE": 0.0,
+   "lint_used": [],
+   "used_len": 4031,
+   "per_case": {
+    "leftturn_t10_j189a_v0_rA_tx": {
+     "true_story": "B",
+     "D": 2.5981563512087016,
+     "pos_m": 2.702133079621252
+    },
+    "leftturn_t10_j189a_v0_rA_ty": {
+     "true_story": "A",
+     "D": 10.470695763002896,
+     "pos_m": 6.467358867339855
+    }
+   },
+   "moved_m": {
+    "A": 13.28,
+    "B": 21.99
+   },
+   "dir": "/Users/mns/developer/pan2-setup/runs/prompt_lab/leftturn_t10_j189a_v0_rA/ZM@12/A_s2",
+   "extras": {
+    "extra_vehicles": 1,
+    "extra_desc": "A dark car enters from the top-left road edge near the end of the clip around 00:10.75.",
+    "blue_same_throughout": true,
+    "red_same_throughout": true,
+    "max_cars_visible": 3,
+    "extra_car": true,
+    "model": "gemini-4-carbon"
+   }
+  },
+  {
+   "pair": "leftturn_t10_j189a_v0_rA",
+   "arm": "ZM@12",
+   "story": "A",
+   "seed": 3,
+   "seconds": 12,
+   "mode": "raw",
+   "rewrite_status": "raw",
+   "valid": true,
+   "reasons": [],
+   "contact": true,
+   "Jp": 0.19002171127849246,
+   "JE": 0.0,
+   "lint_used": [],
+   "used_len": 4031,
+   "per_case": {
+    "leftturn_t10_j189a_v0_rA_tx": {
+     "true_story": "B",
+     "D": 4.77964418818448,
+     "pos_m": 2.8705235060784267
+    },
+    "leftturn_t10_j189a_v0_rA_ty": {
+     "true_story": "A",
+     "D": 7.5932473897748665,
+     "pos_m": 4.966734543125151
+    }
+   },
+   "moved_m": {
+    "A": 9.55,
+    "B": 22.54
+   },
+   "dir": "/Users/mns/developer/pan2-setup/runs/prompt_lab/leftturn_t10_j189a_v0_rA/ZM@12/A_s3",
+   "extras": {
+    "extra_vehicles": 2,
+    "extra_desc": "A dark truck/van with yellow markings enters at the bottom-right corner around 00:01.875, and a black sedan enters from the left edge around 00:09.125.",
+    "blue_same_throughout": true,
+    "red_same_throughout": true,
+    "max_cars_visible": 4,
+    "extra_car": true,
+    "model": "gemini-4-carbon"
+   }
+  },
+  {
+   "pair": "leftturn_t10_j189a_v0_rA",
+   "arm": "ZM@12",
+   "story": "A",
+   "seed": 4,
+   "seconds": 12,
+   "mode": "raw",
+   "rewrite_status": "raw",
+   "valid": true,
+   "reasons": [],
+   "contact": true,
+   "Jp": 0.15081784572070842,
+   "JE": 0.0,
+   "lint_used": [],
+   "used_len": 4031,
+   "per_case": {
+    "leftturn_t10_j189a_v0_rA_tx": {
+     "true_story": "B",
+     "D": 7.268880511672359,
+     "pos_m": 5.165008972849778
+    },
+    "leftturn_t10_j189a_v0_rA_ty": {
+     "true_story": "A",
+     "D": 6.087267892766718,
+     "pos_m": 4.897763353660389
+    }
+   },
+   "moved_m": {
+    "A": 10.7,
+    "B": 23.98
+   },
+   "dir": "/Users/mns/developer/pan2-setup/runs/prompt_lab/leftturn_t10_j189a_v0_rA/ZM@12/A_s4",
+   "extras": {
+    "extra_vehicles": 0,
+    "extra_desc": "none",
+    "blue_same_throughout": true,
+    "red_same_throughout": true,
+    "max_cars_visible": 2,
+    "extra_car": false,
+    "model": "gemini-4-carbon"
+   }
+  },
+  {
+   "pair": "leftturn_t10_j189a_v0_rA",
+   "arm": "ZM@12",
+   "story": "B",
+   "seed": 1,
+   "seconds": 12,
+   "mode": "raw",
+   "rewrite_status": "raw",
+   "valid": true,
+   "reasons": [],
+   "contact": true,
+   "Jp": 0.22720512347932292,
+   "JE": 0.0,
+   "lint_used": [],
+   "used_len": 4020,
+   "per_case": {
+    "leftturn_t10_j189a_v0_rA_tx": {
+     "true_story": "B",
+     "D": 1.6618411548953618,
+     "pos_m": 0.6963767617394511
+    },
+    "leftturn_t10_j189a_v0_rA_ty": {
+     "true_story": "A",
+     "D": 6.5340978653866255,
+     "pos_m": 5.200192700901058
+    }
+   },
+   "moved_m": {
+    "A": 11.53,
+    "B": 23.53
+   },
+   "dir": "/Users/mns/developer/pan2-setup/runs/prompt_lab/leftturn_t10_j189a_v0_rA/ZM@12/B_s1",
+   "extras": {
+    "extra_vehicles": 0,
+    "extra_desc": "none",
+    "blue_same_throughout": true,
+    "red_same_throughout": true,
+    "max_cars_visible": 2,
+    "extra_car": false,
+    "model": "gemini-4-carbon"
+   }
+  },
+  {
+   "pair": "leftturn_t10_j189a_v0_rA",
+   "arm": "ZM@12",
+   "story": "B",
+   "seed": 2,
+   "seconds": 12,
+   "mode": "raw",
+   "rewrite_status": "raw",
+   "valid": true,
+   "reasons": [],
+   "contact": true,
+   "Jp": 0.21516846472750834,
+   "JE": 0.0,
+   "lint_used": [],
+   "used_len": 4020,
+   "per_case": {
+    "leftturn_t10_j189a_v0_rA_tx": {
+     "true_story": "B",
+     "D": 3.906942265496546,
+     "pos_m": 2.716969059181449
+    },
+    "leftturn_t10_j189a_v0_rA_ty": {
+     "true_story": "A",
+     "D": 11.079048619250724,
+     "pos_m": 7.938135967177554
+    }
+   },
+   "moved_m": {
+    "A": 15.39,
+    "B": 21.35
+   },
+   "dir": "/Users/mns/developer/pan2-setup/runs/prompt_lab/leftturn_t10_j189a_v0_rA/ZM@12/B_s2",
+   "extras": {
+    "extra_vehicles": 0,
+    "extra_desc": "none",
+    "blue_same_throughout": true,
+    "red_same_throughout": true,
+    "max_cars_visible": 2,
+    "extra_car": false,
+    "model": "gemini-4-carbon"
+   }
+  },
+  {
+   "pair": "leftturn_t10_j189a_v0_rA",
+   "arm": "ZM@12",
+   "story": "B",
+   "seed": 3,
+   "seconds": 12,
+   "mode": "raw",
+   "rewrite_status": "raw",
+   "valid": true,
+   "reasons": [],
+   "contact": true,
+   "Jp": 0.06586718270329601,
+   "JE": 0.0,
+   "lint_used": [],
+   "used_len": 4020,
+   "per_case": {
+    "leftturn_t10_j189a_v0_rA_tx": {
+     "true_story": "B",
+     "D": 2.5592355829188573,
+     "pos_m": 1.8634791461348255
+    },
+    "leftturn_t10_j189a_v0_rA_ty": {
+     "true_story": "A",
+     "D": 9.969029480025071,
+     "pos_m": 6.901304317389894
+    }
+   },
+   "moved_m": {
+    "A": 14.73,
+    "B": 22.97
+   },
+   "dir": "/Users/mns/developer/pan2-setup/runs/prompt_lab/leftturn_t10_j189a_v0_rA/ZM@12/B_s3",
+   "extras": {
+    "extra_vehicles": 0,
+    "extra_desc": "none",
+    "blue_same_throughout": true,
+    "red_same_throughout": true,
+    "max_cars_visible": 2,
+    "extra_car": false,
+    "model": "gemini-4-carbon"
+   }
+  },
+  {
+   "pair": "leftturn_t10_j189a_v0_rA",
+   "arm": "ZM@12",
+   "story": "B",
+   "seed": 4,
+   "seconds": 12,
+   "mode": "raw",
+   "rewrite_status": "raw",
+   "valid": true,
+   "reasons": [],
+   "contact": true,
+   "Jp": 0.2636668338820112,
+   "JE": 0.0,
+   "lint_used": [],
+   "used_len": 4020,
+   "per_case": {
+    "leftturn_t10_j189a_v0_rA_tx": {
+     "true_story": "B",
+     "D": 5.461658282732399,
+     "pos_m": 3.2428714434087293
+    },
+    "leftturn_t10_j189a_v0_rA_ty": {
+     "true_story": "A",
+     "D": 9.654274536340692,
+     "pos_m": 7.283027018604557
+    }
+   },
+   "moved_m": {
+    "A": 15.08,
+    "B": 22.35
+   },
+   "dir": "/Users/mns/developer/pan2-setup/runs/prompt_lab/leftturn_t10_j189a_v0_rA/ZM@12/B_s4",
+   "extras": {
+    "extra_vehicles": 0,
+    "extra_desc": "No other vehicles appear or move in the clip.",
+    "blue_same_throughout": true,
+    "red_same_throughout": true,
+    "max_cars_visible": 2,
+    "extra_car": false,
+    "model": "gemini-4-carbon"
+   }
+  },
+  {
    "pair": "leftturn_t10_j23a_v0_rA",
    "arm": "R1",
    "story": "A",
@@ -7372,6 +7786,1366 @@
    }
   },
   {
+   "pair": "leftturn_t10_j23a_v0_rA",
+   "arm": "ZM@12",
+   "story": "A",
+   "seed": 1,
+   "seconds": 12,
+   "mode": "raw",
+   "rewrite_status": "raw",
+   "valid": true,
+   "reasons": [],
+   "contact": true,
+   "Jp": 0.09041198980715467,
+   "JE": 0.0,
+   "lint_used": [],
+   "used_len": 3902,
+   "per_case": {
+    "leftturn_t10_j23a_v0_rA_tx": {
+     "true_story": "B",
+     "D": 7.54126825916026,
+     "pos_m": 5.660835408585623
+    },
+    "leftturn_t10_j23a_v0_rA_ty": {
+     "true_story": "A",
+     "D": 3.905438343320202,
+     "pos_m": 4.756580986177843
+    }
+   },
+   "moved_m": {
+    "A": 10.82,
+    "B": 23.35
+   },
+   "dir": "/Users/mns/developer/pan2-setup/runs/prompt_lab/leftturn_t10_j23a_v0_rA/ZM@12/A_s1",
+   "extras": {
+    "extra_vehicles": 0,
+    "extra_desc": "none",
+    "blue_same_throughout": true,
+    "red_same_throughout": true,
+    "max_cars_visible": 2,
+    "extra_car": false,
+    "model": "gemini-4-carbon"
+   }
+  },
+  {
+   "pair": "leftturn_t10_j23a_v0_rA",
+   "arm": "ZM@12",
+   "story": "A",
+   "seed": 2,
+   "seconds": 12,
+   "mode": "raw",
+   "rewrite_status": "raw",
+   "valid": true,
+   "reasons": [],
+   "contact": true,
+   "Jp": 0.3965374193868356,
+   "JE": 0.0,
+   "lint_used": [],
+   "used_len": 3902,
+   "per_case": {
+    "leftturn_t10_j23a_v0_rA_tx": {
+     "true_story": "B",
+     "D": 1.2377447614302726,
+     "pos_m": 2.252995962302122
+    },
+    "leftturn_t10_j23a_v0_rA_ty": {
+     "true_story": "A",
+     "D": 7.194740749496854,
+     "pos_m": 6.268688709534168
+    }
+   },
+   "moved_m": {
+    "A": 13.05,
+    "B": 21.39
+   },
+   "dir": "/Users/mns/developer/pan2-setup/runs/prompt_lab/leftturn_t10_j23a_v0_rA/ZM@12/A_s2",
+   "extras": {
+    "extra_vehicles": 0,
+    "extra_desc": "None",
+    "blue_same_throughout": true,
+    "red_same_throughout": true,
+    "max_cars_visible": 2,
+    "extra_car": false,
+    "model": "gemini-4-carbon"
+   }
+  },
+  {
+   "pair": "leftturn_t10_j23a_v0_rA",
+   "arm": "ZM@12",
+   "story": "A",
+   "seed": 3,
+   "seconds": 12,
+   "mode": "raw",
+   "rewrite_status": "raw",
+   "valid": true,
+   "reasons": [],
+   "contact": true,
+   "Jp": 0.07410823392201873,
+   "JE": 0.0,
+   "lint_used": [],
+   "used_len": 3902,
+   "per_case": {
+    "leftturn_t10_j23a_v0_rA_tx": {
+     "true_story": "B",
+     "D": 3.3035545296938698,
+     "pos_m": 3.6264220601745767
+    },
+    "leftturn_t10_j23a_v0_rA_ty": {
+     "true_story": "A",
+     "D": 7.276923049428086,
+     "pos_m": 6.393008189395045
+    }
+   },
+   "moved_m": {
+    "A": 14.11,
+    "B": 22.2
+   },
+   "dir": "/Users/mns/developer/pan2-setup/runs/prompt_lab/leftturn_t10_j23a_v0_rA/ZM@12/A_s3",
+   "extras": {
+    "extra_vehicles": 2,
+    "extra_desc": "A second blue car splits off from the collision at around 00:02.75, and a light-green/silver car enters from the left side at around 00:09.50.",
+    "blue_same_throughout": false,
+    "red_same_throughout": true,
+    "max_cars_visible": 4,
+    "extra_car": true,
+    "model": "gemini-4-carbon"
+   }
+  },
+  {
+   "pair": "leftturn_t10_j23a_v0_rA",
+   "arm": "ZM@12",
+   "story": "A",
+   "seed": 4,
+   "seconds": 12,
+   "mode": "raw",
+   "rewrite_status": "raw",
+   "valid": true,
+   "reasons": [],
+   "contact": true,
+   "Jp": 0.32288027602559083,
+   "JE": 0.0,
+   "lint_used": [],
+   "used_len": 3902,
+   "per_case": {
+    "leftturn_t10_j23a_v0_rA_tx": {
+     "true_story": "B",
+     "D": 6.909155776876322,
+     "pos_m": 6.31415964578658
+    },
+    "leftturn_t10_j23a_v0_rA_ty": {
+     "true_story": "A",
+     "D": 5.17081311330192,
+     "pos_m": 4.827649030706928
+    }
+   },
+   "moved_m": {
+    "A": 9.84,
+    "B": 22.49
+   },
+   "dir": "/Users/mns/developer/pan2-setup/runs/prompt_lab/leftturn_t10_j23a_v0_rA/ZM@12/A_s4",
+   "extras": {
+    "extra_vehicles": 0,
+    "extra_desc": "none",
+    "blue_same_throughout": true,
+    "red_same_throughout": true,
+    "max_cars_visible": 2,
+    "extra_car": false,
+    "model": "gemini-4-carbon"
+   }
+  },
+  {
+   "pair": "leftturn_t10_j23a_v0_rA",
+   "arm": "ZM@12",
+   "story": "B",
+   "seed": 1,
+   "seconds": 12,
+   "mode": "raw",
+   "rewrite_status": "raw",
+   "valid": true,
+   "reasons": [],
+   "contact": true,
+   "Jp": 0.6364376152494539,
+   "JE": 0.0,
+   "lint_used": [],
+   "used_len": 3891,
+   "per_case": {
+    "leftturn_t10_j23a_v0_rA_tx": {
+     "true_story": "B",
+     "D": 6.046719290480009,
+     "pos_m": 5.969637596660719
+    },
+    "leftturn_t10_j23a_v0_rA_ty": {
+     "true_story": "A",
+     "D": 26.991729424349735,
+     "pos_m": 12.559183866094644
+    }
+   },
+   "moved_m": {
+    "A": 20.6,
+    "B": 16.69
+   },
+   "dir": "/Users/mns/developer/pan2-setup/runs/prompt_lab/leftturn_t10_j23a_v0_rA/ZM@12/B_s1",
+   "extras": {
+    "extra_vehicles": 0,
+    "extra_desc": "none",
+    "blue_same_throughout": true,
+    "red_same_throughout": true,
+    "max_cars_visible": 2,
+    "extra_car": false,
+    "model": "gemini-4-carbon"
+   }
+  },
+  {
+   "pair": "leftturn_t10_j23a_v0_rA",
+   "arm": "ZM@12",
+   "story": "B",
+   "seed": 2,
+   "seconds": 12,
+   "mode": "raw",
+   "rewrite_status": "raw",
+   "valid": true,
+   "reasons": [],
+   "contact": true,
+   "Jp": 0.13045043384238628,
+   "JE": 0.0,
+   "lint_used": [],
+   "used_len": 3891,
+   "per_case": {
+    "leftturn_t10_j23a_v0_rA_tx": {
+     "true_story": "B",
+     "D": 3.561777968967584,
+     "pos_m": 3.674657172782907
+    },
+    "leftturn_t10_j23a_v0_rA_ty": {
+     "true_story": "A",
+     "D": 19.701735191752583,
+     "pos_m": 10.125125604307392
+    }
+   },
+   "moved_m": {
+    "A": 20.16,
+    "B": 21.28
+   },
+   "dir": "/Users/mns/developer/pan2-setup/runs/prompt_lab/leftturn_t10_j23a_v0_rA/ZM@12/B_s2",
+   "extras": {
+    "extra_vehicles": 0,
+    "extra_desc": "none",
+    "blue_same_throughout": true,
+    "red_same_throughout": true,
+    "max_cars_visible": 2,
+    "extra_car": false,
+    "model": "gemini-4-carbon"
+   }
+  },
+  {
+   "pair": "leftturn_t10_j23a_v0_rA",
+   "arm": "ZM@12",
+   "story": "B",
+   "seed": 3,
+   "seconds": 12,
+   "mode": "raw",
+   "rewrite_status": "raw",
+   "valid": true,
+   "reasons": [],
+   "contact": true,
+   "Jp": 0.10809326536141169,
+   "JE": 0.0,
+   "lint_used": [],
+   "used_len": 3891,
+   "per_case": {
+    "leftturn_t10_j23a_v0_rA_tx": {
+     "true_story": "B",
+     "D": 8.695831192865326,
+     "pos_m": 7.070909607820775
+    },
+    "leftturn_t10_j23a_v0_rA_ty": {
+     "true_story": "A",
+     "D": 32.11122280406321,
+     "pos_m": 13.84888454013373
+    }
+   },
+   "moved_m": {
+    "A": 21.38,
+    "B": 15.23
+   },
+   "dir": "/Users/mns/developer/pan2-setup/runs/prompt_lab/leftturn_t10_j23a_v0_rA/ZM@12/B_s3",
+   "extras": {
+    "extra_vehicles": 0,
+    "extra_desc": "none",
+    "blue_same_throughout": true,
+    "red_same_throughout": true,
+    "max_cars_visible": 2,
+    "extra_car": false,
+    "model": "gemini-4-carbon"
+   }
+  },
+  {
+   "pair": "leftturn_t10_j23a_v0_rA",
+   "arm": "ZM@12",
+   "story": "B",
+   "seed": 4,
+   "seconds": 12,
+   "mode": "raw",
+   "rewrite_status": "raw",
+   "valid": true,
+   "reasons": [],
+   "contact": true,
+   "Jp": 0.4255089844036804,
+   "JE": 0.0,
+   "lint_used": [],
+   "used_len": 3891,
+   "per_case": {
+    "leftturn_t10_j23a_v0_rA_tx": {
+     "true_story": "B",
+     "D": 9.177488665805361,
+     "pos_m": 5.36157399834618
+    },
+    "leftturn_t10_j23a_v0_rA_ty": {
+     "true_story": "A",
+     "D": 27.06519013366997,
+     "pos_m": 11.7433970856086
+    }
+   },
+   "moved_m": {
+    "A": 21.71,
+    "B": 19.49
+   },
+   "dir": "/Users/mns/developer/pan2-setup/runs/prompt_lab/leftturn_t10_j23a_v0_rA/ZM@12/B_s4",
+   "extras": {
+    "extra_vehicles": 0,
+    "extra_desc": "none",
+    "blue_same_throughout": true,
+    "red_same_throughout": true,
+    "max_cars_visible": 2,
+    "extra_car": false,
+    "model": "gemini-4-carbon"
+   }
+  },
+  {
+   "pair": "leftturn_t10_j532a_v0_rA",
+   "arm": "R1",
+   "story": "A",
+   "seed": 1,
+   "seconds": 8,
+   "mode": "rewrite",
+   "rewrite_status": "ok",
+   "valid": true,
+   "reasons": [],
+   "contact": true,
+   "Jp": 0.016928573308259816,
+   "JE": 0.0,
+   "lint_used": [],
+   "used_len": 4521,
+   "per_case": {
+    "leftturn_t10_j532a_v0_rA_tx": {
+     "true_story": "B",
+     "D": 20.65909660016095,
+     "pos_m": 11.131723795448933
+    },
+    "leftturn_t10_j532a_v0_rA_ty": {
+     "true_story": "A",
+     "D": 27.142458582861526,
+     "pos_m": 11.050942134448558
+    }
+   },
+   "moved_m": {
+    "A": 22.75,
+    "B": 33.95
+   },
+   "dir": "/Users/mns/developer/pan2-setup/runs/prompt_lab/leftturn_t10_j532a_v0_rA/R1/A_s1",
+   "extras": {
+    "extra_vehicles": 0,
+    "extra_desc": "None",
+    "blue_same_throughout": true,
+    "red_same_throughout": true,
+    "max_cars_visible": 2,
+    "extra_car": false,
+    "model": "gemini-4-carbon"
+   }
+  },
+  {
+   "pair": "leftturn_t10_j532a_v0_rA",
+   "arm": "R1",
+   "story": "A",
+   "seed": 2,
+   "seconds": 8,
+   "mode": "rewrite",
+   "rewrite_status": "ok",
+   "valid": true,
+   "reasons": [],
+   "contact": true,
+   "Jp": 0.11491411222096007,
+   "JE": 0.0,
+   "lint_used": [
+    "rest"
+   ],
+   "used_len": 3057,
+   "per_case": {
+    "leftturn_t10_j532a_v0_rA_tx": {
+     "true_story": "B",
+     "D": 4.936783897768137,
+     "pos_m": 5.250163922295019
+    },
+    "leftturn_t10_j532a_v0_rA_ty": {
+     "true_story": "A",
+     "D": 7.605968587851207,
+     "pos_m": 5.05293044882801
+    }
+   },
+   "moved_m": {
+    "A": 14.55,
+    "B": 29.02
+   },
+   "dir": "/Users/mns/developer/pan2-setup/runs/prompt_lab/leftturn_t10_j532a_v0_rA/R1/A_s2",
+   "extras": {
+    "extra_vehicles": 0,
+    "extra_desc": "none",
+    "blue_same_throughout": true,
+    "red_same_throughout": true,
+    "max_cars_visible": 2,
+    "extra_car": false,
+    "model": "gemini-4-carbon"
+   }
+  },
+  {
+   "pair": "leftturn_t10_j532a_v0_rA",
+   "arm": "R1",
+   "story": "A",
+   "seed": 3,
+   "seconds": 8,
+   "mode": "rewrite",
+   "rewrite_status": "ok",
+   "valid": true,
+   "reasons": [],
+   "contact": true,
+   "Jp": 0.1252979366725677,
+   "JE": 0.0,
+   "lint_used": [],
+   "used_len": 3824,
+   "per_case": {
+    "leftturn_t10_j532a_v0_rA_tx": {
+     "true_story": "B",
+     "D": 6.939135785646466,
+     "pos_m": 4.963334283059324
+    },
+    "leftturn_t10_j532a_v0_rA_ty": {
+     "true_story": "A",
+     "D": 13.95410999798454,
+     "pos_m": 7.1669090348046405
+    }
+   },
+   "moved_m": {
+    "A": 15.15,
+    "B": 26.45
+   },
+   "dir": "/Users/mns/developer/pan2-setup/runs/prompt_lab/leftturn_t10_j532a_v0_rA/R1/A_s3",
+   "extras": {
+    "extra_vehicles": 0,
+    "extra_desc": "none",
+    "blue_same_throughout": true,
+    "red_same_throughout": true,
+    "max_cars_visible": 2,
+    "extra_car": false,
+    "model": "gemini-4-carbon"
+   }
+  },
+  {
+   "pair": "leftturn_t10_j532a_v0_rA",
+   "arm": "R1",
+   "story": "A",
+   "seed": 4,
+   "seconds": 8,
+   "mode": "rewrite",
+   "rewrite_status": "ok",
+   "valid": false,
+   "reasons": [
+    "car B missing in 37% of frames",
+    "car B not visible at the end (vanished or recoloured)"
+   ],
+   "contact": true,
+   "Jp": 0.01810116068002557,
+   "JE": 0.0,
+   "lint_used": [],
+   "used_len": 3613,
+   "per_case": {
+    "leftturn_t10_j532a_v0_rA_tx": {
+     "true_story": "B",
+     "D": null,
+     "pos_m": null
+    },
+    "leftturn_t10_j532a_v0_rA_ty": {
+     "true_story": "A",
+     "D": null,
+     "pos_m": null
+    }
+   },
+   "moved_m": {
+    "A": 23.13,
+    "B": 56.27
+   },
+   "dir": "/Users/mns/developer/pan2-setup/runs/prompt_lab/leftturn_t10_j532a_v0_rA/R1/A_s4",
+   "extras": {
+    "extra_vehicles": 1,
+    "extra_desc": "A small deformed red car materializes directly in front of the blue car around 00:03.875 as if colliding with it, while the original red car drives away to the right.",
+    "blue_same_throughout": true,
+    "red_same_throughout": true,
+    "max_cars_visible": 3,
+    "extra_car": true,
+    "model": "gemini-4-carbon"
+   }
+  },
+  {
+   "pair": "leftturn_t10_j532a_v0_rA",
+   "arm": "R1",
+   "story": "B",
+   "seed": 1,
+   "seconds": 8,
+   "mode": "rewrite",
+   "rewrite_status": "ok",
+   "valid": true,
+   "reasons": [],
+   "contact": true,
+   "Jp": 0.6855257209878148,
+   "JE": 0.4465369146876068,
+   "lint_used": [],
+   "used_len": 3483,
+   "per_case": {
+    "leftturn_t10_j532a_v0_rA_tx": {
+     "true_story": "B",
+     "D": 16.709595285665117,
+     "pos_m": 9.694007810528491
+    },
+    "leftturn_t10_j532a_v0_rA_ty": {
+     "true_story": "A",
+     "D": 15.442755982155454,
+     "pos_m": 8.678976355771415
+    }
+   },
+   "moved_m": {
+    "A": 16.41,
+    "B": 33.94
+   },
+   "dir": "/Users/mns/developer/pan2-setup/runs/prompt_lab/leftturn_t10_j532a_v0_rA/R1/B_s1",
+   "extras": {
+    "extra_vehicles": 0,
+    "extra_desc": "No other vehicles appear or move during the clip.",
+    "blue_same_throughout": true,
+    "red_same_throughout": true,
+    "max_cars_visible": 2,
+    "extra_car": false,
+    "model": "gemini-4-carbon"
+   }
+  },
+  {
+   "pair": "leftturn_t10_j532a_v0_rA",
+   "arm": "R1",
+   "story": "B",
+   "seed": 2,
+   "seconds": 8,
+   "mode": "rewrite",
+   "rewrite_status": "ok",
+   "valid": true,
+   "reasons": [],
+   "contact": false,
+   "Jp": null,
+   "JE": null,
+   "lint_used": [],
+   "used_len": 3229,
+   "per_case": {
+    "leftturn_t10_j532a_v0_rA_tx": {
+     "true_story": "B",
+     "D": 3.1534274078331936,
+     "pos_m": 3.185043698792475
+    },
+    "leftturn_t10_j532a_v0_rA_ty": {
+     "true_story": "A",
+     "D": 7.198349863932199,
+     "pos_m": 5.813712269599959
+    }
+   },
+   "moved_m": {
+    "A": 11.63,
+    "B": 24.97
+   },
+   "dir": "/Users/mns/developer/pan2-setup/runs/prompt_lab/leftturn_t10_j532a_v0_rA/R1/B_s2",
+   "extras": {
+    "extra_vehicles": 0,
+    "extra_desc": "none",
+    "blue_same_throughout": true,
+    "red_same_throughout": true,
+    "max_cars_visible": 2,
+    "extra_car": false,
+    "model": "gemini-4-carbon"
+   }
+  },
+  {
+   "pair": "leftturn_t10_j532a_v0_rA",
+   "arm": "R1",
+   "story": "B",
+   "seed": 3,
+   "seconds": 8,
+   "mode": "rewrite",
+   "rewrite_status": "ok",
+   "valid": true,
+   "reasons": [],
+   "contact": true,
+   "Jp": 0.07615377122393945,
+   "JE": 0.0,
+   "lint_used": [],
+   "used_len": 3900,
+   "per_case": {
+    "leftturn_t10_j532a_v0_rA_tx": {
+     "true_story": "B",
+     "D": 6.434848117470759,
+     "pos_m": 4.693855333719721
+    },
+    "leftturn_t10_j532a_v0_rA_ty": {
+     "true_story": "A",
+     "D": 18.79006538522252,
+     "pos_m": 8.464195193567893
+    }
+   },
+   "moved_m": {
+    "A": 18.25,
+    "B": 26.57
+   },
+   "dir": "/Users/mns/developer/pan2-setup/runs/prompt_lab/leftturn_t10_j532a_v0_rA/R1/B_s3",
+   "extras": {
+    "extra_vehicles": 0,
+    "extra_desc": "none",
+    "blue_same_throughout": true,
+    "red_same_throughout": true,
+    "max_cars_visible": 2,
+    "extra_car": false,
+    "model": "gemini-4-carbon"
+   }
+  },
+  {
+   "pair": "leftturn_t10_j532a_v0_rA",
+   "arm": "R1",
+   "story": "B",
+   "seed": 4,
+   "seconds": 8,
+   "mode": "rewrite",
+   "rewrite_status": "ok",
+   "valid": false,
+   "reasons": [
+    "car B missing in 38% of frames",
+    "car B not visible at the end (vanished or recoloured)"
+   ],
+   "contact": true,
+   "Jp": 0.10140409869164087,
+   "JE": 0.0,
+   "lint_used": [],
+   "used_len": 3422,
+   "per_case": {
+    "leftturn_t10_j532a_v0_rA_tx": {
+     "true_story": "B",
+     "D": null,
+     "pos_m": null
+    },
+    "leftturn_t10_j532a_v0_rA_ty": {
+     "true_story": "A",
+     "D": null,
+     "pos_m": null
+    }
+   },
+   "moved_m": {
+    "A": 18.23,
+    "B": 56.1
+   },
+   "dir": "/Users/mns/developer/pan2-setup/runs/prompt_lab/leftturn_t10_j532a_v0_rA/R1/B_s4",
+   "extras": {
+    "extra_vehicles": 0,
+    "extra_desc": "none",
+    "blue_same_throughout": true,
+    "red_same_throughout": true,
+    "max_cars_visible": 2,
+    "extra_car": false,
+    "model": "gemini-4-carbon"
+   }
+  },
+  {
+   "pair": "leftturn_t10_j532a_v0_rA",
+   "arm": "R3",
+   "story": "A",
+   "seed": 1,
+   "seconds": 8,
+   "mode": "raw",
+   "rewrite_status": "raw",
+   "valid": true,
+   "reasons": [],
+   "contact": true,
+   "Jp": 0.15016728977529695,
+   "JE": 0.0,
+   "lint_used": [],
+   "used_len": 3884,
+   "per_case": {
+    "leftturn_t10_j532a_v0_rA_tx": {
+     "true_story": "B",
+     "D": 10.88185631195147,
+     "pos_m": 4.242959060180117
+    },
+    "leftturn_t10_j532a_v0_rA_ty": {
+     "true_story": "A",
+     "D": 16.39346844727551,
+     "pos_m": 7.174844178706991
+    }
+   },
+   "moved_m": {
+    "A": 16.55,
+    "B": 26.67
+   },
+   "dir": "/Users/mns/developer/pan2-setup/runs/prompt_lab/leftturn_t10_j532a_v0_rA/R3/A_s1",
+   "extras": {
+    "extra_vehicles": 0,
+    "extra_desc": "none",
+    "blue_same_throughout": true,
+    "red_same_throughout": true,
+    "max_cars_visible": 2,
+    "extra_car": false,
+    "model": "gemini-4-carbon"
+   }
+  },
+  {
+   "pair": "leftturn_t10_j532a_v0_rA",
+   "arm": "R3",
+   "story": "A",
+   "seed": 2,
+   "seconds": 8,
+   "mode": "raw",
+   "rewrite_status": "raw",
+   "valid": true,
+   "reasons": [],
+   "contact": true,
+   "Jp": 0.20872020223883095,
+   "JE": 0.0,
+   "lint_used": [],
+   "used_len": 3884,
+   "per_case": {
+    "leftturn_t10_j532a_v0_rA_tx": {
+     "true_story": "B",
+     "D": 5.253977468835343,
+     "pos_m": 3.8356428595081957
+    },
+    "leftturn_t10_j532a_v0_rA_ty": {
+     "true_story": "A",
+     "D": 10.665530862612773,
+     "pos_m": 5.2889432989354415
+    }
+   },
+   "moved_m": {
+    "A": 13.75,
+    "B": 27.91
+   },
+   "dir": "/Users/mns/developer/pan2-setup/runs/prompt_lab/leftturn_t10_j532a_v0_rA/R3/A_s2",
+   "extras": {
+    "extra_vehicles": 0,
+    "extra_desc": "No other vehicles appear or move during the clip; only pedestrians exit the two cars after the collision.",
+    "blue_same_throughout": true,
+    "red_same_throughout": true,
+    "max_cars_visible": 2,
+    "extra_car": false,
+    "model": "gemini-4-carbon"
+   }
+  },
+  {
+   "pair": "leftturn_t10_j532a_v0_rA",
+   "arm": "R3",
+   "story": "A",
+   "seed": 3,
+   "seconds": 8,
+   "mode": "raw",
+   "rewrite_status": "raw",
+   "valid": true,
+   "reasons": [],
+   "contact": true,
+   "Jp": 0.11827606922842346,
+   "JE": 0.0,
+   "lint_used": [],
+   "used_len": 3884,
+   "per_case": {
+    "leftturn_t10_j532a_v0_rA_tx": {
+     "true_story": "B",
+     "D": 1.5148195360089698,
+     "pos_m": 2.628774228580924
+    },
+    "leftturn_t10_j532a_v0_rA_ty": {
+     "true_story": "A",
+     "D": 9.355420501796806,
+     "pos_m": 7.236127898912931
+    }
+   },
+   "moved_m": {
+    "A": 14.78,
+    "B": 24.8
+   },
+   "dir": "/Users/mns/developer/pan2-setup/runs/prompt_lab/leftturn_t10_j532a_v0_rA/R3/A_s3",
+   "extras": {
+    "extra_vehicles": 0,
+    "extra_desc": "none",
+    "blue_same_throughout": true,
+    "red_same_throughout": true,
+    "max_cars_visible": 2,
+    "extra_car": false,
+    "model": "gemini-4-carbon"
+   }
+  },
+  {
+   "pair": "leftturn_t10_j532a_v0_rA",
+   "arm": "R3",
+   "story": "A",
+   "seed": 4,
+   "seconds": 8,
+   "mode": "raw",
+   "rewrite_status": "raw",
+   "valid": true,
+   "reasons": [],
+   "contact": true,
+   "Jp": 0.0730344194965543,
+   "JE": 0.0,
+   "lint_used": [],
+   "used_len": 3884,
+   "per_case": {
+    "leftturn_t10_j532a_v0_rA_tx": {
+     "true_story": "B",
+     "D": 2.451117825136596,
+     "pos_m": 3.687102743148012
+    },
+    "leftturn_t10_j532a_v0_rA_ty": {
+     "true_story": "A",
+     "D": 8.844921927031278,
+     "pos_m": 6.496055014884876
+    }
+   },
+   "moved_m": {
+    "A": 14.42,
+    "B": 26.56
+   },
+   "dir": "/Users/mns/developer/pan2-setup/runs/prompt_lab/leftturn_t10_j532a_v0_rA/R3/A_s4",
+   "extras": {
+    "extra_vehicles": 0,
+    "extra_desc": "none",
+    "blue_same_throughout": true,
+    "red_same_throughout": true,
+    "max_cars_visible": 2,
+    "extra_car": false,
+    "model": "gemini-4-carbon"
+   }
+  },
+  {
+   "pair": "leftturn_t10_j532a_v0_rA",
+   "arm": "R3",
+   "story": "B",
+   "seed": 1,
+   "seconds": 8,
+   "mode": "raw",
+   "rewrite_status": "raw",
+   "valid": true,
+   "reasons": [],
+   "contact": true,
+   "Jp": 0.7353468583129227,
+   "JE": 0.0,
+   "lint_used": [],
+   "used_len": 3874,
+   "per_case": {
+    "leftturn_t10_j532a_v0_rA_tx": {
+     "true_story": "B",
+     "D": 1.1737978970736085,
+     "pos_m": 2.1852846835134496
+    },
+    "leftturn_t10_j532a_v0_rA_ty": {
+     "true_story": "A",
+     "D": 14.069913289097043,
+     "pos_m": 9.128969533121584
+    }
+   },
+   "moved_m": {
+    "A": 15.62,
+    "B": 22.56
+   },
+   "dir": "/Users/mns/developer/pan2-setup/runs/prompt_lab/leftturn_t10_j532a_v0_rA/R3/B_s1",
+   "extras": {
+    "extra_vehicles": 0,
+    "extra_desc": "none",
+    "blue_same_throughout": true,
+    "red_same_throughout": true,
+    "max_cars_visible": 2,
+    "extra_car": false,
+    "model": "gemini-4-carbon"
+   }
+  },
+  {
+   "pair": "leftturn_t10_j532a_v0_rA",
+   "arm": "R3",
+   "story": "B",
+   "seed": 2,
+   "seconds": 8,
+   "mode": "raw",
+   "rewrite_status": "raw",
+   "valid": true,
+   "reasons": [],
+   "contact": true,
+   "Jp": 0.19653796320626765,
+   "JE": 0.0,
+   "lint_used": [],
+   "used_len": 3874,
+   "per_case": {
+    "leftturn_t10_j532a_v0_rA_tx": {
+     "true_story": "B",
+     "D": 3.274816789783249,
+     "pos_m": 3.9317912522870264
+    },
+    "leftturn_t10_j532a_v0_rA_ty": {
+     "true_story": "A",
+     "D": 7.331709921217916,
+     "pos_m": 5.2813324808849105
+    }
+   },
+   "moved_m": {
+    "A": 13.76,
+    "B": 27.85
+   },
+   "dir": "/Users/mns/developer/pan2-setup/runs/prompt_lab/leftturn_t10_j532a_v0_rA/R3/B_s2",
+   "extras": {
+    "extra_vehicles": 0,
+    "extra_desc": "none",
+    "blue_same_throughout": true,
+    "red_same_throughout": true,
+    "max_cars_visible": 2,
+    "extra_car": false,
+    "model": "gemini-4-carbon"
+   }
+  },
+  {
+   "pair": "leftturn_t10_j532a_v0_rA",
+   "arm": "R3",
+   "story": "B",
+   "seed": 3,
+   "seconds": 8,
+   "mode": "raw",
+   "rewrite_status": "raw",
+   "valid": true,
+   "reasons": [],
+   "contact": true,
+   "Jp": 0.014239262589205878,
+   "JE": 0.0,
+   "lint_used": [],
+   "used_len": 3874,
+   "per_case": {
+    "leftturn_t10_j532a_v0_rA_tx": {
+     "true_story": "B",
+     "D": 2.108964367496486,
+     "pos_m": 2.8309882904018684
+    },
+    "leftturn_t10_j532a_v0_rA_ty": {
+     "true_story": "A",
+     "D": 11.592880409745883,
+     "pos_m": 7.655135638546163
+    }
+   },
+   "moved_m": {
+    "A": 15.42,
+    "B": 24.93
+   },
+   "dir": "/Users/mns/developer/pan2-setup/runs/prompt_lab/leftturn_t10_j532a_v0_rA/R3/B_s3",
+   "extras": {
+    "extra_vehicles": 0,
+    "extra_desc": "No other vehicles appear or move during the clip.",
+    "blue_same_throughout": true,
+    "red_same_throughout": true,
+    "max_cars_visible": 2,
+    "extra_car": false,
+    "model": "gemini-4-carbon"
+   }
+  },
+  {
+   "pair": "leftturn_t10_j532a_v0_rA",
+   "arm": "R3",
+   "story": "B",
+   "seed": 4,
+   "seconds": 8,
+   "mode": "raw",
+   "rewrite_status": "raw",
+   "valid": true,
+   "reasons": [],
+   "contact": true,
+   "Jp": 0.2988673425940197,
+   "JE": 0.0,
+   "lint_used": [],
+   "used_len": 3874,
+   "per_case": {
+    "leftturn_t10_j532a_v0_rA_tx": {
+     "true_story": "B",
+     "D": 3.64462517222414,
+     "pos_m": 4.058621134201356
+    },
+    "leftturn_t10_j532a_v0_rA_ty": {
+     "true_story": "A",
+     "D": 8.154444395073325,
+     "pos_m": 6.081249191031302
+    }
+   },
+   "moved_m": {
+    "A": 14.39,
+    "B": 27.6
+   },
+   "dir": "/Users/mns/developer/pan2-setup/runs/prompt_lab/leftturn_t10_j532a_v0_rA/R3/B_s4",
+   "extras": {
+    "extra_vehicles": 1,
+    "extra_desc": "A duplicate red car splits off from the original red car upon collision at 00:02.000 and drives away to the right.",
+    "blue_same_throughout": true,
+    "red_same_throughout": false,
+    "max_cars_visible": 3,
+    "extra_car": true,
+    "model": "gemini-4-carbon"
+   }
+  },
+  {
+   "pair": "leftturn_t10_j532a_v0_rA",
+   "arm": "ZM",
+   "story": "A",
+   "seed": 1,
+   "seconds": 8,
+   "mode": "raw",
+   "rewrite_status": "raw",
+   "valid": false,
+   "reasons": [
+    "car A missing in 44% of frames",
+    "car A not visible at the end (vanished or recoloured)"
+   ],
+   "contact": true,
+   "Jp": 0.02917479162392015,
+   "JE": 0.0,
+   "lint_used": [],
+   "used_len": 3902,
+   "per_case": {
+    "leftturn_t10_j532a_v0_rA_tx": {
+     "true_story": "B",
+     "D": null,
+     "pos_m": null
+    },
+    "leftturn_t10_j532a_v0_rA_ty": {
+     "true_story": "A",
+     "D": null,
+     "pos_m": null
+    }
+   },
+   "moved_m": {
+    "A": 13.64,
+    "B": 26.19
+   },
+   "dir": "/Users/mns/developer/pan2-setup/runs/prompt_lab/leftturn_t10_j532a_v0_rA/ZM/A_s1",
+   "extras": {
+    "extra_vehicles": 0,
+    "extra_desc": "No other vehicles appear or move.",
+    "blue_same_throughout": true,
+    "red_same_throughout": true,
+    "max_cars_visible": 2,
+    "extra_car": false,
+    "model": "gemini-4-carbon"
+   }
+  },
+  {
+   "pair": "leftturn_t10_j532a_v0_rA",
+   "arm": "ZM",
+   "story": "A",
+   "seed": 2,
+   "seconds": 8,
+   "mode": "raw",
+   "rewrite_status": "raw",
+   "valid": true,
+   "reasons": [],
+   "contact": true,
+   "Jp": 0.347408414403874,
+   "JE": 0.0,
+   "lint_used": [],
+   "used_len": 3902,
+   "per_case": {
+    "leftturn_t10_j532a_v0_rA_tx": {
+     "true_story": "B",
+     "D": 4.269093298600933,
+     "pos_m": 4.833388647198044
+    },
+    "leftturn_t10_j532a_v0_rA_ty": {
+     "true_story": "A",
+     "D": 5.452824561356404,
+     "pos_m": 5.212102136820018
+    }
+   },
+   "moved_m": {
+    "A": 12.42,
+    "B": 27.71
+   },
+   "dir": "/Users/mns/developer/pan2-setup/runs/prompt_lab/leftturn_t10_j532a_v0_rA/ZM/A_s2",
+   "extras": {
+    "extra_vehicles": 1,
+    "extra_desc": "A second smaller red car splits off and emerges from between the red car and blue car upon collision around 00:02.625.",
+    "blue_same_throughout": true,
+    "red_same_throughout": false,
+    "max_cars_visible": 3,
+    "extra_car": true,
+    "model": "gemini-4-carbon"
+   }
+  },
+  {
+   "pair": "leftturn_t10_j532a_v0_rA",
+   "arm": "ZM",
+   "story": "A",
+   "seed": 3,
+   "seconds": 8,
+   "mode": "raw",
+   "rewrite_status": "raw",
+   "valid": true,
+   "reasons": [],
+   "contact": true,
+   "Jp": 0.11624431960630573,
+   "JE": 0.0,
+   "lint_used": [],
+   "used_len": 3902,
+   "per_case": {
+    "leftturn_t10_j532a_v0_rA_tx": {
+     "true_story": "B",
+     "D": 5.767483588681545,
+     "pos_m": 5.811068485865507
+    },
+    "leftturn_t10_j532a_v0_rA_ty": {
+     "true_story": "A",
+     "D": 13.467087520267741,
+     "pos_m": 7.447316840207357
+    }
+   },
+   "moved_m": {
+    "A": 17.44,
+    "B": 27.57
+   },
+   "dir": "/Users/mns/developer/pan2-setup/runs/prompt_lab/leftturn_t10_j532a_v0_rA/ZM/A_s3",
+   "extras": {
+    "extra_vehicles": 0,
+    "extra_desc": "none",
+    "blue_same_throughout": true,
+    "red_same_throughout": true,
+    "max_cars_visible": 2,
+    "extra_car": false,
+    "model": "gemini-4-carbon"
+   }
+  },
+  {
+   "pair": "leftturn_t10_j532a_v0_rA",
+   "arm": "ZM",
+   "story": "A",
+   "seed": 4,
+   "seconds": 8,
+   "mode": "raw",
+   "rewrite_status": "raw",
+   "valid": true,
+   "reasons": [],
+   "contact": true,
+   "Jp": 0.02859390789252013,
+   "JE": 0.0,
+   "lint_used": [],
+   "used_len": 3902,
+   "per_case": {
+    "leftturn_t10_j532a_v0_rA_tx": {
+     "true_story": "B",
+     "D": 5.998065268852625,
+     "pos_m": 5.078151752837731
+    },
+    "leftturn_t10_j532a_v0_rA_ty": {
+     "true_story": "A",
+     "D": 5.135362312354539,
+     "pos_m": 3.7159119247385117
+    }
+   },
+   "moved_m": {
+    "A": 10.55,
+    "B": 29.46
+   },
+   "dir": "/Users/mns/developer/pan2-setup/runs/prompt_lab/leftturn_t10_j532a_v0_rA/ZM/A_s4",
+   "extras": {
+    "extra_vehicles": 0,
+    "extra_desc": "none",
+    "blue_same_throughout": true,
+    "red_same_throughout": true,
+    "max_cars_visible": 2,
+    "extra_car": false,
+    "model": "gemini-4-carbon"
+   }
+  },
+  {
+   "pair": "leftturn_t10_j532a_v0_rA",
+   "arm": "ZM",
+   "story": "B",
+   "seed": 1,
+   "seconds": 8,
+   "mode": "raw",
+   "rewrite_status": "raw",
+   "valid": true,
+   "reasons": [],
+   "contact": true,
+   "Jp": 0.021445668418833545,
+   "JE": 0.0,
+   "lint_used": [],
+   "used_len": 3898,
+   "per_case": {
+    "leftturn_t10_j532a_v0_rA_tx": {
+     "true_story": "B",
+     "D": 3.9941941809464097,
+     "pos_m": 4.749121759088656
+    },
+    "leftturn_t10_j532a_v0_rA_ty": {
+     "true_story": "A",
+     "D": 3.4824113958738447,
+     "pos_m": 4.339010256134303
+    }
+   },
+   "moved_m": {
+    "A": 8.62,
+    "B": 26.14
+   },
+   "dir": "/Users/mns/developer/pan2-setup/runs/prompt_lab/leftturn_t10_j532a_v0_rA/ZM/B_s1",
+   "extras": {
+    "extra_vehicles": 0,
+    "extra_desc": "none",
+    "blue_same_throughout": true,
+    "red_same_throughout": true,
+    "max_cars_visible": 2,
+    "extra_car": false,
+    "model": "gemini-4-carbon"
+   }
+  },
+  {
+   "pair": "leftturn_t10_j532a_v0_rA",
+   "arm": "ZM",
+   "story": "B",
+   "seed": 2,
+   "seconds": 8,
+   "mode": "raw",
+   "rewrite_status": "raw",
+   "valid": false,
+   "reasons": [
+    "car A not visible at the end (vanished or recoloured)"
+   ],
+   "contact": false,
+   "Jp": null,
+   "JE": null,
+   "lint_used": [],
+   "used_len": 3898,
+   "per_case": {
+    "leftturn_t10_j532a_v0_rA_tx": {
+     "true_story": "B",
+     "D": null,
+     "pos_m": null
+    },
+    "leftturn_t10_j532a_v0_rA_ty": {
+     "true_story": "A",
+     "D": null,
+     "pos_m": null
+    }
+   },
+   "moved_m": {
+    "A": 43.65,
+    "B": 30.49
+   },
+   "dir": "/Users/mns/developer/pan2-setup/runs/prompt_lab/leftturn_t10_j532a_v0_rA/ZM/B_s2",
+   "extras": {
+    "extra_vehicles": 0,
+    "extra_desc": "none",
+    "blue_same_throughout": true,
+    "red_same_throughout": true,
+    "max_cars_visible": 2,
+    "extra_car": false,
+    "model": "gemini-4-carbon"
+   }
+  },
+  {
+   "pair": "leftturn_t10_j532a_v0_rA",
+   "arm": "ZM",
+   "story": "B",
+   "seed": 3,
+   "seconds": 8,
+   "mode": "raw",
+   "rewrite_status": "raw",
+   "valid": true,
+   "reasons": [],
+   "contact": true,
+   "Jp": 0.44615139376770396,
+   "JE": 0.0,
+   "lint_used": [],
+   "used_len": 3898,
+   "per_case": {
+    "leftturn_t10_j532a_v0_rA_tx": {
+     "true_story": "B",
+     "D": 17.478374858589003,
+     "pos_m": 9.365253423569118
+    },
+    "leftturn_t10_j532a_v0_rA_ty": {
+     "true_story": "A",
+     "D": 7.81560976139662,
+     "pos_m": 5.172677628322362
+    }
+   },
+   "moved_m": {
+    "A": 7.63,
+    "B": 34.81
+   },
+   "dir": "/Users/mns/developer/pan2-setup/runs/prompt_lab/leftturn_t10_j532a_v0_rA/ZM/B_s3",
+   "extras": {
+    "extra_vehicles": 0,
+    "extra_desc": "none",
+    "blue_same_throughout": true,
+    "red_same_throughout": true,
+    "max_cars_visible": 2,
+    "extra_car": false,
+    "model": "gemini-4-carbon"
+   }
+  },
+  {
+   "pair": "leftturn_t10_j532a_v0_rA",
+   "arm": "ZM",
+   "story": "B",
+   "seed": 4,
+   "seconds": 8,
+   "mode": "raw",
+   "rewrite_status": "raw",
+   "valid": false,
+   "reasons": [
+    "car B missing in 58% of frames",
+    "car B not visible at the end (vanished or recoloured)"
+   ],
+   "contact": true,
+   "Jp": 0.661656250008239,
+   "JE": 0.0,
+   "lint_used": [],
+   "used_len": 3898,
+   "per_case": {
+    "leftturn_t10_j532a_v0_rA_tx": {
+     "true_story": "B",
+     "D": null,
+     "pos_m": null
+    },
+    "leftturn_t10_j532a_v0_rA_ty": {
+     "true_story": "A",
+     "D": null,
+     "pos_m": null
+    }
+   },
+   "moved_m": {
+    "A": 9.94,
+    "B": 40.95
+   },
+   "dir": "/Users/mns/developer/pan2-setup/runs/prompt_lab/leftturn_t10_j532a_v0_rA/ZM/B_s4",
+   "extras": {
+    "extra_vehicles": 1,
+    "extra_desc": "A second blue car splits off from the original blue car in the center of the intersection at 00:01.125 and comes to a stop.",
+    "blue_same_throughout": false,
+    "red_same_throughout": true,
+    "max_cars_visible": 3,
+    "extra_car": true,
+    "model": "gemini-4-carbon"
+   }
+  },
+  {
    "pair": "sideswipe_t10_j10_v1_rA",
    "arm": "R1",
    "story": "A",
@@ -7592,6 +9366,48 @@
    "pair": "sideswipe_t10_j10_v1_rA",
    "arm": "R1",
    "story": "B",
+   "seed": 2,
+   "seconds": 8,
+   "mode": "rewrite",
+   "rewrite_status": "ok",
+   "valid": true,
+   "reasons": [],
+   "contact": true,
+   "Jp": null,
+   "JE": null,
+   "lint_used": [],
+   "used_len": 2746,
+   "per_case": {
+    "sideswipe_t10_j10_v1_rA_tx": {
+     "true_story": "B",
+     "D": 36.34218638230603,
+     "pos_m": 11.911949246722797
+    },
+    "sideswipe_t10_j10_v1_rA_ty": {
+     "true_story": "A",
+     "D": 40.46771814311904,
+     "pos_m": 13.459325621210054
+    }
+   },
+   "moved_m": {
+    "A": 23.77,
+    "B": 40.37
+   },
+   "dir": "/Users/mns/developer/pan2-setup/runs/prompt_lab/sideswipe_t10_j10_v1_rA/R1/B_s2",
+   "extras": {
+    "extra_vehicles": 0,
+    "extra_desc": "none",
+    "blue_same_throughout": true,
+    "red_same_throughout": true,
+    "max_cars_visible": 2,
+    "extra_car": false,
+    "model": "gemini-4-carbon"
+   }
+  },
+  {
+   "pair": "sideswipe_t10_j10_v1_rA",
+   "arm": "R1",
+   "story": "B",
    "seed": 3,
    "seconds": 8,
    "mode": "rewrite",
@@ -7632,6 +9448,48 @@
   },
   {
    "pair": "sideswipe_t10_j10_v1_rA",
+   "arm": "R1",
+   "story": "B",
+   "seed": 4,
+   "seconds": 8,
+   "mode": "rewrite",
+   "rewrite_status": "ok",
+   "valid": true,
+   "reasons": [],
+   "contact": true,
+   "Jp": null,
+   "JE": null,
+   "lint_used": [],
+   "used_len": 2552,
+   "per_case": {
+    "sideswipe_t10_j10_v1_rA_tx": {
+     "true_story": "B",
+     "D": 21.503446304581068,
+     "pos_m": 10.978896204641151
+    },
+    "sideswipe_t10_j10_v1_rA_ty": {
+     "true_story": "A",
+     "D": 22.544351980689918,
+     "pos_m": 11.155727621434739
+    }
+   },
+   "moved_m": {
+    "A": 29.39,
+    "B": 33.18
+   },
+   "dir": "/Users/mns/developer/pan2-setup/runs/prompt_lab/sideswipe_t10_j10_v1_rA/R1/B_s4",
+   "extras": {
+    "extra_vehicles": 1,
+    "extra_desc": "A second blue car enters from the left edge in the oncoming lane at 00:07.500.",
+    "blue_same_throughout": true,
+    "red_same_throughout": true,
+    "max_cars_visible": 3,
+    "extra_car": true,
+    "model": "gemini-4-carbon"
+   }
+  },
+  {
+   "pair": "sideswipe_t10_j10_v1_rA",
    "arm": "R3",
    "story": "A",
    "seed": 1,
@@ -7667,6 +9525,96 @@
     "extra_desc": "A second red car splits off from the original red car when it collides with the blue car around 00:01.250.",
     "blue_same_throughout": true,
     "red_same_throughout": false,
+    "max_cars_visible": 3,
+    "extra_car": true,
+    "model": "gemini-4-carbon"
+   }
+  },
+  {
+   "pair": "sideswipe_t10_j10_v1_rA",
+   "arm": "R3",
+   "story": "A",
+   "seed": 2,
+   "seconds": 8,
+   "mode": "raw",
+   "rewrite_status": "raw",
+   "valid": false,
+   "reasons": [
+    "car A missing in 37% of frames",
+    "car A not visible at the end (vanished or recoloured)"
+   ],
+   "contact": false,
+   "Jp": null,
+   "JE": null,
+   "lint_used": [],
+   "used_len": 3898,
+   "per_case": {
+    "sideswipe_t10_j10_v1_rA_tx": {
+     "true_story": "B",
+     "D": null,
+     "pos_m": null
+    },
+    "sideswipe_t10_j10_v1_rA_ty": {
+     "true_story": "A",
+     "D": null,
+     "pos_m": null
+    }
+   },
+   "moved_m": {
+    "A": 3.47,
+    "B": 22.29
+   },
+   "dir": "/Users/mns/developer/pan2-setup/runs/prompt_lab/sideswipe_t10_j10_v1_rA/R3/A_s2",
+   "extras": {
+    "extra_vehicles": 1,
+    "extra_desc": "A grey car suddenly pops into existence in the middle of the road at 00:00.125, turns blue as it rotates, and collides with the red car.",
+    "blue_same_throughout": true,
+    "red_same_throughout": true,
+    "max_cars_visible": 3,
+    "extra_car": true,
+    "model": "gemini-4-carbon"
+   }
+  },
+  {
+   "pair": "sideswipe_t10_j10_v1_rA",
+   "arm": "R3",
+   "story": "A",
+   "seed": 3,
+   "seconds": 8,
+   "mode": "raw",
+   "rewrite_status": "raw",
+   "valid": false,
+   "reasons": [
+    "car A missing in 49% of frames",
+    "car A not visible at the end (vanished or recoloured)"
+   ],
+   "contact": true,
+   "Jp": null,
+   "JE": null,
+   "lint_used": [],
+   "used_len": 3898,
+   "per_case": {
+    "sideswipe_t10_j10_v1_rA_tx": {
+     "true_story": "B",
+     "D": null,
+     "pos_m": null
+    },
+    "sideswipe_t10_j10_v1_rA_ty": {
+     "true_story": "A",
+     "D": null,
+     "pos_m": null
+    }
+   },
+   "moved_m": {
+    "A": 52.28,
+    "B": 22.14
+   },
+   "dir": "/Users/mns/developer/pan2-setup/runs/prompt_lab/sideswipe_t10_j10_v1_rA/R3/A_s3",
+   "extras": {
+    "extra_vehicles": 1,
+    "extra_desc": "A second blue car materializes out of thin air in the upper lane and collides head-on with the red car.",
+    "blue_same_throughout": true,
+    "red_same_throughout": true,
     "max_cars_visible": 3,
     "extra_car": true,
     "model": "gemini-4-carbon"
@@ -7756,6 +9704,1515 @@
     "red_same_throughout": false,
     "max_cars_visible": 3,
     "extra_car": true,
+    "model": "gemini-4-carbon"
+   }
+  },
+  {
+   "pair": "sideswipe_t10_j10_v1_rA",
+   "arm": "R3",
+   "story": "B",
+   "seed": 2,
+   "seconds": 8,
+   "mode": "raw",
+   "rewrite_status": "raw",
+   "valid": true,
+   "reasons": [],
+   "contact": true,
+   "Jp": null,
+   "JE": null,
+   "lint_used": [],
+   "used_len": 3872,
+   "per_case": {
+    "sideswipe_t10_j10_v1_rA_tx": {
+     "true_story": "B",
+     "D": 27.42735271198741,
+     "pos_m": 10.020297558724256
+    },
+    "sideswipe_t10_j10_v1_rA_ty": {
+     "true_story": "A",
+     "D": 26.20869108443662,
+     "pos_m": 9.473793652647565
+    }
+   },
+   "moved_m": {
+    "A": 7.61,
+    "B": 22.33
+   },
+   "dir": "/Users/mns/developer/pan2-setup/runs/prompt_lab/sideswipe_t10_j10_v1_rA/R3/B_s2",
+   "extras": {
+    "extra_vehicles": 1,
+    "extra_desc": "Around 00:00.750, the blue car splits into two identical blue cars; one stops next to the red car while the duplicate continues driving left off-screen.",
+    "blue_same_throughout": false,
+    "red_same_throughout": true,
+    "max_cars_visible": 3,
+    "extra_car": true,
+    "model": "gemini-4-carbon"
+   }
+  },
+  {
+   "pair": "sideswipe_t10_j10_v1_rA",
+   "arm": "R3",
+   "story": "B",
+   "seed": 3,
+   "seconds": 8,
+   "mode": "raw",
+   "rewrite_status": "raw",
+   "valid": false,
+   "reasons": [
+    "car A missing in 48% of frames",
+    "car A not visible at the end (vanished or recoloured)"
+   ],
+   "contact": true,
+   "Jp": null,
+   "JE": null,
+   "lint_used": [],
+   "used_len": 3872,
+   "per_case": {
+    "sideswipe_t10_j10_v1_rA_tx": {
+     "true_story": "B",
+     "D": null,
+     "pos_m": null
+    },
+    "sideswipe_t10_j10_v1_rA_ty": {
+     "true_story": "A",
+     "D": null,
+     "pos_m": null
+    }
+   },
+   "moved_m": {
+    "A": 52.16,
+    "B": 21.77
+   },
+   "dir": "/Users/mns/developer/pan2-setup/runs/prompt_lab/sideswipe_t10_j10_v1_rA/R3/B_s3",
+   "extras": {
+    "extra_vehicles": 1,
+    "extra_desc": "A second blue car pops into existence directly in front of the red car around 00:00.875 and remains pressed against its front bumper.",
+    "blue_same_throughout": false,
+    "red_same_throughout": true,
+    "max_cars_visible": 3,
+    "extra_car": true,
+    "model": "gemini-4-carbon"
+   }
+  },
+  {
+   "pair": "sideswipe_t10_j10_v1_rA",
+   "arm": "R3",
+   "story": "B",
+   "seed": 4,
+   "seconds": 8,
+   "mode": "raw",
+   "rewrite_status": "raw",
+   "valid": false,
+   "reasons": [
+    "car A missing in 46% of frames",
+    "car A not visible at the end (vanished or recoloured)",
+    "car B missing in 42% of frames",
+    "car B not visible at the end (vanished or recoloured)"
+   ],
+   "contact": true,
+   "Jp": null,
+   "JE": null,
+   "lint_used": [],
+   "used_len": 3872,
+   "per_case": {
+    "sideswipe_t10_j10_v1_rA_tx": {
+     "true_story": "B",
+     "D": null,
+     "pos_m": null
+    },
+    "sideswipe_t10_j10_v1_rA_ty": {
+     "true_story": "A",
+     "D": null,
+     "pos_m": null
+    }
+   },
+   "moved_m": {
+    "A": 52.18,
+    "B": 54.64
+   },
+   "dir": "/Users/mns/developer/pan2-setup/runs/prompt_lab/sideswipe_t10_j10_v1_rA/R3/B_s4",
+   "extras": {
+    "extra_vehicles": 1,
+    "extra_desc": "A second red car enters from the right behind the first red car at 00:00.375 and merges with it around 00:01.750.",
+    "blue_same_throughout": true,
+    "red_same_throughout": false,
+    "max_cars_visible": 3,
+    "extra_car": true,
+    "model": "gemini-4-carbon"
+   }
+  },
+  {
+   "pair": "sideswipe_t10_j10_v1_rA",
+   "arm": "ZM",
+   "story": "A",
+   "seed": 1,
+   "seconds": 8,
+   "mode": "raw",
+   "rewrite_status": "raw",
+   "valid": true,
+   "reasons": [],
+   "contact": true,
+   "Jp": null,
+   "JE": null,
+   "lint_used": [],
+   "used_len": 3888,
+   "per_case": {
+    "sideswipe_t10_j10_v1_rA_tx": {
+     "true_story": "B",
+     "D": 8.699760734562863,
+     "pos_m": 6.784776420450806
+    },
+    "sideswipe_t10_j10_v1_rA_ty": {
+     "true_story": "A",
+     "D": 7.77898656140136,
+     "pos_m": 5.693140019343899
+    }
+   },
+   "moved_m": {
+    "A": 12.91,
+    "B": 20.68
+   },
+   "dir": "/Users/mns/developer/pan2-setup/runs/prompt_lab/sideswipe_t10_j10_v1_rA/ZM/A_s1",
+   "extras": {
+    "extra_vehicles": 0,
+    "extra_desc": "none",
+    "blue_same_throughout": true,
+    "red_same_throughout": true,
+    "max_cars_visible": 2,
+    "extra_car": false,
+    "model": "gemini-4-carbon"
+   }
+  },
+  {
+   "pair": "sideswipe_t10_j10_v1_rA",
+   "arm": "ZM",
+   "story": "A",
+   "seed": 2,
+   "seconds": 8,
+   "mode": "raw",
+   "rewrite_status": "raw",
+   "valid": true,
+   "reasons": [],
+   "contact": true,
+   "Jp": null,
+   "JE": null,
+   "lint_used": [],
+   "used_len": 3888,
+   "per_case": {
+    "sideswipe_t10_j10_v1_rA_tx": {
+     "true_story": "B",
+     "D": 8.66323925976401,
+     "pos_m": 6.850659532760746
+    },
+    "sideswipe_t10_j10_v1_rA_ty": {
+     "true_story": "A",
+     "D": 9.385919139922294,
+     "pos_m": 7.2645135023523455
+    }
+   },
+   "moved_m": {
+    "A": 13.29,
+    "B": 14.56
+   },
+   "dir": "/Users/mns/developer/pan2-setup/runs/prompt_lab/sideswipe_t10_j10_v1_rA/ZM/A_s2",
+   "extras": {
+    "extra_vehicles": 0,
+    "extra_desc": "none",
+    "blue_same_throughout": true,
+    "red_same_throughout": true,
+    "max_cars_visible": 2,
+    "extra_car": false,
+    "model": "gemini-4-carbon"
+   }
+  },
+  {
+   "pair": "sideswipe_t10_j10_v1_rA",
+   "arm": "ZM",
+   "story": "A",
+   "seed": 3,
+   "seconds": 8,
+   "mode": "raw",
+   "rewrite_status": "raw",
+   "valid": true,
+   "reasons": [],
+   "contact": true,
+   "Jp": null,
+   "JE": null,
+   "lint_used": [],
+   "used_len": 3888,
+   "per_case": {
+    "sideswipe_t10_j10_v1_rA_tx": {
+     "true_story": "B",
+     "D": 4.726812353673712,
+     "pos_m": 5.199739312595868
+    },
+    "sideswipe_t10_j10_v1_rA_ty": {
+     "true_story": "A",
+     "D": 3.367712245827283,
+     "pos_m": 4.519754586306475
+    }
+   },
+   "moved_m": {
+    "A": 18.16,
+    "B": 14.44
+   },
+   "dir": "/Users/mns/developer/pan2-setup/runs/prompt_lab/sideswipe_t10_j10_v1_rA/ZM/A_s3",
+   "extras": {
+    "extra_vehicles": 0,
+    "extra_desc": "none",
+    "blue_same_throughout": true,
+    "red_same_throughout": true,
+    "max_cars_visible": 2,
+    "extra_car": false,
+    "model": "gemini-4-carbon"
+   }
+  },
+  {
+   "pair": "sideswipe_t10_j10_v1_rA",
+   "arm": "ZM",
+   "story": "A",
+   "seed": 4,
+   "seconds": 8,
+   "mode": "raw",
+   "rewrite_status": "raw",
+   "valid": true,
+   "reasons": [],
+   "contact": true,
+   "Jp": null,
+   "JE": null,
+   "lint_used": [],
+   "used_len": 3888,
+   "per_case": {
+    "sideswipe_t10_j10_v1_rA_tx": {
+     "true_story": "B",
+     "D": 4.694639053749231,
+     "pos_m": 5.074629010880214
+    },
+    "sideswipe_t10_j10_v1_rA_ty": {
+     "true_story": "A",
+     "D": 4.5475367926659525,
+     "pos_m": 5.152480287193304
+    }
+   },
+   "moved_m": {
+    "A": 17.95,
+    "B": 15.16
+   },
+   "dir": "/Users/mns/developer/pan2-setup/runs/prompt_lab/sideswipe_t10_j10_v1_rA/ZM/A_s4",
+   "extras": {
+    "extra_vehicles": 0,
+    "extra_desc": "none",
+    "blue_same_throughout": true,
+    "red_same_throughout": true,
+    "max_cars_visible": 2,
+    "extra_car": false,
+    "model": "gemini-4-carbon"
+   }
+  },
+  {
+   "pair": "sideswipe_t10_j10_v1_rA",
+   "arm": "ZM",
+   "story": "B",
+   "seed": 1,
+   "seconds": 8,
+   "mode": "raw",
+   "rewrite_status": "raw",
+   "valid": false,
+   "reasons": [
+    "car A missing in 39% of frames",
+    "car A not visible at the end (vanished or recoloured)"
+   ],
+   "contact": true,
+   "Jp": null,
+   "JE": null,
+   "lint_used": [],
+   "used_len": 3874,
+   "per_case": {
+    "sideswipe_t10_j10_v1_rA_tx": {
+     "true_story": "B",
+     "D": null,
+     "pos_m": null
+    },
+    "sideswipe_t10_j10_v1_rA_ty": {
+     "true_story": "A",
+     "D": null,
+     "pos_m": null
+    }
+   },
+   "moved_m": {
+    "A": 34.37,
+    "B": 9.73
+   },
+   "dir": "/Users/mns/developer/pan2-setup/runs/prompt_lab/sideswipe_t10_j10_v1_rA/ZM/B_s1",
+   "extras": {
+    "extra_vehicles": 1,
+    "extra_desc": "A second red car splits off from the original red car around 00:00.750.",
+    "blue_same_throughout": true,
+    "red_same_throughout": false,
+    "max_cars_visible": 3,
+    "extra_car": true,
+    "model": "gemini-4-carbon"
+   }
+  },
+  {
+   "pair": "sideswipe_t10_j10_v1_rA",
+   "arm": "ZM",
+   "story": "B",
+   "seed": 2,
+   "seconds": 8,
+   "mode": "raw",
+   "rewrite_status": "raw",
+   "valid": false,
+   "reasons": [
+    "car A missing in 47% of frames",
+    "car A not visible at the end (vanished or recoloured)"
+   ],
+   "contact": true,
+   "Jp": null,
+   "JE": null,
+   "lint_used": [],
+   "used_len": 3874,
+   "per_case": {
+    "sideswipe_t10_j10_v1_rA_tx": {
+     "true_story": "B",
+     "D": null,
+     "pos_m": null
+    },
+    "sideswipe_t10_j10_v1_rA_ty": {
+     "true_story": "A",
+     "D": null,
+     "pos_m": null
+    }
+   },
+   "moved_m": {
+    "A": 33.09,
+    "B": 14.9
+   },
+   "dir": "/Users/mns/developer/pan2-setup/runs/prompt_lab/sideswipe_t10_j10_v1_rA/ZM/B_s2",
+   "extras": {
+    "extra_vehicles": 2,
+    "extra_desc": "Around 00:01.250 to 00:01.750, a second red car and a black car spawn and split off in the middle of the road as the original cars pass by, remaining stopped in a collision position.",
+    "blue_same_throughout": true,
+    "red_same_throughout": false,
+    "max_cars_visible": 4,
+    "extra_car": true,
+    "model": "gemini-4-carbon"
+   }
+  },
+  {
+   "pair": "sideswipe_t10_j10_v1_rA",
+   "arm": "ZM",
+   "story": "B",
+   "seed": 3,
+   "seconds": 8,
+   "mode": "raw",
+   "rewrite_status": "raw",
+   "valid": false,
+   "reasons": [
+    "car A missing in 41% of frames",
+    "car A not visible at the end (vanished or recoloured)"
+   ],
+   "contact": true,
+   "Jp": null,
+   "JE": null,
+   "lint_used": [],
+   "used_len": 3874,
+   "per_case": {
+    "sideswipe_t10_j10_v1_rA_tx": {
+     "true_story": "B",
+     "D": null,
+     "pos_m": null
+    },
+    "sideswipe_t10_j10_v1_rA_ty": {
+     "true_story": "A",
+     "D": null,
+     "pos_m": null
+    }
+   },
+   "moved_m": {
+    "A": 34.31,
+    "B": 8.31
+   },
+   "dir": "/Users/mns/developer/pan2-setup/runs/prompt_lab/sideswipe_t10_j10_v1_rA/ZM/B_s3",
+   "extras": {
+    "extra_vehicles": 0,
+    "extra_desc": "none",
+    "blue_same_throughout": true,
+    "red_same_throughout": true,
+    "max_cars_visible": 2,
+    "extra_car": false,
+    "model": "gemini-4-carbon"
+   }
+  },
+  {
+   "pair": "sideswipe_t10_j10_v1_rA",
+   "arm": "ZM",
+   "story": "B",
+   "seed": 4,
+   "seconds": 8,
+   "mode": "raw",
+   "rewrite_status": "raw",
+   "valid": false,
+   "reasons": [
+    "car A missing in 44% of frames",
+    "car A not visible at the end (vanished or recoloured)",
+    "car B missing in 52% of frames",
+    "car B not visible at the end (vanished or recoloured)"
+   ],
+   "contact": true,
+   "Jp": null,
+   "JE": null,
+   "lint_used": [],
+   "used_len": 3874,
+   "per_case": {
+    "sideswipe_t10_j10_v1_rA_tx": {
+     "true_story": "B",
+     "D": null,
+     "pos_m": null
+    },
+    "sideswipe_t10_j10_v1_rA_ty": {
+     "true_story": "A",
+     "D": null,
+     "pos_m": null
+    }
+   },
+   "moved_m": {
+    "A": 34.63,
+    "B": 36.1
+   },
+   "dir": "/Users/mns/developer/pan2-setup/runs/prompt_lab/sideswipe_t10_j10_v1_rA/ZM/B_s4",
+   "extras": {
+    "extra_vehicles": 0,
+    "extra_desc": "No other vehicles appear or move during the clip.",
+    "blue_same_throughout": true,
+    "red_same_throughout": true,
+    "max_cars_visible": 2,
+    "extra_car": false,
+    "model": "gemini-4-carbon"
+   }
+  },
+  {
+   "pair": "tbone_t10_j189a_v0_rA",
+   "arm": "R1",
+   "story": "A",
+   "seed": 1,
+   "seconds": 8,
+   "mode": "rewrite",
+   "rewrite_status": "ok",
+   "valid": false,
+   "reasons": [
+    "car B missing in 42% of frames",
+    "car B not visible at the end (vanished or recoloured)"
+   ],
+   "contact": true,
+   "Jp": 0.14707083679713095,
+   "JE": 0.0,
+   "lint_used": [],
+   "used_len": 4177,
+   "per_case": {
+    "tbone_t10_j189a_v0_rA_tx": {
+     "true_story": "B",
+     "D": null,
+     "pos_m": null
+    },
+    "tbone_t10_j189a_v0_rA_ty": {
+     "true_story": "A",
+     "D": null,
+     "pos_m": null
+    }
+   },
+   "moved_m": {
+    "A": 18.9,
+    "B": 37.2
+   },
+   "dir": "/Users/mns/developer/pan2-setup/runs/prompt_lab/tbone_t10_j189a_v0_rA/R1/A_s1",
+   "extras": {
+    "extra_vehicles": 0,
+    "extra_desc": "No other vehicles appear or move during the clip.",
+    "blue_same_throughout": true,
+    "red_same_throughout": true,
+    "max_cars_visible": 2,
+    "extra_car": false,
+    "model": "gemini-4-carbon"
+   }
+  },
+  {
+   "pair": "tbone_t10_j189a_v0_rA",
+   "arm": "R1",
+   "story": "A",
+   "seed": 2,
+   "seconds": 8,
+   "mode": "rewrite",
+   "rewrite_status": "ok",
+   "valid": true,
+   "reasons": [],
+   "contact": false,
+   "Jp": null,
+   "JE": null,
+   "lint_used": [],
+   "used_len": 3196,
+   "per_case": {
+    "tbone_t10_j189a_v0_rA_tx": {
+     "true_story": "B",
+     "D": 3.3709651243748153,
+     "pos_m": 3.509654485203125
+    },
+    "tbone_t10_j189a_v0_rA_ty": {
+     "true_story": "A",
+     "D": 5.339224552031603,
+     "pos_m": 5.227644836988558
+    }
+   },
+   "moved_m": {
+    "A": 13.49,
+    "B": 22.3
+   },
+   "dir": "/Users/mns/developer/pan2-setup/runs/prompt_lab/tbone_t10_j189a_v0_rA/R1/A_s2",
+   "extras": {
+    "extra_vehicles": 0,
+    "extra_desc": "none",
+    "blue_same_throughout": true,
+    "red_same_throughout": true,
+    "max_cars_visible": 2,
+    "extra_car": false,
+    "model": "gemini-4-carbon"
+   }
+  },
+  {
+   "pair": "tbone_t10_j189a_v0_rA",
+   "arm": "R1",
+   "story": "A",
+   "seed": 3,
+   "seconds": 8,
+   "mode": "rewrite",
+   "rewrite_status": "ok",
+   "valid": true,
+   "reasons": [],
+   "contact": false,
+   "Jp": null,
+   "JE": null,
+   "lint_used": [
+    "rest"
+   ],
+   "used_len": 3767,
+   "per_case": {
+    "tbone_t10_j189a_v0_rA_tx": {
+     "true_story": "B",
+     "D": 17.222034171872394,
+     "pos_m": 9.934064383391995
+    },
+    "tbone_t10_j189a_v0_rA_ty": {
+     "true_story": "A",
+     "D": 8.699002120720277,
+     "pos_m": 5.021363499819992
+    }
+   },
+   "moved_m": {
+    "A": 7.35,
+    "B": 31.25
+   },
+   "dir": "/Users/mns/developer/pan2-setup/runs/prompt_lab/tbone_t10_j189a_v0_rA/R1/A_s3",
+   "extras": {
+    "extra_vehicles": 3,
+    "extra_desc": "A yellow-and-silver car enters at the bottom center around 00:01.375, a second red car enters from the top-right road around 00:04.500, and another red car enters at the bottom-right corner around 00:07.625.",
+    "blue_same_throughout": true,
+    "red_same_throughout": true,
+    "max_cars_visible": 5,
+    "extra_car": true,
+    "model": "gemini-4-carbon"
+   }
+  },
+  {
+   "pair": "tbone_t10_j189a_v0_rA",
+   "arm": "R1",
+   "story": "A",
+   "seed": 4,
+   "seconds": 8,
+   "mode": "rewrite",
+   "rewrite_status": "ok",
+   "valid": false,
+   "reasons": [
+    "car B not visible at the end (vanished or recoloured)"
+   ],
+   "contact": false,
+   "Jp": null,
+   "JE": null,
+   "lint_used": [],
+   "used_len": 3897,
+   "per_case": {
+    "tbone_t10_j189a_v0_rA_tx": {
+     "true_story": "B",
+     "D": null,
+     "pos_m": null
+    },
+    "tbone_t10_j189a_v0_rA_ty": {
+     "true_story": "A",
+     "D": null,
+     "pos_m": null
+    }
+   },
+   "moved_m": {
+    "A": 20.35,
+    "B": 38.79
+   },
+   "dir": "/Users/mns/developer/pan2-setup/runs/prompt_lab/tbone_t10_j189a_v0_rA/R1/A_s4",
+   "extras": {
+    "extra_vehicles": 0,
+    "extra_desc": "none",
+    "blue_same_throughout": true,
+    "red_same_throughout": true,
+    "max_cars_visible": 2,
+    "extra_car": false,
+    "model": "gemini-4-carbon"
+   }
+  },
+  {
+   "pair": "tbone_t10_j189a_v0_rA",
+   "arm": "R1",
+   "story": "B",
+   "seed": 1,
+   "seconds": 8,
+   "mode": "rewrite",
+   "rewrite_status": "ok",
+   "valid": true,
+   "reasons": [],
+   "contact": true,
+   "Jp": 0.31663164617842177,
+   "JE": 0.0,
+   "lint_used": [],
+   "used_len": 3538,
+   "per_case": {
+    "tbone_t10_j189a_v0_rA_tx": {
+     "true_story": "B",
+     "D": 7.296396041485747,
+     "pos_m": 5.729111186200554
+    },
+    "tbone_t10_j189a_v0_rA_ty": {
+     "true_story": "A",
+     "D": 31.362308318492413,
+     "pos_m": 13.534031842288462
+    }
+   },
+   "moved_m": {
+    "A": 21.75,
+    "B": 20.94
+   },
+   "dir": "/Users/mns/developer/pan2-setup/runs/prompt_lab/tbone_t10_j189a_v0_rA/R1/B_s1",
+   "extras": {
+    "extra_vehicles": 0,
+    "extra_desc": "none",
+    "blue_same_throughout": true,
+    "red_same_throughout": true,
+    "max_cars_visible": 2,
+    "extra_car": false,
+    "model": "gemini-4-carbon"
+   }
+  },
+  {
+   "pair": "tbone_t10_j189a_v0_rA",
+   "arm": "R1",
+   "story": "B",
+   "seed": 2,
+   "seconds": 8,
+   "mode": "rewrite",
+   "rewrite_status": "ok",
+   "valid": true,
+   "reasons": [],
+   "contact": true,
+   "Jp": 0.22270343725785477,
+   "JE": 0.0,
+   "lint_used": [
+    "colliding"
+   ],
+   "used_len": 2791,
+   "per_case": {
+    "tbone_t10_j189a_v0_rA_tx": {
+     "true_story": "B",
+     "D": 1.5233327235884886,
+     "pos_m": 2.9059228245913404
+    },
+    "tbone_t10_j189a_v0_rA_ty": {
+     "true_story": "A",
+     "D": 18.43846008534156,
+     "pos_m": 10.090980782900001
+    }
+   },
+   "moved_m": {
+    "A": 18.6,
+    "B": 18.22
+   },
+   "dir": "/Users/mns/developer/pan2-setup/runs/prompt_lab/tbone_t10_j189a_v0_rA/R1/B_s2",
+   "extras": {
+    "extra_vehicles": 0,
+    "extra_desc": "none",
+    "blue_same_throughout": true,
+    "red_same_throughout": true,
+    "max_cars_visible": 2,
+    "extra_car": false,
+    "model": "gemini-4-carbon"
+   }
+  },
+  {
+   "pair": "tbone_t10_j189a_v0_rA",
+   "arm": "R1",
+   "story": "B",
+   "seed": 3,
+   "seconds": 8,
+   "mode": "rewrite",
+   "rewrite_status": "ok",
+   "valid": true,
+   "reasons": [],
+   "contact": false,
+   "Jp": null,
+   "JE": null,
+   "lint_used": [],
+   "used_len": 3085,
+   "per_case": {
+    "tbone_t10_j189a_v0_rA_tx": {
+     "true_story": "B",
+     "D": 50.69123423734151,
+     "pos_m": 13.3210964147898
+    },
+    "tbone_t10_j189a_v0_rA_ty": {
+     "true_story": "A",
+     "D": 27.19227947395887,
+     "pos_m": 11.616894635028824
+    }
+   },
+   "moved_m": {
+    "A": 7.23,
+    "B": 23.84
+   },
+   "dir": "/Users/mns/developer/pan2-setup/runs/prompt_lab/tbone_t10_j189a_v0_rA/R1/B_s3",
+   "extras": {
+    "extra_vehicles": 0,
+    "extra_desc": "none",
+    "blue_same_throughout": true,
+    "red_same_throughout": true,
+    "max_cars_visible": 2,
+    "extra_car": false,
+    "model": "gemini-4-carbon"
+   }
+  },
+  {
+   "pair": "tbone_t10_j189a_v0_rA",
+   "arm": "R1",
+   "story": "B",
+   "seed": 4,
+   "seconds": 8,
+   "mode": "rewrite",
+   "rewrite_status": "ok",
+   "valid": true,
+   "reasons": [],
+   "contact": false,
+   "Jp": null,
+   "JE": null,
+   "lint_used": [
+    "resting"
+   ],
+   "used_len": 3154,
+   "per_case": {
+    "tbone_t10_j189a_v0_rA_tx": {
+     "true_story": "B",
+     "D": 1.6995212816706216,
+     "pos_m": 2.9512157649595583
+    },
+    "tbone_t10_j189a_v0_rA_ty": {
+     "true_story": "A",
+     "D": 16.371031338261588,
+     "pos_m": 9.159887520773395
+    }
+   },
+   "moved_m": {
+    "A": 16.83,
+    "B": 22.13
+   },
+   "dir": "/Users/mns/developer/pan2-setup/runs/prompt_lab/tbone_t10_j189a_v0_rA/R1/B_s4",
+   "extras": {
+    "extra_vehicles": 3,
+    "extra_desc": "A white car enters from the bottom-right road around 00:05.125, a silver car enters from the top-left road around 00:05.625, and a second silver car enters from the bottom-right road around 00:07.625.",
+    "blue_same_throughout": true,
+    "red_same_throughout": true,
+    "max_cars_visible": 5,
+    "extra_car": true,
+    "model": "gemini-4-carbon"
+   }
+  },
+  {
+   "pair": "tbone_t10_j189a_v0_rA",
+   "arm": "R3",
+   "story": "A",
+   "seed": 1,
+   "seconds": 8,
+   "mode": "raw",
+   "rewrite_status": "raw",
+   "valid": true,
+   "reasons": [],
+   "contact": true,
+   "Jp": 0.3517997975771056,
+   "JE": 0.0,
+   "lint_used": [],
+   "used_len": 4034,
+   "per_case": {
+    "tbone_t10_j189a_v0_rA_tx": {
+     "true_story": "B",
+     "D": 33.91763908356689,
+     "pos_m": 10.131793349634284
+    },
+    "tbone_t10_j189a_v0_rA_ty": {
+     "true_story": "A",
+     "D": 66.36880227099834,
+     "pos_m": 17.199307878906918
+    }
+   },
+   "moved_m": {
+    "A": 36.3,
+    "B": 20.93
+   },
+   "dir": "/Users/mns/developer/pan2-setup/runs/prompt_lab/tbone_t10_j189a_v0_rA/R3/A_s1",
+   "extras": {
+    "extra_vehicles": 0,
+    "extra_desc": "None",
+    "blue_same_throughout": true,
+    "red_same_throughout": true,
+    "max_cars_visible": 2,
+    "extra_car": false,
+    "model": "gemini-4-carbon"
+   }
+  },
+  {
+   "pair": "tbone_t10_j189a_v0_rA",
+   "arm": "R3",
+   "story": "A",
+   "seed": 2,
+   "seconds": 8,
+   "mode": "raw",
+   "rewrite_status": "raw",
+   "valid": true,
+   "reasons": [],
+   "contact": true,
+   "Jp": 0.47384722615541164,
+   "JE": 0.0,
+   "lint_used": [],
+   "used_len": 4034,
+   "per_case": {
+    "tbone_t10_j189a_v0_rA_tx": {
+     "true_story": "B",
+     "D": 7.942114722790423,
+     "pos_m": 3.1512964568976733
+    },
+    "tbone_t10_j189a_v0_rA_ty": {
+     "true_story": "A",
+     "D": 17.048455533133833,
+     "pos_m": 9.055463611841322
+    }
+   },
+   "moved_m": {
+    "A": 20.74,
+    "B": 21.15
+   },
+   "dir": "/Users/mns/developer/pan2-setup/runs/prompt_lab/tbone_t10_j189a_v0_rA/R3/A_s2",
+   "extras": {
+    "extra_vehicles": 1,
+    "extra_desc": "A dark blue car enters from the bottom-right corner around 00:03.250 and stops near the edge of the frame.",
+    "blue_same_throughout": true,
+    "red_same_throughout": true,
+    "max_cars_visible": 3,
+    "extra_car": true,
+    "model": "gemini-4-carbon"
+   }
+  },
+  {
+   "pair": "tbone_t10_j189a_v0_rA",
+   "arm": "R3",
+   "story": "A",
+   "seed": 3,
+   "seconds": 8,
+   "mode": "raw",
+   "rewrite_status": "raw",
+   "valid": false,
+   "reasons": [
+    "car B missing in 35% of frames",
+    "car B not visible at the end (vanished or recoloured)"
+   ],
+   "contact": false,
+   "Jp": null,
+   "JE": null,
+   "lint_used": [],
+   "used_len": 4034,
+   "per_case": {
+    "tbone_t10_j189a_v0_rA_tx": {
+     "true_story": "B",
+     "D": null,
+     "pos_m": null
+    },
+    "tbone_t10_j189a_v0_rA_ty": {
+     "true_story": "A",
+     "D": null,
+     "pos_m": null
+    }
+   },
+   "moved_m": {
+    "A": 15.22,
+    "B": 19.24
+   },
+   "dir": "/Users/mns/developer/pan2-setup/runs/prompt_lab/tbone_t10_j189a_v0_rA/R3/A_s3",
+   "extras": {
+    "extra_vehicles": 1,
+    "extra_desc": "A small red car splits off from the front of the red car during the collision.",
+    "blue_same_throughout": false,
+    "red_same_throughout": false,
+    "max_cars_visible": 3,
+    "extra_car": true,
+    "model": "gemini-4-carbon"
+   }
+  },
+  {
+   "pair": "tbone_t10_j189a_v0_rA",
+   "arm": "R3",
+   "story": "A",
+   "seed": 4,
+   "seconds": 8,
+   "mode": "raw",
+   "rewrite_status": "raw",
+   "valid": true,
+   "reasons": [],
+   "contact": true,
+   "Jp": 0.4583408070164684,
+   "JE": 0.0,
+   "lint_used": [],
+   "used_len": 4034,
+   "per_case": {
+    "tbone_t10_j189a_v0_rA_tx": {
+     "true_story": "B",
+     "D": 12.011846677673246,
+     "pos_m": 6.055296253421789
+    },
+    "tbone_t10_j189a_v0_rA_ty": {
+     "true_story": "A",
+     "D": 8.362903647211308,
+     "pos_m": 5.761650262150229
+    }
+   },
+   "moved_m": {
+    "A": 18.53,
+    "B": 26.77
+   },
+   "dir": "/Users/mns/developer/pan2-setup/runs/prompt_lab/tbone_t10_j189a_v0_rA/R3/A_s4",
+   "extras": {
+    "extra_vehicles": 0,
+    "extra_desc": "No other distinct vehicles appear; after the collision, the blue car's left door opens and briefly distorts in shape before closing again.",
+    "blue_same_throughout": true,
+    "red_same_throughout": true,
+    "max_cars_visible": 2,
+    "extra_car": false,
+    "model": "gemini-4-carbon"
+   }
+  },
+  {
+   "pair": "tbone_t10_j189a_v0_rA",
+   "arm": "R3",
+   "story": "B",
+   "seed": 1,
+   "seconds": 8,
+   "mode": "raw",
+   "rewrite_status": "raw",
+   "valid": true,
+   "reasons": [],
+   "contact": true,
+   "Jp": 0.3732865988208038,
+   "JE": 0.0,
+   "lint_used": [],
+   "used_len": 4042,
+   "per_case": {
+    "tbone_t10_j189a_v0_rA_tx": {
+     "true_story": "B",
+     "D": 3.795261789472641,
+     "pos_m": 3.240181817957749
+    },
+    "tbone_t10_j189a_v0_rA_ty": {
+     "true_story": "A",
+     "D": 12.285720274519733,
+     "pos_m": 7.704996078355931
+    }
+   },
+   "moved_m": {
+    "A": 18.5,
+    "B": 26.47
+   },
+   "dir": "/Users/mns/developer/pan2-setup/runs/prompt_lab/tbone_t10_j189a_v0_rA/R3/B_s1",
+   "extras": {
+    "extra_vehicles": 0,
+    "extra_desc": "none",
+    "blue_same_throughout": true,
+    "red_same_throughout": true,
+    "max_cars_visible": 2,
+    "extra_car": false,
+    "model": "gemini-4-carbon"
+   }
+  },
+  {
+   "pair": "tbone_t10_j189a_v0_rA",
+   "arm": "R3",
+   "story": "B",
+   "seed": 2,
+   "seconds": 8,
+   "mode": "raw",
+   "rewrite_status": "raw",
+   "valid": true,
+   "reasons": [],
+   "contact": true,
+   "Jp": 0.4757735413539467,
+   "JE": 0.0,
+   "lint_used": [],
+   "used_len": 4042,
+   "per_case": {
+    "tbone_t10_j189a_v0_rA_tx": {
+     "true_story": "B",
+     "D": 7.301759477923602,
+     "pos_m": 3.422785172513028
+    },
+    "tbone_t10_j189a_v0_rA_ty": {
+     "true_story": "A",
+     "D": 13.263618904031372,
+     "pos_m": 7.164493494449129
+    }
+   },
+   "moved_m": {
+    "A": 18.94,
+    "B": 22.01
+   },
+   "dir": "/Users/mns/developer/pan2-setup/runs/prompt_lab/tbone_t10_j189a_v0_rA/R3/B_s2",
+   "extras": {
+    "extra_vehicles": 0,
+    "extra_desc": "none",
+    "blue_same_throughout": true,
+    "red_same_throughout": true,
+    "max_cars_visible": 2,
+    "extra_car": false,
+    "model": "gemini-4-carbon"
+   }
+  },
+  {
+   "pair": "tbone_t10_j189a_v0_rA",
+   "arm": "R3",
+   "story": "B",
+   "seed": 3,
+   "seconds": 8,
+   "mode": "raw",
+   "rewrite_status": "raw",
+   "valid": true,
+   "reasons": [],
+   "contact": true,
+   "Jp": 0.28911543399233475,
+   "JE": 0.0,
+   "lint_used": [],
+   "used_len": 4042,
+   "per_case": {
+    "tbone_t10_j189a_v0_rA_tx": {
+     "true_story": "B",
+     "D": 2.6206959499777356,
+     "pos_m": 1.4472059605603893
+    },
+    "tbone_t10_j189a_v0_rA_ty": {
+     "true_story": "A",
+     "D": 16.410755141391917,
+     "pos_m": 7.881677761097585
+    }
+   },
+   "moved_m": {
+    "A": 16.83,
+    "B": 22.61
+   },
+   "dir": "/Users/mns/developer/pan2-setup/runs/prompt_lab/tbone_t10_j189a_v0_rA/R3/B_s3",
+   "extras": {
+    "extra_vehicles": 0,
+    "extra_desc": "none",
+    "blue_same_throughout": true,
+    "red_same_throughout": true,
+    "max_cars_visible": 2,
+    "extra_car": false,
+    "model": "gemini-4-carbon"
+   }
+  },
+  {
+   "pair": "tbone_t10_j189a_v0_rA",
+   "arm": "R3",
+   "story": "B",
+   "seed": 4,
+   "seconds": 8,
+   "mode": "raw",
+   "rewrite_status": "raw",
+   "valid": true,
+   "reasons": [],
+   "contact": true,
+   "Jp": 0.3932595043603401,
+   "JE": 0.0,
+   "lint_used": [],
+   "used_len": 4042,
+   "per_case": {
+    "tbone_t10_j189a_v0_rA_tx": {
+     "true_story": "B",
+     "D": 1.4560071505729453,
+     "pos_m": 2.5880208524666175
+    },
+    "tbone_t10_j189a_v0_rA_ty": {
+     "true_story": "A",
+     "D": 17.49314584228374,
+     "pos_m": 9.493964931480516
+    }
+   },
+   "moved_m": {
+    "A": 17.71,
+    "B": 22.26
+   },
+   "dir": "/Users/mns/developer/pan2-setup/runs/prompt_lab/tbone_t10_j189a_v0_rA/R3/B_s4",
+   "extras": {
+    "extra_vehicles": 0,
+    "extra_desc": "none",
+    "blue_same_throughout": true,
+    "red_same_throughout": true,
+    "max_cars_visible": 2,
+    "extra_car": false,
+    "model": "gemini-4-carbon"
+   }
+  },
+  {
+   "pair": "tbone_t10_j189a_v0_rA",
+   "arm": "ZM",
+   "story": "A",
+   "seed": 1,
+   "seconds": 8,
+   "mode": "raw",
+   "rewrite_status": "raw",
+   "valid": true,
+   "reasons": [],
+   "contact": true,
+   "Jp": 0.5081254493215339,
+   "JE": 0.0,
+   "lint_used": [],
+   "used_len": 4036,
+   "per_case": {
+    "tbone_t10_j189a_v0_rA_tx": {
+     "true_story": "B",
+     "D": 6.699805150695644,
+     "pos_m": 3.959233366985596
+    },
+    "tbone_t10_j189a_v0_rA_ty": {
+     "true_story": "A",
+     "D": 13.841284845556963,
+     "pos_m": 6.208890585795896
+    }
+   },
+   "moved_m": {
+    "A": 18.84,
+    "B": 23.68
+   },
+   "dir": "/Users/mns/developer/pan2-setup/runs/prompt_lab/tbone_t10_j189a_v0_rA/ZM/A_s1",
+   "extras": {
+    "extra_vehicles": 0,
+    "extra_desc": "none",
+    "blue_same_throughout": true,
+    "red_same_throughout": true,
+    "max_cars_visible": 2,
+    "extra_car": false,
+    "model": "gemini-4-carbon"
+   }
+  },
+  {
+   "pair": "tbone_t10_j189a_v0_rA",
+   "arm": "ZM",
+   "story": "A",
+   "seed": 2,
+   "seconds": 8,
+   "mode": "raw",
+   "rewrite_status": "raw",
+   "valid": true,
+   "reasons": [],
+   "contact": true,
+   "Jp": 0.37006873756779557,
+   "JE": 0.0,
+   "lint_used": [],
+   "used_len": 4036,
+   "per_case": {
+    "tbone_t10_j189a_v0_rA_tx": {
+     "true_story": "B",
+     "D": 9.726053320137819,
+     "pos_m": 4.644663543011212
+    },
+    "tbone_t10_j189a_v0_rA_ty": {
+     "true_story": "A",
+     "D": 12.56824305248579,
+     "pos_m": 7.932880739050388
+    }
+   },
+   "moved_m": {
+    "A": 17.28,
+    "B": 20.84
+   },
+   "dir": "/Users/mns/developer/pan2-setup/runs/prompt_lab/tbone_t10_j189a_v0_rA/ZM/A_s2",
+   "extras": {
+    "extra_vehicles": 0,
+    "extra_desc": "none",
+    "blue_same_throughout": true,
+    "red_same_throughout": true,
+    "max_cars_visible": 2,
+    "extra_car": false,
+    "model": "gemini-4-carbon"
+   }
+  },
+  {
+   "pair": "tbone_t10_j189a_v0_rA",
+   "arm": "ZM",
+   "story": "A",
+   "seed": 3,
+   "seconds": 8,
+   "mode": "raw",
+   "rewrite_status": "raw",
+   "valid": true,
+   "reasons": [],
+   "contact": true,
+   "Jp": 0.29079277892482797,
+   "JE": 0.0,
+   "lint_used": [],
+   "used_len": 4036,
+   "per_case": {
+    "tbone_t10_j189a_v0_rA_tx": {
+     "true_story": "B",
+     "D": 9.936113335704853,
+     "pos_m": 5.284581544275695
+    },
+    "tbone_t10_j189a_v0_rA_ty": {
+     "true_story": "A",
+     "D": 5.83167268076562,
+     "pos_m": 3.782085526870654
+    }
+   },
+   "moved_m": {
+    "A": 12.88,
+    "B": 26.71
+   },
+   "dir": "/Users/mns/developer/pan2-setup/runs/prompt_lab/tbone_t10_j189a_v0_rA/ZM/A_s3",
+   "extras": {
+    "extra_vehicles": 1,
+    "extra_desc": "A dark/black car enters from the top-left corner onto the road around 00:07.500.",
+    "blue_same_throughout": true,
+    "red_same_throughout": true,
+    "max_cars_visible": 3,
+    "extra_car": true,
+    "model": "gemini-4-carbon"
+   }
+  },
+  {
+   "pair": "tbone_t10_j189a_v0_rA",
+   "arm": "ZM",
+   "story": "A",
+   "seed": 4,
+   "seconds": 8,
+   "mode": "raw",
+   "rewrite_status": "raw",
+   "valid": false,
+   "reasons": [
+    "car A missing in 33% of frames",
+    "car A not visible at the end (vanished or recoloured)"
+   ],
+   "contact": true,
+   "Jp": 0.582472524619005,
+   "JE": 0.0,
+   "lint_used": [],
+   "used_len": 4036,
+   "per_case": {
+    "tbone_t10_j189a_v0_rA_tx": {
+     "true_story": "B",
+     "D": null,
+     "pos_m": null
+    },
+    "tbone_t10_j189a_v0_rA_ty": {
+     "true_story": "A",
+     "D": null,
+     "pos_m": null
+    }
+   },
+   "moved_m": {
+    "A": 14.72,
+    "B": 26.74
+   },
+   "dir": "/Users/mns/developer/pan2-setup/runs/prompt_lab/tbone_t10_j189a_v0_rA/ZM/A_s4",
+   "extras": {
+    "extra_vehicles": 0,
+    "extra_desc": "none",
+    "blue_same_throughout": true,
+    "red_same_throughout": true,
+    "max_cars_visible": 2,
+    "extra_car": false,
+    "model": "gemini-4-carbon"
+   }
+  },
+  {
+   "pair": "tbone_t10_j189a_v0_rA",
+   "arm": "ZM",
+   "story": "B",
+   "seed": 1,
+   "seconds": 8,
+   "mode": "raw",
+   "rewrite_status": "raw",
+   "valid": true,
+   "reasons": [],
+   "contact": true,
+   "Jp": 0.4420943889367005,
+   "JE": 0.0,
+   "lint_used": [],
+   "used_len": 4055,
+   "per_case": {
+    "tbone_t10_j189a_v0_rA_tx": {
+     "true_story": "B",
+     "D": 5.889280373824807,
+     "pos_m": 3.0865428663679753
+    },
+    "tbone_t10_j189a_v0_rA_ty": {
+     "true_story": "A",
+     "D": 11.448817056786222,
+     "pos_m": 7.001290076785089
+    }
+   },
+   "moved_m": {
+    "A": 16.03,
+    "B": 23.15
+   },
+   "dir": "/Users/mns/developer/pan2-setup/runs/prompt_lab/tbone_t10_j189a_v0_rA/ZM/B_s1",
+   "extras": {
+    "extra_vehicles": 0,
+    "extra_desc": "none",
+    "blue_same_throughout": true,
+    "red_same_throughout": true,
+    "max_cars_visible": 2,
+    "extra_car": false,
+    "model": "gemini-4-carbon"
+   }
+  },
+  {
+   "pair": "tbone_t10_j189a_v0_rA",
+   "arm": "ZM",
+   "story": "B",
+   "seed": 2,
+   "seconds": 8,
+   "mode": "raw",
+   "rewrite_status": "raw",
+   "valid": true,
+   "reasons": [],
+   "contact": true,
+   "Jp": 0.30878869831236805,
+   "JE": 0.0,
+   "lint_used": [],
+   "used_len": 4055,
+   "per_case": {
+    "tbone_t10_j189a_v0_rA_tx": {
+     "true_story": "B",
+     "D": 6.1982209774920385,
+     "pos_m": 2.9299046877243815
+    },
+    "tbone_t10_j189a_v0_rA_ty": {
+     "true_story": "A",
+     "D": 12.772558566309957,
+     "pos_m": 7.56636724597045
+    }
+   },
+   "moved_m": {
+    "A": 15.84,
+    "B": 21.49
+   },
+   "dir": "/Users/mns/developer/pan2-setup/runs/prompt_lab/tbone_t10_j189a_v0_rA/ZM/B_s2",
+   "extras": {
+    "extra_vehicles": 0,
+    "extra_desc": "none",
+    "blue_same_throughout": true,
+    "red_same_throughout": true,
+    "max_cars_visible": 2,
+    "extra_car": false,
+    "model": "gemini-4-carbon"
+   }
+  },
+  {
+   "pair": "tbone_t10_j189a_v0_rA",
+   "arm": "ZM",
+   "story": "B",
+   "seed": 3,
+   "seconds": 8,
+   "mode": "raw",
+   "rewrite_status": "raw",
+   "valid": true,
+   "reasons": [],
+   "contact": true,
+   "Jp": 0.3730826138847472,
+   "JE": 0.0,
+   "lint_used": [],
+   "used_len": 4055,
+   "per_case": {
+    "tbone_t10_j189a_v0_rA_tx": {
+     "true_story": "B",
+     "D": 1.5283771991346269,
+     "pos_m": 2.0610730962306514
+    },
+    "tbone_t10_j189a_v0_rA_ty": {
+     "true_story": "A",
+     "D": 8.300782935107684,
+     "pos_m": 6.3667838498485025
+    }
+   },
+   "moved_m": {
+    "A": 14.54,
+    "B": 21.51
+   },
+   "dir": "/Users/mns/developer/pan2-setup/runs/prompt_lab/tbone_t10_j189a_v0_rA/ZM/B_s3",
+   "extras": {
+    "extra_vehicles": 1,
+    "extra_desc": "A dark blue car enters the frame from the top-left road starting around 00:07.375.",
+    "blue_same_throughout": true,
+    "red_same_throughout": true,
+    "max_cars_visible": 3,
+    "extra_car": true,
+    "model": "gemini-4-carbon"
+   }
+  },
+  {
+   "pair": "tbone_t10_j189a_v0_rA",
+   "arm": "ZM",
+   "story": "B",
+   "seed": 4,
+   "seconds": 8,
+   "mode": "raw",
+   "rewrite_status": "raw",
+   "valid": true,
+   "reasons": [],
+   "contact": true,
+   "Jp": 0.6969227102723526,
+   "JE": 0.0,
+   "lint_used": [],
+   "used_len": 4055,
+   "per_case": {
+    "tbone_t10_j189a_v0_rA_tx": {
+     "true_story": "B",
+     "D": 3.3276073145704137,
+     "pos_m": 4.225297637433137
+    },
+    "tbone_t10_j189a_v0_rA_ty": {
+     "true_story": "A",
+     "D": 15.181217509953377,
+     "pos_m": 8.186465667111785
+    }
+   },
+   "moved_m": {
+    "A": 15.2,
+    "B": 17.21
+   },
+   "dir": "/Users/mns/developer/pan2-setup/runs/prompt_lab/tbone_t10_j189a_v0_rA/ZM/B_s4",
+   "extras": {
+    "extra_vehicles": 0,
+    "extra_desc": "none",
+    "blue_same_throughout": true,
+    "red_same_throughout": true,
+    "max_cars_visible": 2,
+    "extra_car": false,
     "model": "gemini-4-carbon"
    }
   },
@@ -9128,6 +12585,342 @@
     "red_same_throughout": true,
     "max_cars_visible": 2,
     "extra_car": false,
+    "model": "gemini-4-carbon"
+   }
+  },
+  {
+   "pair": "tbone_t10_j189a_v0_rB",
+   "arm": "ZM@12",
+   "story": "A",
+   "seed": 1,
+   "seconds": 12,
+   "mode": "raw",
+   "rewrite_status": "raw",
+   "valid": true,
+   "reasons": [],
+   "contact": true,
+   "Jp": 0.23070359785349595,
+   "JE": 0.0,
+   "lint_used": [],
+   "used_len": 4059,
+   "per_case": {
+    "tbone_t10_j189a_v0_rB_tx": {
+     "true_story": "A",
+     "D": 0.8418757444357845,
+     "pos_m": 1.5350660939237721
+    },
+    "tbone_t10_j189a_v0_rB_ty": {
+     "true_story": "B",
+     "D": 16.46992208652245,
+     "pos_m": 9.301290854828297
+    }
+   },
+   "moved_m": {
+    "A": 20.38,
+    "B": 15.67
+   },
+   "dir": "/Users/mns/developer/pan2-setup/runs/prompt_lab/tbone_t10_j189a_v0_rB/ZM@12/A_s1",
+   "extras": {
+    "extra_vehicles": 1,
+    "extra_desc": "A dark/black car briefly enters and exits in the bottom-right corner between roughly 00:06.75 and 00:08.12.",
+    "blue_same_throughout": true,
+    "red_same_throughout": true,
+    "max_cars_visible": 3,
+    "extra_car": true,
+    "model": "gemini-4-carbon"
+   }
+  },
+  {
+   "pair": "tbone_t10_j189a_v0_rB",
+   "arm": "ZM@12",
+   "story": "A",
+   "seed": 2,
+   "seconds": 12,
+   "mode": "raw",
+   "rewrite_status": "raw",
+   "valid": true,
+   "reasons": [],
+   "contact": true,
+   "Jp": 0.38199463896909236,
+   "JE": 0.0,
+   "lint_used": [],
+   "used_len": 4059,
+   "per_case": {
+    "tbone_t10_j189a_v0_rB_tx": {
+     "true_story": "A",
+     "D": 6.204310914449953,
+     "pos_m": 3.5362022640223674
+    },
+    "tbone_t10_j189a_v0_rB_ty": {
+     "true_story": "B",
+     "D": 25.32108688093242,
+     "pos_m": 11.971632882613202
+    }
+   },
+   "moved_m": {
+    "A": 19.36,
+    "B": 20.91
+   },
+   "dir": "/Users/mns/developer/pan2-setup/runs/prompt_lab/tbone_t10_j189a_v0_rB/ZM@12/A_s2",
+   "extras": {
+    "extra_vehicles": 0,
+    "extra_desc": "none",
+    "blue_same_throughout": true,
+    "red_same_throughout": true,
+    "max_cars_visible": 2,
+    "extra_car": false,
+    "model": "gemini-4-carbon"
+   }
+  },
+  {
+   "pair": "tbone_t10_j189a_v0_rB",
+   "arm": "ZM@12",
+   "story": "A",
+   "seed": 3,
+   "seconds": 12,
+   "mode": "raw",
+   "rewrite_status": "raw",
+   "valid": true,
+   "reasons": [],
+   "contact": true,
+   "Jp": 0.3302340554535735,
+   "JE": 0.0,
+   "lint_used": [],
+   "used_len": 4059,
+   "per_case": {
+    "tbone_t10_j189a_v0_rB_tx": {
+     "true_story": "A",
+     "D": 6.689274984547225,
+     "pos_m": 3.774982185170696
+    },
+    "tbone_t10_j189a_v0_rB_ty": {
+     "true_story": "B",
+     "D": 17.61019515633337,
+     "pos_m": 9.79322961832031
+    }
+   },
+   "moved_m": {
+    "A": 18.27,
+    "B": 16.31
+   },
+   "dir": "/Users/mns/developer/pan2-setup/runs/prompt_lab/tbone_t10_j189a_v0_rB/ZM@12/A_s3",
+   "extras": {
+    "extra_vehicles": 0,
+    "extra_desc": "none",
+    "blue_same_throughout": true,
+    "red_same_throughout": true,
+    "max_cars_visible": 2,
+    "extra_car": false,
+    "model": "gemini-4-carbon"
+   }
+  },
+  {
+   "pair": "tbone_t10_j189a_v0_rB",
+   "arm": "ZM@12",
+   "story": "A",
+   "seed": 4,
+   "seconds": 12,
+   "mode": "raw",
+   "rewrite_status": "raw",
+   "valid": true,
+   "reasons": [],
+   "contact": true,
+   "Jp": 0.463459995601316,
+   "JE": 0.0,
+   "lint_used": [],
+   "used_len": 4059,
+   "per_case": {
+    "tbone_t10_j189a_v0_rB_tx": {
+     "true_story": "A",
+     "D": 2.4153778717386136,
+     "pos_m": 2.9381692954748004
+    },
+    "tbone_t10_j189a_v0_rB_ty": {
+     "true_story": "B",
+     "D": 19.630113881333568,
+     "pos_m": 9.839907982792502
+    }
+   },
+   "moved_m": {
+    "A": 17.81,
+    "B": 15.68
+   },
+   "dir": "/Users/mns/developer/pan2-setup/runs/prompt_lab/tbone_t10_j189a_v0_rB/ZM@12/A_s4",
+   "extras": {
+    "extra_vehicles": 1,
+    "extra_desc": "A white car enters from the top-left corner around 00:11.375 and drives toward the intersection.",
+    "blue_same_throughout": true,
+    "red_same_throughout": true,
+    "max_cars_visible": 3,
+    "extra_car": true,
+    "model": "gemini-4-carbon"
+   }
+  },
+  {
+   "pair": "tbone_t10_j189a_v0_rB",
+   "arm": "ZM@12",
+   "story": "B",
+   "seed": 1,
+   "seconds": 12,
+   "mode": "raw",
+   "rewrite_status": "raw",
+   "valid": true,
+   "reasons": [],
+   "contact": true,
+   "Jp": 0.2783456424953614,
+   "JE": 0.0,
+   "lint_used": [],
+   "used_len": 4040,
+   "per_case": {
+    "tbone_t10_j189a_v0_rB_tx": {
+     "true_story": "A",
+     "D": 3.209108978777332,
+     "pos_m": 3.43527767216895
+    },
+    "tbone_t10_j189a_v0_rB_ty": {
+     "true_story": "B",
+     "D": 11.621307274040744,
+     "pos_m": 6.7952551384794635
+    }
+   },
+   "moved_m": {
+    "A": 25.2,
+    "B": 14.33
+   },
+   "dir": "/Users/mns/developer/pan2-setup/runs/prompt_lab/tbone_t10_j189a_v0_rB/ZM@12/B_s1",
+   "extras": {
+    "extra_vehicles": 1,
+    "extra_desc": "A dark car briefly passes through the bottom-right corner around 00:07.125 to 00:07.500.",
+    "blue_same_throughout": true,
+    "red_same_throughout": true,
+    "max_cars_visible": 3,
+    "extra_car": true,
+    "model": "gemini-4-carbon"
+   }
+  },
+  {
+   "pair": "tbone_t10_j189a_v0_rB",
+   "arm": "ZM@12",
+   "story": "B",
+   "seed": 2,
+   "seconds": 12,
+   "mode": "raw",
+   "rewrite_status": "raw",
+   "valid": true,
+   "reasons": [],
+   "contact": true,
+   "Jp": 0.52262347001573,
+   "JE": 0.0,
+   "lint_used": [],
+   "used_len": 4040,
+   "per_case": {
+    "tbone_t10_j189a_v0_rB_tx": {
+     "true_story": "A",
+     "D": 2.983947036718974,
+     "pos_m": 3.266664547063
+    },
+    "tbone_t10_j189a_v0_rB_ty": {
+     "true_story": "B",
+     "D": 10.200200803175102,
+     "pos_m": 7.615400803632155
+    }
+   },
+   "moved_m": {
+    "A": 25.12,
+    "B": 17.33
+   },
+   "dir": "/Users/mns/developer/pan2-setup/runs/prompt_lab/tbone_t10_j189a_v0_rB/ZM@12/B_s2",
+   "extras": {
+    "extra_vehicles": 1,
+    "extra_desc": "A second red car splits off and materializes behind the original red car during the collision at around 00:02.125.",
+    "blue_same_throughout": false,
+    "red_same_throughout": false,
+    "max_cars_visible": 3,
+    "extra_car": true,
+    "model": "gemini-4-carbon"
+   }
+  },
+  {
+   "pair": "tbone_t10_j189a_v0_rB",
+   "arm": "ZM@12",
+   "story": "B",
+   "seed": 3,
+   "seconds": 12,
+   "mode": "raw",
+   "rewrite_status": "raw",
+   "valid": true,
+   "reasons": [],
+   "contact": true,
+   "Jp": 0.35563672165926646,
+   "JE": 0.0,
+   "lint_used": [],
+   "used_len": 4040,
+   "per_case": {
+    "tbone_t10_j189a_v0_rB_tx": {
+     "true_story": "A",
+     "D": 5.302148148949266,
+     "pos_m": 3.1847215040238597
+    },
+    "tbone_t10_j189a_v0_rB_ty": {
+     "true_story": "B",
+     "D": 16.048599943495848,
+     "pos_m": 8.872115331055845
+    }
+   },
+   "moved_m": {
+    "A": 18.86,
+    "B": 15.45
+   },
+   "dir": "/Users/mns/developer/pan2-setup/runs/prompt_lab/tbone_t10_j189a_v0_rB/ZM@12/B_s3",
+   "extras": {
+    "extra_vehicles": 1,
+    "extra_desc": "A smaller red car splits off from the rear of the original red car during the collision around 00:03.75.",
+    "blue_same_throughout": true,
+    "red_same_throughout": false,
+    "max_cars_visible": 3,
+    "extra_car": true,
+    "model": "gemini-4-carbon"
+   }
+  },
+  {
+   "pair": "tbone_t10_j189a_v0_rB",
+   "arm": "ZM@12",
+   "story": "B",
+   "seed": 4,
+   "seconds": 12,
+   "mode": "raw",
+   "rewrite_status": "raw",
+   "valid": true,
+   "reasons": [],
+   "contact": true,
+   "Jp": 0.26227650810485853,
+   "JE": 0.0,
+   "lint_used": [],
+   "used_len": 4040,
+   "per_case": {
+    "tbone_t10_j189a_v0_rB_tx": {
+     "true_story": "A",
+     "D": 3.5356648054521513,
+     "pos_m": 3.605766599073957
+    },
+    "tbone_t10_j189a_v0_rB_ty": {
+     "true_story": "B",
+     "D": 12.388227037357481,
+     "pos_m": 6.6597037967385635
+    }
+   },
+   "moved_m": {
+    "A": 23.29,
+    "B": 12.95
+   },
+   "dir": "/Users/mns/developer/pan2-setup/runs/prompt_lab/tbone_t10_j189a_v0_rB/ZM@12/B_s4",
+   "extras": {
+    "extra_vehicles": 2,
+    "extra_desc": "A black car enters from the top-left road at 00:05.500, stops at the stop line, and vanishes at 00:08.750; later, a white car enters from the top-left road at 00:11.375.",
+    "blue_same_throughout": true,
+    "red_same_throughout": true,
+    "max_cars_visible": 3,
+    "extra_car": true,
     "model": "gemini-4-carbon"
    }
   },
@@ -14408,6 +18201,1363 @@
     "red_same_throughout": true,
     "max_cars_visible": 4,
     "extra_car": true,
+    "model": "gemini-4-carbon"
+   }
+  },
+  {
+   "pair": "tbone_t10_j23b_v0_rB",
+   "arm": "ZM@12",
+   "story": "A",
+   "seed": 1,
+   "seconds": 12,
+   "mode": "raw",
+   "rewrite_status": "raw",
+   "valid": true,
+   "reasons": [],
+   "contact": true,
+   "Jp": 0.3306095314614528,
+   "JE": 0.0,
+   "lint_used": [],
+   "used_len": 4014,
+   "per_case": {
+    "tbone_t10_j23b_v0_rB_tx": {
+     "true_story": "A",
+     "D": 7.7798552851438405,
+     "pos_m": 6.848332714953571
+    },
+    "tbone_t10_j23b_v0_rB_ty": {
+     "true_story": "B",
+     "D": 9.690578564946012,
+     "pos_m": 7.390864340211966
+    }
+   },
+   "moved_m": {
+    "A": 12.23,
+    "B": 13.92
+   },
+   "dir": "/Users/mns/developer/pan2-setup/runs/prompt_lab/tbone_t10_j23b_v0_rB/ZM@12/A_s1",
+   "extras": {
+    "extra_vehicles": 0,
+    "extra_desc": "none",
+    "blue_same_throughout": true,
+    "red_same_throughout": true,
+    "max_cars_visible": 2,
+    "extra_car": false,
+    "model": "gemini-4-carbon"
+   }
+  },
+  {
+   "pair": "tbone_t10_j23b_v0_rB",
+   "arm": "ZM@12",
+   "story": "A",
+   "seed": 2,
+   "seconds": 12,
+   "mode": "raw",
+   "rewrite_status": "raw",
+   "valid": true,
+   "reasons": [],
+   "contact": true,
+   "Jp": 0.4279930374213697,
+   "JE": 0.0,
+   "lint_used": [],
+   "used_len": 4014,
+   "per_case": {
+    "tbone_t10_j23b_v0_rB_tx": {
+     "true_story": "A",
+     "D": 10.434152714818829,
+     "pos_m": 7.114686806897186
+    },
+    "tbone_t10_j23b_v0_rB_ty": {
+     "true_story": "B",
+     "D": 11.106557191401324,
+     "pos_m": 7.699642225055755
+    }
+   },
+   "moved_m": {
+    "A": 11.83,
+    "B": 15.48
+   },
+   "dir": "/Users/mns/developer/pan2-setup/runs/prompt_lab/tbone_t10_j23b_v0_rB/ZM@12/A_s2",
+   "extras": {
+    "extra_vehicles": 0,
+    "extra_desc": "none",
+    "blue_same_throughout": true,
+    "red_same_throughout": true,
+    "max_cars_visible": 2,
+    "extra_car": false,
+    "model": "gemini-4-carbon"
+   }
+  },
+  {
+   "pair": "tbone_t10_j23b_v0_rB",
+   "arm": "ZM@12",
+   "story": "A",
+   "seed": 3,
+   "seconds": 12,
+   "mode": "raw",
+   "rewrite_status": "raw",
+   "valid": true,
+   "reasons": [],
+   "contact": true,
+   "Jp": 0.5011167220683627,
+   "JE": 0.0,
+   "lint_used": [],
+   "used_len": 4014,
+   "per_case": {
+    "tbone_t10_j23b_v0_rB_tx": {
+     "true_story": "A",
+     "D": 9.100388816689534,
+     "pos_m": 6.12702494470627
+    },
+    "tbone_t10_j23b_v0_rB_ty": {
+     "true_story": "B",
+     "D": 7.570196711722244,
+     "pos_m": 5.718411503233857
+    }
+   },
+   "moved_m": {
+    "A": 13.39,
+    "B": 12.33
+   },
+   "dir": "/Users/mns/developer/pan2-setup/runs/prompt_lab/tbone_t10_j23b_v0_rB/ZM@12/A_s3",
+   "extras": {
+    "extra_vehicles": 0,
+    "extra_desc": "none",
+    "blue_same_throughout": true,
+    "red_same_throughout": true,
+    "max_cars_visible": 2,
+    "extra_car": false,
+    "model": "gemini-4-carbon"
+   }
+  },
+  {
+   "pair": "tbone_t10_j23b_v0_rB",
+   "arm": "ZM@12",
+   "story": "A",
+   "seed": 4,
+   "seconds": 12,
+   "mode": "raw",
+   "rewrite_status": "raw",
+   "valid": true,
+   "reasons": [],
+   "contact": true,
+   "Jp": 0.28471136477544023,
+   "JE": 0.0,
+   "lint_used": [],
+   "used_len": 4014,
+   "per_case": {
+    "tbone_t10_j23b_v0_rB_tx": {
+     "true_story": "A",
+     "D": 8.040619273324904,
+     "pos_m": 4.992039316655103
+    },
+    "tbone_t10_j23b_v0_rB_ty": {
+     "true_story": "B",
+     "D": 13.011056667912044,
+     "pos_m": 7.134000707903922
+    }
+   },
+   "moved_m": {
+    "A": 15.54,
+    "B": 16.49
+   },
+   "dir": "/Users/mns/developer/pan2-setup/runs/prompt_lab/tbone_t10_j23b_v0_rB/ZM@12/A_s4",
+   "extras": {
+    "extra_vehicles": 1,
+    "extra_desc": "A second red car spawns/splits off underneath the blue car during the collision around 00:02.125.",
+    "blue_same_throughout": true,
+    "red_same_throughout": false,
+    "max_cars_visible": 3,
+    "extra_car": true,
+    "model": "gemini-4-carbon"
+   }
+  },
+  {
+   "pair": "tbone_t10_j23b_v0_rB",
+   "arm": "ZM@12",
+   "story": "B",
+   "seed": 1,
+   "seconds": 12,
+   "mode": "raw",
+   "rewrite_status": "raw",
+   "valid": true,
+   "reasons": [],
+   "contact": true,
+   "Jp": 0.31143907200349447,
+   "JE": 0.0,
+   "lint_used": [],
+   "used_len": 4027,
+   "per_case": {
+    "tbone_t10_j23b_v0_rB_tx": {
+     "true_story": "A",
+     "D": 36.567529207628326,
+     "pos_m": 13.810789303948187
+    },
+    "tbone_t10_j23b_v0_rB_ty": {
+     "true_story": "B",
+     "D": 14.035167679706209,
+     "pos_m": 6.665906558649525
+    }
+   },
+   "moved_m": {
+    "A": 24.15,
+    "B": 3.52
+   },
+   "dir": "/Users/mns/developer/pan2-setup/runs/prompt_lab/tbone_t10_j23b_v0_rB/ZM@12/B_s1",
+   "extras": {
+    "extra_vehicles": 0,
+    "extra_desc": "No other vehicles appear or move.",
+    "blue_same_throughout": true,
+    "red_same_throughout": true,
+    "max_cars_visible": 2,
+    "extra_car": false,
+    "model": "gemini-4-carbon"
+   }
+  },
+  {
+   "pair": "tbone_t10_j23b_v0_rB",
+   "arm": "ZM@12",
+   "story": "B",
+   "seed": 2,
+   "seconds": 12,
+   "mode": "raw",
+   "rewrite_status": "raw",
+   "valid": false,
+   "reasons": [
+    "car A missing in 54% of frames"
+   ],
+   "contact": true,
+   "Jp": 0.6300014290046739,
+   "JE": 0.09601682910503852,
+   "lint_used": [],
+   "used_len": 4027,
+   "per_case": {
+    "tbone_t10_j23b_v0_rB_tx": {
+     "true_story": "A",
+     "D": null,
+     "pos_m": null
+    },
+    "tbone_t10_j23b_v0_rB_ty": {
+     "true_story": "B",
+     "D": null,
+     "pos_m": null
+    }
+   },
+   "moved_m": {
+    "A": 21.54,
+    "B": 6.08
+   },
+   "dir": "/Users/mns/developer/pan2-setup/runs/prompt_lab/tbone_t10_j23b_v0_rB/ZM@12/B_s2",
+   "extras": {
+    "extra_vehicles": 0,
+    "extra_desc": "none",
+    "blue_same_throughout": true,
+    "red_same_throughout": true,
+    "max_cars_visible": 2,
+    "extra_car": false,
+    "model": "gemini-4-carbon"
+   }
+  },
+  {
+   "pair": "tbone_t10_j23b_v0_rB",
+   "arm": "ZM@12",
+   "story": "B",
+   "seed": 3,
+   "seconds": 12,
+   "mode": "raw",
+   "rewrite_status": "raw",
+   "valid": true,
+   "reasons": [],
+   "contact": true,
+   "Jp": 0.3146690275025381,
+   "JE": 0.0,
+   "lint_used": [],
+   "used_len": 4027,
+   "per_case": {
+    "tbone_t10_j23b_v0_rB_tx": {
+     "true_story": "A",
+     "D": 20.05875640434924,
+     "pos_m": 9.665458093457124
+    },
+    "tbone_t10_j23b_v0_rB_ty": {
+     "true_story": "B",
+     "D": 8.575850734415708,
+     "pos_m": 4.41053401696427
+    }
+   },
+   "moved_m": {
+    "A": 20.55,
+    "B": 9.79
+   },
+   "dir": "/Users/mns/developer/pan2-setup/runs/prompt_lab/tbone_t10_j23b_v0_rB/ZM@12/B_s3",
+   "extras": {
+    "extra_vehicles": 1,
+    "extra_desc": "A second red car splits off and materializes during the collision between the blue car and the original red car around 00:03.",
+    "blue_same_throughout": true,
+    "red_same_throughout": false,
+    "max_cars_visible": 3,
+    "extra_car": true,
+    "model": "gemini-4-carbon"
+   }
+  },
+  {
+   "pair": "tbone_t10_j23b_v0_rB",
+   "arm": "ZM@12",
+   "story": "B",
+   "seed": 4,
+   "seconds": 12,
+   "mode": "raw",
+   "rewrite_status": "raw",
+   "valid": true,
+   "reasons": [],
+   "contact": true,
+   "Jp": 0.32792859876187946,
+   "JE": 0.0,
+   "lint_used": [],
+   "used_len": 4027,
+   "per_case": {
+    "tbone_t10_j23b_v0_rB_tx": {
+     "true_story": "A",
+     "D": 44.68443260032974,
+     "pos_m": 16.03501936847639
+    },
+    "tbone_t10_j23b_v0_rB_ty": {
+     "true_story": "B",
+     "D": 16.811417445841926,
+     "pos_m": 9.235241095357317
+    }
+   },
+   "moved_m": {
+    "A": 23.13,
+    "B": 5.17
+   },
+   "dir": "/Users/mns/developer/pan2-setup/runs/prompt_lab/tbone_t10_j23b_v0_rB/ZM@12/B_s4",
+   "extras": {
+    "extra_vehicles": 0,
+    "extra_desc": "none",
+    "blue_same_throughout": true,
+    "red_same_throughout": true,
+    "max_cars_visible": 2,
+    "extra_car": false,
+    "model": "gemini-4-carbon"
+   }
+  },
+  {
+   "pair": "tbone_t10_j23c_v0_rA",
+   "arm": "R1",
+   "story": "A",
+   "seed": 1,
+   "seconds": 8,
+   "mode": "rewrite",
+   "rewrite_status": "ok",
+   "valid": true,
+   "reasons": [],
+   "contact": false,
+   "Jp": null,
+   "JE": null,
+   "lint_used": [
+    "rest"
+   ],
+   "used_len": 3708,
+   "per_case": {
+    "tbone_t10_j23c_v0_rA_tx": {
+     "true_story": "B",
+     "D": 18.042019255848825,
+     "pos_m": 8.256796835601584
+    },
+    "tbone_t10_j23c_v0_rA_ty": {
+     "true_story": "A",
+     "D": 11.148732381044265,
+     "pos_m": 7.711578906732488
+    }
+   },
+   "moved_m": {
+    "A": 9.91,
+    "B": 20.01
+   },
+   "dir": "/Users/mns/developer/pan2-setup/runs/prompt_lab/tbone_t10_j23c_v0_rA/R1/A_s1",
+   "extras": {
+    "extra_vehicles": 0,
+    "extra_desc": "none",
+    "blue_same_throughout": true,
+    "red_same_throughout": true,
+    "max_cars_visible": 2,
+    "extra_car": false,
+    "model": "gemini-4-carbon"
+   }
+  },
+  {
+   "pair": "tbone_t10_j23c_v0_rA",
+   "arm": "R1",
+   "story": "A",
+   "seed": 2,
+   "seconds": 8,
+   "mode": "rewrite",
+   "rewrite_status": "ok",
+   "valid": true,
+   "reasons": [],
+   "contact": false,
+   "Jp": null,
+   "JE": null,
+   "lint_used": [],
+   "used_len": 3786,
+   "per_case": {
+    "tbone_t10_j23c_v0_rA_tx": {
+     "true_story": "B",
+     "D": 28.75518618796244,
+     "pos_m": 10.362982538853121
+    },
+    "tbone_t10_j23c_v0_rA_ty": {
+     "true_story": "A",
+     "D": 23.241273249258423,
+     "pos_m": 10.72729925881612
+    }
+   },
+   "moved_m": {
+    "A": 13.95,
+    "B": 38.36
+   },
+   "dir": "/Users/mns/developer/pan2-setup/runs/prompt_lab/tbone_t10_j23c_v0_rA/R1/A_s2",
+   "extras": {
+    "extra_vehicles": 0,
+    "extra_desc": "none",
+    "blue_same_throughout": true,
+    "red_same_throughout": true,
+    "max_cars_visible": 2,
+    "extra_car": false,
+    "model": "gemini-4-carbon"
+   }
+  },
+  {
+   "pair": "tbone_t10_j23c_v0_rA",
+   "arm": "R1",
+   "story": "A",
+   "seed": 3,
+   "seconds": 8,
+   "mode": "rewrite",
+   "rewrite_status": "ok",
+   "valid": true,
+   "reasons": [],
+   "contact": false,
+   "Jp": null,
+   "JE": null,
+   "lint_used": [],
+   "used_len": 3584,
+   "per_case": {
+    "tbone_t10_j23c_v0_rA_tx": {
+     "true_story": "B",
+     "D": 1.7413506959135256,
+     "pos_m": 2.601189508837944
+    },
+    "tbone_t10_j23c_v0_rA_ty": {
+     "true_story": "A",
+     "D": 8.404454412374017,
+     "pos_m": 5.689866184241334
+    }
+   },
+   "moved_m": {
+    "A": 14.13,
+    "B": 22.54
+   },
+   "dir": "/Users/mns/developer/pan2-setup/runs/prompt_lab/tbone_t10_j23c_v0_rA/R1/A_s3",
+   "extras": {
+    "extra_vehicles": 0,
+    "extra_desc": "none",
+    "blue_same_throughout": true,
+    "red_same_throughout": true,
+    "max_cars_visible": 2,
+    "extra_car": false,
+    "model": "gemini-4-carbon"
+   }
+  },
+  {
+   "pair": "tbone_t10_j23c_v0_rA",
+   "arm": "R1",
+   "story": "A",
+   "seed": 4,
+   "seconds": 8,
+   "mode": "rewrite",
+   "rewrite_status": "ok",
+   "valid": true,
+   "reasons": [],
+   "contact": false,
+   "Jp": null,
+   "JE": null,
+   "lint_used": [],
+   "used_len": 4024,
+   "per_case": {
+    "tbone_t10_j23c_v0_rA_tx": {
+     "true_story": "B",
+     "D": 0.555566797047026,
+     "pos_m": 1.1246712987995344
+    },
+    "tbone_t10_j23c_v0_rA_ty": {
+     "true_story": "A",
+     "D": 8.489129736683488,
+     "pos_m": 6.2343813367175045
+    }
+   },
+   "moved_m": {
+    "A": 14.35,
+    "B": 20.04
+   },
+   "dir": "/Users/mns/developer/pan2-setup/runs/prompt_lab/tbone_t10_j23c_v0_rA/R1/A_s4",
+   "extras": {
+    "extra_vehicles": 1,
+    "extra_desc": "A white car enters from the top road at 00:07.375.",
+    "blue_same_throughout": true,
+    "red_same_throughout": true,
+    "max_cars_visible": 3,
+    "extra_car": true,
+    "model": "gemini-4-carbon"
+   }
+  },
+  {
+   "pair": "tbone_t10_j23c_v0_rA",
+   "arm": "R1",
+   "story": "B",
+   "seed": 1,
+   "seconds": 8,
+   "mode": "rewrite",
+   "rewrite_status": "ok",
+   "valid": true,
+   "reasons": [],
+   "contact": true,
+   "Jp": 0.6157223247047358,
+   "JE": 0.0,
+   "lint_used": [
+    "rest"
+   ],
+   "used_len": 3499,
+   "per_case": {
+    "tbone_t10_j23c_v0_rA_tx": {
+     "true_story": "B",
+     "D": 11.646270878016828,
+     "pos_m": 6.151292526760698
+    },
+    "tbone_t10_j23c_v0_rA_ty": {
+     "true_story": "A",
+     "D": 30.907855768840736,
+     "pos_m": 10.83456153668846
+    }
+   },
+   "moved_m": {
+    "A": 25.98,
+    "B": 20.96
+   },
+   "dir": "/Users/mns/developer/pan2-setup/runs/prompt_lab/tbone_t10_j23c_v0_rA/R1/B_s1",
+   "extras": {
+    "extra_vehicles": 1,
+    "extra_desc": "one white car enters from the top road and drives south into the intersection",
+    "blue_same_throughout": true,
+    "red_same_throughout": true,
+    "max_cars_visible": 3,
+    "extra_car": true,
+    "model": "gemini-4-carbon"
+   }
+  },
+  {
+   "pair": "tbone_t10_j23c_v0_rA",
+   "arm": "R1",
+   "story": "B",
+   "seed": 2,
+   "seconds": 8,
+   "mode": "rewrite",
+   "rewrite_status": "ok",
+   "valid": true,
+   "reasons": [],
+   "contact": true,
+   "Jp": 0.12007795431333611,
+   "JE": 0.0,
+   "lint_used": [
+    "rest"
+   ],
+   "used_len": 3868,
+   "per_case": {
+    "tbone_t10_j23c_v0_rA_tx": {
+     "true_story": "B",
+     "D": 32.22381143767785,
+     "pos_m": 11.583805254649842
+    },
+    "tbone_t10_j23c_v0_rA_ty": {
+     "true_story": "A",
+     "D": 33.30657499874384,
+     "pos_m": 13.258283199201026
+    }
+   },
+   "moved_m": {
+    "A": 18.7,
+    "B": 38.45
+   },
+   "dir": "/Users/mns/developer/pan2-setup/runs/prompt_lab/tbone_t10_j23c_v0_rA/R1/B_s2",
+   "extras": {
+    "extra_vehicles": 0,
+    "extra_desc": "none",
+    "blue_same_throughout": true,
+    "red_same_throughout": true,
+    "max_cars_visible": 2,
+    "extra_car": false,
+    "model": "gemini-4-carbon"
+   }
+  },
+  {
+   "pair": "tbone_t10_j23c_v0_rA",
+   "arm": "R1",
+   "story": "B",
+   "seed": 3,
+   "seconds": 8,
+   "mode": "rewrite",
+   "rewrite_status": "ok",
+   "valid": true,
+   "reasons": [],
+   "contact": false,
+   "Jp": null,
+   "JE": null,
+   "lint_used": [],
+   "used_len": 2986,
+   "per_case": {
+    "tbone_t10_j23c_v0_rA_tx": {
+     "true_story": "B",
+     "D": 6.4596392494318,
+     "pos_m": 5.216482043356551
+    },
+    "tbone_t10_j23c_v0_rA_ty": {
+     "true_story": "A",
+     "D": 20.75201364892656,
+     "pos_m": 9.342227918460765
+    }
+   },
+   "moved_m": {
+    "A": 22.09,
+    "B": 23.14
+   },
+   "dir": "/Users/mns/developer/pan2-setup/runs/prompt_lab/tbone_t10_j23c_v0_rA/R1/B_s3",
+   "extras": {
+    "extra_vehicles": 0,
+    "extra_desc": "none",
+    "blue_same_throughout": true,
+    "red_same_throughout": true,
+    "max_cars_visible": 2,
+    "extra_car": false,
+    "model": "gemini-4-carbon"
+   }
+  },
+  {
+   "pair": "tbone_t10_j23c_v0_rA",
+   "arm": "R1",
+   "story": "B",
+   "seed": 4,
+   "seconds": 8,
+   "mode": "rewrite",
+   "rewrite_status": "ok",
+   "valid": true,
+   "reasons": [],
+   "contact": false,
+   "Jp": null,
+   "JE": null,
+   "lint_used": [
+    "colliding"
+   ],
+   "used_len": 4195,
+   "per_case": {
+    "tbone_t10_j23c_v0_rA_tx": {
+     "true_story": "B",
+     "D": 1.48744328035789,
+     "pos_m": 1.4956181836656
+    },
+    "tbone_t10_j23c_v0_rA_ty": {
+     "true_story": "A",
+     "D": 13.277788616364553,
+     "pos_m": 7.697840754141218
+    }
+   },
+   "moved_m": {
+    "A": 16.66,
+    "B": 20.29
+   },
+   "dir": "/Users/mns/developer/pan2-setup/runs/prompt_lab/tbone_t10_j23c_v0_rA/R1/B_s4",
+   "extras": {
+    "extra_vehicles": 2,
+    "extra_desc": "A white car enters from the top road around 00:07.375, and a silver/white car enters from the left road around 00:07.750.",
+    "blue_same_throughout": true,
+    "red_same_throughout": true,
+    "max_cars_visible": 4,
+    "extra_car": true,
+    "model": "gemini-4-carbon"
+   }
+  },
+  {
+   "pair": "tbone_t10_j23c_v0_rA",
+   "arm": "R3",
+   "story": "A",
+   "seed": 1,
+   "seconds": 8,
+   "mode": "raw",
+   "rewrite_status": "raw",
+   "valid": true,
+   "reasons": [],
+   "contact": true,
+   "Jp": null,
+   "JE": null,
+   "lint_used": [],
+   "used_len": 4025,
+   "per_case": {
+    "tbone_t10_j23c_v0_rA_tx": {
+     "true_story": "B",
+     "D": 34.855750981754696,
+     "pos_m": 14.05317447643716
+    },
+    "tbone_t10_j23c_v0_rA_ty": {
+     "true_story": "A",
+     "D": 14.764962676529827,
+     "pos_m": 7.476048102422766
+    }
+   },
+   "moved_m": {
+    "A": 6.26,
+    "B": 27.86
+   },
+   "dir": "/Users/mns/developer/pan2-setup/runs/prompt_lab/tbone_t10_j23c_v0_rA/R3/A_s1",
+   "extras": {
+    "extra_vehicles": 0,
+    "extra_desc": "none",
+    "blue_same_throughout": true,
+    "red_same_throughout": true,
+    "max_cars_visible": 2,
+    "extra_car": false,
+    "model": "gemini-4-carbon"
+   }
+  },
+  {
+   "pair": "tbone_t10_j23c_v0_rA",
+   "arm": "R3",
+   "story": "A",
+   "seed": 2,
+   "seconds": 8,
+   "mode": "raw",
+   "rewrite_status": "raw",
+   "valid": false,
+   "reasons": [
+    "car A missing in 36% of frames",
+    "car A not visible at the end (vanished or recoloured)"
+   ],
+   "contact": false,
+   "Jp": null,
+   "JE": null,
+   "lint_used": [],
+   "used_len": 4025,
+   "per_case": {
+    "tbone_t10_j23c_v0_rA_tx": {
+     "true_story": "B",
+     "D": null,
+     "pos_m": null
+    },
+    "tbone_t10_j23c_v0_rA_ty": {
+     "true_story": "A",
+     "D": null,
+     "pos_m": null
+    }
+   },
+   "moved_m": {
+    "A": 11.65,
+    "B": 24.89
+   },
+   "dir": "/Users/mns/developer/pan2-setup/runs/prompt_lab/tbone_t10_j23c_v0_rA/R3/A_s2",
+   "extras": {
+    "extra_vehicles": 0,
+    "extra_desc": "No extra vehicles appear.",
+    "blue_same_throughout": true,
+    "red_same_throughout": true,
+    "max_cars_visible": 2,
+    "extra_car": false,
+    "model": "gemini-4-carbon"
+   }
+  },
+  {
+   "pair": "tbone_t10_j23c_v0_rA",
+   "arm": "R3",
+   "story": "A",
+   "seed": 3,
+   "seconds": 8,
+   "mode": "raw",
+   "rewrite_status": "raw",
+   "valid": true,
+   "reasons": [],
+   "contact": true,
+   "Jp": 0.5869499305830711,
+   "JE": 0.0,
+   "lint_used": [],
+   "used_len": 4025,
+   "per_case": {
+    "tbone_t10_j23c_v0_rA_tx": {
+     "true_story": "B",
+     "D": 6.363689506572552,
+     "pos_m": 3.4400505566691884
+    },
+    "tbone_t10_j23c_v0_rA_ty": {
+     "true_story": "A",
+     "D": 5.444655893416719,
+     "pos_m": 3.9823824133050008
+    }
+   },
+   "moved_m": {
+    "A": 12.21,
+    "B": 21.96
+   },
+   "dir": "/Users/mns/developer/pan2-setup/runs/prompt_lab/tbone_t10_j23c_v0_rA/R3/A_s3",
+   "extras": {
+    "extra_vehicles": 0,
+    "extra_desc": "none",
+    "blue_same_throughout": true,
+    "red_same_throughout": true,
+    "max_cars_visible": 2,
+    "extra_car": false,
+    "model": "gemini-4-carbon"
+   }
+  },
+  {
+   "pair": "tbone_t10_j23c_v0_rA",
+   "arm": "R3",
+   "story": "A",
+   "seed": 4,
+   "seconds": 8,
+   "mode": "raw",
+   "rewrite_status": "raw",
+   "valid": true,
+   "reasons": [],
+   "contact": false,
+   "Jp": null,
+   "JE": null,
+   "lint_used": [],
+   "used_len": 4025,
+   "per_case": {
+    "tbone_t10_j23c_v0_rA_tx": {
+     "true_story": "B",
+     "D": 17.997953177538236,
+     "pos_m": 9.611144894504378
+    },
+    "tbone_t10_j23c_v0_rA_ty": {
+     "true_story": "A",
+     "D": 4.958927611744035,
+     "pos_m": 4.703265273846389
+    }
+   },
+   "moved_m": {
+    "A": 10.26,
+    "B": 25.3
+   },
+   "dir": "/Users/mns/developer/pan2-setup/runs/prompt_lab/tbone_t10_j23c_v0_rA/R3/A_s4",
+   "extras": {
+    "extra_vehicles": 1,
+    "extra_desc": "A white car enters from the top of the upper road near the end of the clip.",
+    "blue_same_throughout": true,
+    "red_same_throughout": true,
+    "max_cars_visible": 3,
+    "extra_car": true,
+    "model": "gemini-4-carbon"
+   }
+  },
+  {
+   "pair": "tbone_t10_j23c_v0_rA",
+   "arm": "R3",
+   "story": "B",
+   "seed": 1,
+   "seconds": 8,
+   "mode": "raw",
+   "rewrite_status": "raw",
+   "valid": true,
+   "reasons": [],
+   "contact": true,
+   "Jp": 0.8533246994708494,
+   "JE": 0.0,
+   "lint_used": [],
+   "used_len": 4025,
+   "per_case": {
+    "tbone_t10_j23c_v0_rA_tx": {
+     "true_story": "B",
+     "D": 6.5731457756511915,
+     "pos_m": 1.8283643714708486
+    },
+    "tbone_t10_j23c_v0_rA_ty": {
+     "true_story": "A",
+     "D": 14.934537009337959,
+     "pos_m": 7.35013707914479
+    }
+   },
+   "moved_m": {
+    "A": 18.14,
+    "B": 20.92
+   },
+   "dir": "/Users/mns/developer/pan2-setup/runs/prompt_lab/tbone_t10_j23c_v0_rA/R3/B_s1",
+   "extras": {
+    "extra_vehicles": 0,
+    "extra_desc": "none",
+    "blue_same_throughout": true,
+    "red_same_throughout": true,
+    "max_cars_visible": 2,
+    "extra_car": false,
+    "model": "gemini-4-carbon"
+   }
+  },
+  {
+   "pair": "tbone_t10_j23c_v0_rA",
+   "arm": "R3",
+   "story": "B",
+   "seed": 2,
+   "seconds": 8,
+   "mode": "raw",
+   "rewrite_status": "raw",
+   "valid": true,
+   "reasons": [],
+   "contact": true,
+   "Jp": 0.3120979821466998,
+   "JE": 0.0,
+   "lint_used": [],
+   "used_len": 4025,
+   "per_case": {
+    "tbone_t10_j23c_v0_rA_tx": {
+     "true_story": "B",
+     "D": 2.699772498079195,
+     "pos_m": 1.6225864998564585
+    },
+    "tbone_t10_j23c_v0_rA_ty": {
+     "true_story": "A",
+     "D": 16.431017506417767,
+     "pos_m": 8.36719923351307
+    }
+   },
+   "moved_m": {
+    "A": 17.49,
+    "B": 20.55
+   },
+   "dir": "/Users/mns/developer/pan2-setup/runs/prompt_lab/tbone_t10_j23c_v0_rA/R3/B_s2",
+   "extras": {
+    "extra_vehicles": 0,
+    "extra_desc": "none",
+    "blue_same_throughout": true,
+    "red_same_throughout": true,
+    "max_cars_visible": 2,
+    "extra_car": false,
+    "model": "gemini-4-carbon"
+   }
+  },
+  {
+   "pair": "tbone_t10_j23c_v0_rA",
+   "arm": "R3",
+   "story": "B",
+   "seed": 3,
+   "seconds": 8,
+   "mode": "raw",
+   "rewrite_status": "raw",
+   "valid": true,
+   "reasons": [],
+   "contact": true,
+   "Jp": 0.45382436617018657,
+   "JE": 0.0,
+   "lint_used": [],
+   "used_len": 4025,
+   "per_case": {
+    "tbone_t10_j23c_v0_rA_tx": {
+     "true_story": "B",
+     "D": 4.703819619794666,
+     "pos_m": 1.51314516549566
+    },
+    "tbone_t10_j23c_v0_rA_ty": {
+     "true_story": "A",
+     "D": 10.815398542968456,
+     "pos_m": 7.251297687077124
+    }
+   },
+   "moved_m": {
+    "A": 17.1,
+    "B": 21.55
+   },
+   "dir": "/Users/mns/developer/pan2-setup/runs/prompt_lab/tbone_t10_j23c_v0_rA/R3/B_s3",
+   "extras": {
+    "extra_vehicles": 0,
+    "extra_desc": "none",
+    "blue_same_throughout": true,
+    "red_same_throughout": true,
+    "max_cars_visible": 2,
+    "extra_car": false,
+    "model": "gemini-4-carbon"
+   }
+  },
+  {
+   "pair": "tbone_t10_j23c_v0_rA",
+   "arm": "R3",
+   "story": "B",
+   "seed": 4,
+   "seconds": 8,
+   "mode": "raw",
+   "rewrite_status": "raw",
+   "valid": true,
+   "reasons": [],
+   "contact": true,
+   "Jp": 0.40135146598356275,
+   "JE": 0.0,
+   "lint_used": [],
+   "used_len": 4025,
+   "per_case": {
+    "tbone_t10_j23c_v0_rA_tx": {
+     "true_story": "B",
+     "D": 3.1854379981545127,
+     "pos_m": 0.922129696829324
+    },
+    "tbone_t10_j23c_v0_rA_ty": {
+     "true_story": "A",
+     "D": 14.041550869579986,
+     "pos_m": 7.593807489169718
+    }
+   },
+   "moved_m": {
+    "A": 17.1,
+    "B": 20.56
+   },
+   "dir": "/Users/mns/developer/pan2-setup/runs/prompt_lab/tbone_t10_j23c_v0_rA/R3/B_s4",
+   "extras": {
+    "extra_vehicles": 1,
+    "extra_desc": "A white car enters from the top road near the end of the clip around 00:07.375.",
+    "blue_same_throughout": true,
+    "red_same_throughout": true,
+    "max_cars_visible": 3,
+    "extra_car": true,
+    "model": "gemini-4-carbon"
+   }
+  },
+  {
+   "pair": "tbone_t10_j23c_v0_rA",
+   "arm": "ZM",
+   "story": "A",
+   "seed": 1,
+   "seconds": 8,
+   "mode": "raw",
+   "rewrite_status": "raw",
+   "valid": true,
+   "reasons": [],
+   "contact": true,
+   "Jp": 0.29408632607114377,
+   "JE": 0.0,
+   "lint_used": [],
+   "used_len": 4040,
+   "per_case": {
+    "tbone_t10_j23c_v0_rA_tx": {
+     "true_story": "B",
+     "D": 3.7647857723103435,
+     "pos_m": 3.5008777567320464
+    },
+    "tbone_t10_j23c_v0_rA_ty": {
+     "true_story": "A",
+     "D": 16.544681411854157,
+     "pos_m": 8.164845744823769
+    }
+   },
+   "moved_m": {
+    "A": 20.52,
+    "B": 21.86
+   },
+   "dir": "/Users/mns/developer/pan2-setup/runs/prompt_lab/tbone_t10_j23c_v0_rA/ZM/A_s1",
+   "extras": {
+    "extra_vehicles": 1,
+    "extra_desc": "After the collision at around 00:03.25, a second red car splits off and duplicates from the original red car.",
+    "blue_same_throughout": true,
+    "red_same_throughout": false,
+    "max_cars_visible": 3,
+    "extra_car": true,
+    "model": "gemini-4-carbon"
+   }
+  },
+  {
+   "pair": "tbone_t10_j23c_v0_rA",
+   "arm": "ZM",
+   "story": "A",
+   "seed": 2,
+   "seconds": 8,
+   "mode": "raw",
+   "rewrite_status": "raw",
+   "valid": true,
+   "reasons": [],
+   "contact": true,
+   "Jp": 0.5874194887448223,
+   "JE": 0.0,
+   "lint_used": [],
+   "used_len": 4040,
+   "per_case": {
+    "tbone_t10_j23c_v0_rA_tx": {
+     "true_story": "B",
+     "D": 3.6920613402990483,
+     "pos_m": 1.437388622841886
+    },
+    "tbone_t10_j23c_v0_rA_ty": {
+     "true_story": "A",
+     "D": 11.120640935978177,
+     "pos_m": 7.706824532179979
+    }
+   },
+   "moved_m": {
+    "A": 18.18,
+    "B": 20.72
+   },
+   "dir": "/Users/mns/developer/pan2-setup/runs/prompt_lab/tbone_t10_j23c_v0_rA/ZM/A_s2",
+   "extras": {
+    "extra_vehicles": 0,
+    "extra_desc": "none",
+    "blue_same_throughout": true,
+    "red_same_throughout": true,
+    "max_cars_visible": 2,
+    "extra_car": false,
+    "model": "gemini-4-carbon"
+   }
+  },
+  {
+   "pair": "tbone_t10_j23c_v0_rA",
+   "arm": "ZM",
+   "story": "A",
+   "seed": 3,
+   "seconds": 8,
+   "mode": "raw",
+   "rewrite_status": "raw",
+   "valid": true,
+   "reasons": [],
+   "contact": true,
+   "Jp": 0.5137985228508876,
+   "JE": 0.0,
+   "lint_used": [],
+   "used_len": 4040,
+   "per_case": {
+    "tbone_t10_j23c_v0_rA_tx": {
+     "true_story": "B",
+     "D": 6.4464422947366335,
+     "pos_m": 3.680328416165456
+    },
+    "tbone_t10_j23c_v0_rA_ty": {
+     "true_story": "A",
+     "D": 10.372949577086017,
+     "pos_m": 6.408147375185519
+    }
+   },
+   "moved_m": {
+    "A": 14.47,
+    "B": 20.17
+   },
+   "dir": "/Users/mns/developer/pan2-setup/runs/prompt_lab/tbone_t10_j23c_v0_rA/ZM/A_s3",
+   "extras": {
+    "extra_vehicles": 1,
+    "extra_desc": "A black car enters from the bottom edge around 00:01.875 and stops below the collision.",
+    "blue_same_throughout": true,
+    "red_same_throughout": true,
+    "max_cars_visible": 3,
+    "extra_car": true,
+    "model": "gemini-4-carbon"
+   }
+  },
+  {
+   "pair": "tbone_t10_j23c_v0_rA",
+   "arm": "ZM",
+   "story": "A",
+   "seed": 4,
+   "seconds": 8,
+   "mode": "raw",
+   "rewrite_status": "raw",
+   "valid": true,
+   "reasons": [],
+   "contact": true,
+   "Jp": 0.20178693481729898,
+   "JE": 0.0,
+   "lint_used": [],
+   "used_len": 4040,
+   "per_case": {
+    "tbone_t10_j23c_v0_rA_tx": {
+     "true_story": "B",
+     "D": 4.992897853335354,
+     "pos_m": 0.7146234754491987
+    },
+    "tbone_t10_j23c_v0_rA_ty": {
+     "true_story": "A",
+     "D": 12.726142616880367,
+     "pos_m": 6.9142292267407
+    }
+   },
+   "moved_m": {
+    "A": 16.79,
+    "B": 20.46
+   },
+   "dir": "/Users/mns/developer/pan2-setup/runs/prompt_lab/tbone_t10_j23c_v0_rA/ZM/A_s4",
+   "extras": {
+    "extra_vehicles": 0,
+    "extra_desc": "none",
+    "blue_same_throughout": true,
+    "red_same_throughout": true,
+    "max_cars_visible": 2,
+    "extra_car": false,
+    "model": "gemini-4-carbon"
+   }
+  },
+  {
+   "pair": "tbone_t10_j23c_v0_rA",
+   "arm": "ZM",
+   "story": "B",
+   "seed": 1,
+   "seconds": 8,
+   "mode": "raw",
+   "rewrite_status": "raw",
+   "valid": true,
+   "reasons": [],
+   "contact": true,
+   "Jp": 0.23949595935103946,
+   "JE": 0.0,
+   "lint_used": [],
+   "used_len": 4076,
+   "per_case": {
+    "tbone_t10_j23c_v0_rA_tx": {
+     "true_story": "B",
+     "D": 5.583084814708168,
+     "pos_m": 4.261041612973111
+    },
+    "tbone_t10_j23c_v0_rA_ty": {
+     "true_story": "A",
+     "D": 21.290692823946426,
+     "pos_m": 10.715079389980238
+    }
+   },
+   "moved_m": {
+    "A": 20.74,
+    "B": 21.53
+   },
+   "dir": "/Users/mns/developer/pan2-setup/runs/prompt_lab/tbone_t10_j23c_v0_rA/ZM/B_s1",
+   "extras": {
+    "extra_vehicles": 0,
+    "extra_desc": "None",
+    "blue_same_throughout": true,
+    "red_same_throughout": true,
+    "max_cars_visible": 2,
+    "extra_car": false,
+    "model": "gemini-4-carbon"
+   }
+  },
+  {
+   "pair": "tbone_t10_j23c_v0_rA",
+   "arm": "ZM",
+   "story": "B",
+   "seed": 2,
+   "seconds": 8,
+   "mode": "raw",
+   "rewrite_status": "raw",
+   "valid": true,
+   "reasons": [],
+   "contact": true,
+   "Jp": 0.14168428191698818,
+   "JE": 0.0,
+   "lint_used": [],
+   "used_len": 4076,
+   "per_case": {
+    "tbone_t10_j23c_v0_rA_tx": {
+     "true_story": "B",
+     "D": 4.3977532264844665,
+     "pos_m": 2.3162254302163876
+    },
+    "tbone_t10_j23c_v0_rA_ty": {
+     "true_story": "A",
+     "D": 16.617452793725285,
+     "pos_m": 9.305518768714707
+    }
+   },
+   "moved_m": {
+    "A": 18.41,
+    "B": 19.37
+   },
+   "dir": "/Users/mns/developer/pan2-setup/runs/prompt_lab/tbone_t10_j23c_v0_rA/ZM/B_s2",
+   "extras": {
+    "extra_vehicles": 1,
+    "extra_desc": "A beige/silver car enters partially from the bottom center edge around 00:02.375 and stops near the bottom traffic light pole.",
+    "blue_same_throughout": true,
+    "red_same_throughout": true,
+    "max_cars_visible": 3,
+    "extra_car": true,
+    "model": "gemini-4-carbon"
+   }
+  },
+  {
+   "pair": "tbone_t10_j23c_v0_rA",
+   "arm": "ZM",
+   "story": "B",
+   "seed": 3,
+   "seconds": 8,
+   "mode": "raw",
+   "rewrite_status": "raw",
+   "valid": true,
+   "reasons": [],
+   "contact": true,
+   "Jp": 0.09383010551999867,
+   "JE": 0.0,
+   "lint_used": [],
+   "used_len": 4076,
+   "per_case": {
+    "tbone_t10_j23c_v0_rA_tx": {
+     "true_story": "B",
+     "D": 4.01336789658718,
+     "pos_m": 2.971086473037724
+    },
+    "tbone_t10_j23c_v0_rA_ty": {
+     "true_story": "A",
+     "D": 14.807512057643871,
+     "pos_m": 8.454912511861286
+    }
+   },
+   "moved_m": {
+    "A": 18.97,
+    "B": 22.13
+   },
+   "dir": "/Users/mns/developer/pan2-setup/runs/prompt_lab/tbone_t10_j23c_v0_rA/ZM/B_s3",
+   "extras": {
+    "extra_vehicles": 0,
+    "extra_desc": "none",
+    "blue_same_throughout": true,
+    "red_same_throughout": true,
+    "max_cars_visible": 2,
+    "extra_car": false,
+    "model": "gemini-4-carbon"
+   }
+  },
+  {
+   "pair": "tbone_t10_j23c_v0_rA",
+   "arm": "ZM",
+   "story": "B",
+   "seed": 4,
+   "seconds": 8,
+   "mode": "raw",
+   "rewrite_status": "raw",
+   "valid": true,
+   "reasons": [],
+   "contact": true,
+   "Jp": 0.258587069176432,
+   "JE": 0.0,
+   "lint_used": [],
+   "used_len": 4076,
+   "per_case": {
+    "tbone_t10_j23c_v0_rA_tx": {
+     "true_story": "B",
+     "D": 4.115621791019327,
+     "pos_m": 3.676952867993167
+    },
+    "tbone_t10_j23c_v0_rA_ty": {
+     "true_story": "A",
+     "D": 21.710689556129836,
+     "pos_m": 10.015783647535947
+    }
+   },
+   "moved_m": {
+    "A": 21.82,
+    "B": 21.17
+   },
+   "dir": "/Users/mns/developer/pan2-setup/runs/prompt_lab/tbone_t10_j23c_v0_rA/ZM/B_s4",
+   "extras": {
+    "extra_vehicles": 0,
+    "extra_desc": "none",
+    "blue_same_throughout": true,
+    "red_same_throughout": true,
+    "max_cars_visible": 2,
+    "extra_car": false,
     "model": "gemini-4-carbon"
    }
   }

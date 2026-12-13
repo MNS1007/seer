@@ -1,126 +1,211 @@
 # Prompt lab: how should Seer word a story for FastPAN2?
 
-Status: **INTERIM** (12:30, 2026-12-13). Numbers come from `docs/prompt-lab.json`, made by
-`python3 -m pan_prompts.lab report --out`. Clips, scores and contact sheets are in `runs/prompt_lab/` (gitignored).
+Final, 2026-12-13 13:10. Numbers come from `docs/prompt-lab.json` (`python3 -m pan_prompts.lab report --out`).
+Clips, scores, extra-car checks and contact sheets are in `runs/prompt_lab/` (gitignored). 440 Reactor clips used.
+
+## Headline
+
+- **Use raw mode with our rich caption (`builder` variant `rich`), and send a zoomed start frame
+  (`builder.zoom_start_frame`, 0.7 crop, upscaled).** This is `builder.BEST`. On 8 pairs (2 dev, 6 held-out):
+  valid 75-94%, the cars meet in 94-98% of clips, extra cars in 12-23%, and the story pick flipped correctly with
+  the truth on 5 of 7 called pairs (12 of 14 cases), with no wrong flips. R3 (same caption, full frame) managed 2 of
+  8 pairs (10 of 16 cases) and R1 (PAN's own rewriter) 1 of 8 (9 of 16). Chance is 50% of cases.
+  n is small (4 seeds per story); treat the flip rate as promising, not as established.
+- **What makes the rich caption work is one sentence.** It says the two paths reach one spot at one time ("Both cars
+  arrive at the same spot in the centre of the frame at the same moment", then "the two solid cars meet ..."). Remove
+  just those sentences (RN) and the rich caption falls back to plain-prompt levels: valid 50%, contact 19%.
+  Layout detail, masses, km/h, 1 s slices (R4) and nose directions (RT) change little.
+- **The organisers were half right about the rewriter.** Rich captions are not needed for PAN to make a nice
+  clip, but they are needed for our purpose. Rewrite mode (R0/R1) gives valid 27-77% and contact 27-58%, and **PAN's
+  rewriter writes outcome words itself**: 17 of 48 held-out R1 rewrites break Seer's no-outcome rule although our prompt does not (all 80 R0/R1 rewrites: 8 with
+  collide/impact-type words, 13 more with "rest" words only, 9 using "contact"). Raw mode is the only way
+  to keep story arms clean.
+- **Extra cars: wording does not fix them; cropping does.** "No other vehicles" (negative), positive-only wording,
+  no mention and "exactly two vehicles" all gave 31-38% on dev. "Closed test road" and "real CCTV footage" made it
+  worse (50-56%). The zoomed start frame cut it to 12% (dev) and 23% (held-out).
 
 ## Setup
 
-- Dev pairs (tuning): `leftturn_t10_j189a_v0_rA`, `tbone_t10_j23b_v0_rB`. Held-out (confirm only):
-  `tbone_t10_j189a_v0_rB`, `leftturn_t10_j23a_v0_rA`.
-- Each pair: clips for story A and story B from the `_tx` start frame, seeds 1-4, 8 s unless noted. Scored
-  against both `_tx` and `_ty` aftermaths, so "end err true" is the clip of the true story against its own aftermath.
-- Story arms are built only from the story (narrated speeds and actions) and from what the start frame shows
-  (poses -> image regions through the homography, car models and colours). Nothing from the aftermath.
-  Same template for both stories.
-- Outcome-word rule (`collid|crash|hit|impact|strike|struck|spin|rest|damage|wreck`): checked on the caption PAN
-  actually used. In rewrite mode that is `result.json data.clip.caption`. Clips whose used caption breaks it are
-  counted as **tainted** and left out of every metric.
-- Metrics: valid = both cars tracked to the end with no long gaps (physics/track.py colour tracker); contact = centres
-  within 1.2 (r1 + r2) for 3 frames (an upper bound, a close pass counts); end err = mean over the two cars of the
-  distance from the clip's ending to the real rest pose (m); pair flip = with the median D per story, does the pick
-  change correctly between `_tx` and `_ty`; extra car = a video model (gemini-4-carbon, fps 8) saw a vehicle that is
-  not one of the two cars.
+- Dev pairs (all tuning): `leftturn_t10_j189a_v0_rA`, `tbone_t10_j23b_v0_rB`. Held-out (confirm only):
+  `tbone_t10_j189a_v0_rB`, `leftturn_t10_j23a_v0_rA`, `sideswipe_t10_j10_v1_rA`, `tbone_t10_j189a_v0_rA`,
+  `leftturn_t10_j532a_v0_rA`, `tbone_t10_j23c_v0_rA`.
+- Per pair: story A and story B, both from the `_tx` start frame, seeds 1-4, 8 s unless marked `@6`/`@12`.
+  Seeds are paired across arms. Each clip is scored against both the `_tx` and `_ty` aftermaths.
+- Captions use only the story (narrated speeds and driver actions, via `pan_prompts/cases.py`) and what the start
+  frame shows (start poses mapped to image regions through the homography, car models and colours). Nothing from the
+  aftermath. Same template for both stories. The zoom crop is centred on the two cars' start positions with a fixed
+  0.7 factor chosen before any results; it was not tuned on rest poses.
+- Outcome-word rule (`collid|crash|hit|impact|strike|struck|spin|rest|damage|wreck`, full words): checked on the
+  caption PAN actually used (rewrite mode: `result.json data.clip.caption`). Clips that break it are **tainted** and
+  excluded from every metric.
+- Metrics. valid: both cars tracked to the end with few gaps (`physics/track.py`, 12 fps). contact: centres within
+  1.2 (r1 + r2) for 3 frames (an upper bound; a close pass counts). end err: mean distance over the two cars from the
+  clip's last pose to the real rest pose, true story vs its own aftermath and vs the other aftermath. pair flip: per
+  case, pick the story with the lower median D (position and heading, physics-lab weights); "flip correct" = the pick
+  follows the truth in both `_tx` and `_ty`; "same pick" = one of two right. extra car: gemini-4-carbon watched
+  the clip (fps 8, fixed JSON schema) and saw a vehicle other than the two cars.
 
 Arms: R0 short plain prompt (rewrite mode); R1 medium plain prompt (rewrite); R2 PAN's own rewrite of R1 seed 1,
-sent raw with seeds 1-4; R3 our rich raw caption (builder `rich`: layout in image terms, distances, models, masses,
-km/h, physics wording); R4 R3 with 1 s slices and image-space paths (`rich_fine`); S1 physics-lab S1-style
-(`base`); CC R3 with real CCTV wording (`rich_cctv`); ZM R3 on a 0.7x crop of the start frame upscaled to full size
-(cars about 1.4x larger, homography remapped); RN R3 without the "arrive at the same spot / meet" sentences
-(ablation); RT R3 plus nose direction per slice (turns); EA-ED extra-car wording (below); `R3@6`, `R3@12` lengths.
+sent raw with seeds 1-4; R3 our rich raw caption (`rich`); R4 `rich_fine` (1 s slices, image-space paths); RT
+`rich_turn` (adds nose direction per slice); RN `rich_nomeet` (R3 without the meet sentences); S1 physics-lab S1
+style (`base`); CC `rich_cctv` (real CCTV wording); ZM R3 on the zoomed start frame; EA-ED extra-car wording.
 
-## Results so far (12:37, partly scored; extra-car column from all generated clips checked so far)
+## Results
 
-Dev pairs:
+Dev pairs (2 pairs, 16 clips per arm):
 
-| arm | clips (clean) | tainted | valid | contact | contact&valid | extra car (n checked) | end err true (m) | end err false (m) | pair flips correct |
+| arm | clips (clean) | tainted | valid | contact | contact & valid | extra car | end err true (m) | end err false (m) | pair flips correct |
 |---|---|---|---|---|---|---|---|---|---|
-| R0 short plain, rewrite | 16 (15) | 1 ['impact'] | 27% | 33% | 13% | 60% (15) | 12.73 | 13.28 | 0/2 |
-| R1 medium plain, rewrite | 16 (13) | 3 ['rest', 'rests'] | 77% | 38% | 38% | 54% (13) | 8.0 | 6.78 | 1/2 |
-| S1 physics-lab S1 | 8 (8) | 0 | 50% | 25% | 25% | 50% (8) | 10.22 | 7.76 | 0/1 |
-| R3 rich raw | 10 (10) | 0 | 90% | 100% | 90% | 20% (10) | 3.0 | 4.11 | 0/2 |
-| R4 rich, 1 s slices | 8 (8) | 0 | 100% | 100% | 100% | 12% (8) | 4.04 | 3.62 | 1/1 |
-| RT rich + nose direction | 8 (8) | 0 | 100% | 100% | 100% | 12% (8) | 3.35 | 3.96 | 0/1 |
-| **RN rich, no "meet" sentences** | 8 (8) | 0 | **50%** | **25%** | 25% | 38% (8) | 9.5 | 9.54 | 0/1 |
-| CC rich, real CCTV wording | 7 (7) | 0 | 100% | 100% | 100% | 57% (7) | 5.32 | 3.85 | 0/2 |
-| ZM rich, zoomed start frame | 4 (4) | 0 | 100% | 75% | 75% | 0% (4) | 6.1 | 4.97 | 0/1 |
-| EA positive "only two cars", every event | 8 (8) | 0 | 100% | 100% | 100% | 12% (8) | 2.86 | 3.44 | 1/1 |
-| EB never mention other vehicles | 8 (8) | 0 | 100% | 100% | 100% | 12% (8) | 2.83 | 3.93 | 1/1 |
-| EC closed test road style | 7 (7) | 0 | 100% | 100% | 100% | 43% (7) | 5.14 | 5.54 | 0/1 |
-| ED "one of exactly two vehicles" | 8 (8) | 0 | 100% | 100% | 100% | 25% (8) | 2.82 | 3.47 | 1/1 |
+| R0 short plain, rewrite | 16 (15) | 1 ['impact'] | 27% | 27% | 13% | 60% | 12.68 | 13.28 | 0/2 |
+| R1 medium plain, rewrite | 16 (13) | 3 ['rest', 'rests'] | 77% | 38% | 38% | 54% | 7.99 | 6.78 | 1/2 |
+| R2 PAN rewrite sent raw | 12 (12) | 0 | 67% | 58% | 50% | 67% | 6.86 | 8.83 | 1/2 |
+| S1 physics-lab S1 | 16 (16) | 0 | 56% | 44% | 31% | 69% | 8.74 | 8.17 | 0/2 |
+| R3 rich raw | 16 (16) | 0 | 94% | 88% | 81% | 31% | 3.83 | 5.93 | 1/2 |
+| R3@6 | 16 (16) | 0 | 94% | 94% | 88% | 25% | 4.49 | 5.03 | 1/2 |
+| R3@12 | 16 (16) | 0 | 100% | 100% | 100% | 44% | 4.04 | 5.32 | 2/2 |
+| R4 rich, 1 s slices | 16 (16) | 0 | 94% | 100% | 94% | 31% | 4.91 | 3.78 | 1/2 |
+| RT rich + nose direction | 16 (16) | 0 | 94% | 94% | 88% | 25% | 2.99 | 5.78 | 1/2 |
+| **RN rich without meet sentences** | 16 (16) | 0 | **50%** | **19%** | 19% | 50% | 7.55 | 8.16 | 0/2 |
+| CC real CCTV wording | 16 (16) | 0 | 94% | 100% | 94% | 50% | 3.24 | 6.52 | 1/2 |
+| **ZM rich + zoomed frame** | 16 (16) | 0 | 94% | 94% | 88% | **12%** | 5.12 | 6.54 | **2/2** |
+| ZM@12 | 16 (16) | 0 | 94% | 100% | 94% | 25% | 4.99 | 7.13 | 1/2 |
+| EA positive "only two cars", every event | 16 (16) | 0 | 94% | 94% | 88% | 31% | 3.19 | 5.78 | 2/2 |
+| EB never mention other vehicles | 16 (16) | 0 | 81% | 100% | 81% | 31% | 2.91 | 5.68 | 2/2 |
+| EC closed test road style | 16 (16) | 0 | 94% | 94% | 88% | 56% | 4.42 | 6.32 | 1/2 |
+| ED "one of exactly two vehicles" | 16 (16) | 0 | 94% | 100% | 94% | 38% | 2.97 | 5.77 | 2/2 |
 
-Scoring lags generation (shared, overloaded machine), so most rich rows above are the leftturn pair only so far;
-the final table replaces this one. Held-out pairs: generated, not scored yet.
+Held-out pairs (R1, R3, ZM on 6 pairs; RT and ZM@12 on 2):
 
-## Findings so far
+| arm | clips (clean) | tainted | valid | contact | contact & valid | extra car | end err true (m) | end err false (m) | pair flips correct |
+|---|---|---|---|---|---|---|---|---|---|
+| R1 medium plain, rewrite | 48 (31) | 17 ['collide(s)', 'colliding', 'impact', 'rest', 'resting', 'rests'] | 68% | 58% | 39% | 26% | 8.91 | 9.34 | 0/6 |
+| R3 rich raw | 48 (48) | 0 | 81% | 83% | 75% | 35% | 5.29 | 7.66 | 1/6 |
+| **ZM rich + zoomed frame** | 48 (48) | 0 | 75% | 98% | 75% | 23% | 5.18 | 5.56 | **3/6** (1 no call) |
+| RT | 16 (16) | 0 | 88% | 75% | 75% | 25% | 9.3 | 8.89 | 0/2 |
+| ZM@12 | 16 (16) | 0 | 100% | 100% | 100% | 44% | 5.67 | 7.81 | 0/2 |
 
-1. **Rewrite mode = rewrite, then a raw render.** R2 (PAN's own rewritten caption sent raw with the same seed) gave a
-   pixel-identical clip to R1 (mean abs frame difference 0.0 on every sampled frame). So the seed sets both the
-   rewrite and the render, and "rewrite vs raw" is entirely a caption question. R2 now fixes one rewrite and varies
-   only the render seed.
-2. **PAN's rewriter breaks the outcome rule on its own.** 4 of 31 harvested rewrites contain banned words ("rest",
-   "rests", "impact") although our prompts do not; 3 more use "contact". In rewrite mode Seer cannot guarantee the
-   rule; raw mode can.
-3. **The rewriter sees the start frame.** A one-line R0 prompt came back with a detailed scene description (yellow
-   box junction, columned stone building, storefront with a red sign) and split into 1-3 timed events.
-4. **Short prompts let the cars drive away.** R0: valid 27%, contact 33%, extra car in 5 of 8 checked clips. The
-   blue car often leaves the frame and a new car (often a similar colour) enters from a side road; the tracker then
-   follows the wrong car. R1 does better (valid 75%) but contact stays at a third.
-5. **Rich raw captions (R3/R4/CC) get the cars to meet every time on the clips scored so far**, and on the T-bone dev
-   pair the R3 contact sheet looks plausible (the cars meet in the centre about 1.6 s in and slide together toward the
-   lower middle, near where the real aftermath is). But R3 says the cars "arrive at the same spot ... at the same
-   moment" and "meet; ... shoves the lighter ... sideways". That passes the word list but describes a meeting;
-   **The RN ablation answers it: without those sentences the rich caption falls back to S1 levels (valid 50%,
-   contact 25%, end error 9.5 m).** So the gain comes from telling PAN the paths meet at one spot at one time, not
-   from layout detail, masses or km/h. That sentence is lint-clean and follows from both drivers' accounts (each says
-   the cars met), but it is a statement about the meeting, so the doc and the engine should call it that.
-6. **Builder bug found and fixed on the way:** the story kinematics kept turning a left-turning car at 30 deg/s
-   for the whole clip (a U-turn), so for leftturn story B the paths never met and R3 had no meeting sentences. Turns
-   are now capped at 90 deg and the closest approach (< 10 m) counts as the meeting point. The 16 affected clips were
-   moved to `runs/prompt_lab/_superseded/` and regenerated.
-7. **Rewrite mining (31 rewrites, confounded by story):** contact went with "closes/closing the gap" (71% with vs 12%
-   without) and with "swerve"/"creep" (the leftturn story A wording); "turn" and "cross" went with less contact. These
-   track which story was told more than phrasing; not enough to pick wording from.
+Per pair, all 8 pairs (cases right out of called cases): ZM 12/14 (flip correct on both dev pairs,
+`leftturn_t10_j23a_v0_rA`, `tbone_t10_j189a_v0_rB`, `tbone_t10_j23c_v0_rA`; same pick on `leftturn_t10_j532a_v0_rA`,
+`tbone_t10_j189a_v0_rA`; no call on the sideswipe pair, where all 4 story-B clips lost a car). R3 10/16, R1 9/16,
+RT 5/8, ZM@12 5/8. The physics lab's PAN strategies were at 0-1 of 2 dev pairs; the sim ABC is still far stronger
+(22/24 held-out cases).
+
+Reading the numbers:
+- Rich raw captions bring the true-story end error to about 3-5 m on dev and 5 m on held-out, against 8-13 m for
+  rewrite-mode prompts and 7-14 m in the physics lab.
+- 12 s clips are the most valid (100%) but pick up more extra cars (44%) and did not flip held-out pairs. The
+  extra 4 s give traffic time to drive in. Stay at 8 s.
+- RT and R4 (more timing and direction detail) do not beat R3. The rewriter's own captions sent raw (R2) are worse
+  than ours on every column.
+- The ZM flip result is thin: in two flipped pairs the margin between the stories' median D is about 1-3 of 10. ZM@12
+  on the same frames did not flip the held-out pairs. More seeds per story would settle it.
+
+## Best caption, verbatim
+
+The `rich` caption for `tbone_t10_j189a_v0_rB`, story A, as sent with the zoomed frame (ZM). Seed 3 ended 1.2 m
+from the real rest positions, cars side by side in the same order as the real aftermath; the contact sheet looks
+like a plausible T-bone followed by a short shared slide (`runs/prompt_lab/tbone_t10_j189a_v0_rB/ZM/A_s3/sheet.jpg`).
+
+```
+{"video_style":"Realistic 3D-rendered traffic scene from a fixed overhead camera, one continuous uninterrupted shot. Vehicles behave like solid objects with real mass and momentum and never pass through each other.","lighting":"Bright clear daylight, sun high, crisp dark shadows of trees and poles on dry asphalt.","perspective_view":"Static high oblique overhead view looking steeply down at the junction; the camera never moves, zooms or shakes.","subjects_lifecycle":[{"subject_id":"<|Subject1|>","display_name":"Blue sedan","subject_attribute":"blue Tesla Model 3 four-door sedan, about 1850 kg; keeps the same colour and shape throughout"},{"subject_id":"<|Subject2|>","display_name":"Red coupe","subject_attribute":"red Audi TT two-door coupe, about 1400 kg; keeps the same colour and shape throughout"}],"init_frame_visual_description":"A wide city road junction seen from a high fixed camera: dark asphalt, white lane lines and zebra crossings, kerbs and paved sidewalks, traffic lights on poles, trees and their shadows. The blue Tesla Model 3 four-door sedan (about 4.7 m long, about 1850 kg) is in the top-right of the frame, nose pointing toward the bottom-left of the frame. The red Audi TT two-door coupe (about 4.2 m long, about 1400 kg) is in the top-left of the frame, nose pointing toward the bottom-right of the frame. The two cars are about 28 m apart. Their current headings meet in the bottom centre of the frame, about 22 m ahead of the blue sedan and 17 m ahead of the red coupe. No other vehicles or people are on the road.","events":[{"event_index":0,"time_range_sec":"0 to 1","event_description":"The blue sedan keeps driving straight at about 32 km/h (20 mph), while the red coupe pulls out into the junction without stopping at about 26 km/h (16 mph).","camera_motion":[{"time_range_sec":"0 to 1","camera_motion":["static"]}],"contained_actions":[{"time_range_sec":"0 to 1","action":"<|Subject1|> keeps driving straight at about 32 km/h (20 mph); moves about 9 m toward the bottom-left of the frame, from the top-right to the middle right."},{"time_range_sec":"0 to 1","action":"<|Subject2|> pulls out into the junction without stopping at about 26 km/h (16 mph); moves about 7 m toward the bottom-right of the frame, from the top-left to the middle left."}]},{"event_index":1,"time_range_sec":"1 to 2","event_description":"Both cars arrive at the same spot in the centre of the frame at the same moment; neither driver has time to brake.","camera_motion":[{"time_range_sec":"1 to 2","camera_motion":["static"]}],"contained_actions":[{"time_range_sec":"1 to 2","action":"<|Subject1|> keeps the same input; moves about 9 m toward the bottom-left of the frame, from the middle right to the centre."},{"time_range_sec":"1 to 2","action":"<|Subject2|> keeps the same input; moves about 7 m toward the bottom-right of the frame, from the middle left to the centre."}]},{"event_index":2,"time_range_sec":"2 to 4","event_description":"In the centre of the frame the two solid cars meet; momentum is conserved, the heavier blue sedan keeps most of its momentum and shoves the lighter red coupe sideways along its direction of travel.","camera_motion":[{"time_range_sec":"2 to 4","camera_motion":["static"]}],"contained_actions":[{"time_range_sec":"2 to 4","action":"<|Subject1|> is jolted and pushed along by the other car's momentum, tyres skidding."},{"time_range_sec":"2 to 4","action":"<|Subject2|> is jolted and pushed along by the other car's momentum, tyres skidding."}]},{"event_index":3,"time_range_sec":"4 to 8","event_description":"Friction brings both cars to a stop and they stay stationary; nothing else moves.","camera_motion":[{"time_range_sec":"4 to 8","camera_motion":["static"]}],"contained_actions":[{"time_range_sec":"4 to 8","action":"<|Subject1|> comes to a stop and stays still."},{"time_range_sec":"4 to 8","action":"<|Subject2|> comes to a stop and stays still."}]}],"quality":{"video_quality":"Sharp, stable footage with consistent vehicle shapes and colours.","text_logos_overlays":null,"artifacts":null}}
+```
+
+The R1 (rewrite-mode) prompt for the same story, for comparison:
+
+```
+Fixed overhead traffic camera looking down at a city road junction in bright daylight, 8 seconds. The blue Tesla Model 3 four-door sedan starts in the top-right of the frame heading toward the bottom-left; its driver keeps driving straight at about 20 mph (from 0 s). The red Audi TT two-door coupe starts in the top-left of the frame heading toward the bottom-right; its driver pulls out into the junction without stopping at about 16 mph (from 0 s). The cars are solid with real mass and momentum; drivers brake and the cars slow to a stop on skidding tyres. The camera never moves.
+```
+
+Its PAN rewrite for seed 1 on the other story of this pair contained: "the impact shoves the coupe a short distance
+ahead and rotates ...".
+
+## What we learned about FastPAN2
+
+1. **Rewrite mode is a rewrite followed by a raw render.** R1 seed s and "R1's rewritten caption sent raw with seed s"
+   gave pixel-identical clips (mean abs frame difference 0.0). The seed drives both the rewrite and the render.
+2. **The rewriter sees the start frame.** A one-line R0 prompt came back with a detailed scene (yellow box junction,
+   columned stone building, storefront with a red sign) split into 1-3 timed events.
+3. **The rewriter adds outcomes.** It writes "collides", "impact", "comes to rest" and "contact" on its own (above).
+4. **Without a stated meeting, PAN's cars pass each other or drive off**, and new traffic often comes in. With the
+   meet sentence they meet in 88-100% of clips (RN vs R3). The meeting is stated as a fact of both accounts (each
+   driver says the cars met), with no outcome words; the doc calls it what it is: a statement that the paths meet.
+5. **Left turns are not rendered as turns.** In leftturn story B the blue car usually goes straight and meets the red
+   car head-on rather than turning across its lane, even with explicit nose directions (RT).
+6. **Extra cars come in two kinds:** traffic driving in from a side road (often in the last seconds), and a
+   duplicate of a subject ("a second blue car pops into existence" at contact, "a second red car splits off").
+   They depend partly on the seed: tbone story B seed 4 spawned traffic under R3, EA and EB alike.
+7. **Rewrite mining** (first 31 rewrites, dev): contact went with "closes/closing the gap" (71% with vs 12% without) and with
+   "swerve"/"creep". Those words track which story was told more than phrasing, so we did not build on them.
+8. A builder bug found on the way: the story kinematics kept turning a left-turning car for the whole clip
+   (a U-turn), so the leftturn story-B paths never met and R3 lacked the meet sentences there. Turns are now capped
+   at 90 deg and the closest approach (< 10 m) counts as the meeting point. The 16 affected clips were moved to
+   `runs/prompt_lab/_superseded/` and regenerated. Before the fix those clips showed the cars passing each other;
+   after it they meet (same seeds): another view of finding 4.
 
 ## Extra cars (high-priority axis)
 
-PAN often adds city traffic that is not in the CARLA frame. Variants (all R3 otherwise, dev pairs, K = 4):
-EA positive wording only, restated in every event ("The road is closed and empty; only these two cars are present." /
-"Only these two cars are on the road."); EB no mention at all; EC style "Aerial footage of a closed test road: an empty
-early-morning city junction..."; ED subjects say "one of exactly two vehicles in the scene, present from the first
-frame to the last". R3 (the current default) says "No other vehicles or people are on the road."
-Counting: a frame-difference blob detector was tried first and dropped (PAN re-renders building, sidewalk and
-zebra texture every frame, so car-sized blobs showed up everywhere); the count comes from gemini-4-carbon watching the
-clip with a fixed JSON schema (checked by eye on one R0 clip: a light-blue car really does enter from the top road at
-about 4.4 s after the blue car has left). Results (extra car = gemini saw at least one vehicle that is not one of the two cars):
+Variants (R3 otherwise, dev, 16 clips each): EA positive only, restated in every event ("The road is closed and
+empty; only these two cars are present." / "Only these two cars are on the road."); EB no mention; EC style "Aerial
+footage of a closed test road: an empty early-morning city junction ..."; ED subjects say "one of exactly two
+vehicles in the scene, present from the first frame to the last". R3 says "No other vehicles or people are on the
+road."
 
-- **Wording about other vehicles makes no measurable difference.** R3 (negative sentence) 20-31%, EA (positive,
-  restated) 12-31%, EB (no mention) 12-31%, ED (two subjects) 25-31% (ranges: scored subset vs all checked clips;
-  16 clips per arm). The negative sentence does not prime extra cars here.
-- **Style framing makes it worse:** EC "closed test road" 43-53%, CC "real CCTV footage" 50-57%.
-- **Plain and short prompts are worst:** R0 60%, R1 54%, S1 50-69%, RN 38-50%. Clips where the two cars do not meet
-  leave time for traffic to drive in.
-- **Cropping the start frame works best:** ZM 2 of 16 (12%) with the same caption as R3. Most entries come from the
-  side roads at the frame edges, which the crop removes; the cars are also bigger.
-- **Extra cars are partly seed-driven:** tbone story B seed 4 spawned traffic under R3, EA and EB alike.
-- Two kinds of extra car: traffic entering from a side road (often near the end), and a duplicate of a subject
-  ("a second blue car pops into existence" at the moment of contact, or "a second red car splits off").
-- Builder: no wording change is warranted by these numbers. `builder.zoom_start_frame()` is the lever; it is public
-  now (crop around both cars, upscale, remapped homography). The "only two cars" variants stay available as
-  `rich_pos`, `rich_none`, `rich_subj`.
+| arm | extra car, dev | extra car, held-out |
+|---|---|---|
+| R3 negative sentence | 31% | 35% |
+| EA positive, restated | 31% | - |
+| EB no mention | 31% | - |
+| ED exactly two subjects | 38% | - |
+| EC closed test road | 56% | - |
+| CC real CCTV | 50% | - |
+| R0 / R1 / S1 / RN | 60% / 54% / 69% / 50% | R1 26% |
+| **ZM zoomed frame** | **12%** | **23%** |
 
-## Not done yet / caveats
+Counting method: a frame-difference blob detector was tried first and dropped, because PAN re-renders building,
+sidewalk and zebra texture every frame and car-sized blobs showed up everywhere. The count comes from gemini-4-carbon
+(the anomaly pick in `docs/models.md`), checked by eye on one R0 clip (a light-blue car does enter from the top road
+at about 4.4 s after the blue car has left). Gemini is known to over-call contact; its false-positive rate on extra
+cars was not measured.
 
-- Held-out pairs, R2, RN, RT, EA-ED and lengths are generated or queued but not yet scored.
-- n is small: 4 seeds x 2 stories x 2 dev pairs per arm. Treat differences under about 25 points as noise.
-- Clips scored after 12:24 are tracked at 12 fps (every second frame) to keep up; earlier ones at 24 fps.
-- The tracker uses CARLA blue/red HSV thresholds: a recoloured car counts as invalid.
+Builder decision: no wording won, so the default text is unchanged (the variants stay as `rich_pos`, `rich_none`,
+`rich_closed`, `rich_subj`). The lever is `builder.zoom_start_frame()`, plus screening seeds with
+`pan_prompts.extras` and dropping the ones with an extra car.
+
+## Recommendation for the engine and the judge
+
+1. Story arms: `build_caption(story, sfm, "rich", 8)` in raw mode, on `zoom_start_frame(pre_crash.png, sfm, out,
+   0.7)`; track with the returned sfm (its `pixel_to_ground` is remapped). Generate K >= 4 seeds per story, drop
+   seeds with an extra car (gemini check) or an invalid track, and compare the survivors.
+2. Do not use rewrite mode for story arms: it is less valid, and its own captions break the outcome rule.
+3. Keep 8 s. Do not use CCTV or closed-road style wording.
+4. Say plainly in the demo that the caption states the two paths meet, because both drivers say so. The story
+   difference lives in the driver inputs (who pulled out, who swerved, speeds) and the start-frame geometry.
+5. The sim ABC remains the strongest discriminator. ZM PAN arms are the best PAN evidence we have (5 of 7 called
+   pairs flipped correctly) and worth showing next to it, labelled with n.
+
+## Caveats
+
+- 4 seeds per story; the dev pairs were used to pick arms. Held-out numbers cover 6 pairs for R1/R3/ZM and 2 for the
+  rest.
+- The tracker uses CARLA blue/red HSV thresholds: a recoloured car counts as invalid. It runs at 12 fps (every second
+  frame); contact is an upper bound.
+- Story JSON comes from the dataset's claim labels plus narrated speeds (`pan_prompts/cases.py`), not from the LLM
+  intake in `seer/stories.py`. `build_caption` was also checked against every action in `seer/captions.ACTIONS` and
+  against null fields.
+- "rest" in the rule also catches harmless phrases ("for the rest of the clip"); of 80 rewrites, 13 hit only
+  "rest" words (some harmless, many "come to rest") and 8 had real collision words.
 
 ## Reproduce
 
 ```
-python3 -m pan_prompts.lab gen --pairs leftturn_t10_j189a_v0_rA tbone_t10_j23b_v0_rB --arms R0 R1 R3 R4 S1 CC ZM RN RT EA EB EC ED --k 4
-python3 -m pan_prompts.lab gen --pairs leftturn_t10_j189a_v0_rA tbone_t10_j23b_v0_rB --arms R2 R3@6 R3@12 --k 4
-python3 -m pan_prompts.lab gen --pairs tbone_t10_j189a_v0_rB leftturn_t10_j23a_v0_rA --arms R3 R1 --k 4
-python3 -m pan_prompts.lab score && python3 -m pan_prompts.extras && python3 -m pan_prompts.lab report --out
-python3 -m pan_prompts.lab mine; python3 -m pan_prompts.lab sheet <clip_dir>
+D="leftturn_t10_j189a_v0_rA tbone_t10_j23b_v0_rB"
+H="tbone_t10_j189a_v0_rB leftturn_t10_j23a_v0_rA"
+H2="tbone_t10_j189a_v0_rA leftturn_t10_j532a_v0_rA tbone_t10_j23c_v0_rA"
+python3 -m pan_prompts.lab gen --pairs $D --arms R0 R1 R3 R4 S1 CC ZM RN RT EA EB EC ED R3@6 R3@12 ZM@12 --k 4
+python3 -m pan_prompts.lab gen --pairs $D --arms R2 --k 4            # after R1
+python3 -m pan_prompts.lab gen --pairs $H --arms R1 R3 ZM RT ZM@12 --k 4
+python3 -m pan_prompts.lab gen --pairs sideswipe_t10_j10_v1_rA $H2 --arms R1 R3 ZM --k 4
+python3 -m pan_prompts.lab score --workers 4     # or on another box: PROMPT_LAB_ROOT=<repo with data/> ...
+python3 -m pan_prompts.extras                    # needs GEMINI_API_KEY
+python3 -m pan_prompts.lab report --out; python3 -m pan_prompts.lab mine; python3 -m pan_prompts.lab sheet <clip_dir>
 ```
