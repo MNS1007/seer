@@ -321,6 +321,14 @@ def pct(p):
     return f"{round(100 * p)}%"
 
 
+def physics_note(phys):
+    acc, n = phys.get("accepted") or {}, phys.get("n_per_story")
+    if n and acc.get("A") is not None and acc.get("B") is not None:
+        return (f"Simulated crashes ending near the real rest positions: story A {acc['A']} of {n}, "
+                f"story B {acc['B']} of {n}.")
+    return "Each account simulated many times, then compared with where the cars really stopped."
+
+
 def card_corroboration(run, out):
     im, d = canvas()
     d.text((M, 70), "Corroboration", font=head(64), fill=INK)
@@ -356,7 +364,7 @@ def card_corroboration(run, out):
     ppick = side(phys.get("pick")) or (None if pa is None else ("A" if pa >= 0.5 else "B"))
     if pa is not None:
         row("Physics sim", "2D impulse sim", ppick, f"P(story A) {pct(pa)}   ·   P(story B) {pct(1 - pa)}",
-            "How often each account, simulated, ends with the cars where they really stopped.")
+            physics_note(phys))
     else:
         row("Physics sim", "2D impulse sim", None, "No result")
     vlm = c.get("vlm") or {}
