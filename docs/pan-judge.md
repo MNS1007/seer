@@ -2,6 +2,59 @@
 
 Status log (newest first). Final table and go/no-go at the end once runs finish.
 
+## 14:00 GO/NO-GO (interim table): NO-GO for PAN as the judge; physics decides, PAN does not add reliably
+
+Split frozen at 12:50 (dev 3 / calibration 14 / held-out 11). All tuning on dev+cal; numbers below are held-out only.
+Overhead = the frozen 11 held-out pairs; oblique = the 9 of them the re-render produced (never pooled). Chance per
+pair = 25%.
+
+**Physics only / PAN only / PAN + physics (held-out cases; error cap 10% on dev+cal):**
+
+| View, PAN arm | Arm | Settings (tuned on dev+cal) | Coverage | Acc. on decided | Wrong | Pair flips |
+|---|---|---|---|---|---|---|
+| overhead | physics (sim ABC) eps 1.5 / 3 / 5 | t = 0 | 20/22 / 22/22 / 22/22 | 0.95 / 0.91 / 0.86 | 1 / 2 / 3 | 8 / 9 / 8 of 11 |
+| overhead, S1 K=10 | PAN only | full/valid, t 1.0 | 5/22 | 1.00 | 0 | 0/11 |
+| overhead, S1 K=10 | PAN + physics (grid) | eps 1.5, full/strict, w 0.5 | 22/22 | 0.955 | 1 | 10/11 |
+| overhead, S1 K=10 | PAN + physics (naive Bayes, w = 1, eps 3) | t 0 | 22/22 | 0.909 | 2 | 9/11 (same as physics) |
+| overhead, R3 K=8 (5-6 pairs with clips) | PAN only | full/valid, t 0 | 10/22 | 0.70 | 3 | 2/11 |
+| overhead, R3 K=8 | PAN + physics (grid and naive Bayes) | eps 3 | 22/22 | 0.909 | 2 | 9/11 (same as physics) |
+| oblique (9 pairs) | physics eps 1.5 / 3 / 5 | t = 0 | 16/18 / 18/18 / 18/18 | 1.00 / 0.89 / 0.83 | 0 / 2 / 3 | 7 / 7 / 6 of 9 |
+| oblique, O1 K=8 | PAN only | full/strict, t 1.0 | 6/18 | 0.50 | 3 | 0/9 |
+| oblique, O1 K=8 | PAN + physics (grid) | eps 1.5, full/valid, w 0.5 | 18/18 | 0.889 | 2 | 7/9 |
+
+**Cases where PAN changed the call** (fused vs physics at the same eps): only the cases physics leaves tied.
+- Overhead S1: tbone_t10_j189a_v0_rB_ty and sideswipe_t10_j10_v1_rB_ty, both tie -> right.
+- Oblique: sideswipe_t10_j10_v1_rA_ty and sideswipe_t10_j10_v1_rB_ty, both tie -> **wrong**.
+- R3 and naive-Bayes fusion: none.
+The sideswipe pair is the one physics cannot split. PAN's call there follows its fixed story preference (A in one
+view, B in the other), not the truth. So the overhead "rescue" and the oblique "un-rescue" are the same bias seen twice.
+
+**PAN-alone tables (held-out):**
+
+| Arm | Clips | Valid % | Strict % | Contact % | Med end err true / false (m) | Median-D pair flips (Wilson 95%) | Vote: correct flips / can't tell / cases right of called |
+|---|---|---|---|---|---|---|---|
+| overhead S1 K=10, valid (frozen rule) | 219 | 91.3 | 53.4 | 80.8 | 7.63 / 7.80 | 3/11 (0.10-0.57), 0 wrong | 1/11, 10, 7 of 7 |
+| overhead S1, strict (post-hoc) | 219 | | | | 5.90 / 5.29 | 5/11 (0.21-0.72), 0 wrong | 0/11 |
+| overhead R3 rich K=8 (complete pairs only) | 80 | 87.5 | 67.5 | 91.2 | 5.22 / 8.40 | 3/5 (0.23-0.88), 0 wrong | 0/5, 5, 2 of 2 |
+| oblique O1 K=8 (9 pairs; 8 complete) | 130 | 90.0 | 67.7 | 70.0 | 9.14 / 9.11 | 1/8 (0.02-0.47), 0 wrong | 0/8, 7, **2 of 4** |
+
+- The rich captions (R3) are the best PAN arm: end error true 5.2 m vs false 8.4 m on held-out. They only reached
+  5 complete held-out pairs because R3 was stopped for the oblique arm, so n is small. Note that the R3 captions carry
+  story-derived "arrive at the same spot" kinematics (prompt-lab RN ablation: contact drops to 25% without them).
+- **Correction to the 13:10 note.** On the full oblique set the view does not help. The end error is the same for
+  true and false (9.1 m both). Votes called 4 held-out cases, and only 2 were right. The single-pair 13:10 result
+  (j532a, which also chose the view and the size gates) did not generalise.
+- Tracker check on oblique: end poses drawn on 16 random clips (runs/pan_judge/oblique_track_check{1,2}.png) sit on
+  the right car in 15 of 16. The miss is a clip where PAN duplicated the red car. The 33 m errors in track_check are
+  on single stills, which have no static mask or continuity gate: a parked red object counts as car-sized there.
+
+**Go bar (12:40): Wilson lower bound > 0.25 with zero wrong flips. PAN alone misses it on every view and arm.**
+Fusion never does better than physics except on cases physics ties, and there PAN's tie-break is its story bias,
+not evidence: right in one view and wrong in the other. **PAN is not integral to the decision.** Saying it is would
+overclaim. What PAN does give reliably is the visual: on the held-out pairs it renders the story the physics picked,
+with contact in 80-90% of clips. Remaining time: one top-up round (oblique to K = 12 on undecided pairs, within the
+1200-clip budget), then the final table at 3:00.
+
 ## 13:15 interim: clip budget moved to the oblique arm
 
 - Oblique re-render (integrator, VM): 22 of 25 pairs. Held-out on oblique = 9 of the frozen 11 (missing
