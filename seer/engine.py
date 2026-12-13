@@ -1,0 +1,352 @@
+"""Orchestrates one case: intake -> pre-filter -> scene -> director -> simulate -> observe -> judge -> probe -> report.
+Writes runs/<case_id>/<run_id>/ per the shared data contract and appends one events.jsonl line per step
+(keys: t, stage, model, summary, input, output, latency_s, cost_usd) so the dashboard can stream it.
+
+Stage names: load, observe_aftermath, intake, prefilter, scene, director, simulate_submit, simulate_done,
+observe, judge, probe, blind_judge, report, error.
+"""
+import hashlib
+import json
+import math
+import threading
+import time
+from concurrent.futures import ThreadPoolExecutor
+from pathlib import Path
+
+import numpy as np
+
+from . import captions, env, judge, llm, observe, reactor, stories
+
+SEED_BASE = 1000
+ARMS = ("A", "B", "neutral", "wishful")
+
+
+class Run:
+    def __init__(self, run_dir):
+        self.dir = Path(run_dir)
+        self.dir.mkdir(parents=True, exist_ok=True)
+        self.lock = threading.Lock()
+        self.f = (self.dir / "events.jsonl").open("a")
+
+    def event(self, stage, summary, input=None, output=None, model=None, latency_s=None, cost_usd=None):
+        rec = {"t": round(time.time(), 3), "stage": stage, "model": model, "summary": summary,
+               "input": input, "output": output, "latency_s": latency_s, "cost_usd": cost_usd}
+        with self.lock:
+            self.f.write(json.dumps(rec, default=str) + "\n")
+            self.f.flush()
+        print(f"[{stage}] {summary}", flush=True)
+        return rec
+
+    def write(self, name, obj):
+        p = self.dir / name
+        p.parent.mkdir(parents=True, exist_ok=True)
+        tmp = p.with_suffix(p.suffix + ".tmp")
+        tmp.write_text(json.dumps(obj, indent=1, default=_np))
+        tmp.replace(p)
+
+
+def _np(o):
+    if isinstance(o, (np.floating, np.integer)):
+        return o.item()
+    if isinstance(o, np.ndarray):
+        return o.tolist()
+    return str(o)
+
+
+def _read(p, default=None):
+    p = Path(p)
+    if not p.exists():
+        return default
+    return json.loads(p.read_text()) if p.suffix == ".json" else p.read_text()
+
+
+def load_case(case_dir):
+    """Reads a case per the data contract (falls back to legacy carla_out names: at_rest.png, ground_truth.json)."""
+    d = Path(case_dir)
+    meta = _read(d / "meta.json", {}) or {}
+    truth = _read(d / "truth.json", {}) or {}
+    after = d / "aftermath.png" if (d / "aftermath.png").exists() else d / "at_rest.png"
+    return {"dir": d, "case_id": meta.get("case_id", d.name), "meta": meta, "truth": truth,
+            "start": d / "pre_crash.png", "aftermath": after,
+            "story_A": (_read(d / "story_A.txt", "") or "").strip(), "story_B": (_read(d / "story_B.txt", "") or "").strip(),
+            "H": observe.case_homography(d)}
+
+
+def cached_intake(text, teller, seconds, colours, provider):
+    """Story JSON is cached by (text, teller, seconds, model) so reruns produce identical captions -> cached clips."""
+    h = hashlib.sha256(json.dumps([text, teller, seconds, list(colours), llm.MODELS.get(provider)]).encode()).hexdigest()[:16]
+    p = env.CACHE / "stories" / f"{h}.json"
+    if p.exists():
+        rec = json.loads(p.read_text())
+        return rec["story"], {**rec["llm"], "cached": True}
+    story, out = stories.intake(text, teller, seconds=seconds, colours=colours, provider=provider)
+    if out.get("data"):
+        p.parent.mkdir(parents=True, exist_ok=True)
+        p.write_text(json.dumps({"story": story, "llm": {k: out[k] for k in ("provider", "model", "latency_s",
+                                                                            "cost_usd", "text", "prompt")}}))
+    return story, out
+
+
+def run_case(case_dir, K=4, seconds=6, arms=ARMS, control_k=1, provider="claude", probe=True,
+             probe_extra=2, max_probe_rounds=1, blind=False, run_id=None, params=None, stories_json=None):
+    case = load_case(case_dir)
+    run_id = run_id or time.strftime("%Y%m%d-%H%M%S")
+    run = Run(env.RUNS / case["case_id"] / run_id)
+    H = case["H"]
+    colours = tuple((case["meta"].get("cars", {}).get(c, {}) or {}).get("colour", d) for c, d in (("A", "blue"), ("B", "red")))
+    run.event("load", f"case {case['case_id']}: K={K}, {seconds}s, arms={list(arms)}",
+              input={"case_dir": str(case["dir"]), "K": K, "seconds": seconds, "arms": list(arms)},
+              output={"start": str(case["start"]), "aftermath": str(case["aftermath"]),
+                      "reactor_spent": reactor.spent(), "reactor_budget": reactor.BUDGET})
+
+    # distractor mask from the start frame (known start poses if the case has them)
+    start_img = observe.load_image(case["start"])
+    exclude = observe.distractor_mask(start_img, H, pre=case["truth"].get("pre"),
+                                      aftermath_img=observe.load_image(case["aftermath"]))
+
+    st = observe.observe_image(start_img, H, exclude)
+    if not st["valid"]:
+        run.event("error", f"start frame does not show exactly one car of each colour (counts {st['counts']}); "
+                  "the case breaks the both-cars-visible contract", output=st["flags"])
+
+    # reference ending: the real aftermath through the same extractor (bias cancels)
+    t0 = time.time()
+    ref = observe.observe_image(observe.load_image(case["aftermath"]), H, exclude)
+    check = {}
+    for c in "AB":
+        r = (case["truth"].get("rest") or {}).get(c)
+        if r and ref.get(c):
+            check[c] = round(math.dist(ref[c]["ground"], (r["x"], r["y"])), 2)
+    warn = [c for c, v in check.items() if v > 2.0]
+    run.event("observe_aftermath", f"aftermath poses found: A={'yes' if ref['A'] else 'no'}, B={'yes' if ref['B'] else 'no'}"
+              + (f"; truth cross-check err m {check}" if check else "") + (f"; WARNING >2 m for {warn}" if warn else ""),
+              input={"image": str(case["aftermath"])}, output={"ref": ref, "truth_err_m": check},
+              latency_s=round(time.time() - t0, 2))
+    if not ref["valid"]:
+        run.event("error", "aftermath does not show exactly one blue and one red car; scoring will be unreliable",
+                  output=ref["flags"])
+
+    # 1 intake + 2 pre-filter
+    story = {}
+    prefilters = {}
+    for s in ("A", "B"):
+        if s not in arms:
+            continue
+        if stories_json and s in stories_json:
+            story[s] = stories_json[s]
+            out = {"provider": None, "model": None, "latency_s": 0, "cost_usd": 0, "cached": True}
+        else:
+            story[s], out = cached_intake(case[f"story_{s}"], s, seconds, colours, provider)
+        run.event("intake", f"story {s} compiled ({out.get('model') or 'given'}{', cached' if out.get('cached') else ''}); "
+                  f"{len(story[s]['contradictions'])} contradiction(s)",
+                  input={"statement": case[f"story_{s}"], "prompt": out.get("prompt")}, output=story[s],
+                  model=out.get("model"), latency_s=out.get("latency_s"), cost_usd=0 if out.get("cached") else out.get("cost_usd"))
+        prefilters[s] = stories.prefilter(story[s])
+        bad = [c["detail"] for c in prefilters[s]["checks"] if not c["ok"]]
+        run.event("prefilter", f"story {s}: " + ("passes" if prefilters[s]["ok"] else "IMPOSSIBLE as told: " + "; ".join(bad)),
+                  input={"story": s}, output=prefilters[s])
+
+    # 3 scene (shared across arms)
+    scene = captions.scene_from_case(case["meta"], case["truth"], H)
+    run.event("scene", "shared start frame and scene text", input={"start": str(case["start"])},
+              output={**scene, "start_sha256": reactor.sha256_file(case["start"])})
+
+    # 4 director
+    caps, specs_by_arm = {}, {}
+    for arm in arms:
+        if arm in ("A", "B") and not prefilters[arm]["ok"]:
+            continue
+        cap = captions.caption_for(arm, scene, seconds, story.get(arm))
+        errs = captions.validate(cap, seconds, story_arm=arm in ("A", "B"))
+        text = captions.serialize(cap)
+        run.event("director", f"arm {arm}: caption " + ("valid" if not errs else f"INVALID {errs}") +
+                  f", ~{captions.rough_tokens(text)} tokens", input={"arm": arm, "story": story.get(arm)},
+                  output={"caption": cap, "lint": captions.lint(text), "errors": errs,
+                          "tokens": captions.rough_tokens(text)})
+        if errs:
+            continue
+        caps[arm] = text
+
+    run_json = {"case_id": case["case_id"], "run_id": run_id, "created": time.time(),
+                "inputs": {"case_dir": str(case["dir"]), "aftermath": str(case["aftermath"]),
+                           "statements": {s: case[f"story_{s}"] for s in ("A", "B")}},
+                "stories": story, "prefilter": prefilters, "scene": scene, "captions": caps,
+                "start_frame": {"path": str(case["start"]), "sha256": reactor.sha256_file(case["start"]), "file_id": None},
+                "params": {"K": K, "seconds": seconds, "arms": list(arms), "control_k": control_k,
+                           "provider": provider, "model": reactor.MODEL, "prompt_mode": "raw", "seed_base": SEED_BASE,
+                           "judge": {**judge.PARAMS, **(params or {})}, "probe": probe, "blind": blind},
+                "reference_ending": ref, "truth_check_m": check}
+    run.write("run.json", run_json)
+
+    endings = {arm: {} for arm in caps}
+
+    def do_clip(arm, seed):
+        name = f"{arm}_s{seed}"
+        cdir = run.dir / "clips" / name
+        spec = reactor.make_spec(caps[arm], seed, seconds, case["start"])
+        run.event("simulate_submit", f"{name}: submitting", input={"arm": arm, "seed": seed, "spec_hash": reactor.spec_hash(spec)},
+                  model=reactor.MODEL)
+        res = reactor.generate(spec, cdir)
+        if res.get("file_id") and not run_json["start_frame"]["file_id"]:
+            run_json["start_frame"]["file_id"] = res["file_id"]
+        run.event("simulate_done", f"{name}: {res['status']}" + (f" ({res['error']})" if res.get("error") else "")
+                  + f" in {res['latency_s']}s", input={"arm": arm, "seed": seed}, output=res, model=reactor.MODEL,
+                  latency_s=res["latency_s"])
+        if res["status"] not in ("ok", "cached"):
+            end = {"A": None, "B": None, "valid": False, "bucket": res["status"], "error": res.get("error")}
+        else:
+            t1 = time.time()
+            try:
+                end = observe.observe_clip(cdir, H, start_img=start_img, exclude=exclude)
+            except Exception as e:  # noqa: BLE001
+                end = {"A": None, "B": None, "valid": False, "bucket": "unscorable", "error": f"observe: {e}"}
+            if res.get("rewrite_status") not in (None, "raw"):
+                end["flags"] = {**end.get("flags", {}), "rewritten": True}
+            w, D, _ = judge.weight(end, ref, params) if end.get("valid") else (0.0, None, 0.0)
+            end["D"] = None if D is None else round(D, 3)
+            end["w"] = w
+            run.event("observe", f"{name}: {end['bucket']}" + (f", D={D:.2f}, match={'yes' if w else 'no'}" if D is not None else ""),
+                      input={"clip": str(cdir)}, output={k: end.get(k) for k in ("A", "B", "bucket", "valid", "flags", "D", "w",
+                                                                                "contact", "camera_drift_px")},
+                      latency_s=round(time.time() - t1, 2))
+        (cdir).mkdir(parents=True, exist_ok=True)
+        (cdir / "ending.json").write_text(json.dumps(end, indent=1, default=_np))
+        endings[arm][seed] = end
+        return end
+
+    def simulate(jobs):
+        with ThreadPoolExecutor(max_workers=3) as ex:
+            list(ex.map(lambda j: do_clip(*j), jobs))
+
+    def score():
+        arms_endings = {arm: [endings[arm][s] for s in sorted(endings[arm])] for arm in endings}
+        for s in ("A", "B"):
+            arms_endings.setdefault(s, [])
+        v = judge.verdict(arms_endings, ref, params, physics_judge=physics, blind_judges=blind_res)
+        v["impossible_as_told"] = [s for s in ("A", "B") if s in prefilters and not prefilters[s]["ok"]]
+        return v
+
+    physics = {"prefilter": {s: prefilters[s]["ok"] for s in prefilters}}
+    blind_res = {}
+    jobs = [(arm, SEED_BASE + i) for i in range(K) for arm in caps if arm in ("A", "B")]
+    jobs += [(arm, SEED_BASE + i) for i in range(control_k) for arm in caps if arm not in ("A", "B")]
+    simulate(jobs)
+    run.write("run.json", run_json)
+    v = score()
+    run.write("verdict.json", v)
+    run.event("judge", _summary(v), output={k: v[k] for k in ("P_A", "interval", "cant_tell", "reasons", "arms",
+                                                              "divergence_p", "P_A_gt_B")})
+
+    # 8 probe loop: grey zone + budget left -> more seeds of both stories
+    rounds = 0
+    while probe and rounds < max_probe_rounds and judge.grey_zone(v) and all(a in caps for a in ("A", "B")):
+        need = 2 * probe_extra
+        left = reactor.BUDGET - reactor.spent()
+        if left < need:
+            run.event("probe", f"grey zone but only {left} clips of budget left; stopping", output={"left": left})
+            break
+        rounds += 1
+        start = K + (rounds - 1) * probe_extra
+        run.event("probe", f"grey zone (P(p_A>p_B)={v['P_A_gt_B']:.2f}, divergence p={v['divergence_p']}): "
+                  f"adding {probe_extra} seeds per story", input={"round": rounds}, output={"left": left})
+        simulate([(arm, SEED_BASE + start + i) for i in range(probe_extra) for arm in ("A", "B")])
+        v = score()
+        run.write("verdict.json", v)
+        run.event("judge", f"after probe {rounds}: " + _summary(v),
+                  output={k: v[k] for k in ("P_A", "interval", "cant_tell", "reasons", "arms", "divergence_p", "P_A_gt_B")})
+
+    if blind:
+        blind_res.update(run_blind(run, endings, case["aftermath"]))
+        v = score()
+        run.write("verdict.json", v)
+        run.event("judge", "with blind judges: " + _summary(v), output={k: v[k] for k in ("P_A", "cant_tell", "reasons",
+                                                                                           "blind_judges")})
+
+    run.event("report", report_text(v, case), output={"verdict": "can't tell" if v["cant_tell"] else v["pick"]})
+    return run.dir, v
+
+
+def run_blind(run, endings, aftermath, providers=("claude", "openai")):
+    out = {}
+    for prov in providers:
+        scores = {"A": [], "B": []}
+        for arm in ("A", "B"):
+            for seed, end in sorted(endings.get(arm, {}).items()):
+                lf = run.dir / "clips" / f"{arm}_s{seed}" / "last_frame.png"
+                if not end.get("valid") or not lf.exists():
+                    continue
+                r = judge.blind_judge(lf, aftermath, provider=prov)
+                if r["score"] is not None:
+                    scores[arm].append(r["score"])
+                run.event("blind_judge", f"{prov} on {arm}_s{seed}: {r['score']}/4" if r["score"] is not None
+                          else f"{prov} on {arm}_s{seed}: no answer", input={"clip": str(lf)},
+                          output=r, model=r.get("model"), latency_s=r.get("latency_s"), cost_usd=r.get("cost_usd"))
+        out[prov] = {**judge.blind_pick(scores), "scores": scores}
+    return out
+
+
+def _summary(v):
+    a = v["arms"]
+    counts = ", ".join(f"{k} {a[k]['a']:g}/{a[k]['valid']}" for k in a)
+    head = "CAN'T TELL" if v["cant_tell"] else f"supports story {v['pick']}"
+    return f"{head}: P(A)={v['P_A']:.2f} [{v['interval'][0]:.2f}-{v['interval'][1]:.2f}], matches {counts}, " \
+           f"divergence p={v['divergence_p']}"
+
+
+def report_text(v, case):
+    a = v["arms"]
+    parts = []
+    for s in ("A", "B"):
+        if s in a:
+            parts.append(f"driver {s}'s account reproduced the wreck in {a[s]['a']:g} of {a[s]['valid']} valid replays "
+                         f"({a[s]['n']} run)")
+    for s in v.get("impossible_as_told", []):
+        parts.append(f"driver {s}'s account is physically impossible as told")
+    if v["cant_tell"]:
+        return "Can't tell. " + "; ".join(parts) + ". Why: " + "; ".join(v["reasons"]) + "."
+    return f"The wreck supports driver {v['pick']}'s account (P = {v['P_A'] if v['pick'] == 'A' else 1 - v['P_A']:.2f}). " \
+           + "; ".join(parts) + "."
+
+
+def reobserve(run_dir, params=None):
+    """Re-run observe on every cached clip of a run (after an observe.py change) and rewrite ending.json."""
+    run_dir = Path(run_dir)
+    rj = json.loads((run_dir / "run.json").read_text())
+    case = load_case(rj["inputs"]["case_dir"])
+    start = observe.load_image(case["start"])
+    ex = observe.distractor_mask(start, case["H"], pre=case["truth"].get("pre"),
+                                 aftermath_img=observe.load_image(case["aftermath"]))
+    ref = observe.observe_image(observe.load_image(case["aftermath"]), case["H"], ex)
+    rj["reference_ending"] = ref
+    (run_dir / "run.json").write_text(json.dumps(rj, indent=1, default=_np))
+    for d in sorted((run_dir / "clips").iterdir()):
+        if not (d / "output.mp4").exists():
+            continue
+        end = observe.observe_clip(d, case["H"], start_img=start, exclude=ex)
+        w, D, _ = judge.weight(end, ref, params) if end.get("valid") else (0.0, None, 0.0)
+        end["D"], end["w"] = (None if D is None else round(D, 3)), w
+        (d / "ending.json").write_text(json.dumps(end, indent=1, default=_np))
+    return rejudge(run_dir, params)
+
+
+def rejudge(run_dir, params=None):
+    """Recompute verdict.json from the clips' ending.json files (no network)."""
+    run_dir = Path(run_dir)
+    rj = json.loads((run_dir / "run.json").read_text())
+    ref = rj["reference_ending"]
+    arms_endings = {}
+    for d in sorted((run_dir / "clips").iterdir()):
+        e = d / "ending.json"
+        if not e.exists():
+            continue
+        arm, seed = d.name.rsplit("_s", 1)
+        arms_endings.setdefault(arm, []).append((int(seed), json.loads(e.read_text())))
+    arms_endings = {k: [e for _, e in sorted(v)] for k, v in arms_endings.items()}
+    for s in ("A", "B"):
+        arms_endings.setdefault(s, [])
+    old = _read(run_dir / "verdict.json", {}) or {}
+    v = judge.verdict(arms_endings, ref, {**rj["params"].get("judge", {}), **(params or {})},
+                      physics_judge=old.get("physics_judge"), blind_judges=old.get("blind_judges"))
+    v["impossible_as_told"] = old.get("impossible_as_told", [])
+    (run_dir / "verdict.json").write_text(json.dumps(v, indent=1, default=_np))
+    return v
