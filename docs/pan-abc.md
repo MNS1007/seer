@@ -74,3 +74,27 @@ would not finish by the deadline. Generation now runs in two passes: draws 0-2 (
 pair order, then draws 3-5 (to N = 24). Draws are deterministic per (pair, draw), so pass 1 is a prefix of the protocol
 sample, not a different one. Pairs are reported at whatever N they reach (matched cells), and the report states N.
 Decided after scoring one held-out pair (tbone_t10_j189a_v0_rA); the change is about coverage, not the rule.
+
+## 14:40 interim: all 11 held-out pairs at N >= 12 per story (pass 1; pass 2 to N = 24 running)
+
+372 clips generated so far (64 dev + 308 held-out), all raw, no failures. Same pairs, same eps 3 acceptance rule:
+
+| Arm (held-out, 11 pairs) | Clips / story | Pair flips | Cases decided | Right | Wrong |
+|---|---|---|---|---|---|
+| **PAN-ABC eps 3 (primary)** | 12-24 | **2/11** | 12/22 | 9 | 3 |
+| PAN-ABC eps 5 (secondary) | 12-24 | 3/11 | 16/22 | 12 | 4 |
+| PAN-ABC kernel 3 m (secondary, always calls) | 12-24 | 2/11 | 22/22 | 13 | 9 |
+| PAN-ABC eps 3, valid-only cells | 12-24 | 2/11 | 11/22 | 10 | 1 |
+| PAN fixed caption, same rule (R3 rich, K = 8) | 8 | 0/11 | 9/22 | 6 | 3 |
+| PAN fixed caption, same rule (S1, K = 10) | 10 | 1/11 | 8/22 | 3 | 5 |
+| Physics sim ABC (n = 300) | 300 | 9/11 | 22/22 | 20 | 2 |
+| Fused: log LR_sim + log LR_PAN-ABC (w = 1) | | 9/11 | 22/22 | 20 | 2 |
+
+Why PAN-ABC stays low: **it can reproduce the X aftermath but not the Y aftermath.** Over the 9 non-sideswipe pairs,
+when the true story is X (the runner drove into the conflict) PAN-ABC calls 7 of 9 right (2 wrong); when the true story
+is Y (runner crept, the other car swerved) it calls 2 of 9 right, 1 wrong, 6 no call, because no clip from either
+story ends within 3 m of a Y aftermath (median end distance 5-14 m, vs 1.6-3.8 m for the matching story on X cases).
+This is the dev finding at scale: PAN drives the runner at ~13 mph even when the caption says it creeps at 4 mph, so
+both stories' clips look like X. The two sideswipe pairs get no calls (tracker-valid 38% / 50%; endings 6-19 m away).
+Fusion never changes the sim's call on any case (PAN-ABC LR is small and mostly agrees in sign). Extra-car rate not
+measured (Gemini 402).
