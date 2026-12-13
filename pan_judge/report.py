@@ -37,7 +37,7 @@ def sim_control(root, pids):
 
 def abc_flips(cases, eps="3.0"):
     """Zero-clip reference: the physics lab's sim-only ABC (runs/physics_lab/abc.json) on the same pairs."""
-    f = SC.ROOT / "runs" / "pan_judge" / "abc_all.json"   # pan_judge.abc_all, current dataset, 300 draws per story
+    f = Path(os.environ.get("PJ_ABC", SC.ROOT / "runs" / "pan_judge" / "abc_all.json"))   # pan_judge.abc_all, current dataset, 300 draws per story
     if not f.exists() or not cases:
         return None
     lr = {r["case"]: r["lr"][eps] for r in json.loads(f.read_text())["rows"]}
