@@ -52,12 +52,19 @@ def contact(c):
     return bool(c["e"] and (c["e"].get("physics") or {}).get("contact"))
 
 
+def matched(clips, valid_only=False):
+    """Clips of (draw, seed) cells present for both stories, so n_A = n_B (as in physics/abc.py)."""
+    ok = lambda c: c["gen_ok"] and c["e"] and (c["e"]["ending"]["valid"] or not valid_only)
+    have = {L: {(c["draw"], c["seed"]): c for c in clips if c["story"] == L and ok(c)} for L in "AB"}
+    cells = set(have["A"]) & set(have["B"])
+    return {L: [have[L][k] for k in sorted(cells)] for L in "AB"}
+
+
 def case_lr(clips, cid, eps=3.0, kernel=False, valid_only=False):
     acc, n = {}, {}
+    M = matched(clips, valid_only)
     for L in "AB":
-        S = [c for c in clips if c["story"] == L and c["gen_ok"]]
-        if valid_only:
-            S = [c for c in S if c["e"] and c["e"]["ending"]["valid"]]
+        S = M[L]
         n[L] = len(S)
         a = 0.0
         for c in S:
@@ -67,6 +74,8 @@ def case_lr(clips, cid, eps=3.0, kernel=False, valid_only=False):
             a += math.exp(-d * d / (2 * eps * eps)) if kernel else (1.0 if d <= eps else 0.0)
         acc[L] = a
     lr = ((acc["A"] + 1) / (n["A"] + 2)) / ((acc["B"] + 1) / (n["B"] + 2))
+    if not kernel and acc["A"] == acc["B"]:
+        lr = 1.0  # equal acceptances (incl. 0/0): no call
     return {"acc_A": round(acc["A"], 3), "acc_B": round(acc["B"], 3), "n_A": n["A"], "n_B": n["B"],
             "LR": lr, "log10_LR": math.log10(lr)}
 
@@ -146,17 +155,30 @@ def sanity(pairs):
             for k in "AB":
                 v = speeds(tr, k)
                 if v is not None:
-                    rows.append({"story": c["story"], "car": k, "draw": c["draw"], "cap_mph": cars[k]["speed_mph"],
+                    rows.append({"story": c["story"], "car": k, "draw": c["draw"], "seed": c["seed"], "cap_mph": cars[k]["speed_mph"],
                                  "trk_mph": v})
         res = {}
-        for (L, k) in [(L, k) for L in "AB" for k in "AB"]:
-            R = [r for r in rows if r["story"] == L and r["car"] == k]
-            if len(R) >= 4 and len({r["cap_mph"] for r in R}) > 1:
-                x, y = np.array([r["cap_mph"] for r in R]), np.array([r["trk_mph"] for r in R])
-                res[f"story{L}_car{k}"] = {"n": len(R), "cap_range": [float(x.min()), float(x.max())],
-                                           "trk_median": float(np.median(y)), "pearson_r": float(np.corrcoef(x, y)[0, 1]),
-                                           "slope": float(np.polyfit(x, y, 1)[0])}
-        # story contrast: runner speed captioned 4-6 vs 10-15 mph between Y and X
+        # within story, same car and seed: does the higher captioned speed give the higher tracked speed?
+        from itertools import combinations
+        from math import comb
+        agree = tot = 0
+        by = defaultdict(list)
+        for r in rows:
+            by[(r["story"], r["car"], r["seed"])].append(r)
+        for R in by.values():
+            for a, b in combinations(R, 2):
+                if abs(a["cap_mph"] - b["cap_mph"]) >= 0.5:
+                    tot += 1
+                    agree += (a["cap_mph"] - b["cap_mph"]) * (a["trk_mph"] - b["trk_mph"]) > 0
+        p = sum(comb(tot, x) for x in range(agree, tot + 1)) / 2 ** tot if tot else None
+        res["within_story_pairs"] = {"agree": agree, "n": tot, "one_sided_sign_p": p}
+        # between stories: the runner's captioned speed differs a lot (creep vs drive)
+        for k in "AB":
+            for L in "AB":
+                R = [r for r in rows if r["story"] == L and r["car"] == k]
+                if R:
+                    res[f"story{L}_car{k}"] = {"n": len(R), "cap_median": float(np.median([r["cap_mph"] for r in R])),
+                                               "trk_median": float(np.median([r["trk_mph"] for r in R]))}
         out[pid] = res
     return out
 
