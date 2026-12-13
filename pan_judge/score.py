@@ -86,14 +86,17 @@ def load_pair_cases(pid, cases_dir=None):
     return out
 
 
-def load_clips(root, strategies=None):
-    """{pair_id: {strategy: [clip dict]}} from ending.json files (skips loop rounds)."""
+def load_clips(root, strategies=None, robust=False):
+    """{pair_id: {strategy: [clip dict]}} from ending.json files (skips loop rounds).
+    robust=True reads ending_robust.json (pan_judge.robust_track) where it exists, else ending.json."""
     out = defaultdict(lambda: defaultdict(list))
     for f in sorted(Path(root).glob("*/*/*/ending.json")):
         pid, strat, name = f.parts[-4], f.parts[-3], f.parts[-2]
         if "round" in name or (strategies and strat not in strategies):
             continue
         j = json.loads(f.read_text())
+        if robust and (f.parent / "ending_robust.json").exists():
+            j = {**json.loads((f.parent / "ending_robust.json").read_text()), "filters": j.get("filters"), "pick": j.get("pick")}
         e = j["ending"]
         out[pid][strat].append({"dir": str(f.parent), "story": j["story"], "seed": j["seed"], "valid": bool(e.get("valid")),
                                 "both": e.get("A") is not None and e.get("B") is not None,

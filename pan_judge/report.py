@@ -90,6 +90,20 @@ def main():
             if r["pairs"]:
                 r["split"] = sp
                 votes[f"{sp} {strat}"] = r
+    # robust ending extraction (track-by-association, re-acquire lost cars): S1 vote + median-D, both splits
+    rclips = SC.load_clips(a.root, robust=True)
+    for sp in ("dev", "heldout"):
+        cl = {p: v for p, v in rclips.items() if split.get(p) == sp}
+        cs = {p: v for p, v in sep.items() if split.get(p) == sp}
+        r = SC.summarize_vote(cl, cs, "S1")
+        if r["pairs"]:
+            r["split"] = sp
+            r["arm"] += " [robust tracker]"
+            votes[f"{sp} S1 robust"] = r
+        r = SC.summarize(cl, cs, ["S1"], "full", "median", "valid")
+        if r["clips"]:
+            r.update(split=sp, arm="S1 valid [robust tracker]")
+            rows.append(r)
     best = {s: best_clips({p: v for p, v in clips.items() if split.get(p) == "heldout"}, sep, s, "valid")
             for s in ("S1", "S2", "S1stop", "S5chain")}
     out = {"rows": rows, "vote": votes, "best_clips_heldout": best, "excluded_non_separable": sorted(set(cases) - set(sep))}
