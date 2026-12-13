@@ -22,11 +22,14 @@ Environment (all optional):
 | `STUDIO_CLIP_BUDGET` | 24 | real Reactor clips the Studio may submit per server process |
 | `SEER_SIM_CMD` | unset | command the Sim lab scenario box runs (prompt on stdin and in `$SEER_PROMPT`, action in `$SEER_ACTION`: truth / false / save) |
 | `SEER_SIM_TIMEOUT` | 600 | seconds before that command is killed |
-| `SEER_SIM_VIEW` | `http://localhost:8080` | CARLA MJPEG (`carla/live_view.py` on the VM, then `ssh -L 8080:localhost:8080 <vm>`) |
+| `SEER_SIM_VIEW` | `http://localhost:8080` | CARLA MJPEG base; the page embeds `<base>/stream` (`carla/live_view.py` on the VM, then `ssh -L 8080:localhost:8080 <vm>`) |
 
 Keys come from `.env` through a small loader. Their values are never printed; `/api/health` shows only
 whether each key is set. Reactor calls go through `seer.reactor.generate()` when `seer/` is
 importable, otherwise through `pan2.py`. The import is lazy, so the server starts without a key.
+Until `seer/` is merged, put the engine worktree on `PYTHONPATH` to use it. An unedited Fork of an
+engine clip hits the engine's clip cache and costs nothing. Studio's own budget counter still counts
+that as one clip.
 
 ## Demo fallback: replay
 
