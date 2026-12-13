@@ -2,6 +2,25 @@
 
 Status log (newest first). Final table and go/no-go at the end once runs finish.
 
+## 14:12 protocol (written before any auditor or VLM result was seen): PAN-as-auditor and PAN vs VLM head-to-head
+
+- Physics verdict: sim ABC at eps 3 m, t = 0 (the tuned physics arm; sign of log((accA+1)/(accB+1)), tie = no verdict).
+- Auditor rule (identical for every auditor): the physics verdict stands if the auditor's per-case call agrees.
+  If the auditor disagrees, flag for human review (abstain). If the auditor has no call, accept physics (primary);
+  the variant that flags instead is also reported.
+- PAN auditor candidates: per view and arm (overhead S1 K=10, overhead R3 K=8, oblique O1 K=8) x (median-D, feature
+  full, tracker-valid, >= 2 clips per story) or (paired-seed vote, sign p < 0.1). One rule is chosen on dev +
+  calibration only: fewest wrong verdicts, then most decided. Physics makes 0 errors on the tune cases, so in effect
+  the choice is "flags the fewest correct calls". It is then reported once on held-out.
+- VLM auditors: each model's per-case verdict from docs/vlm-baseline.json (other agent; gpt-6.3-astra,
+  gemini-4-carbon, claude-fable-5-2, and the 3-model majority). No tuning. A missing verdict counts as no call.
+- Metrics on the frozen held-out 22 overhead cases (oblique 18 cases, for PAN only), with exact denominators:
+  decided %, accuracy on decided, wrong verdicts (count and rate over all cases), physics errors caught, correct calls
+  flagged. Also PAN-alone vs VLM-alone pair flips (of 11). Both sides are reported whichever wins.
+  Physics has 2 errors on held-out, so "errors caught" is out of 2: noise-level by construction.
+- Code: `python3 -m pan_judge.audit` (PAN) and `python3 -m pan_judge.audit_vlm` (head-to-head). Outputs go to
+  docs/pan-judge-audit.json.
+
 ## 14:00 GO/NO-GO (interim table): NO-GO for PAN as the judge; physics decides, PAN does not add reliably
 
 Split frozen at 12:50 (dev 3 / calibration 14 / held-out 11). All tuning on dev+cal; numbers below are held-out only.
