@@ -10,15 +10,16 @@ Clips and per-clip scores are in `runs/physics_lab/` (gitignored). Date: 2026-12
   and 4 of 4 dev cases. Both misses are the two sideswipe `_ty` cases; one sideswipe pair is labelled
   `separable: false` by the dataset (rest poses of the two stories differ by under 3 m).
 - **FastPAN2 alone does not reproduce where the cars end up.** For the true story, valid PAN endings land a median of
-  7 to 14 m from the real rest positions (S0 to S4), against 2.7 m for the sim's typical draw. Almost no PAN
+  6.6 to 13.7 m from the real rest positions (S0 to S4), against 2.7 m for the sim's typical draw. Almost no PAN
   ending is within 3 m of the real aftermath for both cars.
-- **Telling PAN about physics helps it render a collision, not the right one.** Among lint-clean story arms,
-  S1 (physics-explicit wording) beats S0 (cause-only): valid clips 83% vs 50%, cars meet in 67% vs 17%,
-  end error 6.9 m vs 13.7 m. S2 (sim-written caption) gets 92% valid and 100% contact, but its endings sit a median
-  10 m from the sim rest pose its own caption describes, so PAN does not follow the stated outcome.
-- **Story discrimination with PAN is not shown.** On the 2 dev pairs, only S2 on the T-bone pair flipped its pick
-  correctly between the two truths (D margin about 9 for both truths). Every other strategy either picked the same story
-  for both truths or had too few valid seeds. n is tiny; treat this as anecdote, not a rate.
+- **Physics wording helps PAN render a meeting of the cars, not the right ending.** Among lint-clean story arms,
+  S1 (physics-explicit wording, K=6) beats S0 (cause-only, K=3): valid clips 88% vs 50%, cars meet 75% vs 17%,
+  end error 6.6 m vs 13.7 m. S2 (sim-written caption) gets 88% valid and 96% "meet", but its endings sit a median
+  of about 10 m from the sim rest pose its own caption describes, so PAN does not follow the stated outcome.
+- **PAN story discrimination is weak and only shows up with the outcome spelled out.** On the 2 dev pairs at K=6,
+  S2 flipped its pick correctly on both pairs (T-bone D margin about 9; left turn margins 0.6 and 0.3, which are noise).
+  S1 flipped correctly on the T-bone pair only (margins 1.5 and 0.2). S2's story signal comes from the sim, which
+  already gets these right without video. With 2 pairs, this is an anecdote, not a rate.
 
 ## How the cases are used (and why "accuracy" needs care)
 
@@ -30,33 +31,37 @@ The `_ty` start frame is a separate CARLA render of the same state (mean abs pix
 
 ## Results
 
-Dev pairs: `leftturn_t10_j189a_v0_rA`, `tbone_t10_j23b_v0_rB` (4 cases). K = 3 seeds per story per strategy
-(seeds 1-3, paired across strategies), 8 s clips, raw mode, `rewrite_status` = raw on every clip.
+Dev pairs: `leftturn_t10_j189a_v0_rA`, `tbone_t10_j23b_v0_rB` (4 cases). Seeds paired across strategies:
+S0 and S4 have K = 3 (seeds 1-3); S1 and S2 have K = 6 (seeds 1-6). Clips are 8 s (S2 up to 12 s), raw mode,
+`rewrite_status` = raw on every clip. 80 of the 120-clip budget used (S4 includes 8 critique-round clips).
 Endings: overhead colour tracker on every frame -> last pose in the final 15% of frames.
 D = sum over cars of (pos / 3.5 m)^2 + (heading mod 180 / 45 deg)^2 (playbook 3.6 weights).
 
-| Strategy | Clips | Valid | Cars meet* | End err, true story (m) | Heading err (deg) | Jp | JE | Spatial IoU | ST-IoU | Pair flips |
+| Strategy | Clips | Valid | Cars meet* | End err, true story (m) | Heading err (deg) | Jp | JE | Spatial IoU | ST-IoU | Pairs flipped correctly |
 |---|---|---|---|---|---|---|---|---|---|---|
-| Sim-only (ABC, no video) | 0 | - | - | 2.7 (typical draw) | 9 | - | - | - | - | 4/4 dev cases, 22/24 held-out cases |
+| Sim-only (ABC, no video) | 0 | - | - | 2.7 (typical draw) | 9 | - | - | - | - | 4/4 dev cases; 22/24 held-out cases |
 | S0 plain cause-only | 12 | 50% | 17% | 13.7 (n=6) | 38 | 2.7 | 16.6 | 0.24 | 0.10 | 0/1 (1 no call) |
-| S1 physics wording | 12 | 83% | 67% | 6.9 (n=10) | 29 | 0.28 | 0 | 0.24 | 0.11 | 0/2 |
-| S2 sim-written (outcome caption) | 12 | 92% | 100% | 7.3 (n=11) | 29 | 0.14 | 0 | 0.31 | 0.14 | 1/2 |
-| S3 S2 best-of-3 by physics checks | 4 | 100% | 100% | 7.2 (n=4) | 18 | 0.07 | 0 | 0.28 | 0.14 | 0/2 |
+| S1 physics wording | 24 | 88% | 75% | 6.6 (n=21) | 30 | 0.29 | 0 | 0.28 | 0.11 | 1/2 |
+| S2 sim-written (outcome caption) | 24 | 88% | 96% | 7.1 (n=21) | 25 | 0.21 | 0 | 0.31 | 0.14 | 2/2 (left turn margin is noise) |
+| S3 S2 best-of-6 by physics checks | 4 | 100% | 100% | 7.2 (n=4) | 37 | 0.07 | 0 | 0.32 | 0.14 | 1/2 |
 | S4 PhyT2V 2-round loop (Gemini) | 12 (+8 loop) | 58% | 25% | 7.2 (n=7) | 41 | 0.30 | 0 | 0.16 | 0.07 | 0/1 (1 no call) |
-| CARLA truth (floor) | - | - | see below | 0 | 0 | see below | see below | 1 | 1 | - |
+| CARLA truth clip (floor) | - | - | 36%** | 0 | 0 | 0.57 (log) / 0.38 (tracked) | 0 | 1 | 1 | - |
 
-\* "Cars meet" = centres within 1.2 (r1 + r2) for 3 frames, r = equal-area radius (about 1.7 m), so the threshold is
-about 4.1 m, wider than a lane: a close pass counts. It is an upper bound on rendered contact.
-Jp / JE are only computed on clips flagged as contact, from tracked positions at 24 fps; JE = 0 means no energy gain
+\* "Cars meet" = centres within 1.2 (r1 + r2) for 3 frames, r = equal-area radius (about 1.7 m): threshold about 4.1 m.
+A close pass can count, and real front-to-front hits can be missed. \*\* On the real CARLA crashes this test fires on
+only 36% of 58 cases (all 6 sideswipes, 12/18 T-bones, 3/34 left turns), so treat "cars meet" as a rough signal.
+Jp (momentum residual) is not near 0 even on CARLA truth (0.57 from the logged track) because both cars brake hard
+during the 5-frame window and the window is wide; compare strategies against that floor, not against 0.
+Jp / JE are computed only on clips flagged as contact, from tracked positions at 24 fps. JE = 0 means no energy gain
 was measured, not that the collision is physical. S2/S3 captions describe the simulated outcome on purpose
-(`outcome_caption: true` in `spec.json`); never pool them with Seer's story arms.
+(`outcome_caption: true` in `spec.json`), so never pool them with Seer's story arms.
 
 ### Sim validation (no video)
 
 | Check | Result |
 |---|---|
 | Exact CARLA speeds, 3 old `carla_out` T-bones, constant speed then braking | median rest error 1.6 m, heading 17 deg (mu = 1.0, e = 0.1, mu_c = 0.6 picked on these 3 runs: in-sample) |
-| Typical draw of the true story's prior, 28 contract cases | median rest error 2.7 m, heading 9 deg; same draws are 7.1 m from the false story's rest |
+| Typical draw of the true story's prior, 28 contract cases (set at 11:07) | median rest error 2.7 m, heading 9 deg; same draws are 7.1 m from the false story's rest |
 | ABC, 150 draws per story, accept if both cars within eps | eps 1.5 m: 22/24 held-out (1 wrong, 1 no call); eps 3 m: 22/24 (2 wrong); eps 5 m: 20/24 (3 wrong, 1 no call) |
 
 Priors (in `physics/abc.py`, from story text only): narrated speeds +-15-20%, start pose +-0.5 m / 5 deg, runner
@@ -65,9 +70,9 @@ mu 0.7-1.1, restitution 0.1-0.3, contact friction 0.3-0.8. They were adjusted wh
 
 ### Tracker validation
 
-See `track_validation` in the JSON: per-case aftermath error and error along the real CARLA clip vs the logged
-truth track. On the first cases checked, aftermath error was 0.25 to 0.9 m per car and the per-frame median along
-the CARLA clip about 0.3 to 0.7 m (ground-plane homography; car tops sit about 0.4 m off the ground projection).
+58 contract cases (both cars, aftermath image): found 116/116 cars, median error 0.39 m, max 1.5 m.
+Along the real CARLA clip vs the logged truth track (every 0.1 s): median per-case error 0.44 m. These use the
+ground-plane homography from the case; car tops project about 0.4 m off the ground point at this camera.
 
 ## What we learned about FastPAN2 (observations, small n)
 
