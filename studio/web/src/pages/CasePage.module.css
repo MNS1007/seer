@@ -6,4 +6,7 @@
 .status[data-state="live"] { color: var(--text); font-weight: var(--w-semi); }
 .status[data-state="live"]::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--text); }
 .speed { width: 120px; }
-.grid { display: grid; grid-template-columns: 1fr 460px; gap: var(--s6); flex: 1; min-height: 0; align-items: stretch; }
+.grid { display: grid; grid-template-columns: 1fr 440px; gap: var(--s6); flex: 1; min-height: 0; align-items: stretch; }
+.views { display: flex; border: var(--bw) solid var(--rule); border-radius: var(--r-control); padding: 2px; margin-right: var(--s3); }
+.views button { background: none; border: 0; height: 36px; padding: 0 var(--s4); border-radius: 3px; font-weight: var(--w-medium); color: var(--text-soft); cursor: pointer; }
+.views button[aria-selected="true"] { background: var(--text); color: var(--bg); }
