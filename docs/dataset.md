@@ -81,7 +81,13 @@ B orange). `data/build_log.jsonl` records every attempted pair and why any were 
   about 0.7 m above the road. Use the footprint or the bottom-centre of the box when mapping
   detections to ground.
 
-## Current set (28 cases, 14 pairs, Town10HD_Opt)
+## Current set (Town10HD_Opt)
+
+The set now has 58 cases (29 pairs). Use the dev / calibration / held-out lists in docs/pan-judge.md and
+docs/benchmark.md, not the `split` field in meta.json, which predates them. The history below is from the first
+28-case build.
+
+### First build (28 cases, 14 pairs)
 
 - **dev (4 cases):** `leftturn_t10_j189a_v0_rA`, `tbone_t10_j23b_v0_rB`.
   - The dev T-bone was built before the crossing-angle filter. In variant X the cars meet at about
@@ -91,7 +97,7 @@ B orange). `data/build_log.jsonl` records every attempted pair and why any were 
   `tbone_t10_j189a_v2_rB`, `tbone_t10_j23c_v0_rA`, `leftturn_t10_j189b_v0_rB`,
   `leftturn_t10_j532a_v0_rA`, `sideswipe_t10_j10_v0_rA`, `sideswipe_t10_j10_v1_rA`.
 - **Removed:** the ids `tbone_t10_j23a_v0_rA`, `tbone_t10_j23a_v1_rA` and `tbone_t10_j134b_v0_rB`
-  were published briefly and then deleted. Their runner merged into the other car's lane (about 20°
+  were published briefly and then deleted (`tbone_t10_j23a_v0_rA` was later rebuilt and is now a dev pair). Their runner merged into the other car's lane (about 20°
   at contact), so they were not T-bones. Drop any cached runs for those ids.
 
 ## Cars
