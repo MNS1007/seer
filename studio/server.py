@@ -268,7 +268,7 @@ def list_clips(d: Path, case: str, run: str) -> list[dict]:
     cd = d / "clips"
     if not cd.is_dir():
         return []
-    return [clip_info(c, case, run) for c in sorted(cd.iterdir()) if c.is_dir()]
+    return [clip_info(c, case, run) for c in sorted(cd.iterdir()) if c.is_dir() and not c.name.startswith(".")]
 
 
 def read_events(d: Path) -> list[dict]:
@@ -309,7 +309,7 @@ def run_summary(case: str, run: str, d: Path) -> dict:
     rj = read_json(d / "run.json", {}) or {}
     v = read_json(d / "verdict.json")
     clips_dir = d / "clips"
-    n = sum(1 for c in clips_dir.iterdir() if c.is_dir()) if clips_dir.is_dir() else 0
+    n = sum(1 for c in clips_dir.iterdir() if c.is_dir() and not c.name.startswith(".")) if clips_dir.is_dir() else 0
     return {"case_id": case, "run_id": run, "fixture": bool(rj.get("fixture") or (v or {}).get("fixture")),
             "label": rj.get("label"), "replay_of": rj.get("replay_of"), "clips": n,
             "has_verdict": v is not None, "P_A": (v or {}).get("P_A"), "cant_tell": (v or {}).get("cant_tell"),
@@ -461,7 +461,7 @@ async def stream(case: str, run: str, request: Request):
             cd = d / "clips"
             if cd.is_dir():
                 for c in sorted(cd.iterdir()):
-                    if not c.is_dir() or not (c / "last_frame.png").exists():
+                    if not c.is_dir() or c.name.startswith(".") or not (c / "last_frame.png").exists():
                         continue
                     key = tuple((c / n).exists() and (c / n).stat().st_mtime for n in
                                 ("last_frame.png", "output.mp4", "ending.json", "spec.json", "result.json"))
