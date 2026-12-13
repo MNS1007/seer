@@ -110,7 +110,7 @@ def run(job, R):
               "request": {"input": {"seed": job["seed"], "seconds": SECONDS}}, "submitted": True,
               "gen_status": res["status"], "gen_error": res.get("error"), "latency_s": res.get("latency_s")})
     if res["status"] in ("ok", "cached"):
-        j["rewrite_status"] = res.get("rewrite_status") or "raw"
+        j["rewrite_status"] = res.get("rewrite_status")  # checked: result.json says raw
     sp.write_text(json.dumps(j, indent=1))
     return res["status"]
 
