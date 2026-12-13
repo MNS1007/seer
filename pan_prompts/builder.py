@@ -190,7 +190,8 @@ ACT_PLAIN = {
     "brake": "brakes", "brake_hard": "brakes hard", "stop": "comes to a full stop", "wait": "waits without moving",
     "creep": "creeps forward slowly", "pull_out": "pulls out into the junction without stopping",
     "turn_left": "turns left across the junction", "turn_right": "turns right",
-    "swerve_left": "steers left out of its lane", "swerve_right": "steers right out of its lane",
+    "swerve_left": "swerves left out of its lane toward the other car",
+    "swerve_right": "swerves right out of its lane toward the other car",
     "change_lane_left": "moves over into the lane to its left", "change_lane_right": "moves over into the lane to its right",
     "reverse": "reverses slowly",
 }
