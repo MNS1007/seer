@@ -12,6 +12,7 @@ after generation, for the end-error metric.
 import argparse
 import json
 import math
+import os
 import statistics as st
 from concurrent.futures import ProcessPoolExecutor, ThreadPoolExecutor
 from pathlib import Path
@@ -24,6 +25,10 @@ from physics import metrics as M
 from physics import track as T
 
 DOCS = Path(__file__).resolve().parent.parent / "docs"
+if os.environ.get("STEER_CASES"):  # scoring on another machine (VM): point at its copy of the cases and clips
+    L.C.CASES = Path(os.environ["STEER_CASES"])
+if os.environ.get("STEER_OUT"):
+    L.OUT = Path(os.environ["STEER_OUT"])
 SIGMA_POS, SIGMA_H = 3.5, 45.0
 ADH_T = (0.5, 1.0, 1.5, 2.0)
 
@@ -89,7 +94,7 @@ def score_one(d):
         for k in "AB":
             if f.get(k):
                 adh.append(math.hypot(f[k]["x"] - p[k]["x"], f[k]["y"] - p[k]["y"]))
-    res = {"dir": str(d), "pair": pair, "arm": d.parent.name, "story": letter, "seed": ch["seed"],
+    res = {"dir": str(d.relative_to(L.OUT)), "pair": pair, "arm": d.parent.name, "story": letter, "seed": ch["seed"],
            "steered_steps": ch.get("steered_steps", 0), "n_frames": len(frames), "seconds": round(len(frames) / fps, 2),
            "valid": end["valid"], "reasons": end.get("reasons"), "notes": end.get("notes", []),
            "vanished": any("missing" in r or "not visible" in r for r in end.get("reasons", [])),

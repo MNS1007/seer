@@ -6,7 +6,7 @@ One chain = one story (A or B) of one pair, one seed. Arms:
       cut frame. V1 uses the planned cut unless PAN's own track shows the cars' outlines within GATE_M earlier,
       in which case it cuts there and the loop stops steering.
   V2  full steps: keep the whole 5 s clip and restart from its last_frame.
-After the gate (or the step cap) one final unsteered 5 s clip runs from the last kept frame. Its caption is the same
+After the gate (or the step cap) one final unsteered 5-8 s clip (total close to V0's 8 s) runs from the last kept frame. Its caption is the same
 neutral template for both stories: scene and subjects only, no motion instructions.
 
 Honesty rule (enforced here, not just in prompts):
@@ -458,10 +458,11 @@ def run_chain(pair, letter, seed, variant, cut_s=2.5):
     # final unsteered clip
     fin = d / "final"
     last = {k: (now.get(k) or poses[k]) for k in "AB"}
-    ncap = neutral_caption(case, last)
+    fin_s = int(min(8, max(FINAL_S, math.ceil(V0_S - t_story))))  # total length close to V0's 8 s
+    ncap = neutral_caption(case, last, fin_s)
     log.event("simulate_submit", f"final unsteered clip from {frame_path.name} (t_story={t_story:.2f}s, gate={'yes' if gated else 'no'})",
               input={"frame": str(frame_path), "caption": ncap})
-    res = gen_clip(ncap, seed, FINAL_S, frame_path, fin)
+    res = gen_clip(ncap, seed, fin_s, frame_path, fin)
     if res["status"] not in ("ok", "cached"):
         log.event("error", f"final clip {res['status']}: {res.get('error')}", output=res)
         return None
