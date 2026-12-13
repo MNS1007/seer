@@ -181,20 +181,20 @@ def build(p, fonts):
     # inputs
     f.text(64, 212, "Aftermath photo *I*^{*}", "strong")
     f.text(64, 244, "Start frame *s*_{0}", "strong")
-    f.text(64, 352, "Statement A", "strong c-a")
-    f.text(64, 378, "driver A's account", "small")
-    f.text(64, 472, "Statement B", "strong c-b")
-    f.text(64, 498, "driver B's account", "small")
+    f.text(64, 330, "Statement A", "strong c-a")
+    f.text(64, 356, "driver A's account", "small")
+    f.text(64, 420, "Statement B", "strong c-b")
+    f.text(64, 446, "driver B's account", "small")
 
     # compile
     cx, cw = cols["comp"]
     f.box(cx, TOP, cw, 180, "model", "Intake, director", "Claude",
           ["story JSON: cars, speeds,", "timed actions", "7-key caption per story", "neutral, wishful controls"])
-    f.box(cx, 470, 200, 124, "code", "Pre-filter", "code",
-          ["decel ≤ μg,", "timing closes"])
-    f.path(f"M236,346 H{cx-2}", "a")
-    f.path(f"M236,466 H{cx-2}", "b")
-    # fail exit inside pre-filter is described in the caption
+    f.box(cx, 482, 200, 140, "code", "Pre-filter", "code",
+          ["decel ≤ μg, timing", "closes, else", "impossible as told"])
+    f.path(f"M236,324 H{cx-2}", "a")
+    f.path(f"M236,414 H{cx-2}", "b")
+    f.path(f"M{cx+100},452 V480", "soft")
 
     # imagine
     ix, iw = cols["img"]
@@ -207,7 +207,7 @@ def build(p, fonts):
               f'stroke="{p["filltext"]}" stroke-width="1.4"/>')
     f.path(f"M{cx+cw+2},330 H{ix-2}", "a", "*c*_{A}", (cx + cw + ix) / 2, 320)
     f.path(f"M{cx+cw+2},410 H{ix-2}", "b", "*c*_{B}", (cx + cw + ix) / 2, 400)
-    f.path(f"M{cx+cw+2},520 H{ix-2}", "soft", "*c*_{0}, *c*_{W}", (cx + cw + ix) / 2, 510)
+    f.path(f"M{cx+cw+2},520 H{ix-2}", "soft", "*c*_{0}, *c*_{W}", (cx + cw + ix) / 2 - 4, 508)
     # conditioning lines from the top
     f.path(f"M236,238 H{ix+iw/2} V{TOP-2}", "soft")
 
@@ -227,34 +227,34 @@ def build(p, fonts):
 
     # judge
     jx, jw = cols["jud"]
-    f.box(jx, TOP, jw, 168, "code", "Story scoring", "code",
+    f.box(jx, TOP, jw, 150, "code", "Story scoring", "code",
           ["*D* = Σ (Δpos/*σ*)^{2} + (Δ*θ*/*σ*_{*θ*})^{2} + *λ*·side",
            "*w* = 1[*D* ≤ *δ*],  *p*_{*s*} ~ Beta(*a*_{*s*}+½, *n*_{*s*}−*a*_{*s*}+½)",
            "P(*p*_{A} > *p*_{B}), permutation test"])
-    f.box(jx, 454, jw, 96, "model", "Blind visual judges", "Claude, GPT",
+    f.box(jx, 438, jw, 96, "model", "Blind visual judges", "Claude, GPT",
           ["ending vs *I*^{*}, stories hidden"])
-    f.box(jx, 566, jw, 96, "code", "Physics judge", "code",
+    f.box(jx, 550, jw, 96, "code", "Physics judge", "code",
           ["sims each story JSON, ABC LR vs *I*^{*}"])
     r2 = ox + ow + 34
     f.path(f"M{ox+ow+2},338 H{r2}", "soft", head=False)
-    f.path(f"M{ox+ow+2},496 H{r2}", "soft", head=False)
-    f.add(f'<path d="M{r2},330 V510" class="rail"/>')
+    f.path(f"M{ox+ow+2},490 H{r2}", "soft", head=False)
+    f.add(f'<path d="M{r2},330 V494" class="rail"/>')
     f.path(f"M{r2},332 H{jx-2}", "a")
     f.path(f"M{r2},368 H{jx-2}", "b")
     f.path(f"M{r2},404 H{jx-2}", "soft")
-    f.path(f"M{r2},502 H{jx-2}", "ink")
+    f.path(f"M{r2},486 H{jx-2}", "ink")
     # aftermath photo to judges, from the top
     f.path(f"M236,206 H{jx+jw-40} V{TOP-2}", "soft")
 
     # report
     px, pw = cols["rep"]
-    f.box(px, TOP, pw, 392, "model", "Verdict", "Claude",
+    f.box(px, TOP, pw, 376, "model", "Verdict", "Claude",
           ["*P*(A | *e*)", "or can't tell", "", "can't-tell rules", "fixed in code", "", "evidence trail", "for the adjuster"])
-    for y in (354, 502, 614):
+    for y in (345, 486, 598):
         f.path(f"M{jx+jw+2},{y} H{px-2}", "ink")
 
     # probe loop
-    f.path(f"M{px+pw/2},{TOP+394} V706 H{cx+225} V{452}", "ink")
+    f.path(f"M{px+pw/2},{TOP+378} V706 H{cx+225} V{452}", "ink")
     f.box(600, 676, 560, 60, "model", "Probe", "Claude", [], gid="probe")
     f.text(700, 716 - 6, "grey zone: next most discriminating rollout", "bbody")
 
