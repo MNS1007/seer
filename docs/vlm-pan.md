@@ -146,3 +146,15 @@ the calibration screen for the selected conditions.
 PAN clip, before any motion), so the model gets 8 extra sharp views of the scene in PAN's rendering but no predicted
 ending. Astra only, ns_w24 and w24, held-out. Labelled post-hoc. If sham recovers as much as V+P, the gain comes from
 extra images / scene reference, not from what PAN predicts.
+
+## Addendum 14:45: hard sets (each reported separately, never pooled with held-out)
+
+- Cache keys include the condition (`obst`, `hard`), so obstacle calls never reuse main-dataset entries with the same
+  case id; images are read from data/cases_obstacle/ (checked: the built image paths point there).
+- **Chain set** (data/cases_hard/, 2 pairs `_chain`, a moving black van makes a second impact in variant Y only): V on
+  astra, fable, carbon; PAN clips from the CARLA agent (runs/pan_hard/<pair>/R3van/, R3 + van sentence), the 4 lowest
+  seeds with both stories' clips present, no tracker filter; V+P and shuffled.
+- **Equal-travel set** (pre-registered now, before any call on it): 5 pairs `_eq3p0` (travel differs by at most 2.5 m
+  per car between X and Y). Same models, arms and clip rule (runs/pan_hard/<pair>/R3/). Metrics as for held-out, with
+  pair flips the key one; V-failure pairs reported as a subset, but all pairs are run.
+- **Post-hoc placebo `sham`** (14:35) result on held-out is reported with the main table.

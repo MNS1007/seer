@@ -29,6 +29,8 @@ OBST_CLIPS = env.RUNS / "vlm_pan_obstacle"  # vlm_pan.gen_obstacle: R3 + van sen
 HARD_CASES = CASES.parent / "cases_hard"
 HARD_CLIPS = env.RUNS / "pan_hard"  # CARLA agent's clips (R3 + moving-van sentence), arm dir R3van
 HARD_PAIRS = ["tbone_t10_j189a_v0_rB_chain", "leftturn_t10_j189b_v1_rB_chain"]
+EQ_PAIRS = ["tbone_t10_j189a_v0_rB_eq3p0", "tbone_t10_j189a_v2_rB_eq3p0", "tbone_t10_j189b_v0_rA_eq3p0",
+            "tbone_t10_j23a_v0_rA_eq3p0", "tbone_t10_j23a_v2_rA_eq3p0"]  # equal-travel set, reported separately
 OBST_PAIRS = ["tbone_t10_j189a_v0_rB", "tbone_t10_j189a_v2_rB", "tbone_t10_j189b_v2_rA"]
 OUT_JSON = Path(__file__).resolve().parents[1] / "docs" / "vlm-pan.json"
 
@@ -86,7 +88,7 @@ def pan_frames(pair, root=None):
         fr = {L: [last_frame(root / pair / "R3" / f"{L}_s{k}") for k in range(1, K + 1)] for L in "AB"}
         return {"seeds": list(range(1, K + 1)), **fr}
     if root == HARD_CLIPS:  # K lowest seeds with both stories' clips present (no tracker filter)
-        dd = root / pair / "R3van"
+        dd = root / pair / ("R3van" if (root / pair / "R3van").exists() else "R3")
         ok = sorted(k for k in range(1, 40) if all((dd / f"{L}_s{k}" / "output.mp4").exists() for L in "AB"))[:K]
         assert len(ok) == K, (pair, ok)
         return {"seeds": ok, **{L: [last_frame(dd / f"{L}_s{k}") for k in ok] for L in "AB"}}
@@ -523,8 +525,8 @@ if __name__ == "__main__":
             jobs += [(m, c, "both", pan, "obst") for m in ms for pan in (None, "P", "shuf") for c in cases_of(OBST_PAIRS)]
         jobs += [("carbon", c, "both", None, w) for w in SCREEN2 for c in cases_for(CALIB_PAIRS, w)]
         run_jobs(jobs)
-    elif cmd == "hard":
-        cs = cases_of(HARD_PAIRS)
+    elif cmd in ("hard", "eq"):
+        cs = cases_of(HARD_PAIRS if cmd == "hard" else EQ_PAIRS)
         pans = (None,) if len(sys.argv) < 3 else (None, "P", "shuf")
         ms = ("astra", "fable", "carbon")
         run_jobs([(m, c, "both", pan, "hard") for m in ms for pan in pans for c in cs])
@@ -533,7 +535,7 @@ if __name__ == "__main__":
                 r = load_all(m, cs, "both", pan, "hard")
                 if all(r.values()):
                     mm = metrics(r, cs)
-                    print("hard", m, pan or "V", {k: mm[k] for k in ("correct", "wrong", "decided", "pair_flips")}, mm["verdicts"])
+                    print(cmd, m, pan or "V", {k: mm[k] for k in ("correct", "wrong", "decided", "pair_flips")}, mm["verdicts"])
     elif cmd == "sham":
         run_jobs([(m, c, "both", "sham", w) for w in ("ns_w24", "w24") for m in ("astra",)
                   for c in cases_of(HELDOUT_PAIRS)], workers=8)
