@@ -2,6 +2,114 @@
 
 Status log (newest first). Final table and go/no-go at the end once runs finish.
 
+## 13:15 interim: clip budget moved to the oblique arm
+
+- Oblique re-render (integrator, VM): 22 of 25 pairs. Held-out on oblique = 9 of the frozen 11 (missing
+  tbone_t10_j23c_v0_rA: no matching spec; tbone_t10_j189a_v2_rB: car hidden at every framing); calibration = 13 of 14
+  (missing tbone_t10_j23c_v2_rA). Overhead results stay reported on the frozen 11; oblique on its 9; never pooled.
+- Arm **O1** = S1 wording with the camera sentences changed to a pole-mounted CCTV view (`PJ_VIEW=oblique`), K = 8
+  paired seeds, all 22 oblique pairs (352 clips, 4 Reactor sessions). The earlier 12 m oblique clips of
+  leftturn_t10_j532a_v0_rA were made from the old start frame; moved to runs/pan_judge_oblique_old12m/ and never mixed
+  (gen now refuses to reuse clips whose start frame hash changed).
+- R3 (rich captions, overhead) stopped at 179 clips (about 11 pairs at K = 8) to free Reactor sessions; reported with its n.
+- Sim ABC re-run on the oblique cases (they are re-simulated, rest poses differ by centimetres): runs/pan_judge/abc_oblique.json.
+
+## 13:10 interim: oblique view looks like the strongest PAN lever; please run the oblique re-render
+
+With car-size gates loosened for the oblique camera (`pan_judge/paths.py`; car bodies project wider on the ground
+plane; same tracker otherwise; stills still 1.3 m rest error), the one oblique pair (leftturn_t10_j532a_v0_rA, 12 m,
+30 deg, S1 wording adapted to "pole-mounted camera", 18 clips) scores:
+
+| Same pair | Clips | Valid % | Strict-valid % | Contact % | End err true / false (m) | Median-D flip | Votes (truth B) | Votes (truth A) |
+|---|---|---|---|---|---|---|---|---|
+| Overhead S1 | 20 | 95 | 55 | 85 | 7.16 / 7.75 | correct | A-B 1-8 (wrong way) | 5-4 |
+| Oblique S1 | 18 | 100 | 94 | 61 | 5.60 / 7.86 | correct | 3-5 | 7-1 (p = 0.035) |
+
+n = 1 pair, so an anecdote, but it is the first arm where the votes move with the truth instead of sticking to one
+story, and cars come to rest in frame (strict 94% vs 55%). **Request to the integrator:** run the 12:05 command on the
+VM (`CASES=~/seer_data/cases python3 rerender_oblique.py <pairs>`), ideally for the 11 held-out + 14 calibration pairs,
+rsync to data/cases_oblique/; I will generate and score them (budget is there).
+
+## 13:00 interim: PAN-alone results are final (S1 arm); fusion with R3 clips in progress
+
+**Held-out, PAN alone (S1, K = 10 paired seeds, 11 pairs, 219 clips; frozen rule):**
+
+| Arm (held-out) | Clips | Valid % | Strict-valid % | Contact % | Med end err true / false (m) | Pair flips | Wilson 95% | no flip / wrong flip |
+|---|---|---|---|---|---|---|---|---|
+| S1 median-D, valid (primary, frozen 11:50) | 219 | 91.3 | 53.4 | 80.8 | 7.63 / 7.80 | 3/11 | 0.10-0.57 | 8 / 0 |
+| S1 median-D, strict (post-hoc) | 219 | 91.3 | 53.4 | 80.8 | 5.90 / 5.29 | 5/11 | 0.21-0.72 | 6 / 0 |
+| S1 vote, sign p < 0.1, valid | 219 | | | | | 1/11 (10 can't tell) | 0.02-0.38 | 0 / 0 |
+| S1 vote, strict | 219 | | | | | 0/11 (11 can't tell) | 0.00-0.26 | 0 / 0 |
+| Sim-only ABC, eps 3 m (no clips) | 0 | | | | | 9/11 | 0.52-0.95 | 2 cases wrong (both sideswipe `_ty`) |
+
+Go bar (12:40): Wilson lower bound > 0.25 with zero wrong flips. **PAN alone misses it on every arm** (best: 0.21).
+PAN never flips wrong; its failure mode is "no flip": the same story's endings sit nearer the wreck area for both truths
+(e.g. tbone_t10_j189a_v0_rA: A wins 7-3 when B is true and 8-2 when A is true). Agreement does not mean correctness:
+held-out cases with 80-100% vote agreement had the right majority 5/5, but a pair's two cases share one bias, so the
+same strong agreement is right on one truth and wrong on the other.
+
+Seed vs story (all S1 seed pairs, n = 118): same seed, other story: median 1.9 m between endings (39 of 118 within
+1 m); same story, other seed: 5.0 m. The story text moves PAN's ending about a third as much as the seed does.
+
+Other arms on dev (3 pairs): E4 brake-to-stop (S1stop, 36 clips): strict-valid 78% (vs 50%), but flips 1/3 with 2 wrong
+cases; E5 chaining (S5chain, 41 clips; 3 orphaned specs lost to a killed process): valid 83%, flips 0/3, end error 12.5 m;
+S4 loop and S0 worse than S1 (lab numbers). E3 oblique (1 pair at 12 m / 30 deg, 18 clips): PAN renders it well (large
+cars, contact; frames in runs/pan_judge_oblique/leftturn_t10_j532a_v0_rA/S1/*/last_frame.png) but the overhead-tuned
+colour tracker is 0% valid on it (red car missing in >80% of frames: the far red car merges with red awnings at start),
+so oblique needs a tracker fix or a VLM ending reader before it can be scored. Re-render of 10 more pairs at the mast
+height is ready (12:05 note).
+
+## 12:50 plan change: decisions, not "can't tell" (split written before any calibration clip exists)
+
+Goal now: reliable calls with PAN integral, by fusing PAN evidence with the physics sim, tuned on a calibration set.
+
+**Split (fixed now, before generating or scoring any calibration clip):**
+- Dev (3, already used for tuning): leftturn_t10_j189a_v0_rA, tbone_t10_j23b_v0_rB, tbone_t10_j23a_v0_rA.
+- Calibration (14, new; tuning of features / thresholds / fusion weights): leftturn_t10_j189b_v0_rB,
+  leftturn_t10_j189b_v1_rB, leftturn_t10_j23a_v0_rA, leftturn_t10_j23a_v1_rA, leftturn_t10_j23a_v1_rB,
+  leftturn_t10_j532a_v1_rB, leftturn_t10_j532b_v0_rA, leftturn_t10_j532b_v1_rB, leftturn_t10_j719a_v0_rA,
+  leftturn_t10_j719a_v1_rB, leftturn_t10_j719b_v0_rA, leftturn_t10_j719b_v1_rB, tbone_t10_j23a_v2_rA,
+  tbone_t10_j23c_v2_rA. (Calibration is 12 left turns + 2 T-bones; no sideswipes left.)
+- Held-out (11, frozen at 11:50, report only): unchanged.
+- Excluded: sideswipe_t10_j10_v0_rA (separable: false).
+
+**Arm R3** = prompt lab's `rich` raw caption (`pan_prompts/builder.py`), K = 8 paired seeds per story on all 28
+pairs, then sequential top-ups of 4 paired seeds for undecided pairs up to K = 24.
+**Fusion** = log LR_sim (sim ABC acceptance ratio, story text only) + w * log LR_PAN (from paired-seed votes / D),
+w and the decision threshold chosen on dev + calibration for <= 10% error; reported on held-out only, as rows
+physics only / PAN only / PAN + physics with coverage, accuracy on decided and wrong count, plus the cases where PAN
+changed the call. Scoring runs on the Lambda VM (`pan_judge/vm_score.sh`).
+
+## 12:40 interim: go bar written down before the last held-out pairs are scored
+
+- **Go bar (fixed now):** PAN can be Seer's judge if, on held-out pairs with all S1 clips scored, either the S1 vote
+  arm or the frozen median-D rule reaches a pair-flip Wilson 95% lower bound above 0.25 (chance for a random picker is
+  25% per pair) with zero wrong flips. Otherwise no-go for PAN as the judge; PAN stays the visualiser.
+- New post-hoc filter `strict` (found by looking at a clip, aftermath-blind): both cars seen in the last 5 frames and
+  neither moved more than 0.5 m over the tail. Only 54% of held-out S1 clips pass it vs 92% "valid": in about 40% of
+  "valid" clips at least one car is still moving or has just left the frame at the end, so the tail pose is not a rest
+  pose. Reported next to the frozen rule, labelled post-hoc.
+- "Cases right" is not an accuracy: every no-flip pair scores 1 of 2 by construction.
+- Prompt-lab builder for the vote arm: its doc is interim with no chosen variant (rich arms 0/1-0/2 flips on dev);
+  not run, scoring backlog would not clear in time.
+
+## 12:30 interim: extra cars, robust tracker (rejected), partial vote results
+
+- **Extra cars do not invalidate seeds in this scorer.** Over the 242 clips scored by 12:20, 42 had a second
+  same-colour car-sized blob near the end (noted, not invalidating: the tracker follows the blob nearest our car's
+  previous pose and ignores the rest). All 30 invalid seeds were "car not visible at the end" (30) and/or "missing
+  in >30% of frames" (22): our car vanished, recoloured or left the frame.
+- Tried anyway: track-by-association with a gate that grows while the car is missing (`pan_judge/robust_track.py`).
+  Valid rate on the first dev pair's invalid seeds went 0/12 -> 10/12, but visual check of two rescued S1 endings
+  showed the blue car had really vanished and the tracker latched onto a shop awning / a crosswalk. Rejected; not used
+  in any row. Valid rate stays as measured by the frozen tracker.
+- Partial vote results (S1, K up to 10, 175 of 280 clips scored): dev 0/3 called (all can't tell);
+  held-out 1/7 correct flips called (leftturn_t10_j189a_v1_rA: 2-7 with B true, 7-2 with A true, p = 0.09 each),
+  6/7 can't tell, 0 wrong. Cases called: 4 of 14, all 4 right. Median-D rule (no gate): 3/7 held-out flips,
+  4 no-flip, 0 wrong.
+- S2 held-out generation dropped (S2's flips are inherited from the sim, per the zero-clip control; CPU for scoring
+  is the bottleneck). Remaining queue: S1 fill, E3 oblique (1 pair), E5 chain (dev), E4 fill (dev).
+
 ## 12:15 interim: self-consistency vote arm running (priority)
 
 - New arm (user request): S1 at K = 10 paired seeds (seed k used for story A and story B from the same start frame) on
