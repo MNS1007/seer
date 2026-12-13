@@ -2,6 +2,18 @@
 
 Status log (newest first). Final table and go/no-go at the end once runs finish.
 
+## 13:15 interim: clip budget moved to the oblique arm
+
+- Oblique re-render (integrator, VM): 22 of 25 pairs. Held-out on oblique = 9 of the frozen 11 (missing
+  tbone_t10_j23c_v0_rA: no matching spec; tbone_t10_j189a_v2_rB: car hidden at every framing); calibration = 13 of 14
+  (missing tbone_t10_j23c_v2_rA). Overhead results stay reported on the frozen 11; oblique on its 9; never pooled.
+- Arm **O1** = S1 wording with the camera sentences changed to a pole-mounted CCTV view (`PJ_VIEW=oblique`), K = 8
+  paired seeds, all 22 oblique pairs (352 clips, 4 Reactor sessions). The earlier 12 m oblique clips of
+  leftturn_t10_j532a_v0_rA were made from the old start frame; moved to runs/pan_judge_oblique_old12m/ and never mixed
+  (gen now refuses to reuse clips whose start frame hash changed).
+- R3 (rich captions, overhead) stopped at 179 clips (about 11 pairs at K = 8) to free Reactor sessions; reported with its n.
+- Sim ABC re-run on the oblique cases (they are re-simulated, rest poses differ by centimetres): runs/pan_judge/abc_oblique.json.
+
 ## 13:10 interim: oblique view looks like the strongest PAN lever; please run the oblique re-render
 
 With car-size gates loosened for the oblique camera (`pan_judge/paths.py`; car bodies project wider on the ground
