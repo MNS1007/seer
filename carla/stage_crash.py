@@ -6,9 +6,10 @@ SEED = int(sys.argv[2]) if len(sys.argv) > 2 else 0
 OUT = f"out/{KIND}_{SEED}"; os.makedirs(OUT, exist_ok=True); random.seed(SEED)
 DT = 0.05
 client = carla.Client("localhost", 2000); client.set_timeout(60)
+MAP = os.environ.get("MAP", "Town10HD_Opt"); JUNC = int(os.environ.get("JUNC", 0))
 world = client.get_world()
-if not world.get_map().name.endswith("Town03"):  # reloading kills other clients' sensors (live_view)
-    world = client.load_world("Town03")
+if not world.get_map().name.endswith(MAP):  # reloading kills other clients' sensors: restart live_view after
+    world = client.load_world(MAP)
 s = world.get_settings(); s.synchronous_mode = True; s.fixed_delta_seconds = DT
 s.substepping = True; s.max_substep_delta_time = 0.01; s.max_substeps = 10
 world.apply_settings(s)
@@ -21,7 +22,7 @@ def angdiff(a, b): d = abs(a - b) % 360; return min(d, 360 - d)
 juncs = {}
 for w in m.generate_waypoints(2.0):
     if w.is_junction: juncs[w.get_junction().id] = w.get_junction()
-pairs = None
+pairs, skip = None, JUNC  # JUNC=n skips the first n matching junctions
 for j in juncs.values():
     ents = [e for e, x in j.get_waypoints(carla.LaneType.Driving)]
     for a in ents:
@@ -32,6 +33,7 @@ for j in juncs.values():
             if KIND == "rearend": pairs = (j, a, a)
             if pairs: break
         if pairs: break
+    if pairs and skip > 0: pairs, skip = None, skip - 1; continue
     if pairs: break
 j, ea, eb = pairs
 c = j.bounding_box.location
@@ -47,7 +49,9 @@ if KIND == "rearend": vA, vB = 13.0, 3.0                          # A hits slow 
 # fixed CCTV-style camera: 10 m high, 25 m from junction centre, looking down 30 deg
 cam_bp = bp.find("sensor.camera.rgb")
 cam_bp.set_attribute("image_size_x", "1248"); cam_bp.set_attribute("image_size_y", "704"); cam_bp.set_attribute("fov", "90")
-cam_tf = carla.Transform(carla.Location(c.x - 25, c.y, 10), carla.Rotation(pitch=-30, yaw=0))
+# camera: high and close over the junction, looking down steeply, framed on the crossing
+CAM_BACK, CAM_Z, CAM_PITCH = float(os.environ.get("CAM_BACK", 14)), float(os.environ.get("CAM_Z", 18)), float(os.environ.get("CAM_PITCH", -55))
+cam_tf = carla.Transform(carla.Location(c.x - CAM_BACK, c.y, c.z + CAM_Z), carla.Rotation(pitch=CAM_PITCH, yaw=0))
 cam = world.spawn_actor(cam_bp, cam_tf)
 world.get_spectator().set_transform(cam_tf)  # live_view.py follows the spectator
 frames = {}
@@ -95,15 +99,17 @@ for i in range(int(40 / DT)):
     if still > int(2 / DT): break    # both at rest for 2 s
 
 world.tick()
-pre = hit_frame - int(1.5 / DT) if hit_frame else log[0]["frame"]
+pre = hit_frame - int(float(os.environ.get("PRE_S", 2.5)) / DT) if hit_frame else log[0]["frame"]
 for name, fr in (("pre_crash", pre), ("at_rest", log[-1]["frame"])):
     k = min(frames, key=lambda f: abs(f - fr)); frames[k].save_to_disk(f"{OUT}/{name}.png")
 for fr, img in sorted(frames.items()): img.save_to_disk(f"{OUT}/frames/{fr:08d}.png")
 gt = dict(kind=KIND, seed=SEED, vA=vA, vB=vB, hit_frame=hit_frame,
           impact_side=dict(A=ia, B=ib) if hit_frame else None, events=events[:10],
           rest=dict(A=log[-1]["A"], B=log[-1]["B"]), camera=dict(x=cam_tf.location.x, y=cam_tf.location.y,
-          z=10, pitch=-30, yaw=0, fov=90), flagged=any(abs(p[k]["roll"]) > 45 or p[k]["z"] > 3 for p in log for k in "AB"))
+          z=cam_tf.location.z, pitch=CAM_PITCH, yaw=0, fov=90), flagged=any(abs(p[k]["roll"]) > 45 or p[k]["z"] > 3 for p in log for k in "AB"))
 json.dump(dict(gt=gt, log=log), open(f"{OUT}/ground_truth.json", "w"))
 print(json.dumps(gt, indent=1))
-for a in sens + [cam, A, B]: a.destroy()
+for a in sens + [cam]: a.destroy()
+if os.environ.get("KEEP") != "1":  # KEEP=1 leaves the wreck in place for the live view
+    A.destroy(); B.destroy()
 s.synchronous_mode = False; world.apply_settings(s)
