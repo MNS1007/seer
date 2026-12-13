@@ -157,7 +157,8 @@ export const STEPS: { key: string; name: string; stages: string[]; plain: string
   { key: "simulate", name: "Simulate", stages: ["simulate", "simulate_submit", "simulate_done"], plain: "Replay each story in FastPAN2" },
   { key: "observe", name: "Observe", stages: ["observe"], plain: "Read where the cars ended up" },
   { key: "judge", name: "Judge", stages: ["judge", "probe"], plain: "Score the endings against the wreck" },
-  { key: "report", name: "Report", stages: ["report"], plain: "Write the verdict" },
+  { key: "corroborate", name: "Corroborate", stages: ["corroborate_physics", "corroborate_vlm"], plain: "Check with a physics sim and a VLM" },
+  { key: "report", name: "Report", stages: ["report", "verdict"], plain: "Write the verdict" },
 ];
 
 export function stepOf(stage: string | undefined): string {

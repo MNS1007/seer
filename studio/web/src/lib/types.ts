@@ -44,7 +44,19 @@ export interface EngineEvent {
 
 export interface ArmStats { a: number; n: number; valid: number }
 
+export type Side = "A" | "B";
+
+/** Engine v1: the witness (FastPAN2) is corroborated by a physics sim and a VLM. */
+export interface Corroboration {
+  physics?: { P_A?: number | null; log10_LR?: number | null; pick?: Side | null } | null;
+  vlm?: { pick?: Side | null; confidence?: number | null; reasoning?: string | null; model?: string | null } | null;
+  witness?: { votes_A?: number; votes_B?: number; pick_or_none?: Side | null } | null;
+  final?: Side | "refer" | null;
+  rule?: string | null;
+}
+
 export interface Verdict {
+  corroboration?: Corroboration | null;
   P_A?: number;
   interval?: [number, number];
   cant_tell?: boolean;
