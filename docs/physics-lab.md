@@ -9,6 +9,10 @@ Clips and per-clip scores are in `runs/physics_lab/` (gitignored). Date: 2026-12
   picks the true story on **22 of 24 held-out cases at eps = 3 m** (Wilson 90% of called cases 0.78 to 0.97),
   and 4 of 4 dev cases. Both misses are the two sideswipe `_ty` cases; one sideswipe pair is labelled
   `separable: false` by the dataset (rest poses of the two stories differ by under 3 m).
+  These numbers are from the 28 cases present at 11:10-11:25. The dataset has since grown to 58 cases; a rerun was cut
+  off after the first 32 (all left-turn cases in sort order, no sideswipes or T-bones yet): 32/32 correct at eps 1.5 m
+  and 3 m, 29/32 at 5 m (2 wrong, 1 tie). Rerun `python3 -m physics.run_lab abc --n 150` (about 20-40 min) for the
+  full 58-case figure.
 - **FastPAN2 alone does not reproduce where the cars end up.** For the true story, valid PAN endings land a median of
   6.6 to 13.7 m from the real rest positions (S0 to S4), against 2.7 m for the sim's typical draw. Valid true-story endings
   within 3 m of the real aftermath for both cars: S0 0/6, S1 1/21, S2 0/21, S4 2/7.
