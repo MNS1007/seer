@@ -6,7 +6,20 @@ Clips land in runs/physics_lab/<pair>/<strategy>/<story>_s<seed>/ so seeds alrea
 """
 import argparse
 
+from pan_judge import captions as PC
 from physics import run_lab as RL
+
+_orig_build = RL.build_caption
+
+
+def build_caption(case, strat, letter):
+    if strat in PC.BUILDERS:
+        c, s = PC.BUILDERS[strat](case, letter)
+        return c, s, {"lint": True, "outcome_caption": False}
+    return _orig_build(case, strat, letter)
+
+
+RL.build_caption = build_caption
 
 
 def main():
