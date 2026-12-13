@@ -10,9 +10,10 @@ start_frame_meta_from_case(meta, truth); it copies pre poses, pixel_to_ground, c
 else (never rest / impact / true story). Optional "scene_text" overrides the template layout sentence
 (e.g. a cached vision-LLM description of the start frame).
 
-Prompt-lab pick (docs/prompt-lab.md): BEST = variant "rich" in raw mode on the start frame zoomed with
-zoom_start_frame(factor 0.7), seeds screened for extra cars. What matters in "rich" is the sentence that the two
-paths reach one spot at one time (ablation "rich_nomeet" falls back to plain-prompt levels).
+Prompt-lab pick (docs/prompt-lab.md): BEST = variant "rich" in raw mode on the full start frame, 8 s, K >= 4 seeds,
+seeds with an extra car (pan_prompts.extras) dropped. What matters in "rich" is the sentence that the two paths reach
+one spot at one time (ablation "rich_nomeet" falls back to plain-prompt levels). zoom_start_frame() is optional: it
+looked better on dev but not on fresh held-out pairs, and cars travelling fast in parallel (sideswipe) leave the crop.
 
 Everything except `events` is byte-identical between story A and story B of one start frame.
 Story arms are linted for outcome words; variant "outcome" is the only one allowed to describe contact and
@@ -430,7 +431,7 @@ def events_physics(story, sfm, seconds, fine=False, outcome=False, compact=False
     return events
 
 
-BEST = {"variant": "rich", "prompt_mode": "raw", "zoom": 0.7, "seconds": 8}
+BEST = {"variant": "rich", "prompt_mode": "raw", "zoom": None, "seconds": 8, "screen_extra_cars": True}
 
 SCENE = {"rich_pos": "pos", "rich_none": "none", "rich_closed": "closed", "rich_subj": "subj"}
 NEG = " No other vehicles or people are on the road."
