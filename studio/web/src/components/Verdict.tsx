@@ -3,6 +3,8 @@ import { useRun } from "../lib/run";
 import { pct } from "../lib/api";
 import { baseP, beliefTrace, greyBand, isStory, withPrior, type TracePoint } from "../lib/clips";
 import { useWidth } from "../lib/hooks";
+import { corroborationOf } from "../lib/corroboration";
+import CorroborationRows from "./Corroboration";
 import s from "./Verdict.module.css";
 
 /** Belief meter: A-certain on the left, B-certain on the right; the needle sits at P(B). */
@@ -74,6 +76,7 @@ export default function VerdictPlate() {
   const cant = !!verdict?.cant_tell;
   const pick = p == null ? null : p >= 0.5 ? "A" : "B";
   const truth: string | undefined = run?.case?.meta?.true_story;
+  const corr = useMemo(() => corroborationOf(verdict, events), [verdict, events]);
 
   let big = "Waiting for replays";
   let sub = "Replays of both stories land here as they finish.";
@@ -93,6 +96,43 @@ export default function VerdictPlate() {
   const div = verdict?.divergence_p;
   const physics = verdict?.physics_judge?.line || verdict?.physics_judge?.summary
     || (verdict?.physics_judge?.prefilter ? (Object.values(verdict.physics_judge.prefilter).every(Boolean) ? "both stories possible" : "one story ruled out") : null);
+
+  const reveal = (seer: string | null, abstainText: string) => (
+    <div className={s.reveal}>
+      {!revealed ? (
+        <>
+          <button className="btn secondary" onClick={() => setRevealed(true)}>Reveal ground truth</button>
+          <p>Ask the room to pick A or B first.</p>
+        </>
+      ) : truth ? (
+        <>
+          <span className={`chip truth ${s.truthChip}`}><i className="sw truth" />Ground truth: story {truth}</span>
+          <p className={s.outcome}>{!verdict ? "Seer is still running." : !seer ? abstainText : seer === truth ? "Seer agreed." : "Seer was wrong."}</p>
+          <button className="btn quiet" onClick={() => setRevealed(false)}>Hide</button>
+        </>
+      ) : (
+        <>
+          <span className="chip">No ground truth for this case</span>
+          <button className="btn quiet" onClick={() => setRevealed(false)}>Hide</button>
+        </>
+      )}
+    </div>
+  );
+
+  if (corr) {
+    const fin = corr.final === "A" || corr.final === "B" ? corr.final : null;
+    const corrStatus = verdict ? `Finished after ${landed} replay${landed === 1 ? "" : "s"}` : statusText;
+    return (
+      <aside className={s.plate} aria-live="polite">
+        <div>
+          <div className={s.status}><i className={verdict ? s.done : s.live} aria-hidden="true" />{corrStatus}</div>
+          <p className={s.lede}>FastPAN2 replays each driver's story. A physics sim and a VLM check them against the wreck.</p>
+        </div>
+        <CorroborationRows c={corr} done={!!verdict} />
+        {reveal(fin, "Seer referred it to an adjuster.")}
+      </aside>
+    );
+  }
 
   return (
     <aside className={s.plate} aria-live="polite">
@@ -121,25 +161,7 @@ export default function VerdictPlate() {
           <span>{Math.round(prior * 100)}%</span>
         </dd>
       </dl>
-      <div className={s.reveal}>
-        {!revealed ? (
-          <>
-            <button className="btn secondary" onClick={() => setRevealed(true)}>Reveal ground truth</button>
-            <p>Ask the room to pick A or B first.</p>
-          </>
-        ) : truth ? (
-          <>
-            <span className={`chip truth ${s.truthChip}`}><i className="sw truth" />Ground truth: story {truth}</span>
-            <p className={s.outcome}>{!verdict ? "Seer is still running." : cant ? "Seer abstained." : pick === truth ? "Seer agreed." : "Seer was wrong."}</p>
-            <button className="btn quiet" onClick={() => setRevealed(false)}>Hide</button>
-          </>
-        ) : (
-          <>
-            <span className="chip">No ground truth for this case</span>
-            <button className="btn quiet" onClick={() => setRevealed(false)}>Hide</button>
-          </>
-        )}
-      </div>
+      {reveal(cant ? null : pick, "Seer abstained.")}
     </aside>
   );
 }

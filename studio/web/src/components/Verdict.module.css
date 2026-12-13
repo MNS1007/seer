@@ -52,3 +52,4 @@
   animation: reveal var(--t-reveal) var(--ease-out); }
 .outcome { color: var(--text) !important; font-weight: var(--w-semi); }
 @keyframes reveal { from { opacity: 0; } to { opacity: 1; } }
+.lede { color: var(--text-soft); line-height: 1.4; margin-top: 10px; max-width: 40ch; }
