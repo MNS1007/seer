@@ -2,6 +2,59 @@
 
 Status log (newest first). Final table and go/no-go at the end once runs finish.
 
+## FINAL (13:50): summary, recommendation, reproduce
+
+**Recommendation: no-go for PAN as the judge or auditor. Physics (sim ABC) decides; a VLM reading the aftermath is
+the better check; PAN supplies the rendered video of each story.**
+Held-out = the frozen 11 overhead pairs (22 cases); oblique = 9 of them. Chance per pair = 25%. Clips used: 961 of
+1200 (592 overhead, 352 oblique plus 17 old oblique that are not used).
+
+| Arm (held-out) | Clips | Valid % | Strict % | Contact % | Med end err true / false (m) | Pair flips (Wilson 95%) | Wrong flips |
+|---|---|---|---|---|---|---|---|
+| Sim-only ABC eps 3 (no video) | 0 | | | | | 9/11 (0.52-0.95) | 0 (2 cases wrong) |
+| S1 overhead K=10, median-D, valid (frozen rule) | 219 | 91.3 | 53.4 | 80.8 | 7.63 / 7.80 | 3/11 (0.10-0.57) | 0 |
+| S1 overhead, strict (post-hoc) | 219 | 91.3 | 53.4 | 80.8 | 5.90 / 5.29 | 5/11 (0.21-0.72) | 0 |
+| S1 overhead vote (sign p<0.1) | 219 | | | | | 1/11 (0.02-0.38), 10 can't tell | 0 |
+| R3 rich overhead K=8 (complete pairs) | 80 | 87.5 | 67.5 | 91.2 | 5.22 / 8.40 | 3/5 (0.23-0.88) | 0 |
+| O1 oblique K=8 (9 pairs, 8 complete) | 130 | 90.0 | 67.7 | 70.0 | 9.14 / 9.11 | 1/8 (0.02-0.47) | 0 |
+| VLM alone (other agent; each of 3 models) | 0 | | | | | 11/11 | 0 |
+| Dev only: E4 brake-to-stop S1stop | 36 | | 78 | | | 1/3 (2 cases wrong) | |
+| Dev only: E5 chaining S5chain | 41 | 82.9 | 43.9 | | ~12.5 | 0/3 | |
+
+- Fusion (13:36): PAN changes the physics call only on cases physics ties, and there it follows its story bias.
+- Auditor (13:40): the PAN rule chosen on dev+cal catches 0 of 2 physics errors. PAN's margin does not separate
+  physics-right from physics-wrong cases.
+- Head-to-head (13:45): each VLM auditor catches 2 of 2 errors and flags 0 correct calls.
+- Why PAN fails as a judge: same seed, other story moves the ending 1.9 m; same story, other seed moves it 5.0 m
+  (ratio 0.37). The seed dominates the story, and the residual story effect is a fixed preference, not one that
+  follows the truth.
+- Best held-out clips (lowest end distance to truth): runs/physics_lab/leftturn_t10_j189a_v1_rA/S1/B_s8 (D 0.36) and
+  .../S1/A_s2 (D 0.40), the one pair that flips. Full list: docs/pan-judge.json `best_clips_heldout`.
+- Oblique (E3): re-render done by the integrator for 22 of 25 pairs. The tracker works on it with looser size gates:
+  15 of 16 overlays sit on the right car (runs/pan_judge/oblique_track_check*.png). It does not improve decisions.
+  The selection of the view leaked from held-out pair j532a.
+- Rejected: robust_track (false re-acquisitions); the E2 best-of-K picker (never beat plain valid).
+
+**Reproduce** (from the repo root; scoring offloaded to the Lambda VM by `pan_judge/vm_score.sh`; never copy .env):
+```
+python3 -m pan_judge.e1                                                     # E1 on existing clips
+python3 -m pan_judge.gen --pairs <held-out + dev pairs> --strategies S1 --k 10 --budget 680
+python3 -m pan_judge.gen --pairs <28 pairs> --strategies R3 --k 8 --budget 1150 --workers 3
+python3 -m pan_judge.chain --pairs <dev pairs>                              # E5
+PJ_CASES=$PWD/../../../data/cases_oblique PJ_LAB=<runs>/pan_judge_oblique PJ_VIEW=oblique \
+  python3 -m pan_judge.gen --pairs <22 oblique pairs> --strategies S1 --k 8 --budget 450 --workers 4
+pan_judge/vm_score.sh physics_lab 24 ; pan_judge/vm_score.sh pan_judge_oblique 12
+# sim ABC on the VM: PJ_CASES=<cases> python3 -m pan_judge.abc_all --n 300 --workers 28 --out <abc json>
+python3 -m pan_judge.extras_run --root <lab> --strategies R3                # extra-car screen (Gemini key)
+python3 -m pan_judge.report                                                 # docs/pan-judge.json
+PJ_CASES=<cases_oblique> PJ_ABC=<abc_oblique.json> python3 -m pan_judge.report --root <oblique lab> --out docs/pan-judge-oblique.json
+python3 -m pan_judge.fuse --strategy R3 ; python3 -m pan_judge.fuse --strategy S1 --out docs/pan-judge-fusion-s1.json
+python3 -m pan_judge.audit ; python3 -m pan_judge.audit_vlm
+python3 -m pan_judge.sensitivity ; python3 -m pan_judge.overlay_check 1 out.png
+```
+CARLA oblique re-render (integrator only, CARLA VM): `CASES=~/seer_data/cases python3 carla/rerender_oblique.py <pairs>`,
+then rsync to data/cases_oblique/. This is done; j23c pairs and tbone_t10_j189a_v2_rB failed.
+
 ## 13:45 head-to-head (protocol: 13:39 note): physics + VLM beats physics + PAN outright
 
 Held-out overhead, the frozen 22 cases. VLM verdicts are read-only from the VLM agent's docs/vlm-baseline.json
