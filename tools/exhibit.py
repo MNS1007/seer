@@ -332,7 +332,7 @@ def physics_note(phys):
 def card_corroboration(run, out):
     im, d = canvas()
     d.text((M, 70), "Corroboration", font=head(64), fill=INK)
-    d.text((M, 154), "FastPAN2 alone never decides. A physics sim and a vision-language model check both accounts.",
+    d.text((M, 154), "Three independent checks. Seer gives a verdict only when all three pick the same account.",
            font=body(28), fill=SOFT)
     c = (run["verdict"] or {}).get("corroboration")
     if not isinstance(c, dict):
@@ -342,7 +342,7 @@ def card_corroboration(run, out):
         im.save(out)
         return
     side = lambda x: x if x in ("A", "B") else None
-    x1, y = M + 320, 340
+    x1, y = M + 320, 290
     rowf, labf, notef = body(40, 600), body(30, 600), body(26)
 
     def row(label, sub, pick, main, note=None):
@@ -357,8 +357,17 @@ def card_corroboration(run, out):
         d.text((x, y), main, font=rowf, fill=COL[pick] if pick else INK)
         if note:
             d.text((x1, y + 60), ellipsize(note, notef, W - M - x1), font=notef, fill=SOFT)
-        y += 150
+        y += 140
 
+    wit = c.get("witness") or {}
+    wpick = side(wit.get("pick_or_none"))
+    md = wit.get("median_D") or {}
+    if wpick and md.get("A") is not None and md.get("B") is not None:
+        other = "B" if wpick == "A" else "A"
+        row("Witness", "FastPAN2 replays", wpick, f"Story {wpick}",
+            f"Story {wpick}'s replays end {md[wpick]:.1f} m from the wreck, story {other}'s {md[other]:.1f} m (median).")
+    else:
+        row("Witness", "FastPAN2 replays", wpick, f"Story {wpick}" if wpick else "No call")
     phys = c.get("physics") or {}
     pa = phys.get("P_A")
     ppick = side(phys.get("pick")) or (None if pa is None else ("A" if pa >= 0.5 else "B"))
@@ -385,7 +394,7 @@ def card_corroboration(run, out):
     else:
         d.text((x1, y - 6), "Verdict pending", font=head(60), fill=SOFT)
     if side(fin):
-        rule = ("The physics sim and the VLM agree on this account." if ppick == vpick == fin else
+        rule = ("The witness, the physics sim and the VLM all pick this account." if wpick == ppick == vpick == fin else
                 "Verdict as recorded by Seer.")
     elif fin == "refer":
         rule = "The checks do not agree on one account, so a person should look."
