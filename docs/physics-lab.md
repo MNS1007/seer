@@ -66,7 +66,7 @@ was measured, not that the collision is physical. S2/S3 captions describe the si
 | Check | Result |
 |---|---|
 | Exact CARLA speeds, 3 old `carla_out` T-bones, constant speed then braking | median rest error 1.6 m, heading 17 deg (mu = 1.0, e = 0.1, mu_c = 0.6 picked on these 3 runs: in-sample) |
-| Typical draw of the true story's prior, 28 contract cases (set at 11:07) | median rest error 2.7 m, heading 9 deg; same draws are 7.1 m from the false story's rest |
+| Typical draw of the true story's prior, 58 contract cases | median rest error 2.5 m, heading 8 deg; same draws are 6.9 m from the false story's rest |
 | ABC, 150 draws per story, accept if both cars within eps | eps 1.5 m: 22/24 held-out (1 wrong, 1 no call); eps 3 m: 22/24 (2 wrong); eps 5 m: 20/24 (3 wrong, 1 no call) |
 
 Priors (in `physics/abc.py`, from story text only): narrated speeds +-15-20%, start pose +-0.5 m / 5 deg, runner

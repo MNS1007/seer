@@ -1,13 +1,13 @@
 {
- "generated": "2026-12-13 11:44",
- "clips_used": 80,
+ "generated": "2026-12-13 12:07",
+ "clips_used": 276,
  "budget": 120,
  "sim_validation": {
   "exact_speeds_median_pos_m": 1.5789277951628147,
   "exact_speeds_median_heading_deg": 16.510950503045848,
-  "story_medoid_median_pos_m": 2.668608635365379,
-  "story_medoid_median_heading_deg": 9.132125254876527,
-  "story_medoid_median_pos_m_vs_false_rest": 7.100949715988708,
+  "story_medoid_median_pos_m": 2.5105127168500245,
+  "story_medoid_median_heading_deg": 8.456207837817388,
+  "story_medoid_median_pos_m_vs_false_rest": 6.912832857137679,
   "params": "mu=1.0 e=0.1 mu_c=0.6 yaw_k=1.2 picked on the 3 carla_out runs (in-sample); story priors in abc.py"
  },
  "abc": {
