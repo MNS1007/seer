@@ -89,10 +89,11 @@ def main():
                                               for d in Path(a.root, p, "S1").glob("*/output.mp4")))
     for p in incomplete:  # a pair enters the table only when every S1 clip it has is scored
         sep.pop(p)
-    split = {p: c["tx"]["split"] for p, c in sep.items()}
+    from pan_judge.fuse import CAL, DEV, HELD  # the fixed split (docs/pan-judge.md, 11:50 and 12:50)
+    split = {p: ("dev" if p in DEV else "heldout" if p in HELD else "cal" if p in CAL else None) for p in sep}
     simc = sim_control(a.root, sep)
     rows = []
-    for sp in ("dev", "heldout"):
+    for sp in ("dev", "cal", "heldout"):
         cl = {p: v for p, v in clips.items() if split.get(p) == sp}
         cs = {p: v for p, v in sep.items() if split.get(p) == sp}
         arms = ARMS + [("S2sim", "valid")]
@@ -110,7 +111,7 @@ def main():
                 r.update(split=sp, arm=f"{strat} valid seed-paired (E6)")
                 rows.append(r)
     votes = {}
-    for sp in ("dev", "heldout"):
+    for sp in ("dev", "cal", "heldout"):
         cl = {p: v for p, v in clips.items() if split.get(p) == sp}
         cs = {p: v for p, v in sep.items() if split.get(p) == sp}
         for strat, mode in (("S1", "valid"), ("S1", "strict"), ("S2", "valid"), ("S1stop", "valid"), ("S5chain", "valid")):

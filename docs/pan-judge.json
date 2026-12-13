@@ -5733,11 +5733,33 @@
    "contact_pct": null,
    "median_err_true_m": null,
    "median_err_false_m": null,
-   "flips_correct": 10,
-   "pairs": 12,
+   "flips_correct": 1,
+   "pairs": 1,
    "wilson95": [
-    0.552,
-    0.953
+    0.207,
+    1.0
+   ],
+   "cases_correct": null,
+   "cases_called": null,
+   "no_call": null,
+   "no_flip": null,
+   "wrong_flip": null,
+   "strategies": [],
+   "split": "cal"
+  },
+  {
+   "arm": "Sim-only ABC (eps 3.0 m, no video)",
+   "feature": "-",
+   "clips": 0,
+   "valid_pct": null,
+   "contact_pct": null,
+   "median_err_true_m": null,
+   "median_err_false_m": null,
+   "flips_correct": 9,
+   "pairs": 11,
+   "wilson95": [
+    0.523,
+    0.949
    ],
    "cases_correct": null,
    "cases_called": null,
