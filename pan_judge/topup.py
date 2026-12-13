@@ -34,7 +34,10 @@ def main():
     ap.add_argument("--cap", type=int, default=24)
     ap.add_argument("--budget", type=int, default=1150)
     ap.add_argument("--dry", action="store_true")
+    ap.add_argument("--workers", type=int, default=3)
     a = ap.parse_args()
+    from concurrent.futures import ThreadPoolExecutor
+    RL.ThreadPoolExecutor = lambda max_workers=3: ThreadPoolExecutor(max_workers=a.workers)
     groups = {}
     for pid in a.pairs:
         n, ns, k, und, r = state(pid, a.strategy)
