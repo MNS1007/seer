@@ -3,6 +3,46 @@
 Status log (newest first). Numbers live in `docs/steering.json`; per-step logs are in
 `runs/steering/<pair>/<arm>/<story>_s<seed>/events.jsonl`.
 
+## 13:32 final: held-out (3 frozen pairs = 6 cases, K = 10), V0 vs V0r only (the steered arm failed the gate)
+
+Held-out pairs are the first three on the frozen list in `docs/pan-judge.md`: tbone_t10_j189a_v0_rA,
+leftturn_t10_j532a_v0_rA and tbone_t10_j23c_v0_rA.
+
+| Arm | Videos | Tracker-valid | Extra car | Vanished | Contact | End err true / false (m) | Votes correct / wrong / abstain | Cases decided | Wrong calls | Pair flips (median rule) |
+|---|---|---|---|---|---|---|---|---|---|---|
+| V0 | 60 | 57/60 | 10/60 | 3/60 | 56/60 | 4.88 / 8.72 | 35 / 19 / 6 | 2/6 | 0 | 2/3 |
+| **V0r** | 60 | **59/60** | **5/60** | **1/60** | 56/60 | 4.76 / 8.83 | 37 / 21 / 2 | **3/6** | **0** | 2/3 |
+
+Per case (true-story votes : false-story votes):
+
+| Case | V0 | V0r |
+|---|---|---|
+| leftturn_j532a tx | 3:7 | 3:7 |
+| leftturn_j532a ty | 6:4 | 6:4 |
+| tbone_j189a tx | 7:2, called | 8:2, called |
+| tbone_j189a ty | 6:3 | 5:5 |
+| tbone_j23c tx | 7:1, called | 8:1, called |
+| tbone_j23c ty | 6:2 | 7:2, called |
+
+The re-roll is not free of noise. On tbone_j189a ty, replacing two invalid seeds turned 6:3 into 5:5.
+
+## Recommendation
+
+1. **Don't use the closed loop for the judge.** On dev at K = 10, steering (kr) decided 1/4 cases against V0's 3/4,
+   and its votes were 24/40 correct against 33/38. The template-only control (krt) did just as badly, so the loop
+   structure is the cause, not the LLM. Steering does make cars follow their claimed paths a little better before
+   contact (1.59 m against 1.83 m). The cost is the post-contact slide, and the slide is where the stories separate.
+2. **Use V0r for the judge.** It is V0 plus a tracker-only validity re-roll: re-roll with seed+1000 if a car is lost or
+   duplicated, up to 2 times, with the same rule for both stories and no position criterion. Results:
+   - dev: 40/40 valid, 3/4 decided, 0 wrong.
+   - held-out: 59/60 valid, 3/6 decided (V0: 2/6), 0 wrong.
+   - cost: about 12% more clips.
+   It does not catch white or grey extra cars, because the tracker is colour-based. An observer check for those is the
+   next cheap add.
+3. **Never use a scene-only final clip.** It makes PAN drive the cars through each other and off the frame.
+
+Budget used: 322 of 450 Reactor clips and 147 of 200 LLM calls.
+
 ## 13:25 dev result at K = 10 (matched seeds 1-10, 2 dev pairs = 4 cases): steering does not help separation
 
 Votes are per case. Each seed votes for the story whose ending is closer to that case's aftermath (playbook D, valid
@@ -43,7 +83,7 @@ Why it fails (contact sheet `docs/steering.png`, bottom block: tbone seed 2, row
   the tracker only checks blue and red blobs.
 - **Adherence before the gate does improve: 1.59 m against 1.83 m for V0.** The template-only control gets the same
   1.59 m, so the gain comes from re-anchoring each step on tracked poses, not from Carbon or Astra. Compare V1c2p5 and
-  V2, which share the same step-0 clip and have no steered step: 2.24 m. Astra had 0 of 41 notes rejected by the lint.
+  V2, which share the same step-0 clip and have no steered step: 2.24 m. No Astra note was rejected by the lint (0 rejections in the kr logs).
 - **The neutral final clip (V1c1p0, V1c2p5) is the worst arm.** Told nothing about motion, PAN drives the cars through
   each other and off the frame (top block of the sheet).
 
