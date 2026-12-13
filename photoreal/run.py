@@ -122,6 +122,16 @@ def score_one(d):
     try:
         sp = json.loads((d / "spec.json").read_text())
         pid = sp["pair_id"]
+        src = Path(sp.get("reused_from", "/nonexistent")) / "ending.json"
+        if src.exists():  # same clip, already scored by physics.run_lab with the same tracker + metrics
+            j = json.loads(src.read_text())
+            out = {"arm": sp["arm"], "strategy": sp["arm"], "story": sp["story"], "seed": sp["seed"],
+                   "rewrite_status": sp.get("rewrite_status"), "ending": j["ending"], "physics": j["physics"],
+                   "n_frames": j.get("n_frames"), "scored_by": str(src)}
+            (d / "ending.json").write_text(json.dumps(out, indent=1))
+            if (src.parent / "track.json").exists() and not (d / "track.json").exists():
+                os.link(src.parent / "track.json", d / "track.json")
+            return str(d), bool(j["ending"]["valid"]), None
         case = load_case(f"{pid}_tx")
         Hm, (dims, ms) = case["truth"]["pixel_to_ground"], dims_masses(case)
         frames, fps = T.read_frames(d / "output.mp4")
@@ -142,39 +152,108 @@ def score_one(d):
 def cmd_score(a):
     todo = [str(p.parent) for p in sorted(CLIPS.glob("*/*/*/output.mp4"))
             if a.force or not (p.parent / "ending.json").exists()]
+    todo.sort(key=lambda d: "/O-S1/" not in d)  # reused (already scored) clips first
     with ProcessPoolExecutor(a.workers) as ex:
         for d, v, err in ex.map(score_one, todo):
             print(Path(d).relative_to(CLIPS), "valid" if v else "-", err or "", flush=True)
 
 
-def table():
+ARMS = ("O-S1", "P-S1", "P-cctv", "O-cctv")
+
+
+def paired_clips():
+    """Keep only (pair, story, seed) triples that exist in every arm that has clips, so arms compare like for like."""
     from pan_judge import score as PS
     clips = PS.load_clips(CLIPS)
+    arms = [a for a in ARMS if any(by.get(a) for by in clips.values())]
+    keys = None
+    for a in arms:
+        k = {(p, c["story"], c["seed"]) for p, by in clips.items() for c in by.get(a, [])}
+        keys = k if keys is None else keys & k
+    out = {p: {a: [c for c in by.get(a, []) if (p, c["story"], c["seed"]) in keys] for a in arms} for p, by in clips.items()}
+    return out, arms, len(keys or ())
+
+
+def detection(dirs):
+    """Tracker coverage per arm from track.json: frame-0 found rate and fraction of frames found, per car."""
+    f0, frac = {"A": [], "B": []}, {"A": [], "B": []}
+    for d in dirs:
+        tp = Path(d) / "track.json"
+        if not tp.exists():
+            continue
+        fr = json.loads(tp.read_text()).get("frames", [])
+        if not fr:
+            continue
+        for k in "AB":
+            f0[k].append(fr[0].get(k) is not None)
+            frac[k].append(np.mean([f.get(k) is not None for f in fr]))
+    r = lambda v: round(100 * float(np.mean(v)), 1) if v else None
+    return {"frame0_found_pct": {k: r(f0[k]) for k in "AB"}, "frames_found_pct": {k: r(frac[k]) for k in "AB"}}
+
+
+def paired_deltas(clips, arm, base="O-S1"):
+    """Same pair/story/seed, arm vs base: contact both ways and the end error (m, max over cars) to the true aftermath."""
+    from pan_judge import score as PS
+    out = {"n": 0, "contact_gain": 0, "contact_loss": 0, "both_valid": 0, "err_base": [], "err_arm": []}
+    for p, by in clips.items():
+        cases = PS.load_pair_cases(p)
+        b = {(c["story"], c["seed"]): c for c in by.get(base, [])}
+        for c in by.get(arm, []):
+            o = b.get((c["story"], c["seed"]))
+            if not o:
+                continue
+            out["n"] += 1
+            out["contact_gain"] += c["contact"] and not o["contact"]
+            out["contact_loss"] += o["contact"] and not c["contact"]
+            if c["valid"] and o["valid"]:
+                out["both_valid"] += 1
+                for cs in cases.values():
+                    if cs["true_story"] != c["story"]:
+                        continue
+                    e = lambda x: max(math.hypot(x[k]["x"] - cs["rest"][k]["x"], x[k]["y"] - cs["rest"][k]["y"]) for k in "AB")
+                    out["err_base"].append(e(o)); out["err_arm"].append(e(c))
+    eb, ea = np.array(out.pop("err_base")), np.array(out.pop("err_arm"))
+    out["true_story_end_err_m"] = {"n": int(len(eb)), "median_base": round(float(np.median(eb)), 2) if len(eb) else None,
+                                   "median_arm": round(float(np.median(ea)), 2) if len(ea) else None,
+                                   "arm_closer": int((ea < eb).sum()), "median_diff_arm_minus_base": round(float(np.median(ea - eb)), 2) if len(eb) else None}
+    return out
+
+
+def table():
+    from pan_judge import score as PS
+    clips, arms, nkeys = paired_clips()
     rows = {}
     for split, pids in (("dev", DEV), ("heldout", HELDOUT), ("all", PAIRS)):
         cases = {p: PS.load_pair_cases(p) for p in pids}
-        for arm in ("O-S1", "P-S1", "P-cctv", "O-cctv"):
+        for arm in arms:
             by = {p: clips[p] for p in pids if p in clips and clips[p].get(arm)}
             if not by:
                 continue
             r = PS.summarize(by, cases, [arm], feature="full", agg="median", mode="valid")
             r2 = PS.summarize(by, cases, [arm], feature="disp", agg="median", mode="valid")
             r["secondary_disp_flips"] = f"{r2['flips_correct']}/{r2['pairs']}"
+            r["tracker"] = detection([c["dir"] for p in by for c in by[p][arm]])
+            if arm != "O-S1":
+                r["paired_vs_O-S1"] = paired_deltas(by, arm)
             rows[(split, arm)] = r
-    return rows
+    return rows, nkeys
 
 
 def cmd_report(a):
-    rows = table()
+    rows, nkeys = table()
+    print(f"{nkeys} (pair, story, seed) triples present in every arm")
     print("| split | arm | clips | valid % | contact % | median err true (m) | false (m) | flips (full) | no call | wrong | flips (disp) |")
     print("|---|---|---|---|---|---|---|---|---|---|---|")
     for (split, arm), r in rows.items():
         print(f"| {split} | {arm} | {r['clips']} | {r['valid_pct']} | {r['contact_pct']} | {r['median_err_true_m']} | "
               f"{r['median_err_false_m']} | {r['flips_correct']}/{r['pairs']} | {r['no_call']} | {r['wrong_flip']} | {r['secondary_disp_flips']} |")
+    for (split, arm), r in rows.items():
+        if split == "all":
+            print(arm, "tracker", json.dumps(r["tracker"]), "paired", json.dumps(r.get("paired_vs_O-S1")))
     frames = {p: json.loads((PR / f"{p}_tx" / "photoreal.json").read_text())["validation"] for p in PAIRS}
     out = {"pairs": {"dev": DEV, "heldout": HELDOUT}, "seconds": SECONDS, "prompt_mode": "raw",
            "rule": "pan_judge frozen rule: feature full, median, tracker-valid clips, min 2 valid per story",
-           "frames": frames, "rows": [{"split": s, "arm": a_, **r} for (s, a_), r in rows.items()]}
+           "frames": frames, "paired_triples": nkeys, "rows": [{"split": s, "arm": a_, **r} for (s, a_), r in rows.items()]}
     DOCS.mkdir(exist_ok=True)
     (DOCS / "photoreal.json").write_text(json.dumps(out, indent=1, default=lambda x: x.item() if hasattr(x, "item") else str(x)))
 
