@@ -37,6 +37,21 @@ def load_clips(pid):
     return out
 
 
+FIXED = Path("/Users/mns/developer/pan2-setup/runs/physics_lab")
+
+
+def load_fixed(pid, strat):
+    """Control: earlier fixed-caption clips (one parameter setting per story, seeds only) under the same ABC rule."""
+    out = []
+    for d in sorted((FIXED / pid / strat).glob("[AB]_s*")):
+        if not (d / "ending.json").exists():
+            continue
+        s = json.loads((d / "spec.json").read_text())
+        out.append({"dir": d, "story": s["story"], "draw": 0, "seed": s["request"]["input"]["seed"], "gen_ok": True,
+                    "spec": s, "e": json.loads((d / "ending.json").read_text())})
+    return out
+
+
 def dist(c, cid):
     """Max per-car end distance (m) to case cid's rest, or None if invalid."""
     e = c["e"]
@@ -113,6 +128,9 @@ ARMS = {"eps3 (primary)": dict(eps=3.0), "eps5": dict(eps=5.0), "kernel3": dict(
         "eps3 valid-only": dict(eps=3.0, valid_only=True), "eps3 extra-car screened": dict(eps=3.0, screen=True)}
 
 
+EXTRA = ["sim", "fused (sim + PAN-ABC eps3)", "fixed R3 eps3", "fixed S1 eps3"]
+
+
 def pair_report(pid, sims):
     clips = load_clips(pid)
     cases = sorted(p.name for p in CASES.iterdir() if p.name.startswith(pid + "_t"))
@@ -135,8 +153,13 @@ def pair_report(pid, sims):
             cr["sim"] = {"log10_LR": s, "call": call(s)}
             f = s + cr["eps3 (primary)"]["log10_LR"]
             cr["fused (sim + PAN-ABC eps3)"] = {"log10_LR": f, "call": call(f)}
+        for strat in ("R3", "S1"):
+            fx = load_fixed(pid, strat)
+            if fx:
+                cr[f"fixed {strat} eps3"] = case_lr(fx, cid, 3.0)
+                cr[f"fixed {strat} eps3"]["call"] = call(cr[f"fixed {strat} eps3"]["log10_LR"])
         row["cases"][cid] = cr
-    for arm in list(ARMS) + ["sim", "fused (sim + PAN-ABC eps3)"]:
+    for arm in list(ARMS) + EXTRA:
         cs = [cr for cr in row["cases"].values() if arm in cr]
         if len(cs) != 2:
             continue
@@ -223,7 +246,7 @@ def main():
             print(f"{r['pair']} | {r['per_story_n']['A']}/{r['per_story_n']['B']} | {r['valid_rate']:.2f} | "
                   f"{r['contact_rate']:.2f} | {cs} | {fl}")
         summ = {}
-        for arm in list(ARMS) + ["sim", "fused (sim + PAN-ABC eps3)"]:
+        for arm in list(ARMS) + EXTRA:
             A = [r["arms"][arm] for r in complete if arm in r["arms"]]
             summ[arm] = {"pairs": len(A), "flips": sum(x["flip"] for x in A), "decided": sum(x["decided"] for x in A),
                          "right": sum(x["right"] for x in A), "wrong": sum(x["wrong"] for x in A)}
