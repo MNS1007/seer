@@ -2,7 +2,7 @@
 
 Status log (newest first). Final table and go/no-go at the end once runs finish.
 
-## 14:25 PAN as auditor (no new clips): it catches nothing it was chosen to catch; the one "catch" is bias
+## 13:40 PAN as auditor (no new clips): it catches nothing it was chosen to catch; the one "catch" is bias
 
 Physics = sim ABC eps 3 m. Full table: `python3 -m pan_judge.audit` -> docs/pan-judge-audit.json.
 Tune = dev + calibration. On tune, physics makes **0 errors** (34/34 overhead, 26/26 oblique), so the rule can only
@@ -38,7 +38,7 @@ Flag variant (PAN has no call -> flag): it catches the 2 errors on every rule, b
 
 **Verdict:** as an auditor of the physics verdict, PAN adds no measurable value on this data.
 
-## 14:12 protocol (written before any auditor or VLM result was seen): PAN-as-auditor and PAN vs VLM head-to-head
+## 13:39 protocol (written before any auditor or VLM result was seen): PAN-as-auditor and PAN vs VLM head-to-head
 
 - Physics verdict: sim ABC at eps 3 m, t = 0 (the tuned physics arm; sign of log((accA+1)/(accB+1)), tie = no verdict).
 - Auditor rule (identical for every auditor): the physics verdict stands if the auditor's per-case call agrees.
@@ -57,7 +57,7 @@ Flag variant (PAN has no call -> flag): it catches the 2 errors on every rule, b
 - Code: `python3 -m pan_judge.audit` (PAN) and `python3 -m pan_judge.audit_vlm` (head-to-head). Outputs go to
   docs/pan-judge-audit.json.
 
-## 14:00 GO/NO-GO (interim table): NO-GO for PAN as the judge; physics decides, PAN does not add reliably
+## 13:36 GO/NO-GO (the 14:00 interim table): NO-GO for PAN as the judge; physics decides, PAN does not add reliably
 
 Split frozen at 12:50 (dev 3 / calibration 14 / held-out 11). All tuning on dev+cal; numbers below are held-out only.
 Overhead = the frozen 11 held-out pairs; oblique = the 9 of them the re-render produced (never pooled). Chance per
