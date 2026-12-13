@@ -485,11 +485,14 @@ if __name__ == "__main__":
         screen()
     elif cmd == "all":  # one pool for everything left (keeps upload bandwidth sane)
         jobs = []
-        for m in ("astra", "fable", "carbon"):
-            for cname, mode, w in conditions():
-                for pan in (None, "P", "shuf"):
-                    jobs += [(m, c, mode, pan, w) for c in cases_for(HELDOUT_PAIRS, w)]
-            jobs += [(m, c, "both", pan, "obst") for pan in (None, "P", "shuf") for c in cases_of(OBST_PAIRS)]
+        order = ["ns_w24", "ns_crop", "lowres_w24", "full", "after_only"]  # selected degradations first
+        conds = sorted(conditions(), key=lambda t: order.index(t[0]) if t[0] in order else 99)
+        for ms in (("astra", "fable"), ("carbon",)):
+            for cname, mode, w in conds:
+                for m in ms:
+                    for pan in (None, "P", "shuf"):
+                        jobs += [(m, c, mode, pan, w) for c in cases_for(HELDOUT_PAIRS, w)]
+            jobs += [(m, c, "both", pan, "obst") for m in ms for pan in (None, "P", "shuf") for c in cases_of(OBST_PAIRS)]
         jobs += [("carbon", c, "both", None, w) for w in SCREEN2 for c in cases_for(CALIB_PAIRS, w)]
         run_jobs(jobs)
     elif cmd == "carbon":  # Gemini back after the 402 outage: calibration screen + held-out + obstacle for carbon
