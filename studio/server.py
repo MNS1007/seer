@@ -987,7 +987,21 @@ def _observer(m: dict, case_dir: str):
 
 
 def _original_clip(d: Path, story: str, ref: dict, case: str, run: str) -> Optional[dict]:
-    """The story's replay the Case page shows large: matching, else valid, else any clip with a video."""
+    """The story's replay the Case page shows large: the valid first-roll replay at the median distance to the wreck,
+    else matching, else valid, else any clip with a video."""
+    typical = []
+    for cdir in sorted((d / "clips").glob(f"{story}_s*")):
+        end = read_json(cdir / "ending.json", {}) or {}
+        if (cdir / "output.mp4").exists() and not end.get("reroll_of") and isinstance(end.get("D"), (int, float)) \
+                and (end.get("w") or end.get("bucket") == "scorable"):
+            typical.append((end["D"], cdir, end))
+    if typical:
+        typical.sort(key=lambda t: t[0])
+        _, cdir, end = typical[(len(typical) - 1) // 2]
+        m, per = _metres(end, ref)
+        return {"name": cdir.name, "clip_url": url(cdir / "output.mp4"), "last_frame_url": url(cdir / "last_frame.png"),
+                "distance_m": m, "per_car_m": per, "bucket": end.get("bucket"), "D": end.get("D"),
+                "seconds": (read_json(cdir / "spec.json", {}) or {}).get("seconds")}
     rank = {"match": 0, "valid": 1, "warn": 2}
     best = None
     for cdir in sorted((d / "clips").glob(f"{story}_s*")):
