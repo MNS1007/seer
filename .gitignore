@@ -8,3 +8,4 @@ research/
 PLAYBOOK.md
 *.mp4
 data/
+.claude/
