@@ -1,0 +1,7405 @@
+{
+ "rows": [
+  {
+   "strategies": [
+    "S0"
+   ],
+   "feature": "full",
+   "agg": "median",
+   "mode": "valid",
+   "clips": 12,
+   "valid_pct": 50.0,
+   "contact_pct": 16.7,
+   "strict_pct": 0.0,
+   "median_err_true_m": 21.41,
+   "median_err_false_m": 23.03,
+   "flips_correct": 0,
+   "pairs": 2,
+   "wilson95": [
+    0.0,
+    0.658
+   ],
+   "no_call": 1,
+   "wrong_flip": 0,
+   "no_flip": 1,
+   "cases_correct": 1,
+   "cases_called": 2,
+   "per_pair": [
+    {
+     "n": {
+      "A": 1,
+      "B": 0
+     },
+     "cases": {},
+     "outcome": "no call",
+     "pair_id": "leftturn_t10_j189a_v0_rA"
+    },
+    {
+     "n": {
+      "A": 3,
+      "B": 2
+     },
+     "cases": {
+      "tbone_t10_j23b_v0_rB_tx": {
+       "true": "A",
+       "pick": "A",
+       "score": {
+        "A": 21.87006685238179,
+        "B": 48.7701825315782
+       },
+       "correct": true,
+       "median_true": 21.87006685238179,
+       "median_false": 48.7701825315782,
+       "perm_p": 0.20719820044988752
+      },
+      "tbone_t10_j23b_v0_rB_ty": {
+       "true": "B",
+       "pick": "A",
+       "score": {
+        "A": 55.218507105013536,
+        "B": 59.60744431374039
+       },
+       "correct": false,
+       "median_true": 59.60744431374039,
+       "median_false": 55.218507105013536,
+       "perm_p": 0.7923019245188703
+      }
+     },
+     "outcome": "no flip",
+     "pair_id": "tbone_t10_j23b_v0_rB"
+    }
+   ],
+   "split": "dev",
+   "arm": "S0 valid"
+  },
+  {
+   "strategies": [
+    "S0"
+   ],
+   "feature": "disp",
+   "agg": "median",
+   "mode": "valid",
+   "clips": 12,
+   "valid_pct": 50.0,
+   "contact_pct": 16.7,
+   "strict_pct": 0.0,
+   "median_err_true_m": 21.41,
+   "median_err_false_m": 23.03,
+   "flips_correct": 1,
+   "pairs": 2,
+   "wilson95": [
+    0.095,
+    0.905
+   ],
+   "no_call": 1,
+   "wrong_flip": 0,
+   "no_flip": 0,
+   "cases_correct": 2,
+   "cases_called": 2,
+   "per_pair": [
+    {
+     "n": {
+      "A": 1,
+      "B": 0
+     },
+     "cases": {},
+     "outcome": "no call",
+     "pair_id": "leftturn_t10_j189a_v0_rA"
+    },
+    {
+     "n": {
+      "A": 3,
+      "B": 2
+     },
+     "cases": {
+      "tbone_t10_j23b_v0_rB_tx": {
+       "true": "A",
+       "pick": "A",
+       "score": {
+        "A": 0.9823097543823538,
+        "B": 1.4761559201003225
+       },
+       "correct": true,
+       "median_true": 0.9823097543823538,
+       "median_false": 1.4761559201003225,
+       "perm_p": 0.20719820044988752
+      },
+      "tbone_t10_j23b_v0_rB_ty": {
+       "true": "B",
+       "pick": "B",
+       "score": {
+        "A": 6.753264159808618,
+        "B": 5.551801481021359
+       },
+       "correct": true,
+       "median_true": 5.551801481021359,
+       "median_false": 6.753264159808618,
+       "perm_p": 0.09597600599850037
+      }
+     },
+     "outcome": "correct flip",
+     "pair_id": "tbone_t10_j23b_v0_rB"
+    }
+   ],
+   "split": "dev",
+   "arm": "S0 valid"
+  },
+  {
+   "strategies": [
+    "S1"
+   ],
+   "feature": "full",
+   "agg": "median",
+   "mode": "valid",
+   "clips": 60,
+   "valid_pct": 90.0,
+   "contact_pct": 83.3,
+   "strict_pct": 50.0,
+   "median_err_true_m": 7.64,
+   "median_err_false_m": 7.76,
+   "flips_correct": 0,
+   "pairs": 3,
+   "wilson95": [
+    0.0,
+    0.562
+   ],
+   "no_call": 0,
+   "wrong_flip": 0,
+   "no_flip": 3,
+   "cases_correct": 3,
+   "cases_called": 6,
+   "per_pair": [
+    {
+     "n": {
+      "A": 10,
+      "B": 5
+     },
+     "cases": {
+      "leftturn_t10_j189a_v0_rA_tx": {
+       "true": "B",
+       "pick": "B",
+       "score": {
+        "A": 7.204375574928901,
+        "B": 7.0883626828681034
+       },
+       "correct": true,
+       "median_true": 7.0883626828681034,
+       "median_false": 7.204375574928901,
+       "perm_p": 0.575106223444139
+      },
+      "leftturn_t10_j189a_v0_rA_ty": {
+       "true": "A",
+       "pick": "B",
+       "score": {
+        "A": 10.301051219036422,
+        "B": 9.660224370023775
+       },
+       "correct": false,
+       "median_true": 10.301051219036422,
+       "median_false": 9.660224370023775,
+       "perm_p": 0.5268682829292677
+      }
+     },
+     "outcome": "no flip",
+     "pair_id": "leftturn_t10_j189a_v0_rA"
+    },
+    {
+     "n": {
+      "A": 10,
+      "B": 10
+     },
+     "cases": {
+      "tbone_t10_j23a_v0_rA_tx": {
+       "true": "B",
+       "pick": "A",
+       "score": {
+        "A": 3.525525563676873,
+        "B": 4.802111741076622
+       },
+       "correct": false,
+       "median_true": 4.802111741076622,
+       "median_false": 3.525525563676873,
+       "perm_p": 0.7893026743314171
+      },
+      "tbone_t10_j23a_v0_rA_ty": {
+       "true": "A",
+       "pick": "A",
+       "score": {
+        "A": 11.55631917953399,
+        "B": 19.308820681757297
+       },
+       "correct": true,
+       "median_true": 11.55631917953399,
+       "median_false": 19.308820681757297,
+       "perm_p": 0.029242689327668082
+      }
+     },
+     "outcome": "no flip",
+     "pair_id": "tbone_t10_j23a_v0_rA"
+    },
+    {
+     "n": {
+      "A": 9,
+      "B": 10
+     },
+     "cases": {
+      "tbone_t10_j23b_v0_rB_tx": {
+       "true": "A",
+       "pick": "B",
+       "score": {
+        "A": 4.389181245600675,
+        "B": 2.920485165164927
+       },
+       "correct": false,
+       "median_true": 4.389181245600675,
+       "median_false": 2.920485165164927,
+       "perm_p": 0.7560609847538116
+      },
+      "tbone_t10_j23b_v0_rB_ty": {
+       "true": "B",
+       "pick": "B",
+       "score": {
+        "A": 16.087239454105717,
+        "B": 11.720239564498668
+       },
+       "correct": true,
+       "median_true": 11.720239564498668,
+       "median_false": 16.087239454105717,
+       "perm_p": 0.1184703824043989
+      }
+     },
+     "outcome": "no flip",
+     "pair_id": "tbone_t10_j23b_v0_rB"
+    }
+   ],
+   "split": "dev",
+   "arm": "S1 valid"
+  },
+  {
+   "strategies": [
+    "S1"
+   ],
+   "feature": "disp",
+   "agg": "median",
+   "mode": "valid",
+   "clips": 60,
+   "valid_pct": 90.0,
+   "contact_pct": 83.3,
+   "strict_pct": 50.0,
+   "median_err_true_m": 7.64,
+   "median_err_false_m": 7.76,
+   "flips_correct": 1,
+   "pairs": 3,
+   "wilson95": [
+    0.061,
+    0.792
+   ],
+   "no_call": 0,
+   "wrong_flip": 0,
+   "no_flip": 2,
+   "cases_correct": 4,
+   "cases_called": 6,
+   "per_pair": [
+    {
+     "n": {
+      "A": 10,
+      "B": 5
+     },
+     "cases": {
+      "leftturn_t10_j189a_v0_rA_tx": {
+       "true": "B",
+       "pick": "B",
+       "score": {
+        "A": 0.23018258051727625,
+        "B": 0.18909733715644117
+       },
+       "correct": true,
+       "median_true": 0.18909733715644117,
+       "median_false": 0.23018258051727625,
+       "perm_p": 0.30017495626093477
+      },
+      "leftturn_t10_j189a_v0_rA_ty": {
+       "true": "A",
+       "pick": "A",
+       "score": {
+        "A": 2.4306464283628086,
+        "B": 2.7537588179257395
+       },
+       "correct": true,
+       "median_true": 2.4306464283628086,
+       "median_false": 2.7537588179257395,
+       "perm_p": 0.4173956510872282
+      }
+     },
+     "outcome": "correct flip",
+     "pair_id": "leftturn_t10_j189a_v0_rA"
+    },
+    {
+     "n": {
+      "A": 10,
+      "B": 10
+     },
+     "cases": {
+      "tbone_t10_j23a_v0_rA_tx": {
+       "true": "B",
+       "pick": "A",
+       "score": {
+        "A": 0.043372816701372066,
+        "B": 0.1688209046313777
+       },
+       "correct": false,
+       "median_true": 0.1688209046313777,
+       "median_false": 0.043372816701372066,
+       "perm_p": 0.9545113721569608
+      },
+      "tbone_t10_j23a_v0_rA_ty": {
+       "true": "A",
+       "pick": "A",
+       "score": {
+        "A": 1.7067914655989018,
+        "B": 3.6080741271154806
+       },
+       "correct": true,
+       "median_true": 1.7067914655989018,
+       "median_false": 3.6080741271154806,
+       "perm_p": 0.012246938265433641
+      }
+     },
+     "outcome": "no flip",
+     "pair_id": "tbone_t10_j23a_v0_rA"
+    },
+    {
+     "n": {
+      "A": 9,
+      "B": 10
+     },
+     "cases": {
+      "tbone_t10_j23b_v0_rB_tx": {
+       "true": "A",
+       "pick": "B",
+       "score": {
+        "A": 0.12144960347698765,
+        "B": 0.12121374217943054
+       },
+       "correct": false,
+       "median_true": 0.12144960347698765,
+       "median_false": 0.12121374217943054,
+       "perm_p": 0.5108722819295176
+      },
+      "tbone_t10_j23b_v0_rB_ty": {
+       "true": "B",
+       "pick": "B",
+       "score": {
+        "A": 3.5813325138155125,
+        "B": 1.9452753957136675
+       },
+       "correct": true,
+       "median_true": 1.9452753957136675,
+       "median_false": 3.5813325138155125,
+       "perm_p": 0.04223944013996501
+      }
+     },
+     "outcome": "no flip",
+     "pair_id": "tbone_t10_j23b_v0_rB"
+    }
+   ],
+   "split": "dev",
+   "arm": "S1 valid"
+  },
+  {
+   "strategies": [
+    "S1"
+   ],
+   "feature": "full",
+   "agg": "median",
+   "mode": "strict",
+   "clips": 60,
+   "valid_pct": 90.0,
+   "contact_pct": 83.3,
+   "strict_pct": 50.0,
+   "median_err_true_m": 8.12,
+   "median_err_false_m": 5.83,
+   "flips_correct": 0,
+   "pairs": 3,
+   "wilson95": [
+    0.0,
+    0.562
+   ],
+   "no_call": 0,
+   "wrong_flip": 0,
+   "no_flip": 3,
+   "cases_correct": 3,
+   "cases_called": 6,
+   "per_pair": [
+    {
+     "n": {
+      "A": 7,
+      "B": 3
+     },
+     "cases": {
+      "leftturn_t10_j189a_v0_rA_tx": {
+       "true": "B",
+       "pick": "B",
+       "score": {
+        "A": 7.547377478023139,
+        "B": 7.068771904325804
+       },
+       "correct": true,
+       "median_true": 7.068771904325804,
+       "median_false": 7.547377478023139,
+       "perm_p": 0.3661584603849038
+      },
+      "leftturn_t10_j189a_v0_rA_ty": {
+       "true": "A",
+       "pick": "B",
+       "score": {
+        "A": 11.48385275871772,
+        "B": 9.660224370023775
+       },
+       "correct": false,
+       "median_true": 11.48385275871772,
+       "median_false": 9.660224370023775,
+       "perm_p": 0.6360909772556861
+      }
+     },
+     "outcome": "no flip",
+     "pair_id": "leftturn_t10_j189a_v0_rA"
+    },
+    {
+     "n": {
+      "A": 8,
+      "B": 2
+     },
+     "cases": {
+      "tbone_t10_j23a_v0_rA_tx": {
+       "true": "B",
+       "pick": "A",
+       "score": {
+        "A": 1.7006967804942892,
+        "B": 1.7904520974611242
+       },
+       "correct": false,
+       "median_true": 1.7904520974611242,
+       "median_false": 1.7006967804942892,
+       "perm_p": 0.38240439890027494
+      },
+      "tbone_t10_j23a_v0_rA_ty": {
+       "true": "A",
+       "pick": "A",
+       "score": {
+        "A": 12.216367765516319,
+        "B": 14.899050045144705
+       },
+       "correct": true,
+       "median_true": 12.216367765516319,
+       "median_false": 14.899050045144705,
+       "perm_p": 0.43964008997750564
+      }
+     },
+     "outcome": "no flip",
+     "pair_id": "tbone_t10_j23a_v0_rA"
+    },
+    {
+     "n": {
+      "A": 4,
+      "B": 6
+     },
+     "cases": {
+      "tbone_t10_j23b_v0_rB_tx": {
+       "true": "A",
+       "pick": "B",
+       "score": {
+        "A": 2.9910813984346536,
+        "B": 2.314547586591072
+       },
+       "correct": false,
+       "median_true": 2.9910813984346536,
+       "median_false": 2.314547586591072,
+       "perm_p": 0.6215946013496626
+      },
+      "tbone_t10_j23b_v0_rB_ty": {
+       "true": "B",
+       "pick": "B",
+       "score": {
+        "A": 15.10506547157977,
+        "B": 11.084272338416866
+       },
+       "correct": true,
+       "median_true": 11.084272338416866,
+       "median_false": 15.10506547157977,
+       "perm_p": 0.22494376405898525
+      }
+     },
+     "outcome": "no flip",
+     "pair_id": "tbone_t10_j23b_v0_rB"
+    }
+   ],
+   "split": "dev",
+   "arm": "S1 strict"
+  },
+  {
+   "strategies": [
+    "S1"
+   ],
+   "feature": "disp",
+   "agg": "median",
+   "mode": "strict",
+   "clips": 60,
+   "valid_pct": 90.0,
+   "contact_pct": 83.3,
+   "strict_pct": 50.0,
+   "median_err_true_m": 8.12,
+   "median_err_false_m": 5.83,
+   "flips_correct": 2,
+   "pairs": 3,
+   "wilson95": [
+    0.208,
+    0.939
+   ],
+   "no_call": 0,
+   "wrong_flip": 0,
+   "no_flip": 1,
+   "cases_correct": 5,
+   "cases_called": 6,
+   "per_pair": [
+    {
+     "n": {
+      "A": 7,
+      "B": 3
+     },
+     "cases": {
+      "leftturn_t10_j189a_v0_rA_tx": {
+       "true": "B",
+       "pick": "B",
+       "score": {
+        "A": 0.22229709163685119,
+        "B": 0.1723906932815938
+       },
+       "correct": true,
+       "median_true": 0.1723906932815938,
+       "median_false": 0.22229709163685119,
+       "perm_p": 0.5001249687578105
+      },
+      "leftturn_t10_j189a_v0_rA_ty": {
+       "true": "A",
+       "pick": "A",
+       "score": {
+        "A": 2.4872647140695494,
+        "B": 2.7537588179257395
+       },
+       "correct": true,
+       "median_true": 2.4872647140695494,
+       "median_false": 2.7537588179257395,
+       "perm_p": 0.49537615596100976
+      }
+     },
+     "outcome": "correct flip",
+     "pair_id": "leftturn_t10_j189a_v0_rA"
+    },
+    {
+     "n": {
+      "A": 8,
+      "B": 2
+     },
+     "cases": {
+      "tbone_t10_j23a_v0_rA_tx": {
+       "true": "B",
+       "pick": "B",
+       "score": {
+        "A": 0.043372816701372066,
+        "B": 0.01865088747052842
+       },
+       "correct": true,
+       "median_true": 0.01865088747052842,
+       "median_false": 0.043372816701372066,
+       "perm_p": 0.22319420144963759
+      },
+      "tbone_t10_j23a_v0_rA_ty": {
+       "true": "A",
+       "pick": "B",
+       "score": {
+        "A": 1.8254012684275194,
+        "B": 1.7910674486956744
+       },
+       "correct": false,
+       "median_true": 1.8254012684275194,
+       "median_false": 1.7910674486956744,
+       "perm_p": 0.6938265433641589
+      }
+     },
+     "outcome": "no flip",
+     "pair_id": "tbone_t10_j23a_v0_rA"
+    },
+    {
+     "n": {
+      "A": 4,
+      "B": 6
+     },
+     "cases": {
+      "tbone_t10_j23b_v0_rB_tx": {
+       "true": "A",
+       "pick": "A",
+       "score": {
+        "A": 0.03984715928302375,
+        "B": 0.08775662098402298
+       },
+       "correct": true,
+       "median_true": 0.03984715928302375,
+       "median_false": 0.08775662098402298,
+       "perm_p": 0.13621594601349662
+      },
+      "tbone_t10_j23b_v0_rB_ty": {
+       "true": "B",
+       "pick": "B",
+       "score": {
+        "A": 3.7093054045692395,
+        "B": 1.825160023184496
+       },
+       "correct": true,
+       "median_true": 1.825160023184496,
+       "median_false": 3.7093054045692395,
+       "perm_p": 0.019745063734066485
+      }
+     },
+     "outcome": "correct flip",
+     "pair_id": "tbone_t10_j23b_v0_rB"
+    }
+   ],
+   "split": "dev",
+   "arm": "S1 strict"
+  },
+  {
+   "strategies": [
+    "S1"
+   ],
+   "feature": "full",
+   "agg": "median",
+   "mode": "pick",
+   "clips": 60,
+   "valid_pct": 90.0,
+   "contact_pct": 83.3,
+   "strict_pct": 50.0,
+   "median_err_true_m": 7.35,
+   "median_err_false_m": 7.54,
+   "flips_correct": 2,
+   "pairs": 3,
+   "wilson95": [
+    0.208,
+    0.939
+   ],
+   "no_call": 0,
+   "wrong_flip": 0,
+   "no_flip": 1,
+   "cases_correct": 5,
+   "cases_called": 6,
+   "per_pair": [
+    {
+     "n": {
+      "A": 9,
+      "B": 4
+     },
+     "cases": {
+      "leftturn_t10_j189a_v0_rA_tx": {
+       "true": "B",
+       "pick": "B",
+       "score": {
+        "A": 7.547377478023139,
+        "B": 7.078567293596954
+       },
+       "correct": true,
+       "median_true": 7.078567293596954,
+       "median_false": 7.547377478023139,
+       "perm_p": 0.36265933516620846
+      },
+      "leftturn_t10_j189a_v0_rA_ty": {
+       "true": "A",
+       "pick": "B",
+       "score": {
+        "A": 11.472149795801787,
+        "B": 8.039695474793849
+       },
+       "correct": false,
+       "median_true": 11.472149795801787,
+       "median_false": 8.039695474793849,
+       "perm_p": 0.7908022994251437
+      }
+     },
+     "outcome": "no flip",
+     "pair_id": "leftturn_t10_j189a_v0_rA"
+    },
+    {
+     "n": {
+      "A": 7,
+      "B": 7
+     },
+     "cases": {
+      "tbone_t10_j23a_v0_rA_tx": {
+       "true": "B",
+       "pick": "B",
+       "score": {
+        "A": 5.044183931322021,
+        "B": 3.31550874133507
+       },
+       "correct": true,
+       "median_true": 3.31550874133507,
+       "median_false": 5.044183931322021,
+       "perm_p": 0.393151712071982
+      },
+      "tbone_t10_j23a_v0_rA_ty": {
+       "true": "A",
+       "pick": "A",
+       "score": {
+        "A": 10.975373557705772,
+        "B": 16.149381871760184
+       },
+       "correct": true,
+       "median_true": 10.975373557705772,
+       "median_false": 16.149381871760184,
+       "perm_p": 0.04223944013996501
+      }
+     },
+     "outcome": "correct flip",
+     "pair_id": "tbone_t10_j23a_v0_rA"
+    },
+    {
+     "n": {
+      "A": 6,
+      "B": 8
+     },
+     "cases": {
+      "tbone_t10_j23b_v0_rB_tx": {
+       "true": "A",
+       "pick": "A",
+       "score": {
+        "A": 2.7591944154741146,
+        "B": 3.53070508341039
+       },
+       "correct": true,
+       "median_true": 2.7591944154741146,
+       "median_false": 3.53070508341039,
+       "perm_p": 0.40814796300924766
+      },
+      "tbone_t10_j23b_v0_rB_ty": {
+       "true": "B",
+       "pick": "B",
+       "score": {
+        "A": 15.10506547157977,
+        "B": 10.435681723023345
+       },
+       "correct": true,
+       "median_true": 10.435681723023345,
+       "median_false": 15.10506547157977,
+       "perm_p": 0.29592601849537614
+      }
+     },
+     "outcome": "correct flip",
+     "pair_id": "tbone_t10_j23b_v0_rB"
+    }
+   ],
+   "split": "dev",
+   "arm": "S1 pick"
+  },
+  {
+   "strategies": [
+    "S1"
+   ],
+   "feature": "disp",
+   "agg": "median",
+   "mode": "pick",
+   "clips": 60,
+   "valid_pct": 90.0,
+   "contact_pct": 83.3,
+   "strict_pct": 50.0,
+   "median_err_true_m": 7.35,
+   "median_err_false_m": 7.54,
+   "flips_correct": 1,
+   "pairs": 3,
+   "wilson95": [
+    0.061,
+    0.792
+   ],
+   "no_call": 0,
+   "wrong_flip": 0,
+   "no_flip": 2,
+   "cases_correct": 4,
+   "cases_called": 6,
+   "per_pair": [
+    {
+     "n": {
+      "A": 9,
+      "B": 4
+     },
+     "cases": {
+      "leftturn_t10_j189a_v0_rA_tx": {
+       "true": "B",
+       "pick": "B",
+       "score": {
+        "A": 0.23806806939770128,
+        "B": 0.18074401521901748
+       },
+       "correct": true,
+       "median_true": 0.18074401521901748,
+       "median_false": 0.23806806939770128,
+       "perm_p": 0.19670082479380155
+      },
+      "leftturn_t10_j189a_v0_rA_ty": {
+       "true": "A",
+       "pick": "B",
+       "score": {
+        "A": 2.4872647140695494,
+        "B": 2.451139481030192
+       },
+       "correct": false,
+       "median_true": 2.4872647140695494,
+       "median_false": 2.451139481030192,
+       "perm_p": 0.5563609097725568
+      }
+     },
+     "outcome": "no flip",
+     "pair_id": "leftturn_t10_j189a_v0_rA"
+    },
+    {
+     "n": {
+      "A": 7,
+      "B": 7
+     },
+     "cases": {
+      "tbone_t10_j23a_v0_rA_tx": {
+       "true": "B",
+       "pick": "A",
+       "score": {
+        "A": 0.05005964941351642,
+        "B": 0.10646437284506546
+       },
+       "correct": false,
+       "median_true": 0.10646437284506546,
+       "median_false": 0.05005964941351642,
+       "perm_p": 0.8835291177205699
+      },
+      "tbone_t10_j23a_v0_rA_ty": {
+       "true": "A",
+       "pick": "A",
+       "score": {
+        "A": 1.8345221589073608,
+        "B": 2.4795093753885187
+       },
+       "correct": true,
+       "median_true": 1.8345221589073608,
+       "median_false": 2.4795093753885187,
+       "perm_p": 0.15721069732566859
+      }
+     },
+     "outcome": "no flip",
+     "pair_id": "tbone_t10_j23a_v0_rA"
+    },
+    {
+     "n": {
+      "A": 6,
+      "B": 8
+     },
+     "cases": {
+      "tbone_t10_j23b_v0_rB_tx": {
+       "true": "A",
+       "pick": "A",
+       "score": {
+        "A": 0.0610123859530646,
+        "B": 0.1413162909106605
+       },
+       "correct": true,
+       "median_true": 0.0610123859530646,
+       "median_false": 0.1413162909106605,
+       "perm_p": 0.10147463134216446
+      },
+      "tbone_t10_j23b_v0_rB_ty": {
+       "true": "B",
+       "pick": "B",
+       "score": {
+        "A": 3.347634309727524,
+        "B": 1.643577718886503
+       },
+       "correct": true,
+       "median_true": 1.643577718886503,
+       "median_false": 3.347634309727524,
+       "perm_p": 0.09047738065483629
+      }
+     },
+     "outcome": "correct flip",
+     "pair_id": "tbone_t10_j23b_v0_rB"
+    }
+   ],
+   "split": "dev",
+   "arm": "S1 pick"
+  },
+  {
+   "strategies": [
+    "S2"
+   ],
+   "feature": "full",
+   "agg": "median",
+   "mode": "valid",
+   "clips": 24,
+   "valid_pct": 87.5,
+   "contact_pct": 95.8,
+   "strict_pct": 58.3,
+   "median_err_true_m": 9.31,
+   "median_err_false_m": 10.29,
+   "flips_correct": 2,
+   "pairs": 2,
+   "wilson95": [
+    0.342,
+    1.0
+   ],
+   "no_call": 0,
+   "wrong_flip": 0,
+   "no_flip": 0,
+   "cases_correct": 4,
+   "cases_called": 4,
+   "per_pair": [
+    {
+     "n": {
+      "A": 5,
+      "B": 6
+     },
+     "cases": {
+      "leftturn_t10_j189a_v0_rA_tx": {
+       "true": "B",
+       "pick": "B",
+       "score": {
+        "A": 12.787090229757156,
+        "B": 12.183690255841348
+       },
+       "correct": true,
+       "median_true": 12.183690255841348,
+       "median_false": 12.787090229757156,
+       "perm_p": 0.430142464383904
+      },
+      "leftturn_t10_j189a_v0_rA_ty": {
+       "true": "A",
+       "pick": "A",
+       "score": {
+        "A": 10.3699530901573,
+        "B": 10.717361205936243
+       },
+       "correct": true,
+       "median_true": 10.3699530901573,
+       "median_false": 10.717361205936243,
+       "perm_p": 0.5631092226943264
+      }
+     },
+     "outcome": "correct flip",
+     "pair_id": "leftturn_t10_j189a_v0_rA"
+    },
+    {
+     "n": {
+      "A": 5,
+      "B": 5
+     },
+     "cases": {
+      "tbone_t10_j23b_v0_rB_tx": {
+       "true": "A",
+       "pick": "A",
+       "score": {
+        "A": 7.223250457579834,
+        "B": 15.871724417670496
+       },
+       "correct": true,
+       "median_true": 7.223250457579834,
+       "median_false": 15.871724417670496,
+       "perm_p": 0.16970757310672333
+      },
+      "tbone_t10_j23b_v0_rB_ty": {
+       "true": "B",
+       "pick": "B",
+       "score": {
+        "A": 20.75369915377204,
+        "B": 11.775414201098599
+       },
+       "correct": true,
+       "median_true": 11.775414201098599,
+       "median_false": 20.75369915377204,
+       "perm_p": 0.02749312671832042
+      }
+     },
+     "outcome": "correct flip",
+     "pair_id": "tbone_t10_j23b_v0_rB"
+    }
+   ],
+   "split": "dev",
+   "arm": "S2 valid"
+  },
+  {
+   "strategies": [
+    "S2"
+   ],
+   "feature": "disp",
+   "agg": "median",
+   "mode": "valid",
+   "clips": 24,
+   "valid_pct": 87.5,
+   "contact_pct": 95.8,
+   "strict_pct": 58.3,
+   "median_err_true_m": 9.31,
+   "median_err_false_m": 10.29,
+   "flips_correct": 2,
+   "pairs": 2,
+   "wilson95": [
+    0.342,
+    1.0
+   ],
+   "no_call": 0,
+   "wrong_flip": 0,
+   "no_flip": 0,
+   "cases_correct": 4,
+   "cases_called": 4,
+   "per_pair": [
+    {
+     "n": {
+      "A": 5,
+      "B": 6
+     },
+     "cases": {
+      "leftturn_t10_j189a_v0_rA_tx": {
+       "true": "B",
+       "pick": "B",
+       "score": {
+        "A": 0.37958230395843395,
+        "B": 0.3737786634961391
+       },
+       "correct": true,
+       "median_true": 0.3737786634961391,
+       "median_false": 0.37958230395843395,
+       "perm_p": 0.5748562859285179
+      },
+      "leftturn_t10_j189a_v0_rA_ty": {
+       "true": "A",
+       "pick": "A",
+       "score": {
+        "A": 2.5995921211186785,
+        "B": 2.9752587811478532
+       },
+       "correct": true,
+       "median_true": 2.5995921211186785,
+       "median_false": 2.9752587811478532,
+       "perm_p": 0.1799550112471882
+      }
+     },
+     "outcome": "correct flip",
+     "pair_id": "leftturn_t10_j189a_v0_rA"
+    },
+    {
+     "n": {
+      "A": 5,
+      "B": 5
+     },
+     "cases": {
+      "tbone_t10_j23b_v0_rB_tx": {
+       "true": "A",
+       "pick": "A",
+       "score": {
+        "A": 0.1907923948928977,
+        "B": 0.2759125048566828
+       },
+       "correct": true,
+       "median_true": 0.1907923948928977,
+       "median_false": 0.2759125048566828,
+       "perm_p": 0.3616595851037241
+      },
+      "tbone_t10_j23b_v0_rB_ty": {
+       "true": "B",
+       "pick": "B",
+       "score": {
+        "A": 4.937080167896795,
+        "B": 2.822704231963009
+       },
+       "correct": true,
+       "median_true": 2.822704231963009,
+       "median_false": 4.937080167896795,
+       "perm_p": 0.06198450387403149
+      }
+     },
+     "outcome": "correct flip",
+     "pair_id": "tbone_t10_j23b_v0_rB"
+    }
+   ],
+   "split": "dev",
+   "arm": "S2 valid"
+  },
+  {
+   "strategies": [
+    "S2"
+   ],
+   "feature": "full",
+   "agg": "median",
+   "mode": "pick",
+   "clips": 24,
+   "valid_pct": 87.5,
+   "contact_pct": 95.8,
+   "strict_pct": 58.3,
+   "median_err_true_m": 9.09,
+   "median_err_false_m": 10.08,
+   "flips_correct": 2,
+   "pairs": 2,
+   "wilson95": [
+    0.342,
+    1.0
+   ],
+   "no_call": 0,
+   "wrong_flip": 0,
+   "no_flip": 0,
+   "cases_correct": 4,
+   "cases_called": 4,
+   "per_pair": [
+    {
+     "n": {
+      "A": 5,
+      "B": 6
+     },
+     "cases": {
+      "leftturn_t10_j189a_v0_rA_tx": {
+       "true": "B",
+       "pick": "B",
+       "score": {
+        "A": 12.787090229757156,
+        "B": 12.183690255841348
+       },
+       "correct": true,
+       "median_true": 12.183690255841348,
+       "median_false": 12.787090229757156,
+       "perm_p": 0.430142464383904
+      },
+      "leftturn_t10_j189a_v0_rA_ty": {
+       "true": "A",
+       "pick": "A",
+       "score": {
+        "A": 10.3699530901573,
+        "B": 10.717361205936243
+       },
+       "correct": true,
+       "median_true": 10.3699530901573,
+       "median_false": 10.717361205936243,
+       "perm_p": 0.5631092226943264
+      }
+     },
+     "outcome": "correct flip",
+     "pair_id": "leftturn_t10_j189a_v0_rA"
+    },
+    {
+     "n": {
+      "A": 5,
+      "B": 4
+     },
+     "cases": {
+      "tbone_t10_j23b_v0_rB_tx": {
+       "true": "A",
+       "pick": "A",
+       "score": {
+        "A": 7.223250457579834,
+        "B": 12.05291741940691
+       },
+       "correct": true,
+       "median_true": 7.223250457579834,
+       "median_false": 12.05291741940691,
+       "perm_p": 0.25943514121469635
+      },
+      "tbone_t10_j23b_v0_rB_ty": {
+       "true": "B",
+       "pick": "B",
+       "score": {
+        "A": 20.75369915377204,
+        "B": 10.878898547698967
+       },
+       "correct": true,
+       "median_true": 10.878898547698967,
+       "median_false": 20.75369915377204,
+       "perm_p": 0.023744063984004
+      }
+     },
+     "outcome": "correct flip",
+     "pair_id": "tbone_t10_j23b_v0_rB"
+    }
+   ],
+   "split": "dev",
+   "arm": "S2 pick"
+  },
+  {
+   "strategies": [
+    "S2"
+   ],
+   "feature": "disp",
+   "agg": "median",
+   "mode": "pick",
+   "clips": 24,
+   "valid_pct": 87.5,
+   "contact_pct": 95.8,
+   "strict_pct": 58.3,
+   "median_err_true_m": 9.09,
+   "median_err_false_m": 10.08,
+   "flips_correct": 2,
+   "pairs": 2,
+   "wilson95": [
+    0.342,
+    1.0
+   ],
+   "no_call": 0,
+   "wrong_flip": 0,
+   "no_flip": 0,
+   "cases_correct": 4,
+   "cases_called": 4,
+   "per_pair": [
+    {
+     "n": {
+      "A": 5,
+      "B": 6
+     },
+     "cases": {
+      "leftturn_t10_j189a_v0_rA_tx": {
+       "true": "B",
+       "pick": "B",
+       "score": {
+        "A": 0.37958230395843395,
+        "B": 0.3737786634961391
+       },
+       "correct": true,
+       "median_true": 0.3737786634961391,
+       "median_false": 0.37958230395843395,
+       "perm_p": 0.5748562859285179
+      },
+      "leftturn_t10_j189a_v0_rA_ty": {
+       "true": "A",
+       "pick": "A",
+       "score": {
+        "A": 2.5995921211186785,
+        "B": 2.9752587811478532
+       },
+       "correct": true,
+       "median_true": 2.5995921211186785,
+       "median_false": 2.9752587811478532,
+       "perm_p": 0.1799550112471882
+      }
+     },
+     "outcome": "correct flip",
+     "pair_id": "leftturn_t10_j189a_v0_rA"
+    },
+    {
+     "n": {
+      "A": 5,
+      "B": 4
+     },
+     "cases": {
+      "tbone_t10_j23b_v0_rB_tx": {
+       "true": "A",
+       "pick": "A",
+       "score": {
+        "A": 0.1907923948928977,
+        "B": 0.24531867913538524
+       },
+       "correct": true,
+       "median_true": 0.1907923948928977,
+       "median_false": 0.24531867913538524,
+       "perm_p": 0.3949012746813297
+      },
+      "tbone_t10_j23b_v0_rB_ty": {
+       "true": "B",
+       "pick": "B",
+       "score": {
+        "A": 4.937080167896795,
+        "B": 3.2545668889226356
+       },
+       "correct": true,
+       "median_true": 3.2545668889226356,
+       "median_false": 4.937080167896795,
+       "perm_p": 0.08122969257685579
+      }
+     },
+     "outcome": "correct flip",
+     "pair_id": "tbone_t10_j23b_v0_rB"
+    }
+   ],
+   "split": "dev",
+   "arm": "S2 pick"
+  },
+  {
+   "strategies": [
+    "S4"
+   ],
+   "feature": "full",
+   "agg": "median",
+   "mode": "valid",
+   "clips": 12,
+   "valid_pct": 58.3,
+   "contact_pct": 25.0,
+   "strict_pct": 25.0,
+   "median_err_true_m": 10.07,
+   "median_err_false_m": 7.56,
+   "flips_correct": 0,
+   "pairs": 2,
+   "wilson95": [
+    0.0,
+    0.658
+   ],
+   "no_call": 1,
+   "wrong_flip": 0,
+   "no_flip": 1,
+   "cases_correct": 1,
+   "cases_called": 2,
+   "per_pair": [
+    {
+     "n": {
+      "A": 2,
+      "B": 0
+     },
+     "cases": {},
+     "outcome": "no call",
+     "pair_id": "leftturn_t10_j189a_v0_rA"
+    },
+    {
+     "n": {
+      "A": 3,
+      "B": 2
+     },
+     "cases": {
+      "tbone_t10_j23b_v0_rB_tx": {
+       "true": "A",
+       "pick": "A",
+       "score": {
+        "A": 4.575450897060685,
+        "B": 5.770245613216442
+       },
+       "correct": true,
+       "median_true": 4.575450897060685,
+       "median_false": 5.770245613216442,
+       "perm_p": 0.509372656835791
+      },
+      "tbone_t10_j23b_v0_rB_ty": {
+       "true": "B",
+       "pick": "A",
+       "score": {
+        "A": 18.26316053001602,
+        "B": 25.945009048570284
+       },
+       "correct": false,
+       "median_true": 25.945009048570284,
+       "median_false": 18.26316053001602,
+       "perm_p": 0.5846038490377405
+      }
+     },
+     "outcome": "no flip",
+     "pair_id": "tbone_t10_j23b_v0_rB"
+    }
+   ],
+   "split": "dev",
+   "arm": "S4 valid"
+  },
+  {
+   "strategies": [
+    "S4"
+   ],
+   "feature": "disp",
+   "agg": "median",
+   "mode": "valid",
+   "clips": 12,
+   "valid_pct": 58.3,
+   "contact_pct": 25.0,
+   "strict_pct": 25.0,
+   "median_err_true_m": 10.07,
+   "median_err_false_m": 7.56,
+   "flips_correct": 0,
+   "pairs": 2,
+   "wilson95": [
+    0.0,
+    0.658
+   ],
+   "no_call": 1,
+   "wrong_flip": 0,
+   "no_flip": 1,
+   "cases_correct": 1,
+   "cases_called": 2,
+   "per_pair": [
+    {
+     "n": {
+      "A": 2,
+      "B": 0
+     },
+     "cases": {},
+     "outcome": "no call",
+     "pair_id": "leftturn_t10_j189a_v0_rA"
+    },
+    {
+     "n": {
+      "A": 3,
+      "B": 2
+     },
+     "cases": {
+      "tbone_t10_j23b_v0_rB_tx": {
+       "true": "A",
+       "pick": "A",
+       "score": {
+        "A": 0.03126340625767893,
+        "B": 0.23782696122772137
+       },
+       "correct": true,
+       "median_true": 0.03126340625767893,
+       "median_false": 0.23782696122772137,
+       "perm_p": 0.509372656835791
+      },
+      "tbone_t10_j23b_v0_rB_ty": {
+       "true": "B",
+       "pick": "A",
+       "score": {
+        "A": 3.548668885008712,
+        "B": 5.5571291695474585
+       },
+       "correct": false,
+       "median_true": 5.5571291695474585,
+       "median_false": 3.548668885008712,
+       "perm_p": 0.7923019245188703
+      }
+     },
+     "outcome": "no flip",
+     "pair_id": "tbone_t10_j23b_v0_rB"
+    }
+   ],
+   "split": "dev",
+   "arm": "S4 valid"
+  },
+  {
+   "strategies": [
+    "S1stop"
+   ],
+   "feature": "full",
+   "agg": "median",
+   "mode": "valid",
+   "clips": 36,
+   "valid_pct": 88.9,
+   "contact_pct": 77.8,
+   "strict_pct": 77.8,
+   "median_err_true_m": 8.14,
+   "median_err_false_m": 6.44,
+   "flips_correct": 1,
+   "pairs": 3,
+   "wilson95": [
+    0.061,
+    0.792
+   ],
+   "no_call": 0,
+   "wrong_flip": 2,
+   "no_flip": 0,
+   "cases_correct": 2,
+   "cases_called": 6,
+   "per_pair": [
+    {
+     "n": {
+      "A": 6,
+      "B": 5
+     },
+     "cases": {
+      "leftturn_t10_j189a_v0_rA_tx": {
+       "true": "B",
+       "pick": "A",
+       "score": {
+        "A": 8.243341859234441,
+        "B": 9.394167035818114
+       },
+       "correct": false,
+       "median_true": 9.394167035818114,
+       "median_false": 8.243341859234441,
+       "perm_p": 0.8722819295176206
+      },
+      "leftturn_t10_j189a_v0_rA_ty": {
+       "true": "A",
+       "pick": "B",
+       "score": {
+        "A": 7.411113447728525,
+        "B": 6.636747669810795
+       },
+       "correct": false,
+       "median_true": 7.411113447728525,
+       "median_false": 6.636747669810795,
+       "perm_p": 0.5306173456635841
+      }
+     },
+     "outcome": "wrong flip",
+     "pair_id": "leftturn_t10_j189a_v0_rA"
+    },
+    {
+     "n": {
+      "A": 5,
+      "B": 6
+     },
+     "cases": {
+      "tbone_t10_j23a_v0_rA_tx": {
+       "true": "B",
+       "pick": "B",
+       "score": {
+        "A": 4.602261475565065,
+        "B": 3.6723089331693117
+       },
+       "correct": true,
+       "median_true": 3.6723089331693117,
+       "median_false": 4.602261475565065,
+       "perm_p": 0.5226193451637091
+      },
+      "tbone_t10_j23a_v0_rA_ty": {
+       "true": "A",
+       "pick": "A",
+       "score": {
+        "A": 10.88794242666495,
+        "B": 14.581613088697246
+       },
+       "correct": true,
+       "median_true": 10.88794242666495,
+       "median_false": 14.581613088697246,
+       "perm_p": 0.2939265183704074
+      }
+     },
+     "outcome": "correct flip",
+     "pair_id": "tbone_t10_j23a_v0_rA"
+    },
+    {
+     "n": {
+      "A": 4,
+      "B": 6
+     },
+     "cases": {
+      "tbone_t10_j23b_v0_rB_tx": {
+       "true": "A",
+       "pick": "B",
+       "score": {
+        "A": 5.257169600091319,
+        "B": 4.275670974336646
+       },
+       "correct": false,
+       "median_true": 5.257169600091319,
+       "median_false": 4.275670974336646,
+       "perm_p": 0.5651087228192951
+      },
+      "tbone_t10_j23b_v0_rB_ty": {
+       "true": "B",
+       "pick": "A",
+       "score": {
+        "A": 16.279804912874255,
+        "B": 17.664267990747124
+       },
+       "correct": false,
+       "median_true": 17.664267990747124,
+       "median_false": 16.279804912874255,
+       "perm_p": 0.6505873531617096
+      }
+     },
+     "outcome": "wrong flip",
+     "pair_id": "tbone_t10_j23b_v0_rB"
+    }
+   ],
+   "split": "dev",
+   "arm": "S1stop valid"
+  },
+  {
+   "strategies": [
+    "S1stop"
+   ],
+   "feature": "disp",
+   "agg": "median",
+   "mode": "valid",
+   "clips": 36,
+   "valid_pct": 88.9,
+   "contact_pct": 77.8,
+   "strict_pct": 77.8,
+   "median_err_true_m": 8.14,
+   "median_err_false_m": 6.44,
+   "flips_correct": 0,
+   "pairs": 3,
+   "wilson95": [
+    0.0,
+    0.562
+   ],
+   "no_call": 0,
+   "wrong_flip": 2,
+   "no_flip": 1,
+   "cases_correct": 1,
+   "cases_called": 6,
+   "per_pair": [
+    {
+     "n": {
+      "A": 6,
+      "B": 5
+     },
+     "cases": {
+      "leftturn_t10_j189a_v0_rA_tx": {
+       "true": "B",
+       "pick": "A",
+       "score": {
+        "A": 0.1440585579504875,
+        "B": 0.22601999196499556
+       },
+       "correct": false,
+       "median_true": 0.22601999196499556,
+       "median_false": 0.1440585579504875,
+       "perm_p": 0.9347663084228943
+      },
+      "leftturn_t10_j189a_v0_rA_ty": {
+       "true": "A",
+       "pick": "B",
+       "score": {
+        "A": 1.9592004852834641,
+        "B": 1.2674528828938345
+       },
+       "correct": false,
+       "median_true": 1.9592004852834641,
+       "median_false": 1.2674528828938345,
+       "perm_p": 0.533116720819795
+      }
+     },
+     "outcome": "wrong flip",
+     "pair_id": "leftturn_t10_j189a_v0_rA"
+    },
+    {
+     "n": {
+      "A": 5,
+      "B": 6
+     },
+     "cases": {
+      "tbone_t10_j23a_v0_rA_tx": {
+       "true": "B",
+       "pick": "A",
+       "score": {
+        "A": 0.07400064859310072,
+        "B": 0.07482829560415682
+       },
+       "correct": false,
+       "median_true": 0.07482829560415682,
+       "median_false": 0.07400064859310072,
+       "perm_p": 0.5226193451637091
+      },
+      "tbone_t10_j23a_v0_rA_ty": {
+       "true": "A",
+       "pick": "A",
+       "score": {
+        "A": 1.8001899720295718,
+        "B": 2.2755070256634733
+       },
+       "correct": true,
+       "median_true": 1.8001899720295718,
+       "median_false": 2.2755070256634733,
+       "perm_p": 0.33266683329167707
+      }
+     },
+     "outcome": "no flip",
+     "pair_id": "tbone_t10_j23a_v0_rA"
+    },
+    {
+     "n": {
+      "A": 4,
+      "B": 6
+     },
+     "cases": {
+      "tbone_t10_j23b_v0_rB_tx": {
+       "true": "A",
+       "pick": "B",
+       "score": {
+        "A": 0.09771851452210323,
+        "B": 0.09692336221215755
+       },
+       "correct": false,
+       "median_true": 0.09771851452210323,
+       "median_false": 0.09692336221215755,
+       "perm_p": 0.5333666583354162
+      },
+      "tbone_t10_j23b_v0_rB_ty": {
+       "true": "B",
+       "pick": "A",
+       "score": {
+        "A": 2.7841674315647613,
+        "B": 3.6224255750195242
+       },
+       "correct": false,
+       "median_true": 3.6224255750195242,
+       "median_false": 2.7841674315647613,
+       "perm_p": 0.6570857285678581
+      }
+     },
+     "outcome": "wrong flip",
+     "pair_id": "tbone_t10_j23b_v0_rB"
+    }
+   ],
+   "split": "dev",
+   "arm": "S1stop valid"
+  },
+  {
+   "strategies": [
+    "S1stop"
+   ],
+   "feature": "full",
+   "agg": "median",
+   "mode": "pick",
+   "clips": 36,
+   "valid_pct": 88.9,
+   "contact_pct": 77.8,
+   "strict_pct": 77.8,
+   "median_err_true_m": 8.26,
+   "median_err_false_m": 5.61,
+   "flips_correct": 0,
+   "pairs": 3,
+   "wilson95": [
+    0.0,
+    0.562
+   ],
+   "no_call": 1,
+   "wrong_flip": 1,
+   "no_flip": 1,
+   "cases_correct": 1,
+   "cases_called": 4,
+   "per_pair": [
+    {
+     "n": {
+      "A": 5,
+      "B": 4
+     },
+     "cases": {
+      "leftturn_t10_j189a_v0_rA_tx": {
+       "true": "B",
+       "pick": "A",
+       "score": {
+        "A": 8.247171662091983,
+        "B": 9.161737007490135
+       },
+       "correct": false,
+       "median_true": 9.161737007490135,
+       "median_false": 8.247171662091983,
+       "perm_p": 0.7575606098475381
+      },
+      "leftturn_t10_j189a_v0_rA_ty": {
+       "true": "A",
+       "pick": "B",
+       "score": {
+        "A": 9.940376164116973,
+        "B": 5.5621257289098
+       },
+       "correct": false,
+       "median_true": 9.940376164116973,
+       "median_false": 5.5621257289098,
+       "perm_p": 0.7503124218945264
+      }
+     },
+     "outcome": "wrong flip",
+     "pair_id": "leftturn_t10_j189a_v0_rA"
+    },
+    {
+     "n": {
+      "A": 3,
+      "B": 3
+     },
+     "cases": {
+      "tbone_t10_j23a_v0_rA_tx": {
+       "true": "B",
+       "pick": "A",
+       "score": {
+        "A": 1.3095845287028183,
+        "B": 5.349876609831822
+       },
+       "correct": false,
+       "median_true": 5.349876609831822,
+       "median_false": 1.3095845287028183,
+       "perm_p": 0.9015246188452887
+      },
+      "tbone_t10_j23a_v0_rA_ty": {
+       "true": "A",
+       "pick": "A",
+       "score": {
+        "A": 10.221479584355128,
+        "B": 13.898767776299508
+       },
+       "correct": true,
+       "median_true": 10.221479584355128,
+       "median_false": 13.898767776299508,
+       "perm_p": 0.09847538115471133
+      }
+     },
+     "outcome": "no flip",
+     "pair_id": "tbone_t10_j23a_v0_rA"
+    },
+    {
+     "n": {
+      "A": 1,
+      "B": 3
+     },
+     "cases": {},
+     "outcome": "no call",
+     "pair_id": "tbone_t10_j23b_v0_rB"
+    }
+   ],
+   "split": "dev",
+   "arm": "S1stop pick"
+  },
+  {
+   "strategies": [
+    "S1stop"
+   ],
+   "feature": "disp",
+   "agg": "median",
+   "mode": "pick",
+   "clips": 36,
+   "valid_pct": 88.9,
+   "contact_pct": 77.8,
+   "strict_pct": 77.8,
+   "median_err_true_m": 8.26,
+   "median_err_false_m": 5.61,
+   "flips_correct": 0,
+   "pairs": 3,
+   "wilson95": [
+    0.0,
+    0.562
+   ],
+   "no_call": 1,
+   "wrong_flip": 1,
+   "no_flip": 1,
+   "cases_correct": 1,
+   "cases_called": 4,
+   "per_pair": [
+    {
+     "n": {
+      "A": 5,
+      "B": 4
+     },
+     "cases": {
+      "leftturn_t10_j189a_v0_rA_tx": {
+       "true": "B",
+       "pick": "A",
+       "score": {
+        "A": 0.15455017175045963,
+        "B": 0.21948821823733783
+       },
+       "correct": false,
+       "median_true": 0.21948821823733783,
+       "median_false": 0.15455017175045963,
+       "perm_p": 0.7505623594101475
+      },
+      "leftturn_t10_j189a_v0_rA_ty": {
+       "true": "A",
+       "pick": "B",
+       "score": {
+        "A": 2.7594951963390257,
+        "B": 1.1990425775364137
+       },
+       "correct": false,
+       "median_true": 2.7594951963390257,
+       "median_false": 1.1990425775364137,
+       "perm_p": 0.7498125468632841
+      }
+     },
+     "outcome": "wrong flip",
+     "pair_id": "leftturn_t10_j189a_v0_rA"
+    },
+    {
+     "n": {
+      "A": 3,
+      "B": 3
+     },
+     "cases": {
+      "tbone_t10_j23a_v0_rA_tx": {
+       "true": "B",
+       "pick": "A",
+       "score": {
+        "A": 0.02869644026393308,
+        "B": 0.09812633988435372
+       },
+       "correct": false,
+       "median_true": 0.09812633988435372,
+       "median_false": 0.02869644026393308,
+       "perm_p": 0.8980254936265933
+      },
+      "tbone_t10_j23a_v0_rA_ty": {
+       "true": "A",
+       "pick": "A",
+       "score": {
+        "A": 1.2433653005159464,
+        "B": 2.2862853372721252
+       },
+       "correct": true,
+       "median_true": 1.2433653005159464,
+       "median_false": 2.2862853372721252,
+       "perm_p": 0.09547613096725818
+      }
+     },
+     "outcome": "no flip",
+     "pair_id": "tbone_t10_j23a_v0_rA"
+    },
+    {
+     "n": {
+      "A": 1,
+      "B": 3
+     },
+     "cases": {},
+     "outcome": "no call",
+     "pair_id": "tbone_t10_j23b_v0_rB"
+    }
+   ],
+   "split": "dev",
+   "arm": "S1stop pick"
+  },
+  {
+   "strategies": [
+    "S5chain"
+   ],
+   "feature": "full",
+   "agg": "median",
+   "mode": "valid",
+   "clips": 41,
+   "valid_pct": 82.9,
+   "contact_pct": 61.0,
+   "strict_pct": 43.9,
+   "median_err_true_m": 12.51,
+   "median_err_false_m": 13.05,
+   "flips_correct": 0,
+   "pairs": 3,
+   "wilson95": [
+    0.0,
+    0.562
+   ],
+   "no_call": 0,
+   "wrong_flip": 0,
+   "no_flip": 3,
+   "cases_correct": 3,
+   "cases_called": 6,
+   "per_pair": [
+    {
+     "n": {
+      "A": 9,
+      "B": 5
+     },
+     "cases": {
+      "leftturn_t10_j189a_v0_rA_tx": {
+       "true": "B",
+       "pick": "A",
+       "score": {
+        "A": 25.84651680286382,
+        "B": 28.255769385071808
+       },
+       "correct": false,
+       "median_true": 28.255769385071808,
+       "median_false": 25.84651680286382,
+       "perm_p": 0.6828292926768308
+      },
+      "leftturn_t10_j189a_v0_rA_ty": {
+       "true": "A",
+       "pick": "A",
+       "score": {
+        "A": 25.27699036744525,
+        "B": 32.71332958941014
+       },
+       "correct": true,
+       "median_true": 25.27699036744525,
+       "median_false": 32.71332958941014,
+       "perm_p": 0.33891527118220444
+      }
+     },
+     "outcome": "no flip",
+     "pair_id": "leftturn_t10_j189a_v0_rA"
+    },
+    {
+     "n": {
+      "A": 5,
+      "B": 5
+     },
+     "cases": {
+      "tbone_t10_j23a_v0_rA_tx": {
+       "true": "B",
+       "pick": "A",
+       "score": {
+        "A": 4.969138845488304,
+        "B": 24.133399084330087
+       },
+       "correct": false,
+       "median_true": 24.133399084330087,
+       "median_false": 4.969138845488304,
+       "perm_p": 0.9080229942514372
+      },
+      "tbone_t10_j23a_v0_rA_ty": {
+       "true": "A",
+       "pick": "A",
+       "score": {
+        "A": 16.999917568142934,
+        "B": 39.27808000089921
+       },
+       "correct": true,
+       "median_true": 16.999917568142934,
+       "median_false": 39.27808000089921,
+       "perm_p": 0.19295176205948514
+      }
+     },
+     "outcome": "no flip",
+     "pair_id": "tbone_t10_j23a_v0_rA"
+    },
+    {
+     "n": {
+      "A": 6,
+      "B": 4
+     },
+     "cases": {
+      "tbone_t10_j23b_v0_rB_tx": {
+       "true": "A",
+       "pick": "A",
+       "score": {
+        "A": 5.939036140188417,
+        "B": 7.948337401929608
+       },
+       "correct": true,
+       "median_true": 5.939036140188417,
+       "median_false": 7.948337401929608,
+       "perm_p": 0.37215696075981003
+      },
+      "tbone_t10_j23b_v0_rB_ty": {
+       "true": "B",
+       "pick": "A",
+       "score": {
+        "A": 22.527670034670415,
+        "B": 22.93369156465371
+       },
+       "correct": false,
+       "median_true": 22.93369156465371,
+       "median_false": 22.527670034670415,
+       "perm_p": 0.5468632841789552
+      }
+     },
+     "outcome": "no flip",
+     "pair_id": "tbone_t10_j23b_v0_rB"
+    }
+   ],
+   "split": "dev",
+   "arm": "S5chain valid"
+  },
+  {
+   "strategies": [
+    "S5chain"
+   ],
+   "feature": "disp",
+   "agg": "median",
+   "mode": "valid",
+   "clips": 41,
+   "valid_pct": 82.9,
+   "contact_pct": 61.0,
+   "strict_pct": 43.9,
+   "median_err_true_m": 12.51,
+   "median_err_false_m": 13.05,
+   "flips_correct": 1,
+   "pairs": 3,
+   "wilson95": [
+    0.061,
+    0.792
+   ],
+   "no_call": 0,
+   "wrong_flip": 0,
+   "no_flip": 2,
+   "cases_correct": 4,
+   "cases_called": 6,
+   "per_pair": [
+    {
+     "n": {
+      "A": 9,
+      "B": 5
+     },
+     "cases": {
+      "leftturn_t10_j189a_v0_rA_tx": {
+       "true": "B",
+       "pick": "A",
+       "score": {
+        "A": 0.7612690652187545,
+        "B": 1.4338801964574923
+       },
+       "correct": false,
+       "median_true": 1.4338801964574923,
+       "median_false": 0.7612690652187545,
+       "perm_p": 0.7383154211447138
+      },
+      "leftturn_t10_j189a_v0_rA_ty": {
+       "true": "A",
+       "pick": "A",
+       "score": {
+        "A": 6.537800699973191,
+        "B": 10.294684823735086
+       },
+       "correct": true,
+       "median_true": 6.537800699973191,
+       "median_false": 10.294684823735086,
+       "perm_p": 0.2606848287928018
+      }
+     },
+     "outcome": "no flip",
+     "pair_id": "leftturn_t10_j189a_v0_rA"
+    },
+    {
+     "n": {
+      "A": 5,
+      "B": 5
+     },
+     "cases": {
+      "tbone_t10_j23a_v0_rA_tx": {
+       "true": "B",
+       "pick": "A",
+       "score": {
+        "A": 0.05074197286280314,
+        "B": 0.9019064581268521
+       },
+       "correct": false,
+       "median_true": 0.9019064581268521,
+       "median_false": 0.05074197286280314,
+       "perm_p": 0.9005248687828042
+      },
+      "tbone_t10_j23a_v0_rA_ty": {
+       "true": "A",
+       "pick": "A",
+       "score": {
+        "A": 2.034141567222357,
+        "B": 5.402329709361244
+       },
+       "correct": true,
+       "median_true": 2.034141567222357,
+       "median_false": 5.402329709361244,
+       "perm_p": 0.20969757560609847
+      }
+     },
+     "outcome": "no flip",
+     "pair_id": "tbone_t10_j23a_v0_rA"
+    },
+    {
+     "n": {
+      "A": 6,
+      "B": 4
+     },
+     "cases": {
+      "tbone_t10_j23b_v0_rB_tx": {
+       "true": "A",
+       "pick": "A",
+       "score": {
+        "A": 0.10631288992497709,
+        "B": 0.26605025477161764
+       },
+       "correct": true,
+       "median_true": 0.10631288992497709,
+       "median_false": 0.26605025477161764,
+       "perm_p": 0.20594851287178206
+      },
+      "tbone_t10_j23b_v0_rB_ty": {
+       "true": "B",
+       "pick": "B",
+       "score": {
+        "A": 5.218772869811074,
+        "B": 3.6135839576002304
+       },
+       "correct": true,
+       "median_true": 3.6135839576002304,
+       "median_false": 5.218772869811074,
+       "perm_p": 0.1229692576855786
+      }
+     },
+     "outcome": "correct flip",
+     "pair_id": "tbone_t10_j23b_v0_rB"
+    }
+   ],
+   "split": "dev",
+   "arm": "S5chain valid"
+  },
+  {
+   "strategies": [
+    "S5chain"
+   ],
+   "feature": "full",
+   "agg": "median",
+   "mode": "pick",
+   "clips": 41,
+   "valid_pct": 82.9,
+   "contact_pct": 61.0,
+   "strict_pct": 43.9,
+   "median_err_true_m": 12.72,
+   "median_err_false_m": 13.84,
+   "flips_correct": 0,
+   "pairs": 3,
+   "wilson95": [
+    0.0,
+    0.562
+   ],
+   "no_call": 0,
+   "wrong_flip": 0,
+   "no_flip": 3,
+   "cases_correct": 3,
+   "cases_called": 6,
+   "per_pair": [
+    {
+     "n": {
+      "A": 7,
+      "B": 3
+     },
+     "cases": {
+      "leftturn_t10_j189a_v0_rA_tx": {
+       "true": "B",
+       "pick": "A",
+       "score": {
+        "A": 28.122214511118585,
+        "B": 28.255769385071808
+       },
+       "correct": false,
+       "median_true": 28.255769385071808,
+       "median_false": 28.122214511118585,
+       "perm_p": 0.6295926018495376
+      },
+      "leftturn_t10_j189a_v0_rA_ty": {
+       "true": "A",
+       "pick": "A",
+       "score": {
+        "A": 27.372959239267253,
+        "B": 32.71332958941014
+       },
+       "correct": true,
+       "median_true": 27.372959239267253,
+       "median_false": 32.71332958941014,
+       "perm_p": 0.504123969007748
+      }
+     },
+     "outcome": "no flip",
+     "pair_id": "leftturn_t10_j189a_v0_rA"
+    },
+    {
+     "n": {
+      "A": 3,
+      "B": 3
+     },
+     "cases": {
+      "tbone_t10_j23a_v0_rA_tx": {
+       "true": "B",
+       "pick": "A",
+       "score": {
+        "A": 3.262649173200545,
+        "B": 6.531292778977391
+       },
+       "correct": false,
+       "median_true": 6.531292778977391,
+       "median_false": 3.262649173200545,
+       "perm_p": 0.6958260434891277
+      },
+      "tbone_t10_j23a_v0_rA_ty": {
+       "true": "A",
+       "pick": "A",
+       "score": {
+        "A": 16.999917568142934,
+        "B": 24.297805034398966
+       },
+       "correct": true,
+       "median_true": 16.999917568142934,
+       "median_false": 24.297805034398966,
+       "perm_p": 0.49612596850787305
+      }
+     },
+     "outcome": "no flip",
+     "pair_id": "tbone_t10_j23a_v0_rA"
+    },
+    {
+     "n": {
+      "A": 5,
+      "B": 3
+     },
+     "cases": {
+      "tbone_t10_j23b_v0_rB_tx": {
+       "true": "A",
+       "pick": "A",
+       "score": {
+        "A": 5.846618279971927,
+        "B": 9.586664456246776
+       },
+       "correct": true,
+       "median_true": 5.846618279971927,
+       "median_false": 9.586664456246776,
+       "perm_p": 0.1789552611847038
+      },
+      "tbone_t10_j23b_v0_rB_ty": {
+       "true": "B",
+       "pick": "A",
+       "score": {
+        "A": 22.041501291519744,
+        "B": 25.135822681454307
+       },
+       "correct": false,
+       "median_true": 25.135822681454307,
+       "median_false": 22.041501291519744,
+       "perm_p": 0.8245438640339915
+      }
+     },
+     "outcome": "no flip",
+     "pair_id": "tbone_t10_j23b_v0_rB"
+    }
+   ],
+   "split": "dev",
+   "arm": "S5chain pick"
+  },
+  {
+   "strategies": [
+    "S5chain"
+   ],
+   "feature": "disp",
+   "agg": "median",
+   "mode": "pick",
+   "clips": 41,
+   "valid_pct": 82.9,
+   "contact_pct": 61.0,
+   "strict_pct": 43.9,
+   "median_err_true_m": 12.72,
+   "median_err_false_m": 13.84,
+   "flips_correct": 1,
+   "pairs": 3,
+   "wilson95": [
+    0.061,
+    0.792
+   ],
+   "no_call": 0,
+   "wrong_flip": 0,
+   "no_flip": 2,
+   "cases_correct": 4,
+   "cases_called": 6,
+   "per_pair": [
+    {
+     "n": {
+      "A": 7,
+      "B": 3
+     },
+     "cases": {
+      "leftturn_t10_j189a_v0_rA_tx": {
+       "true": "B",
+       "pick": "A",
+       "score": {
+        "A": 1.1236172620868008,
+        "B": 1.4338801964574923
+       },
+       "correct": false,
+       "median_true": 1.4338801964574923,
+       "median_false": 1.1236172620868008,
+       "perm_p": 0.6295926018495376
+      },
+      "leftturn_t10_j189a_v0_rA_ty": {
+       "true": "A",
+       "pick": "A",
+       "score": {
+        "A": 7.570682297805262,
+        "B": 10.294684823735086
+       },
+       "correct": true,
+       "median_true": 7.570682297805262,
+       "median_false": 10.294684823735086,
+       "perm_p": 0.504123969007748
+      }
+     },
+     "outcome": "no flip",
+     "pair_id": "leftturn_t10_j189a_v0_rA"
+    },
+    {
+     "n": {
+      "A": 3,
+      "B": 3
+     },
+     "cases": {
+      "tbone_t10_j23a_v0_rA_tx": {
+       "true": "B",
+       "pick": "A",
+       "score": {
+        "A": 0.05074197286280314,
+        "B": 0.29985892689851423
+       },
+       "correct": false,
+       "median_true": 0.29985892689851423,
+       "median_false": 0.05074197286280314,
+       "perm_p": 0.6958260434891277
+      },
+      "tbone_t10_j23a_v0_rA_ty": {
+       "true": "A",
+       "pick": "A",
+       "score": {
+        "A": 2.034141567222357,
+        "B": 4.621024099297816
+       },
+       "correct": true,
+       "median_true": 2.034141567222357,
+       "median_false": 4.621024099297816,
+       "perm_p": 0.2931767058235441
+      }
+     },
+     "outcome": "no flip",
+     "pair_id": "tbone_t10_j23a_v0_rA"
+    },
+    {
+     "n": {
+      "A": 5,
+      "B": 3
+     },
+     "cases": {
+      "tbone_t10_j23b_v0_rB_tx": {
+       "true": "A",
+       "pick": "A",
+       "score": {
+        "A": 0.09287923040340668,
+        "B": 0.3560760370208563
+       },
+       "correct": true,
+       "median_true": 0.09287923040340668,
+       "median_false": 0.3560760370208563,
+       "perm_p": 0.17795551112221944
+      },
+      "tbone_t10_j23b_v0_rB_ty": {
+       "true": "B",
+       "pick": "B",
+       "score": {
+        "A": 5.085346148503486,
+        "B": 4.680736415517945
+       },
+       "correct": true,
+       "median_true": 4.680736415517945,
+       "median_false": 5.085346148503486,
+       "perm_p": 0.5018745313671582
+      }
+     },
+     "outcome": "correct flip",
+     "pair_id": "tbone_t10_j23b_v0_rB"
+    }
+   ],
+   "split": "dev",
+   "arm": "S5chain pick"
+  },
+  {
+   "strategies": [
+    "S2sim"
+   ],
+   "feature": "full",
+   "agg": "median",
+   "mode": "valid",
+   "clips": 4,
+   "valid_pct": 100.0,
+   "contact_pct": 100.0,
+   "strict_pct": 0.0,
+   "median_err_true_m": 3.91,
+   "median_err_false_m": 8.54,
+   "flips_correct": 2,
+   "pairs": 2,
+   "wilson95": [
+    0.342,
+    1.0
+   ],
+   "no_call": 0,
+   "wrong_flip": 0,
+   "no_flip": 0,
+   "cases_correct": 4,
+   "cases_called": 4,
+   "per_pair": [
+    {
+     "n": {
+      "A": 1,
+      "B": 1
+     },
+     "cases": {
+      "leftturn_t10_j189a_v0_rA_tx": {
+       "true": "B",
+       "pick": "B",
+       "score": {
+        "A": 9.764649096544614,
+        "B": 7.2510417757529115
+       },
+       "correct": true,
+       "median_true": 7.2510417757529115,
+       "median_false": 9.764649096544614,
+       "perm_p": 0.4926268432891777
+      },
+      "leftturn_t10_j189a_v0_rA_ty": {
+       "true": "A",
+       "pick": "A",
+       "score": {
+        "A": 0.4377498497901443,
+        "B": 11.414886637948111
+       },
+       "correct": true,
+       "median_true": 0.4377498497901443,
+       "median_false": 11.414886637948111,
+       "perm_p": 0.4926268432891777
+      }
+     },
+     "outcome": "correct flip",
+     "pair_id": "leftturn_t10_j189a_v0_rA"
+    },
+    {
+     "n": {
+      "A": 1,
+      "B": 1
+     },
+     "cases": {
+      "tbone_t10_j23b_v0_rB_tx": {
+       "true": "A",
+       "pick": "A",
+       "score": {
+        "A": 1.8417182874143654,
+        "B": 21.20633356342965
+       },
+       "correct": true,
+       "median_true": 1.8417182874143654,
+       "median_false": 21.20633356342965,
+       "perm_p": 0.4926268432891777
+      },
+      "tbone_t10_j23b_v0_rB_ty": {
+       "true": "B",
+       "pick": "B",
+       "score": {
+        "A": 8.393023542260726,
+        "B": 1.6974413229071525
+       },
+       "correct": true,
+       "median_true": 1.6974413229071525,
+       "median_false": 8.393023542260726,
+       "perm_p": 0.4926268432891777
+      }
+     },
+     "outcome": "correct flip",
+     "pair_id": "tbone_t10_j23b_v0_rB"
+    }
+   ],
+   "split": "dev",
+   "arm": "S2sim valid"
+  },
+  {
+   "strategies": [
+    "S2sim"
+   ],
+   "feature": "disp",
+   "agg": "median",
+   "mode": "valid",
+   "clips": 4,
+   "valid_pct": 100.0,
+   "contact_pct": 100.0,
+   "strict_pct": 0.0,
+   "median_err_true_m": 3.91,
+   "median_err_false_m": 8.54,
+   "flips_correct": 2,
+   "pairs": 2,
+   "wilson95": [
+    0.342,
+    1.0
+   ],
+   "no_call": 0,
+   "wrong_flip": 0,
+   "no_flip": 0,
+   "cases_correct": 4,
+   "cases_called": 4,
+   "per_pair": [
+    {
+     "n": {
+      "A": 1,
+      "B": 1
+     },
+     "cases": {
+      "leftturn_t10_j189a_v0_rA_tx": {
+       "true": "B",
+       "pick": "B",
+       "score": {
+        "A": 0.36722268386980506,
+        "B": 0.35898703022354694
+       },
+       "correct": true,
+       "median_true": 0.35898703022354694,
+       "median_false": 0.36722268386980506,
+       "perm_p": 0.4926268432891777
+      },
+      "leftturn_t10_j189a_v0_rA_ty": {
+       "true": "A",
+       "pick": "A",
+       "score": {
+        "A": 0.007067846844845762,
+        "B": 2.9035276541947326
+       },
+       "correct": true,
+       "median_true": 0.007067846844845762,
+       "median_false": 2.9035276541947326,
+       "perm_p": 0.4926268432891777
+      }
+     },
+     "outcome": "correct flip",
+     "pair_id": "leftturn_t10_j189a_v0_rA"
+    },
+    {
+     "n": {
+      "A": 1,
+      "B": 1
+     },
+     "cases": {
+      "tbone_t10_j23b_v0_rB_tx": {
+       "true": "A",
+       "pick": "A",
+       "score": {
+        "A": 0.06521532923333838,
+        "B": 0.7829892790305177
+       },
+       "correct": true,
+       "median_true": 0.06521532923333838,
+       "median_false": 0.7829892790305177,
+       "perm_p": 0.4926268432891777
+      },
+      "tbone_t10_j23b_v0_rB_ty": {
+       "true": "B",
+       "pick": "B",
+       "score": {
+        "A": 1.364435493240902,
+        "B": 0.13763721976214988
+       },
+       "correct": true,
+       "median_true": 0.13763721976214988,
+       "median_false": 1.364435493240902,
+       "perm_p": 0.4926268432891777
+      }
+     },
+     "outcome": "correct flip",
+     "pair_id": "tbone_t10_j23b_v0_rB"
+    }
+   ],
+   "split": "dev",
+   "arm": "S2sim valid"
+  },
+  {
+   "strategies": [
+    "S1"
+   ],
+   "feature": "full",
+   "agg": "paired",
+   "mode": "valid",
+   "clips": 60,
+   "valid_pct": 90.0,
+   "contact_pct": 83.3,
+   "strict_pct": 50.0,
+   "median_err_true_m": 7.64,
+   "median_err_false_m": 7.76,
+   "flips_correct": 0,
+   "pairs": 3,
+   "wilson95": [
+    0.0,
+    0.562
+   ],
+   "no_call": 0,
+   "wrong_flip": 0,
+   "no_flip": 3,
+   "cases_correct": 3,
+   "cases_called": 6,
+   "per_pair": [
+    {
+     "n": {
+      "A": 10,
+      "B": 5
+     },
+     "cases": {
+      "leftturn_t10_j189a_v0_rA_tx": {
+       "true": "B",
+       "pick": "A",
+       "score": {
+        "A": -0.22698901103344138,
+        "B": 0.22698901103344138
+       },
+       "correct": false,
+       "median_true": 7.0883626828681034,
+       "median_false": 7.204375574928901,
+       "perm_p": 0.575106223444139
+      },
+      "leftturn_t10_j189a_v0_rA_ty": {
+       "true": "A",
+       "pick": "A",
+       "score": {
+        "A": -0.14590263026942196,
+        "B": 0.14590263026942196
+       },
+       "correct": true,
+       "median_true": 10.301051219036422,
+       "median_false": 9.660224370023775,
+       "perm_p": 0.5268682829292677
+      }
+     },
+     "outcome": "no flip",
+     "pair_id": "leftturn_t10_j189a_v0_rA"
+    },
+    {
+     "n": {
+      "A": 10,
+      "B": 10
+     },
+     "cases": {
+      "tbone_t10_j23a_v0_rA_tx": {
+       "true": "B",
+       "pick": "A",
+       "score": {
+        "A": -0.5988198750402629,
+        "B": 0.5988198750402629
+       },
+       "correct": false,
+       "median_true": 4.802111741076622,
+       "median_false": 3.525525563676873,
+       "perm_p": 0.7893026743314171
+      },
+      "tbone_t10_j23a_v0_rA_ty": {
+       "true": "A",
+       "pick": "A",
+       "score": {
+        "A": -5.148209735902119,
+        "B": 5.148209735902119
+       },
+       "correct": true,
+       "median_true": 11.55631917953399,
+       "median_false": 19.308820681757297,
+       "perm_p": 0.029242689327668082
+      }
+     },
+     "outcome": "no flip",
+     "pair_id": "tbone_t10_j23a_v0_rA"
+    },
+    {
+     "n": {
+      "A": 9,
+      "B": 10
+     },
+     "cases": {
+      "tbone_t10_j23b_v0_rB_tx": {
+       "true": "A",
+       "pick": "B",
+       "score": {
+        "A": 0.05416793288236044,
+        "B": -0.05416793288236044
+       },
+       "correct": false,
+       "median_true": 4.389181245600675,
+       "median_false": 2.920485165164927,
+       "perm_p": 0.7560609847538116
+      },
+      "tbone_t10_j23b_v0_rB_ty": {
+       "true": "B",
+       "pick": "B",
+       "score": {
+        "A": 2.0708583403963043,
+        "B": -2.0708583403963043
+       },
+       "correct": true,
+       "median_true": 11.720239564498668,
+       "median_false": 16.087239454105717,
+       "perm_p": 0.1184703824043989
+      }
+     },
+     "outcome": "no flip",
+     "pair_id": "tbone_t10_j23b_v0_rB"
+    }
+   ],
+   "split": "dev",
+   "arm": "S1 valid seed-paired (E6)"
+  },
+  {
+   "strategies": [
+    "S2"
+   ],
+   "feature": "full",
+   "agg": "paired",
+   "mode": "valid",
+   "clips": 24,
+   "valid_pct": 87.5,
+   "contact_pct": 95.8,
+   "strict_pct": 58.3,
+   "median_err_true_m": 9.31,
+   "median_err_false_m": 10.29,
+   "flips_correct": 1,
+   "pairs": 2,
+   "wilson95": [
+    0.095,
+    0.905
+   ],
+   "no_call": 0,
+   "wrong_flip": 0,
+   "no_flip": 1,
+   "cases_correct": 3,
+   "cases_called": 4,
+   "per_pair": [
+    {
+     "n": {
+      "A": 5,
+      "B": 6
+     },
+     "cases": {
+      "leftturn_t10_j189a_v0_rA_tx": {
+       "true": "B",
+       "pick": "A",
+       "score": {
+        "A": -3.1569130903589606,
+        "B": 3.1569130903589606
+       },
+       "correct": false,
+       "median_true": 12.183690255841348,
+       "median_false": 12.787090229757156,
+       "perm_p": 0.430142464383904
+      },
+      "leftturn_t10_j189a_v0_rA_ty": {
+       "true": "A",
+       "pick": "A",
+       "score": {
+        "A": -1.299457197024097,
+        "B": 1.299457197024097
+       },
+       "correct": true,
+       "median_true": 10.3699530901573,
+       "median_false": 10.717361205936243,
+       "perm_p": 0.5631092226943264
+      }
+     },
+     "outcome": "no flip",
+     "pair_id": "leftturn_t10_j189a_v0_rA"
+    },
+    {
+     "n": {
+      "A": 5,
+      "B": 5
+     },
+     "cases": {
+      "tbone_t10_j23b_v0_rB_tx": {
+       "true": "A",
+       "pick": "A",
+       "score": {
+        "A": -4.527763319888447,
+        "B": 4.527763319888447
+       },
+       "correct": true,
+       "median_true": 7.223250457579834,
+       "median_false": 15.871724417670496,
+       "perm_p": 0.16970757310672333
+      },
+      "tbone_t10_j23b_v0_rB_ty": {
+       "true": "B",
+       "pick": "B",
+       "score": {
+        "A": 5.763615265960306,
+        "B": -5.763615265960306
+       },
+       "correct": true,
+       "median_true": 11.775414201098599,
+       "median_false": 20.75369915377204,
+       "perm_p": 0.02749312671832042
+      }
+     },
+     "outcome": "correct flip",
+     "pair_id": "tbone_t10_j23b_v0_rB"
+    }
+   ],
+   "split": "dev",
+   "arm": "S2 valid seed-paired (E6)"
+  },
+  {
+   "strategies": [
+    "S1"
+   ],
+   "feature": "full",
+   "agg": "median",
+   "mode": "valid",
+   "clips": 219,
+   "valid_pct": 91.3,
+   "contact_pct": 80.8,
+   "strict_pct": 53.4,
+   "median_err_true_m": 7.63,
+   "median_err_false_m": 7.8,
+   "flips_correct": 3,
+   "pairs": 11,
+   "wilson95": [
+    0.097,
+    0.566
+   ],
+   "no_call": 0,
+   "wrong_flip": 0,
+   "no_flip": 8,
+   "cases_correct": 14,
+   "cases_called": 22,
+   "per_pair": [
+    {
+     "n": {
+      "A": 9,
+      "B": 10
+     },
+     "cases": {
+      "leftturn_t10_j189a_v1_rA_tx": {
+       "true": "B",
+       "pick": "B",
+       "score": {
+        "A": 4.174494565208197,
+        "B": 3.98769489866594
+       },
+       "correct": true,
+       "median_true": 3.98769489866594,
+       "median_false": 4.174494565208197,
+       "perm_p": 0.41939515121219695
+      },
+      "leftturn_t10_j189a_v1_rA_ty": {
+       "true": "A",
+       "pick": "A",
+       "score": {
+        "A": 2.3034596351270955,
+        "B": 3.4982677596357994
+       },
+       "correct": true,
+       "median_true": 2.3034596351270955,
+       "median_false": 3.4982677596357994,
+       "perm_p": 0.23319170207448137
+      }
+     },
+     "outcome": "correct flip",
+     "pair_id": "leftturn_t10_j189a_v1_rA"
+    },
+    {
+     "n": {
+      "A": 10,
+      "B": 10
+     },
+     "cases": {
+      "leftturn_t10_j189a_v1_rB_tx": {
+       "true": "A",
+       "pick": "A",
+       "score": {
+        "A": 5.231138539156758,
+        "B": 5.767794732111298
+       },
+       "correct": true,
+       "median_true": 5.231138539156758,
+       "median_false": 5.767794732111298,
+       "perm_p": 0.300674831292177
+      },
+      "leftturn_t10_j189a_v1_rB_ty": {
+       "true": "B",
+       "pick": "A",
+       "score": {
+        "A": 4.5896752582719795,
+        "B": 5.147413677156513
+       },
+       "correct": false,
+       "median_true": 5.147413677156513,
+       "median_false": 4.5896752582719795,
+       "perm_p": 0.6175956010997251
+      }
+     },
+     "outcome": "no flip",
+     "pair_id": "leftturn_t10_j189a_v1_rB"
+    },
+    {
+     "n": {
+      "A": 10,
+      "B": 10
+     },
+     "cases": {
+      "leftturn_t10_j189b_v0_rA_tx": {
+       "true": "B",
+       "pick": "A",
+       "score": {
+        "A": 2.214047652312549,
+        "B": 3.002524060025725
+       },
+       "correct": false,
+       "median_true": 3.002524060025725,
+       "median_false": 2.214047652312549,
+       "perm_p": 0.7103224193951512
+      },
+      "leftturn_t10_j189b_v0_rA_ty": {
+       "true": "A",
+       "pick": "A",
+       "score": {
+        "A": 10.203394514792336,
+        "B": 12.820308443051998
+       },
+       "correct": true,
+       "median_true": 10.203394514792336,
+       "median_false": 12.820308443051998,
+       "perm_p": 0.21994501374656336
+      }
+     },
+     "outcome": "no flip",
+     "pair_id": "leftturn_t10_j189b_v0_rA"
+    },
+    {
+     "n": {
+      "A": 10,
+      "B": 9
+     },
+     "cases": {
+      "leftturn_t10_j532a_v0_rA_tx": {
+       "true": "B",
+       "pick": "B",
+       "score": {
+        "A": 6.3083032337535005,
+        "B": 3.6350905686622825
+       },
+       "correct": true,
+       "median_true": 3.6350905686622825,
+       "median_false": 6.3083032337535005,
+       "perm_p": 0.0857285678580355
+      },
+      "leftturn_t10_j532a_v0_rA_ty": {
+       "true": "A",
+       "pick": "A",
+       "score": {
+        "A": 8.372233598787709,
+        "B": 9.046137859179902
+       },
+       "correct": true,
+       "median_true": 8.372233598787709,
+       "median_false": 9.046137859179902,
+       "perm_p": 0.42239440139965007
+      }
+     },
+     "outcome": "correct flip",
+     "pair_id": "leftturn_t10_j532a_v0_rA"
+    },
+    {
+     "n": {
+      "A": 9,
+      "B": 4
+     },
+     "cases": {
+      "sideswipe_t10_j10_v1_rA_tx": {
+       "true": "B",
+       "pick": "A",
+       "score": {
+        "A": 7.0459218250518525,
+        "B": 9.051429486453383
+       },
+       "correct": false,
+       "median_true": 9.051429486453383,
+       "median_false": 7.0459218250518525,
+       "perm_p": 0.6880779805048738
+      },
+      "sideswipe_t10_j10_v1_rA_ty": {
+       "true": "A",
+       "pick": "A",
+       "score": {
+        "A": 5.031805119920386,
+        "B": 8.831570517476848
+       },
+       "correct": true,
+       "median_true": 5.031805119920386,
+       "median_false": 8.831570517476848,
+       "perm_p": 0.16395901024743814
+      }
+     },
+     "outcome": "no flip",
+     "pair_id": "sideswipe_t10_j10_v1_rA"
+    },
+    {
+     "n": {
+      "A": 9,
+      "B": 10
+     },
+     "cases": {
+      "sideswipe_t10_j10_v1_rB_tx": {
+       "true": "A",
+       "pick": "B",
+       "score": {
+        "A": 10.840688260906964,
+        "B": 2.487260826877253
+       },
+       "correct": false,
+       "median_true": 10.840688260906964,
+       "median_false": 2.487260826877253,
+       "perm_p": 0.8605348662834291
+      },
+      "sideswipe_t10_j10_v1_rB_ty": {
+       "true": "B",
+       "pick": "B",
+       "score": {
+        "A": 15.140261370316722,
+        "B": 3.8178812846880588
+       },
+       "correct": true,
+       "median_true": 3.8178812846880588,
+       "median_false": 15.140261370316722,
+       "perm_p": 0.13771557110722318
+      }
+     },
+     "outcome": "no flip",
+     "pair_id": "sideswipe_t10_j10_v1_rB"
+    },
+    {
+     "n": {
+      "A": 10,
+      "B": 10
+     },
+     "cases": {
+      "tbone_t10_j189a_v0_rA_tx": {
+       "true": "B",
+       "pick": "A",
+       "score": {
+        "A": 3.272234362628986,
+        "B": 4.944792439746344
+       },
+       "correct": false,
+       "median_true": 4.944792439746344,
+       "median_false": 3.272234362628986,
+       "perm_p": 0.8275431142214447
+      },
+      "tbone_t10_j189a_v0_rA_ty": {
+       "true": "A",
+       "pick": "A",
+       "score": {
+        "A": 15.230477278124452,
+        "B": 20.54617801214933
+       },
+       "correct": true,
+       "median_true": 15.230477278124452,
+       "median_false": 20.54617801214933,
+       "perm_p": 0.1699575106223444
+      }
+     },
+     "outcome": "no flip",
+     "pair_id": "tbone_t10_j189a_v0_rA"
+    },
+    {
+     "n": {
+      "A": 9,
+      "B": 9
+     },
+     "cases": {
+      "tbone_t10_j189a_v0_rB_tx": {
+       "true": "A",
+       "pick": "B",
+       "score": {
+        "A": 5.623890189328034,
+        "B": 5.06893821341677
+       },
+       "correct": false,
+       "median_true": 5.623890189328034,
+       "median_false": 5.06893821341677,
+       "perm_p": 0.7715571107223195
+      },
+      "tbone_t10_j189a_v0_rB_ty": {
+       "true": "B",
+       "pick": "B",
+       "score": {
+        "A": 27.686091110932033,
+        "B": 22.248947775331033
+       },
+       "correct": true,
+       "median_true": 22.248947775331033,
+       "median_false": 27.686091110932033,
+       "perm_p": 0.11347163209197701
+      }
+     },
+     "outcome": "no flip",
+     "pair_id": "tbone_t10_j189a_v0_rB"
+    },
+    {
+     "n": {
+      "A": 7,
+      "B": 8
+     },
+     "cases": {
+      "tbone_t10_j189a_v2_rB_tx": {
+       "true": "A",
+       "pick": "A",
+       "score": {
+        "A": 6.3818277334280555,
+        "B": 8.485903356101092
+       },
+       "correct": true,
+       "median_true": 6.3818277334280555,
+       "median_false": 8.485903356101092,
+       "perm_p": 0.24493876530867284
+      },
+      "tbone_t10_j189a_v2_rB_ty": {
+       "true": "B",
+       "pick": "B",
+       "score": {
+        "A": 16.44872279595011,
+        "B": 13.141683412113522
+       },
+       "correct": true,
+       "median_true": 13.141683412113522,
+       "median_false": 16.44872279595011,
+       "perm_p": 0.08822794301424644
+      }
+     },
+     "outcome": "correct flip",
+     "pair_id": "tbone_t10_j189a_v2_rB"
+    },
+    {
+     "n": {
+      "A": 10,
+      "B": 7
+     },
+     "cases": {
+      "tbone_t10_j189b_v2_rA_tx": {
+       "true": "B",
+       "pick": "A",
+       "score": {
+        "A": 5.720088143001957,
+        "B": 6.690343533676397
+       },
+       "correct": false,
+       "median_true": 6.690343533676397,
+       "median_false": 5.720088143001957,
+       "perm_p": 0.6408397900524869
+      },
+      "tbone_t10_j189b_v2_rA_ty": {
+       "true": "A",
+       "pick": "A",
+       "score": {
+        "A": 8.984100382888546,
+        "B": 17.60337832609854
+       },
+       "correct": true,
+       "median_true": 8.984100382888546,
+       "median_false": 17.60337832609854,
+       "perm_p": 0.022494376405898527
+      }
+     },
+     "outcome": "no flip",
+     "pair_id": "tbone_t10_j189b_v2_rA"
+    },
+    {
+     "n": {
+      "A": 10,
+      "B": 10
+     },
+     "cases": {
+      "tbone_t10_j23c_v0_rA_tx": {
+       "true": "B",
+       "pick": "A",
+       "score": {
+        "A": 1.7888277156852803,
+        "B": 4.060094040535944
+       },
+       "correct": false,
+       "median_true": 4.060094040535944,
+       "median_false": 1.7888277156852803,
+       "perm_p": 0.844288927768058
+      },
+      "tbone_t10_j23c_v0_rA_ty": {
+       "true": "A",
+       "pick": "A",
+       "score": {
+        "A": 11.63692130104645,
+        "B": 16.573591506227025
+       },
+       "correct": true,
+       "median_true": 11.63692130104645,
+       "median_false": 16.573591506227025,
+       "perm_p": 0.052486878280429895
+      }
+     },
+     "outcome": "no flip",
+     "pair_id": "tbone_t10_j23c_v0_rA"
+    }
+   ],
+   "split": "heldout",
+   "arm": "S1 valid"
+  },
+  {
+   "strategies": [
+    "S1"
+   ],
+   "feature": "disp",
+   "agg": "median",
+   "mode": "valid",
+   "clips": 219,
+   "valid_pct": 91.3,
+   "contact_pct": 80.8,
+   "strict_pct": 53.4,
+   "median_err_true_m": 7.63,
+   "median_err_false_m": 7.8,
+   "flips_correct": 2,
+   "pairs": 11,
+   "wilson95": [
+    0.051,
+    0.477
+   ],
+   "no_call": 0,
+   "wrong_flip": 1,
+   "no_flip": 8,
+   "cases_correct": 12,
+   "cases_called": 22,
+   "per_pair": [
+    {
+     "n": {
+      "A": 9,
+      "B": 10
+     },
+     "cases": {
+      "leftturn_t10_j189a_v1_rA_tx": {
+       "true": "B",
+       "pick": "A",
+       "score": {
+        "A": 0.26667884978633843,
+        "B": 0.27081618906614535
+       },
+       "correct": false,
+       "median_true": 0.27081618906614535,
+       "median_false": 0.26667884978633843,
+       "perm_p": 0.5743564108972756
+      },
+      "leftturn_t10_j189a_v1_rA_ty": {
+       "true": "A",
+       "pick": "A",
+       "score": {
+        "A": 0.5984172517445887,
+        "B": 0.8728282295696143
+       },
+       "correct": true,
+       "median_true": 0.5984172517445887,
+       "median_false": 0.8728282295696143,
+       "perm_p": 0.18070482379405148
+      }
+     },
+     "outcome": "no flip",
+     "pair_id": "leftturn_t10_j189a_v1_rA"
+    },
+    {
+     "n": {
+      "A": 10,
+      "B": 10
+     },
+     "cases": {
+      "leftturn_t10_j189a_v1_rB_tx": {
+       "true": "A",
+       "pick": "B",
+       "score": {
+        "A": 0.3575337594594974,
+        "B": 0.32484916687694904
+       },
+       "correct": false,
+       "median_true": 0.3575337594594974,
+       "median_false": 0.32484916687694904,
+       "perm_p": 0.5568607848037991
+      },
+      "leftturn_t10_j189a_v1_rB_ty": {
+       "true": "B",
+       "pick": "A",
+       "score": {
+        "A": 1.161644750968058,
+        "B": 1.2293004354464632
+       },
+       "correct": false,
+       "median_true": 1.2293004354464632,
+       "median_false": 1.161644750968058,
+       "perm_p": 0.5503624093976506
+      }
+     },
+     "outcome": "wrong flip",
+     "pair_id": "leftturn_t10_j189a_v1_rB"
+    },
+    {
+     "n": {
+      "A": 10,
+      "B": 10
+     },
+     "cases": {
+      "leftturn_t10_j189b_v0_rA_tx": {
+       "true": "B",
+       "pick": "A",
+       "score": {
+        "A": 0.04011131799953348,
+        "B": 0.07794568003468597
+       },
+       "correct": false,
+       "median_true": 0.07794568003468597,
+       "median_false": 0.04011131799953348,
+       "perm_p": 0.8367908022994252
+      },
+      "leftturn_t10_j189b_v0_rA_ty": {
+       "true": "A",
+       "pick": "A",
+       "score": {
+        "A": 2.3354913793986967,
+        "B": 3.4121173785773564
+       },
+       "correct": true,
+       "median_true": 2.3354913793986967,
+       "median_false": 3.4121173785773564,
+       "perm_p": 0.19345163709072732
+      }
+     },
+     "outcome": "no flip",
+     "pair_id": "leftturn_t10_j189b_v0_rA"
+    },
+    {
+     "n": {
+      "A": 10,
+      "B": 9
+     },
+     "cases": {
+      "leftturn_t10_j532a_v0_rA_tx": {
+       "true": "B",
+       "pick": "B",
+       "score": {
+        "A": 0.23503795509880565,
+        "B": 0.17062303825400887
+       },
+       "correct": true,
+       "median_true": 0.17062303825400887,
+       "median_false": 0.23503795509880565,
+       "perm_p": 0.3566608347913022
+      },
+      "leftturn_t10_j532a_v0_rA_ty": {
+       "true": "A",
+       "pick": "A",
+       "score": {
+        "A": 2.8825803178624976,
+        "B": 3.569950858955716
+       },
+       "correct": true,
+       "median_true": 2.8825803178624976,
+       "median_false": 3.569950858955716,
+       "perm_p": 0.39665083729067735
+      }
+     },
+     "outcome": "correct flip",
+     "pair_id": "leftturn_t10_j532a_v0_rA"
+    },
+    {
+     "n": {
+      "A": 9,
+      "B": 4
+     },
+     "cases": {
+      "sideswipe_t10_j10_v1_rA_tx": {
+       "true": "B",
+       "pick": "A",
+       "score": {
+        "A": 0.18644308084389008,
+        "B": 0.2338660223109081
+       },
+       "correct": false,
+       "median_true": 0.2338660223109081,
+       "median_false": 0.18644308084389008,
+       "perm_p": 0.6460884778805299
+      },
+      "sideswipe_t10_j10_v1_rA_ty": {
+       "true": "A",
+       "pick": "A",
+       "score": {
+        "A": 0.14766069918937094,
+        "B": 0.2402046970286723
+       },
+       "correct": true,
+       "median_true": 0.14766069918937094,
+       "median_false": 0.2402046970286723,
+       "perm_p": 0.2459385153711572
+      }
+     },
+     "outcome": "no flip",
+     "pair_id": "sideswipe_t10_j10_v1_rA"
+    },
+    {
+     "n": {
+      "A": 9,
+      "B": 10
+     },
+     "cases": {
+      "sideswipe_t10_j10_v1_rB_tx": {
+       "true": "A",
+       "pick": "B",
+       "score": {
+        "A": 0.33496108519673595,
+        "B": 0.07481145318689802
+       },
+       "correct": false,
+       "median_true": 0.33496108519673595,
+       "median_false": 0.07481145318689802,
+       "perm_p": 0.870532366908273
+      },
+      "sideswipe_t10_j10_v1_rB_ty": {
+       "true": "B",
+       "pick": "B",
+       "score": {
+        "A": 0.5024619902503762,
+        "B": 0.1036975730227978
+       },
+       "correct": true,
+       "median_true": 0.1036975730227978,
+       "median_false": 0.5024619902503762,
+       "perm_p": 0.13771557110722318
+      }
+     },
+     "outcome": "no flip",
+     "pair_id": "sideswipe_t10_j10_v1_rB"
+    },
+    {
+     "n": {
+      "A": 10,
+      "B": 10
+     },
+     "cases": {
+      "tbone_t10_j189a_v0_rA_tx": {
+       "true": "B",
+       "pick": "A",
+       "score": {
+        "A": 0.08371952751991661,
+        "B": 0.15173547366873913
+       },
+       "correct": false,
+       "median_true": 0.15173547366873913,
+       "median_false": 0.08371952751991661,
+       "perm_p": 0.8300424893776556
+      },
+      "tbone_t10_j189a_v0_rA_ty": {
+       "true": "A",
+       "pick": "A",
+       "score": {
+        "A": 1.14127780594673,
+        "B": 2.0089192466621775
+       },
+       "correct": true,
+       "median_true": 1.14127780594673,
+       "median_false": 2.0089192466621775,
+       "perm_p": 0.10797300674831292
+      }
+     },
+     "outcome": "no flip",
+     "pair_id": "tbone_t10_j189a_v0_rA"
+    },
+    {
+     "n": {
+      "A": 9,
+      "B": 9
+     },
+     "cases": {
+      "tbone_t10_j189a_v0_rB_tx": {
+       "true": "A",
+       "pick": "A",
+       "score": {
+        "A": 0.08041796595362216,
+        "B": 0.10147979431436951
+       },
+       "correct": true,
+       "median_true": 0.08041796595362216,
+       "median_false": 0.10147979431436951,
+       "perm_p": 0.5018745313671582
+      },
+      "tbone_t10_j189a_v0_rB_ty": {
+       "true": "B",
+       "pick": "B",
+       "score": {
+        "A": 1.5568048570908946,
+        "B": 1.3164270000256943
+       },
+       "correct": true,
+       "median_true": 1.3164270000256943,
+       "median_false": 1.5568048570908946,
+       "perm_p": 0.08297925518620344
+      }
+     },
+     "outcome": "correct flip",
+     "pair_id": "tbone_t10_j189a_v0_rB"
+    },
+    {
+     "n": {
+      "A": 7,
+      "B": 8
+     },
+     "cases": {
+      "tbone_t10_j189a_v2_rB_tx": {
+       "true": "A",
+       "pick": "B",
+       "score": {
+        "A": 0.17542353831217353,
+        "B": 0.16095452725536213
+       },
+       "correct": false,
+       "median_true": 0.17542353831217353,
+       "median_false": 0.16095452725536213,
+       "perm_p": 0.5931017245688578
+      },
+      "tbone_t10_j189a_v2_rB_ty": {
+       "true": "B",
+       "pick": "B",
+       "score": {
+        "A": 2.7761612470468675,
+        "B": 2.1535820979140947
+       },
+       "correct": true,
+       "median_true": 2.1535820979140947,
+       "median_false": 2.7761612470468675,
+       "perm_p": 0.11147213196700825
+      }
+     },
+     "outcome": "no flip",
+     "pair_id": "tbone_t10_j189a_v2_rB"
+    },
+    {
+     "n": {
+      "A": 10,
+      "B": 7
+     },
+     "cases": {
+      "tbone_t10_j189b_v2_rA_tx": {
+       "true": "B",
+       "pick": "A",
+       "score": {
+        "A": 0.20084595393602167,
+        "B": 0.2552053916987018
+       },
+       "correct": false,
+       "median_true": 0.2552053916987018,
+       "median_false": 0.20084595393602167,
+       "perm_p": 0.6745813546613346
+      },
+      "tbone_t10_j189b_v2_rA_ty": {
+       "true": "A",
+       "pick": "A",
+       "score": {
+        "A": 0.9029353999795634,
+        "B": 5.34655310084832
+       },
+       "correct": true,
+       "median_true": 0.9029353999795634,
+       "median_false": 5.34655310084832,
+       "perm_p": 0.029242689327668082
+      }
+     },
+     "outcome": "no flip",
+     "pair_id": "tbone_t10_j189b_v2_rA"
+    },
+    {
+     "n": {
+      "A": 10,
+      "B": 10
+     },
+     "cases": {
+      "tbone_t10_j23c_v0_rA_tx": {
+       "true": "B",
+       "pick": "A",
+       "score": {
+        "A": 0.04930858331781967,
+        "B": 0.132510802997038
+       },
+       "correct": false,
+       "median_true": 0.132510802997038,
+       "median_false": 0.04930858331781967,
+       "perm_p": 0.9277680579855037
+      },
+      "tbone_t10_j23c_v0_rA_ty": {
+       "true": "A",
+       "pick": "A",
+       "score": {
+        "A": 1.5372005405300884,
+        "B": 2.9288775041640327
+       },
+       "correct": true,
+       "median_true": 1.5372005405300884,
+       "median_false": 2.9288775041640327,
+       "perm_p": 0.015246188452886777
+      }
+     },
+     "outcome": "no flip",
+     "pair_id": "tbone_t10_j23c_v0_rA"
+    }
+   ],
+   "split": "heldout",
+   "arm": "S1 valid"
+  },
+  {
+   "strategies": [
+    "S1"
+   ],
+   "feature": "full",
+   "agg": "median",
+   "mode": "strict",
+   "clips": 219,
+   "valid_pct": 91.3,
+   "contact_pct": 80.8,
+   "strict_pct": 53.4,
+   "median_err_true_m": 5.9,
+   "median_err_false_m": 5.29,
+   "flips_correct": 5,
+   "pairs": 11,
+   "wilson95": [
+    0.213,
+    0.72
+   ],
+   "no_call": 0,
+   "wrong_flip": 0,
+   "no_flip": 6,
+   "cases_correct": 16,
+   "cases_called": 22,
+   "per_pair": [
+    {
+     "n": {
+      "A": 7,
+      "B": 8
+     },
+     "cases": {
+      "leftturn_t10_j189a_v1_rA_tx": {
+       "true": "B",
+       "pick": "B",
+       "score": {
+        "A": 3.90827039592328,
+        "B": 3.7714166263200917
+       },
+       "correct": true,
+       "median_true": 3.7714166263200917,
+       "median_false": 3.90827039592328,
+       "perm_p": 0.5621094726318421
+      },
+      "leftturn_t10_j189a_v1_rA_ty": {
+       "true": "A",
+       "pick": "A",
+       "score": {
+        "A": 2.1846907260753268,
+        "B": 2.9530537826996746
+       },
+       "correct": true,
+       "median_true": 2.1846907260753268,
+       "median_false": 2.9530537826996746,
+       "perm_p": 0.2749312671832042
+      }
+     },
+     "outcome": "correct flip",
+     "pair_id": "leftturn_t10_j189a_v1_rA"
+    },
+    {
+     "n": {
+      "A": 7,
+      "B": 7
+     },
+     "cases": {
+      "leftturn_t10_j189a_v1_rB_tx": {
+       "true": "A",
+       "pick": "B",
+       "score": {
+        "A": 5.0458459473433415,
+        "B": 4.975680677316252
+       },
+       "correct": false,
+       "median_true": 5.0458459473433415,
+       "median_false": 4.975680677316252,
+       "perm_p": 0.6158460384903774
+      },
+      "leftturn_t10_j189a_v1_rB_ty": {
+       "true": "B",
+       "pick": "B",
+       "score": {
+        "A": 3.4561194940337012,
+        "B": 3.366669148586076
+       },
+       "correct": true,
+       "median_true": 3.366669148586076,
+       "median_false": 3.4561194940337012,
+       "perm_p": 0.49487628092976754
+      }
+     },
+     "outcome": "no flip",
+     "pair_id": "leftturn_t10_j189a_v1_rB"
+    },
+    {
+     "n": {
+      "A": 9,
+      "B": 9
+     },
+     "cases": {
+      "leftturn_t10_j189b_v0_rA_tx": {
+       "true": "B",
+       "pick": "A",
+       "score": {
+        "A": 1.9976536642556617,
+        "B": 2.176415772377127
+       },
+       "correct": false,
+       "median_true": 2.176415772377127,
+       "median_false": 1.9976536642556617,
+       "perm_p": 0.6000999750062485
+      },
+      "leftturn_t10_j189b_v0_rA_ty": {
+       "true": "A",
+       "pick": "A",
+       "score": {
+        "A": 9.607906357921163,
+        "B": 12.556937170026714
+       },
+       "correct": true,
+       "median_true": 9.607906357921163,
+       "median_false": 12.556937170026714,
+       "perm_p": 0.2324418895276181
+      }
+     },
+     "outcome": "no flip",
+     "pair_id": "leftturn_t10_j189b_v0_rA"
+    },
+    {
+     "n": {
+      "A": 4,
+      "B": 7
+     },
+     "cases": {
+      "leftturn_t10_j532a_v0_rA_tx": {
+       "true": "B",
+       "pick": "B",
+       "score": {
+        "A": 4.953043623864817,
+        "B": 3.6231818369492172
+       },
+       "correct": true,
+       "median_true": 3.6231818369492172,
+       "median_false": 4.953043623864817,
+       "perm_p": 0.3489127718070482
+      },
+      "leftturn_t10_j532a_v0_rA_ty": {
+       "true": "A",
+       "pick": "A",
+       "score": {
+        "A": 6.8163747826521615,
+        "B": 7.881021463855144
+       },
+       "correct": true,
+       "median_true": 6.8163747826521615,
+       "median_false": 7.881021463855144,
+       "perm_p": 0.33941514621344665
+      }
+     },
+     "outcome": "correct flip",
+     "pair_id": "leftturn_t10_j532a_v0_rA"
+    },
+    {
+     "n": {
+      "A": 3,
+      "B": 2
+     },
+     "cases": {
+      "sideswipe_t10_j10_v1_rA_tx": {
+       "true": "B",
+       "pick": "A",
+       "score": {
+        "A": 3.192230980550276,
+        "B": 7.772227514110389
+       },
+       "correct": false,
+       "median_true": 7.772227514110389,
+       "median_false": 3.192230980550276,
+       "perm_p": 0.7923019245188703
+      },
+      "sideswipe_t10_j10_v1_rA_ty": {
+       "true": "A",
+       "pick": "A",
+       "score": {
+        "A": 2.6886526515450546,
+        "B": 6.875167206053693
+       },
+       "correct": true,
+       "median_true": 2.6886526515450546,
+       "median_false": 6.875167206053693,
+       "perm_p": 0.3119220194951262
+      }
+     },
+     "outcome": "no flip",
+     "pair_id": "sideswipe_t10_j10_v1_rA"
+    },
+    {
+     "n": {
+      "A": 5,
+      "B": 4
+     },
+     "cases": {
+      "sideswipe_t10_j10_v1_rB_tx": {
+       "true": "A",
+       "pick": "B",
+       "score": {
+        "A": 10.840688260906964,
+        "B": 1.4363521005658293
+       },
+       "correct": false,
+       "median_true": 10.840688260906964,
+       "median_false": 1.4363521005658293,
+       "perm_p": 0.8242939265183704
+      },
+      "sideswipe_t10_j10_v1_rB_ty": {
+       "true": "B",
+       "pick": "B",
+       "score": {
+        "A": 15.140261370316722,
+        "B": 2.7019339222567837
+       },
+       "correct": true,
+       "median_true": 2.7019339222567837,
+       "median_false": 15.140261370316722,
+       "perm_p": 0.14521369657585603
+      }
+     },
+     "outcome": "no flip",
+     "pair_id": "sideswipe_t10_j10_v1_rB"
+    },
+    {
+     "n": {
+      "A": 6,
+      "B": 3
+     },
+     "cases": {
+      "tbone_t10_j189a_v0_rA_tx": {
+       "true": "B",
+       "pick": "B",
+       "score": {
+        "A": 2.1502366229064487,
+        "B": 1.392207888916271
+       },
+       "correct": true,
+       "median_true": 1.392207888916271,
+       "median_false": 2.1502366229064487,
+       "perm_p": 0.27243189202699325
+      },
+      "tbone_t10_j189a_v0_rA_ty": {
+       "true": "A",
+       "pick": "A",
+       "score": {
+        "A": 15.230477278124452,
+        "B": 15.75549663994861
+       },
+       "correct": true,
+       "median_true": 15.230477278124452,
+       "median_false": 15.75549663994861,
+       "perm_p": 0.33366658335416144
+      }
+     },
+     "outcome": "correct flip",
+     "pair_id": "tbone_t10_j189a_v0_rA"
+    },
+    {
+     "n": {
+      "A": 3,
+      "B": 5
+     },
+     "cases": {
+      "tbone_t10_j189a_v0_rB_tx": {
+       "true": "A",
+       "pick": "A",
+       "score": {
+        "A": 1.038487336788402,
+        "B": 4.939818519602156
+       },
+       "correct": true,
+       "median_true": 1.038487336788402,
+       "median_false": 4.939818519602156,
+       "perm_p": 0.17920519870032492
+      },
+      "tbone_t10_j189a_v0_rB_ty": {
+       "true": "B",
+       "pick": "B",
+       "score": {
+        "A": 21.717029744395973,
+        "B": 16.95515963426246
+       },
+       "correct": true,
+       "median_true": 16.95515963426246,
+       "median_false": 21.717029744395973,
+       "perm_p": 0.16770807298175455
+      }
+     },
+     "outcome": "correct flip",
+     "pair_id": "tbone_t10_j189a_v0_rB"
+    },
+    {
+     "n": {
+      "A": 2,
+      "B": 4
+     },
+     "cases": {
+      "tbone_t10_j189a_v2_rB_tx": {
+       "true": "A",
+       "pick": "A",
+       "score": {
+        "A": 4.37624405008044,
+        "B": 6.445460059023456
+       },
+       "correct": true,
+       "median_true": 4.37624405008044,
+       "median_false": 6.445460059023456,
+       "perm_p": 0.279680079980005
+      },
+      "tbone_t10_j189a_v2_rB_ty": {
+       "true": "B",
+       "pick": "B",
+       "score": {
+        "A": 11.657295229307055,
+        "B": 11.27681875645228
+       },
+       "correct": true,
+       "median_true": 11.27681875645228,
+       "median_false": 11.657295229307055,
+       "perm_p": 0.5918520369907523
+      }
+     },
+     "outcome": "correct flip",
+     "pair_id": "tbone_t10_j189a_v2_rB"
+    },
+    {
+     "n": {
+      "A": 7,
+      "B": 3
+     },
+     "cases": {
+      "tbone_t10_j189b_v2_rA_tx": {
+       "true": "B",
+       "pick": "A",
+       "score": {
+        "A": 3.4843066581232085,
+        "B": 4.324397023769485
+       },
+       "correct": false,
+       "median_true": 4.324397023769485,
+       "median_false": 3.4843066581232085,
+       "perm_p": 0.6338415396150963
+      },
+      "tbone_t10_j189b_v2_rA_ty": {
+       "true": "A",
+       "pick": "A",
+       "score": {
+        "A": 8.410302631017807,
+        "B": 12.971794400498236
+       },
+       "correct": true,
+       "median_true": 8.410302631017807,
+       "median_false": 12.971794400498236,
+       "perm_p": 0.07048237940514872
+      }
+     },
+     "outcome": "no flip",
+     "pair_id": "tbone_t10_j189b_v2_rA"
+    },
+    {
+     "n": {
+      "A": 8,
+      "B": 4
+     },
+     "cases": {
+      "tbone_t10_j23c_v0_rA_tx": {
+       "true": "B",
+       "pick": "A",
+       "score": {
+        "A": 1.6035000783032802,
+        "B": 3.044502627456006
+       },
+       "correct": false,
+       "median_true": 3.044502627456006,
+       "median_false": 1.6035000783032802,
+       "perm_p": 0.7523119220194951
+      },
+      "tbone_t10_j23c_v0_rA_ty": {
+       "true": "A",
+       "pick": "A",
+       "score": {
+        "A": 11.031827470629237,
+        "B": 15.264903395873148
+       },
+       "correct": true,
+       "median_true": 11.031827470629237,
+       "median_false": 15.264903395873148,
+       "perm_p": 0.12446888277930518
+      }
+     },
+     "outcome": "no flip",
+     "pair_id": "tbone_t10_j23c_v0_rA"
+    }
+   ],
+   "split": "heldout",
+   "arm": "S1 strict"
+  },
+  {
+   "strategies": [
+    "S1"
+   ],
+   "feature": "disp",
+   "agg": "median",
+   "mode": "strict",
+   "clips": 219,
+   "valid_pct": 91.3,
+   "contact_pct": 80.8,
+   "strict_pct": 53.4,
+   "median_err_true_m": 5.9,
+   "median_err_false_m": 5.29,
+   "flips_correct": 2,
+   "pairs": 11,
+   "wilson95": [
+    0.051,
+    0.477
+   ],
+   "no_call": 0,
+   "wrong_flip": 0,
+   "no_flip": 9,
+   "cases_correct": 13,
+   "cases_called": 22,
+   "per_pair": [
+    {
+     "n": {
+      "A": 7,
+      "B": 8
+     },
+     "cases": {
+      "leftturn_t10_j189a_v1_rA_tx": {
+       "true": "B",
+       "pick": "A",
+       "score": {
+        "A": 0.25235373745106193,
+        "B": 0.2652901767935776
+       },
+       "correct": false,
+       "median_true": 0.2652901767935776,
+       "median_false": 0.25235373745106193,
+       "perm_p": 0.6493376655836041
+      },
+      "leftturn_t10_j189a_v1_rA_ty": {
+       "true": "A",
+       "pick": "A",
+       "score": {
+        "A": 0.5984172517445887,
+        "B": 0.8419147061002199
+       },
+       "correct": true,
+       "median_true": 0.5984172517445887,
+       "median_false": 0.8419147061002199,
+       "perm_p": 0.27643089227693074
+      }
+     },
+     "outcome": "no flip",
+     "pair_id": "leftturn_t10_j189a_v1_rA"
+    },
+    {
+     "n": {
+      "A": 7,
+      "B": 7
+     },
+     "cases": {
+      "leftturn_t10_j189a_v1_rB_tx": {
+       "true": "A",
+       "pick": "A",
+       "score": {
+        "A": 0.27942076290513884,
+        "B": 0.3011335201665441
+       },
+       "correct": true,
+       "median_true": 0.27942076290513884,
+       "median_false": 0.3011335201665441,
+       "perm_p": 0.06823294176455887
+      },
+      "leftturn_t10_j189a_v1_rB_ty": {
+       "true": "B",
+       "pick": "B",
+       "score": {
+        "A": 1.396303036698343,
+        "B": 0.7855915823614747
+       },
+       "correct": true,
+       "median_true": 0.7855915823614747,
+       "median_false": 1.396303036698343,
+       "perm_p": 0.3874031492126968
+      }
+     },
+     "outcome": "correct flip",
+     "pair_id": "leftturn_t10_j189a_v1_rB"
+    },
+    {
+     "n": {
+      "A": 9,
+      "B": 9
+     },
+     "cases": {
+      "leftturn_t10_j189b_v0_rA_tx": {
+       "true": "B",
+       "pick": "A",
+       "score": {
+        "A": 0.03337348450481288,
+        "B": 0.06461163385968735
+       },
+       "correct": false,
+       "median_true": 0.06461163385968735,
+       "median_false": 0.03337348450481288,
+       "perm_p": 0.9405148712821795
+      },
+      "leftturn_t10_j189b_v0_rA_ty": {
+       "true": "A",
+       "pick": "A",
+       "score": {
+        "A": 2.1137249121705466,
+        "B": 3.095849614294859
+       },
+       "correct": true,
+       "median_true": 2.1137249121705466,
+       "median_false": 3.095849614294859,
+       "perm_p": 0.15921019745063733
+      }
+     },
+     "outcome": "no flip",
+     "pair_id": "leftturn_t10_j189b_v0_rA"
+    },
+    {
+     "n": {
+      "A": 4,
+      "B": 7
+     },
+     "cases": {
+      "leftturn_t10_j532a_v0_rA_tx": {
+       "true": "B",
+       "pick": "A",
+       "score": {
+        "A": 0.12500866460906945,
+        "B": 0.16798861031728562
+       },
+       "correct": false,
+       "median_true": 0.16798861031728562,
+       "median_false": 0.12500866460906945,
+       "perm_p": 0.7163209197700575
+      },
+      "leftturn_t10_j532a_v0_rA_ty": {
+       "true": "A",
+       "pick": "A",
+       "score": {
+        "A": 1.4273264419671792,
+        "B": 2.471228970964548
+       },
+       "correct": true,
+       "median_true": 1.4273264419671792,
+       "median_false": 2.471228970964548,
+       "perm_p": 0.08897775556110972
+      }
+     },
+     "outcome": "no flip",
+     "pair_id": "leftturn_t10_j532a_v0_rA"
+    },
+    {
+     "n": {
+      "A": 3,
+      "B": 2
+     },
+     "cases": {
+      "sideswipe_t10_j10_v1_rA_tx": {
+       "true": "B",
+       "pick": "A",
+       "score": {
+        "A": 0.0806814382717422,
+        "B": 0.1439329439204858
+       },
+       "correct": false,
+       "median_true": 0.1439329439204858,
+       "median_false": 0.0806814382717422,
+       "perm_p": 0.49012746813296676
+      },
+      "sideswipe_t10_j10_v1_rA_ty": {
+       "true": "A",
+       "pick": "A",
+       "score": {
+        "A": 0.07717864589658502,
+        "B": 0.15007452202795943
+       },
+       "correct": true,
+       "median_true": 0.07717864589658502,
+       "median_false": 0.15007452202795943,
+       "perm_p": 0.3119220194951262
+      }
+     },
+     "outcome": "no flip",
+     "pair_id": "sideswipe_t10_j10_v1_rA"
+    },
+    {
+     "n": {
+      "A": 5,
+      "B": 4
+     },
+     "cases": {
+      "sideswipe_t10_j10_v1_rB_tx": {
+       "true": "A",
+       "pick": "B",
+       "score": {
+        "A": 0.33496108519673595,
+        "B": 0.043770801083363564
+       },
+       "correct": false,
+       "median_true": 0.33496108519673595,
+       "median_false": 0.043770801083363564,
+       "perm_p": 0.8242939265183704
+      },
+      "sideswipe_t10_j10_v1_rB_ty": {
+       "true": "B",
+       "pick": "B",
+       "score": {
+        "A": 0.5024619902503762,
+        "B": 0.07289193535058097
+       },
+       "correct": true,
+       "median_true": 0.07289193535058097,
+       "median_false": 0.5024619902503762,
+       "perm_p": 0.14521369657585603
+      }
+     },
+     "outcome": "no flip",
+     "pair_id": "sideswipe_t10_j10_v1_rB"
+    },
+    {
+     "n": {
+      "A": 6,
+      "B": 3
+     },
+     "cases": {
+      "tbone_t10_j189a_v0_rA_tx": {
+       "true": "B",
+       "pick": "A",
+       "score": {
+        "A": 0.04822443266832126,
+        "B": 0.04872886405262235
+       },
+       "correct": false,
+       "median_true": 0.04872886405262235,
+       "median_false": 0.04822443266832126,
+       "perm_p": 0.5548612846788303
+      },
+      "tbone_t10_j189a_v0_rA_ty": {
+       "true": "A",
+       "pick": "A",
+       "score": {
+        "A": 1.1129034549807995,
+        "B": 1.429885338122587
+       },
+       "correct": true,
+       "median_true": 1.1129034549807995,
+       "median_false": 1.429885338122587,
+       "perm_p": 0.298175456135966
+      }
+     },
+     "outcome": "no flip",
+     "pair_id": "tbone_t10_j189a_v0_rA"
+    },
+    {
+     "n": {
+      "A": 3,
+      "B": 5
+     },
+     "cases": {
+      "tbone_t10_j189a_v0_rB_tx": {
+       "true": "A",
+       "pick": "A",
+       "score": {
+        "A": 0.02970567727450952,
+        "B": 0.06769845839420144
+       },
+       "correct": true,
+       "median_true": 0.02970567727450952,
+       "median_false": 0.06769845839420144,
+       "perm_p": 0.3414146463384154
+      },
+      "tbone_t10_j189a_v0_rB_ty": {
+       "true": "B",
+       "pick": "B",
+       "score": {
+        "A": 1.3286261111997244,
+        "B": 0.8804915795386089
+       },
+       "correct": true,
+       "median_true": 0.8804915795386089,
+       "median_false": 1.3286261111997244,
+       "perm_p": 0.17220694826293426
+      }
+     },
+     "outcome": "correct flip",
+     "pair_id": "tbone_t10_j189a_v0_rB"
+    },
+    {
+     "n": {
+      "A": 2,
+      "B": 4
+     },
+     "cases": {
+      "tbone_t10_j189a_v2_rB_tx": {
+       "true": "A",
+       "pick": "B",
+       "score": {
+        "A": 0.1497791594107445,
+        "B": 0.07171989105627499
+       },
+       "correct": false,
+       "median_true": 0.1497791594107445,
+       "median_false": 0.07171989105627499,
+       "perm_p": 0.8750312421894526
+      },
+      "tbone_t10_j189a_v2_rB_ty": {
+       "true": "B",
+       "pick": "B",
+       "score": {
+        "A": 2.465900956554168,
+        "B": 2.0539840158206433
+       },
+       "correct": true,
+       "median_true": 2.0539840158206433,
+       "median_false": 2.465900956554168,
+       "perm_p": 0.39215196200949765
+      }
+     },
+     "outcome": "no flip",
+     "pair_id": "tbone_t10_j189a_v2_rB"
+    },
+    {
+     "n": {
+      "A": 7,
+      "B": 3
+     },
+     "cases": {
+      "tbone_t10_j189b_v2_rA_tx": {
+       "true": "B",
+       "pick": "A",
+       "score": {
+        "A": 0.09029293962081161,
+        "B": 0.18786569396226707
+       },
+       "correct": false,
+       "median_true": 0.18786569396226707,
+       "median_false": 0.09029293962081161,
+       "perm_p": 0.6353411647088228
+      },
+      "tbone_t10_j189b_v2_rA_ty": {
+       "true": "A",
+       "pick": "A",
+       "score": {
+        "A": 0.8683255059695852,
+        "B": 2.3892715406094798
+       },
+       "correct": true,
+       "median_true": 0.8683255059695852,
+       "median_false": 2.3892715406094798,
+       "perm_p": 0.1659585103724069
+      }
+     },
+     "outcome": "no flip",
+     "pair_id": "tbone_t10_j189b_v2_rA"
+    },
+    {
+     "n": {
+      "A": 8,
+      "B": 4
+     },
+     "cases": {
+      "tbone_t10_j23c_v0_rA_tx": {
+       "true": "B",
+       "pick": "A",
+       "score": {
+        "A": 0.031249850892614436,
+        "B": 0.05100440173945668
+       },
+       "correct": false,
+       "median_true": 0.05100440173945668,
+       "median_false": 0.031249850892614436,
+       "perm_p": 0.5801049737565609
+      },
+      "tbone_t10_j23c_v0_rA_ty": {
+       "true": "A",
+       "pick": "A",
+       "score": {
+        "A": 1.5918756051283383,
+        "B": 2.009174362361996
+       },
+       "correct": true,
+       "median_true": 1.5918756051283383,
+       "median_false": 2.009174362361996,
+       "perm_p": 0.21169707573106725
+      }
+     },
+     "outcome": "no flip",
+     "pair_id": "tbone_t10_j23c_v0_rA"
+    }
+   ],
+   "split": "heldout",
+   "arm": "S1 strict"
+  },
+  {
+   "strategies": [
+    "S1"
+   ],
+   "feature": "full",
+   "agg": "median",
+   "mode": "pick",
+   "clips": 219,
+   "valid_pct": 91.3,
+   "contact_pct": 80.8,
+   "strict_pct": 53.4,
+   "median_err_true_m": 7.63,
+   "median_err_false_m": 7.75,
+   "flips_correct": 2,
+   "pairs": 11,
+   "wilson95": [
+    0.051,
+    0.477
+   ],
+   "no_call": 0,
+   "wrong_flip": 0,
+   "no_flip": 9,
+   "cases_correct": 13,
+   "cases_called": 22,
+   "per_pair": [
+    {
+     "n": {
+      "A": 7,
+      "B": 7
+     },
+     "cases": {
+      "leftturn_t10_j189a_v1_rA_tx": {
+       "true": "B",
+       "pick": "B",
+       "score": {
+        "A": 4.174494565208197,
+        "B": 3.962259670282238
+       },
+       "correct": true,
+       "median_true": 3.962259670282238,
+       "median_false": 4.174494565208197,
+       "perm_p": 0.5121219695076231
+      },
+      "leftturn_t10_j189a_v1_rA_ty": {
+       "true": "A",
+       "pick": "A",
+       "score": {
+        "A": 2.8121696001206127,
+        "B": 4.625020990561456
+       },
+       "correct": true,
+       "median_true": 2.8121696001206127,
+       "median_false": 4.625020990561456,
+       "perm_p": 0.2079480129967508
+      }
+     },
+     "outcome": "correct flip",
+     "pair_id": "leftturn_t10_j189a_v1_rA"
+    },
+    {
+     "n": {
+      "A": 9,
+      "B": 9
+     },
+     "cases": {
+      "leftturn_t10_j189a_v1_rB_tx": {
+       "true": "A",
+       "pick": "A",
+       "score": {
+        "A": 5.283920684395719,
+        "B": 6.26130148808549
+       },
+       "correct": true,
+       "median_true": 5.283920684395719,
+       "median_false": 6.26130148808549,
+       "perm_p": 0.31542114471382154
+      },
+      "leftturn_t10_j189a_v1_rB_ty": {
+       "true": "B",
+       "pick": "A",
+       "score": {
+        "A": 5.306857121669544,
+        "B": 6.596690119630316
+       },
+       "correct": false,
+       "median_true": 6.596690119630316,
+       "median_false": 5.306857121669544,
+       "perm_p": 0.6488377905523619
+      }
+     },
+     "outcome": "no flip",
+     "pair_id": "leftturn_t10_j189a_v1_rB"
+    },
+    {
+     "n": {
+      "A": 4,
+      "B": 6
+     },
+     "cases": {
+      "leftturn_t10_j189b_v0_rA_tx": {
+       "true": "B",
+       "pick": "B",
+       "score": {
+        "A": 6.583141662313626,
+        "B": 4.473344402448252
+       },
+       "correct": true,
+       "median_true": 4.473344402448252,
+       "median_false": 6.583141662313626,
+       "perm_p": 0.3279180204948763
+      },
+      "leftturn_t10_j189b_v0_rA_ty": {
+       "true": "A",
+       "pick": "B",
+       "score": {
+        "A": 13.21446982333913,
+        "B": 12.820308443051998
+       },
+       "correct": false,
+       "median_true": 13.21446982333913,
+       "median_false": 12.820308443051998,
+       "perm_p": 0.6985753561609598
+      }
+     },
+     "outcome": "no flip",
+     "pair_id": "leftturn_t10_j189b_v0_rA"
+    },
+    {
+     "n": {
+      "A": 8,
+      "B": 8
+     },
+     "cases": {
+      "leftturn_t10_j532a_v0_rA_tx": {
+       "true": "B",
+       "pick": "B",
+       "score": {
+        "A": 6.699240232722232,
+        "B": 4.784040986891824
+       },
+       "correct": true,
+       "median_true": 4.784040986891824,
+       "median_false": 6.699240232722232,
+       "perm_p": 0.10047488127968009
+      },
+      "leftturn_t10_j532a_v0_rA_ty": {
+       "true": "A",
+       "pick": "A",
+       "score": {
+        "A": 8.372233598787709,
+        "B": 9.081271951655939
+       },
+       "correct": true,
+       "median_true": 8.372233598787709,
+       "median_false": 9.081271951655939,
+       "perm_p": 0.44938765308672834
+      }
+     },
+     "outcome": "correct flip",
+     "pair_id": "leftturn_t10_j532a_v0_rA"
+    },
+    {
+     "n": {
+      "A": 8,
+      "B": 4
+     },
+     "cases": {
+      "sideswipe_t10_j10_v1_rA_tx": {
+       "true": "B",
+       "pick": "A",
+       "score": {
+        "A": 8.132069864935628,
+        "B": 9.051429486453383
+       },
+       "correct": false,
+       "median_true": 9.051429486453383,
+       "median_false": 8.132069864935628,
+       "perm_p": 0.5888527868032992
+      },
+      "sideswipe_t10_j10_v1_rA_ty": {
+       "true": "A",
+       "pick": "A",
+       "score": {
+        "A": 6.550516631195151,
+        "B": 8.831570517476848
+       },
+       "correct": true,
+       "median_true": 6.550516631195151,
+       "median_false": 8.831570517476848,
+       "perm_p": 0.2416895776055986
+      }
+     },
+     "outcome": "no flip",
+     "pair_id": "sideswipe_t10_j10_v1_rA"
+    },
+    {
+     "n": {
+      "A": 5,
+      "B": 6
+     },
+     "cases": {
+      "sideswipe_t10_j10_v1_rB_tx": {
+       "true": "A",
+       "pick": "B",
+       "score": {
+        "A": 10.840688260906964,
+        "B": 2.487260826877253
+       },
+       "correct": false,
+       "median_true": 10.840688260906964,
+       "median_false": 2.487260826877253,
+       "perm_p": 0.841539615096226
+      },
+      "sideswipe_t10_j10_v1_rB_ty": {
+       "true": "B",
+       "pick": "B",
+       "score": {
+        "A": 15.140261370316722,
+        "B": 3.8178812846880588
+       },
+       "correct": true,
+       "median_true": 3.8178812846880588,
+       "median_false": 15.140261370316722,
+       "perm_p": 0.1462134466383404
+      }
+     },
+     "outcome": "no flip",
+     "pair_id": "sideswipe_t10_j10_v1_rB"
+    },
+    {
+     "n": {
+      "A": 9,
+      "B": 9
+     },
+     "cases": {
+      "tbone_t10_j189a_v0_rA_tx": {
+       "true": "B",
+       "pick": "A",
+       "score": {
+        "A": 3.765668941694793,
+        "B": 4.664331898518164
+       },
+       "correct": false,
+       "median_true": 4.664331898518164,
+       "median_false": 3.765668941694793,
+       "perm_p": 0.6920769807548113
+      },
+      "tbone_t10_j189a_v0_rA_ty": {
+       "true": "A",
+       "pick": "A",
+       "score": {
+        "A": 15.951125518376857,
+        "B": 18.951217039375578
+       },
+       "correct": true,
+       "median_true": 15.951125518376857,
+       "median_false": 18.951217039375578,
+       "perm_p": 0.39915021244688825
+      }
+     },
+     "outcome": "no flip",
+     "pair_id": "tbone_t10_j189a_v0_rA"
+    },
+    {
+     "n": {
+      "A": 7,
+      "B": 7
+     },
+     "cases": {
+      "tbone_t10_j189a_v0_rB_tx": {
+       "true": "A",
+       "pick": "B",
+       "score": {
+        "A": 5.623890189328034,
+        "B": 4.939818519602156
+       },
+       "correct": false,
+       "median_true": 5.623890189328034,
+       "median_false": 4.939818519602156,
+       "perm_p": 0.7830542364408898
+      },
+      "tbone_t10_j189a_v0_rB_ty": {
+       "true": "B",
+       "pick": "B",
+       "score": {
+        "A": 27.32613378785797,
+        "B": 24.804667909300015
+       },
+       "correct": true,
+       "median_true": 24.804667909300015,
+       "median_false": 27.32613378785797,
+       "perm_p": 0.26318420394901276
+      }
+     },
+     "outcome": "no flip",
+     "pair_id": "tbone_t10_j189a_v0_rB"
+    },
+    {
+     "n": {
+      "A": 6,
+      "B": 6
+     },
+     "cases": {
+      "tbone_t10_j189a_v2_rB_tx": {
+       "true": "A",
+       "pick": "B",
+       "score": {
+        "A": 8.314539294253397,
+        "B": 7.82818634033438
+       },
+       "correct": false,
+       "median_true": 8.314539294253397,
+       "median_false": 7.82818634033438,
+       "perm_p": 0.5811047238190452
+      },
+      "tbone_t10_j189a_v2_rB_ty": {
+       "true": "B",
+       "pick": "B",
+       "score": {
+        "A": 18.188178223789407,
+        "B": 12.197340638407209
+       },
+       "correct": true,
+       "median_true": 12.197340638407209,
+       "median_false": 18.188178223789407,
+       "perm_p": 0.10147463134216446
+      }
+     },
+     "outcome": "no flip",
+     "pair_id": "tbone_t10_j189a_v2_rB"
+    },
+    {
+     "n": {
+      "A": 6,
+      "B": 2
+     },
+     "cases": {
+      "tbone_t10_j189b_v2_rA_tx": {
+       "true": "B",
+       "pick": "A",
+       "score": {
+        "A": 3.2450867136803745,
+        "B": 6.585461166149292
+       },
+       "correct": false,
+       "median_true": 6.585461166149292,
+       "median_false": 3.2450867136803745,
+       "perm_p": 0.6348412896775806
+      },
+      "tbone_t10_j189b_v2_rA_ty": {
+       "true": "A",
+       "pick": "A",
+       "score": {
+        "A": 10.57786392177129,
+        "B": 12.803244639682458
+       },
+       "correct": true,
+       "median_true": 10.57786392177129,
+       "median_false": 12.803244639682458,
+       "perm_p": 0.2841789552611847
+      }
+     },
+     "outcome": "no flip",
+     "pair_id": "tbone_t10_j189b_v2_rA"
+    },
+    {
+     "n": {
+      "A": 9,
+      "B": 7
+     },
+     "cases": {
+      "tbone_t10_j23c_v0_rA_tx": {
+       "true": "B",
+       "pick": "A",
+       "score": {
+        "A": 1.7017373941546443,
+        "B": 3.217638857445236
+       },
+       "correct": false,
+       "median_true": 3.217638857445236,
+       "median_false": 1.7017373941546443,
+       "perm_p": 0.833791552111972
+      },
+      "tbone_t10_j23c_v0_rA_ty": {
+       "true": "A",
+       "pick": "A",
+       "score": {
+        "A": 11.085232224012556,
+        "B": 15.267222890985755
+       },
+       "correct": true,
+       "median_true": 11.085232224012556,
+       "median_false": 15.267222890985755,
+       "perm_p": 0.01749562609347663
+      }
+     },
+     "outcome": "no flip",
+     "pair_id": "tbone_t10_j23c_v0_rA"
+    }
+   ],
+   "split": "heldout",
+   "arm": "S1 pick"
+  },
+  {
+   "strategies": [
+    "S1"
+   ],
+   "feature": "disp",
+   "agg": "median",
+   "mode": "pick",
+   "clips": 219,
+   "valid_pct": 91.3,
+   "contact_pct": 80.8,
+   "strict_pct": 53.4,
+   "median_err_true_m": 7.63,
+   "median_err_false_m": 7.75,
+   "flips_correct": 2,
+   "pairs": 11,
+   "wilson95": [
+    0.051,
+    0.477
+   ],
+   "no_call": 0,
+   "wrong_flip": 1,
+   "no_flip": 8,
+   "cases_correct": 12,
+   "cases_called": 22,
+   "per_pair": [
+    {
+     "n": {
+      "A": 7,
+      "B": 7
+     },
+     "cases": {
+      "leftturn_t10_j189a_v1_rA_tx": {
+       "true": "B",
+       "pick": "B",
+       "score": {
+        "A": 0.26667884978633843,
+        "B": 0.2637215824358345
+       },
+       "correct": true,
+       "median_true": 0.2637215824358345,
+       "median_false": 0.26667884978633843,
+       "perm_p": 0.5003749062734316
+      },
+      "leftturn_t10_j189a_v1_rA_ty": {
+       "true": "A",
+       "pick": "A",
+       "score": {
+        "A": 0.6583545664047468,
+        "B": 0.9667854898353769
+       },
+       "correct": true,
+       "median_true": 0.6583545664047468,
+       "median_false": 0.9667854898353769,
+       "perm_p": 0.13946513371657085
+      }
+     },
+     "outcome": "correct flip",
+     "pair_id": "leftturn_t10_j189a_v1_rA"
+    },
+    {
+     "n": {
+      "A": 9,
+      "B": 9
+     },
+     "cases": {
+      "leftturn_t10_j189a_v1_rB_tx": {
+       "true": "A",
+       "pick": "B",
+       "score": {
+        "A": 0.4136651938629135,
+        "B": 0.3420769756479014
+       },
+       "correct": false,
+       "median_true": 0.4136651938629135,
+       "median_false": 0.3420769756479014,
+       "perm_p": 0.6030992251937016
+      },
+      "leftturn_t10_j189a_v1_rB_ty": {
+       "true": "B",
+       "pick": "A",
+       "score": {
+        "A": 1.396303036698343,
+        "B": 1.6730092885314518
+       },
+       "correct": false,
+       "median_true": 1.6730092885314518,
+       "median_false": 1.396303036698343,
+       "perm_p": 0.6038490377405649
+      }
+     },
+     "outcome": "wrong flip",
+     "pair_id": "leftturn_t10_j189a_v1_rB"
+    },
+    {
+     "n": {
+      "A": 4,
+      "B": 6
+     },
+     "cases": {
+      "leftturn_t10_j189b_v0_rA_tx": {
+       "true": "B",
+       "pick": "B",
+       "score": {
+        "A": 0.1546083537171431,
+        "B": 0.14070432614140177
+       },
+       "correct": true,
+       "median_true": 0.14070432614140177,
+       "median_false": 0.1546083537171431,
+       "perm_p": 0.467133216695826
+      },
+      "leftturn_t10_j189b_v0_rA_ty": {
+       "true": "A",
+       "pick": "B",
+       "score": {
+        "A": 3.924499008914102,
+        "B": 3.785403735255372
+       },
+       "correct": false,
+       "median_true": 3.924499008914102,
+       "median_false": 3.785403735255372,
+       "perm_p": 0.5688577855536116
+      }
+     },
+     "outcome": "no flip",
+     "pair_id": "leftturn_t10_j189b_v0_rA"
+    },
+    {
+     "n": {
+      "A": 8,
+      "B": 8
+     },
+     "cases": {
+      "leftturn_t10_j532a_v0_rA_tx": {
+       "true": "B",
+       "pick": "B",
+       "score": {
+        "A": 0.3114469977631582,
+        "B": 0.21618174507666837
+       },
+       "correct": true,
+       "median_true": 0.21618174507666837,
+       "median_false": 0.3114469977631582,
+       "perm_p": 0.2689327668082979
+      },
+      "leftturn_t10_j532a_v0_rA_ty": {
+       "true": "A",
+       "pick": "A",
+       "score": {
+        "A": 3.8464523304030926,
+        "B": 4.074996801922913
+       },
+       "correct": true,
+       "median_true": 3.8464523304030926,
+       "median_false": 4.074996801922913,
+       "perm_p": 0.501374656335916
+      }
+     },
+     "outcome": "correct flip",
+     "pair_id": "leftturn_t10_j532a_v0_rA"
+    },
+    {
+     "n": {
+      "A": 8,
+      "B": 4
+     },
+     "cases": {
+      "sideswipe_t10_j10_v1_rA_tx": {
+       "true": "B",
+       "pick": "A",
+       "score": {
+        "A": 0.22513034027870693,
+        "B": 0.2338660223109081
+       },
+       "correct": false,
+       "median_true": 0.2338660223109081,
+       "median_false": 0.22513034027870693,
+       "perm_p": 0.5478630342414397
+      },
+      "sideswipe_t10_j10_v1_rA_ty": {
+       "true": "A",
+       "pick": "A",
+       "score": {
+        "A": 0.19075870534136974,
+        "B": 0.2402046970286723
+       },
+       "correct": true,
+       "median_true": 0.19075870534136974,
+       "median_false": 0.2402046970286723,
+       "perm_p": 0.32391902024493874
+      }
+     },
+     "outcome": "no flip",
+     "pair_id": "sideswipe_t10_j10_v1_rA"
+    },
+    {
+     "n": {
+      "A": 5,
+      "B": 6
+     },
+     "cases": {
+      "sideswipe_t10_j10_v1_rB_tx": {
+       "true": "A",
+       "pick": "B",
+       "score": {
+        "A": 0.33496108519673595,
+        "B": 0.07481145318689802
+       },
+       "correct": false,
+       "median_true": 0.33496108519673595,
+       "median_false": 0.07481145318689802,
+       "perm_p": 0.841539615096226
+      },
+      "sideswipe_t10_j10_v1_rB_ty": {
+       "true": "B",
+       "pick": "B",
+       "score": {
+        "A": 0.5024619902503762,
+        "B": 0.1036975730227978
+       },
+       "correct": true,
+       "median_true": 0.1036975730227978,
+       "median_false": 0.5024619902503762,
+       "perm_p": 0.1462134466383404
+      }
+     },
+     "outcome": "no flip",
+     "pair_id": "sideswipe_t10_j10_v1_rB"
+    },
+    {
+     "n": {
+      "A": 9,
+      "B": 9
+     },
+     "cases": {
+      "tbone_t10_j189a_v0_rA_tx": {
+       "true": "B",
+       "pick": "A",
+       "score": {
+        "A": 0.08933814186907024,
+        "B": 0.1379067361915504
+       },
+       "correct": false,
+       "median_true": 0.1379067361915504,
+       "median_false": 0.08933814186907024,
+       "perm_p": 0.7728067983004249
+      },
+      "tbone_t10_j189a_v0_rA_ty": {
+       "true": "A",
+       "pick": "A",
+       "score": {
+        "A": 1.2055517931769095,
+        "B": 1.5874586709750569
+       },
+       "correct": true,
+       "median_true": 1.2055517931769095,
+       "median_false": 1.5874586709750569,
+       "perm_p": 0.22694326418395402
+      }
+     },
+     "outcome": "no flip",
+     "pair_id": "tbone_t10_j189a_v0_rA"
+    },
+    {
+     "n": {
+      "A": 7,
+      "B": 7
+     },
+     "cases": {
+      "tbone_t10_j189a_v0_rB_tx": {
+       "true": "A",
+       "pick": "B",
+       "score": {
+        "A": 0.08041796595362216,
+        "B": 0.06769845839420144
+       },
+       "correct": false,
+       "median_true": 0.08041796595362216,
+       "median_false": 0.06769845839420144,
+       "perm_p": 0.6213446638340415
+      },
+      "tbone_t10_j189a_v0_rB_ty": {
+       "true": "B",
+       "pick": "B",
+       "score": {
+        "A": 1.5068993806239526,
+        "B": 1.386859035527934
+       },
+       "correct": true,
+       "median_true": 1.386859035527934,
+       "median_false": 1.5068993806239526,
+       "perm_p": 0.3186703324168958
+      }
+     },
+     "outcome": "no flip",
+     "pair_id": "tbone_t10_j189a_v0_rB"
+    },
+    {
+     "n": {
+      "A": 6,
+      "B": 6
+     },
+     "cases": {
+      "tbone_t10_j189a_v2_rB_tx": {
+       "true": "A",
+       "pick": "B",
+       "score": {
+        "A": 0.2291326014786917,
+        "B": 0.10836603805507648
+       },
+       "correct": false,
+       "median_true": 0.2291326014786917,
+       "median_false": 0.10836603805507648,
+       "perm_p": 0.886528367908023
+      },
+      "tbone_t10_j189a_v2_rB_ty": {
+       "true": "B",
+       "pick": "B",
+       "score": {
+        "A": 3.415634834382062,
+        "B": 2.2799520036989858
+       },
+       "correct": true,
+       "median_true": 2.2799520036989858,
+       "median_false": 3.415634834382062,
+       "perm_p": 0.11922019495126218
+      }
+     },
+     "outcome": "no flip",
+     "pair_id": "tbone_t10_j189a_v2_rB"
+    },
+    {
+     "n": {
+      "A": 6,
+      "B": 2
+     },
+     "cases": {
+      "tbone_t10_j189b_v2_rA_tx": {
+       "true": "B",
+       "pick": "A",
+       "score": {
+        "A": 0.0781265831477865,
+        "B": 0.15568448341054986
+       },
+       "correct": false,
+       "median_true": 0.15568448341054986,
+       "median_false": 0.0781265831477865,
+       "perm_p": 0.4658835291177206
+      },
+      "tbone_t10_j189b_v2_rA_ty": {
+       "true": "A",
+       "pick": "A",
+       "score": {
+        "A": 1.637401600790188,
+        "B": 1.9608275897988299
+       },
+       "correct": true,
+       "median_true": 1.637401600790188,
+       "median_false": 1.9608275897988299,
+       "perm_p": 0.39215196200949765
+      }
+     },
+     "outcome": "no flip",
+     "pair_id": "tbone_t10_j189b_v2_rA"
+    },
+    {
+     "n": {
+      "A": 9,
+      "B": 7
+     },
+     "cases": {
+      "tbone_t10_j23c_v0_rA_tx": {
+       "true": "B",
+       "pick": "A",
+       "score": {
+        "A": 0.03890190953749323,
+        "B": 0.1067047649103979
+       },
+       "correct": false,
+       "median_true": 0.1067047649103979,
+       "median_false": 0.03890190953749323,
+       "perm_p": 0.9257685578605349
+      },
+      "tbone_t10_j23c_v0_rA_ty": {
+       "true": "A",
+       "pick": "A",
+       "score": {
+        "A": 1.5263710689655383,
+        "B": 2.3251458953663997
+       },
+       "correct": true,
+       "median_true": 1.5263710689655383,
+       "median_false": 2.3251458953663997,
+       "perm_p": 0.011497125718570358
+      }
+     },
+     "outcome": "no flip",
+     "pair_id": "tbone_t10_j23c_v0_rA"
+    }
+   ],
+   "split": "heldout",
+   "arm": "S1 pick"
+  },
+  {
+   "strategies": [
+    "S1"
+   ],
+   "feature": "full",
+   "agg": "paired",
+   "mode": "valid",
+   "clips": 219,
+   "valid_pct": 91.3,
+   "contact_pct": 80.8,
+   "strict_pct": 53.4,
+   "median_err_true_m": 7.63,
+   "median_err_false_m": 7.8,
+   "flips_correct": 4,
+   "pairs": 11,
+   "wilson95": [
+    0.152,
+    0.646
+   ],
+   "no_call": 0,
+   "wrong_flip": 0,
+   "no_flip": 7,
+   "cases_correct": 15,
+   "cases_called": 22,
+   "per_pair": [
+    {
+     "n": {
+      "A": 9,
+      "B": 10
+     },
+     "cases": {
+      "leftturn_t10_j189a_v1_rA_tx": {
+       "true": "B",
+       "pick": "B",
+       "score": {
+        "A": 0.1543522891728646,
+        "B": -0.1543522891728646
+       },
+       "correct": true,
+       "median_true": 3.98769489866594,
+       "median_false": 4.174494565208197,
+       "perm_p": 0.41939515121219695
+      },
+      "leftturn_t10_j189a_v1_rA_ty": {
+       "true": "A",
+       "pick": "A",
+       "score": {
+        "A": -0.06452806811085843,
+        "B": 0.06452806811085843
+       },
+       "correct": true,
+       "median_true": 2.3034596351270955,
+       "median_false": 3.4982677596357994,
+       "perm_p": 0.23319170207448137
+      }
+     },
+     "outcome": "correct flip",
+     "pair_id": "leftturn_t10_j189a_v1_rA"
+    },
+    {
+     "n": {
+      "A": 10,
+      "B": 10
+     },
+     "cases": {
+      "leftturn_t10_j189a_v1_rB_tx": {
+       "true": "A",
+       "pick": "A",
+       "score": {
+        "A": -0.3873525435441123,
+        "B": 0.3873525435441123
+       },
+       "correct": true,
+       "median_true": 5.231138539156758,
+       "median_false": 5.767794732111298,
+       "perm_p": 0.300674831292177
+      },
+      "leftturn_t10_j189a_v1_rB_ty": {
+       "true": "B",
+       "pick": "B",
+       "score": {
+        "A": 0.8432492783763037,
+        "B": -0.8432492783763037
+       },
+       "correct": true,
+       "median_true": 5.147413677156513,
+       "median_false": 4.5896752582719795,
+       "perm_p": 0.6175956010997251
+      }
+     },
+     "outcome": "correct flip",
+     "pair_id": "leftturn_t10_j189a_v1_rB"
+    },
+    {
+     "n": {
+      "A": 10,
+      "B": 10
+     },
+     "cases": {
+      "leftturn_t10_j189b_v0_rA_tx": {
+       "true": "B",
+       "pick": "A",
+       "score": {
+        "A": -0.5896860046374695,
+        "B": 0.5896860046374695
+       },
+       "correct": false,
+       "median_true": 3.002524060025725,
+       "median_false": 2.214047652312549,
+       "perm_p": 0.7103224193951512
+      },
+      "leftturn_t10_j189b_v0_rA_ty": {
+       "true": "A",
+       "pick": "A",
+       "score": {
+        "A": -0.14233606667547072,
+        "B": 0.14233606667547072
+       },
+       "correct": true,
+       "median_true": 10.203394514792336,
+       "median_false": 12.820308443051998,
+       "perm_p": 0.21994501374656336
+      }
+     },
+     "outcome": "no flip",
+     "pair_id": "leftturn_t10_j189b_v0_rA"
+    },
+    {
+     "n": {
+      "A": 10,
+      "B": 9
+     },
+     "cases": {
+      "leftturn_t10_j532a_v0_rA_tx": {
+       "true": "B",
+       "pick": "B",
+       "score": {
+        "A": 0.6608720899413534,
+        "B": -0.6608720899413534
+       },
+       "correct": true,
+       "median_true": 3.6350905686622825,
+       "median_false": 6.3083032337535005,
+       "perm_p": 0.0857285678580355
+      },
+      "leftturn_t10_j532a_v0_rA_ty": {
+       "true": "A",
+       "pick": "A",
+       "score": {
+        "A": -0.011343025466494794,
+        "B": 0.011343025466494794
+       },
+       "correct": true,
+       "median_true": 8.372233598787709,
+       "median_false": 9.046137859179902,
+       "perm_p": 0.42239440139965007
+      }
+     },
+     "outcome": "correct flip",
+     "pair_id": "leftturn_t10_j532a_v0_rA"
+    },
+    {
+     "n": {
+      "A": 9,
+      "B": 4
+     },
+     "cases": {
+      "sideswipe_t10_j10_v1_rA_tx": {
+       "true": "B",
+       "pick": "A",
+       "score": {
+        "A": -3.758398756522397,
+        "B": 3.758398756522397
+       },
+       "correct": false,
+       "median_true": 9.051429486453383,
+       "median_false": 7.0459218250518525,
+       "perm_p": 0.6880779805048738
+      },
+      "sideswipe_t10_j10_v1_rA_ty": {
+       "true": "A",
+       "pick": "A",
+       "score": {
+        "A": -4.185899705444607,
+        "B": 4.185899705444607
+       },
+       "correct": true,
+       "median_true": 5.031805119920386,
+       "median_false": 8.831570517476848,
+       "perm_p": 0.16395901024743814
+      }
+     },
+     "outcome": "no flip",
+     "pair_id": "sideswipe_t10_j10_v1_rA"
+    },
+    {
+     "n": {
+      "A": 9,
+      "B": 10
+     },
+     "cases": {
+      "sideswipe_t10_j10_v1_rB_tx": {
+       "true": "A",
+       "pick": "B",
+       "score": {
+        "A": 3.5199310888551825,
+        "B": -3.5199310888551825
+       },
+       "correct": false,
+       "median_true": 10.840688260906964,
+       "median_false": 2.487260826877253,
+       "perm_p": 0.8605348662834291
+      },
+      "sideswipe_t10_j10_v1_rB_ty": {
+       "true": "B",
+       "pick": "B",
+       "score": {
+        "A": 5.287167693077393,
+        "B": -5.287167693077393
+       },
+       "correct": true,
+       "median_true": 3.8178812846880588,
+       "median_false": 15.140261370316722,
+       "perm_p": 0.13771557110722318
+      }
+     },
+     "outcome": "no flip",
+     "pair_id": "sideswipe_t10_j10_v1_rB"
+    },
+    {
+     "n": {
+      "A": 10,
+      "B": 10
+     },
+     "cases": {
+      "tbone_t10_j189a_v0_rA_tx": {
+       "true": "B",
+       "pick": "A",
+       "score": {
+        "A": -0.7074239107160292,
+        "B": 0.7074239107160292
+       },
+       "correct": false,
+       "median_true": 4.944792439746344,
+       "median_false": 3.272234362628986,
+       "perm_p": 0.8275431142214447
+      },
+      "tbone_t10_j189a_v0_rA_ty": {
+       "true": "A",
+       "pick": "A",
+       "score": {
+        "A": -3.3833785426537695,
+        "B": 3.3833785426537695
+       },
+       "correct": true,
+       "median_true": 15.230477278124452,
+       "median_false": 20.54617801214933,
+       "perm_p": 0.1699575106223444
+      }
+     },
+     "outcome": "no flip",
+     "pair_id": "tbone_t10_j189a_v0_rA"
+    },
+    {
+     "n": {
+      "A": 9,
+      "B": 9
+     },
+     "cases": {
+      "tbone_t10_j189a_v0_rB_tx": {
+       "true": "A",
+       "pick": "B",
+       "score": {
+        "A": 0.9859616992089828,
+        "B": -0.9859616992089828
+       },
+       "correct": false,
+       "median_true": 5.623890189328034,
+       "median_false": 5.06893821341677,
+       "perm_p": 0.7715571107223195
+      },
+      "tbone_t10_j189a_v0_rB_ty": {
+       "true": "B",
+       "pick": "B",
+       "score": {
+        "A": 6.33087593981862,
+        "B": -6.33087593981862
+       },
+       "correct": true,
+       "median_true": 22.248947775331033,
+       "median_false": 27.686091110932033,
+       "perm_p": 0.11347163209197701
+      }
+     },
+     "outcome": "no flip",
+     "pair_id": "tbone_t10_j189a_v0_rB"
+    },
+    {
+     "n": {
+      "A": 7,
+      "B": 8
+     },
+     "cases": {
+      "tbone_t10_j189a_v2_rB_tx": {
+       "true": "A",
+       "pick": "A",
+       "score": {
+        "A": -0.46746334647962406,
+        "B": 0.46746334647962406
+       },
+       "correct": true,
+       "median_true": 6.3818277334280555,
+       "median_false": 8.485903356101092,
+       "perm_p": 0.24493876530867284
+      },
+      "tbone_t10_j189a_v2_rB_ty": {
+       "true": "B",
+       "pick": "B",
+       "score": {
+        "A": 5.708509618779214,
+        "B": -5.708509618779214
+       },
+       "correct": true,
+       "median_true": 13.141683412113522,
+       "median_false": 16.44872279595011,
+       "perm_p": 0.08822794301424644
+      }
+     },
+     "outcome": "correct flip",
+     "pair_id": "tbone_t10_j189a_v2_rB"
+    },
+    {
+     "n": {
+      "A": 10,
+      "B": 7
+     },
+     "cases": {
+      "tbone_t10_j189b_v2_rA_tx": {
+       "true": "B",
+       "pick": "A",
+       "score": {
+        "A": -1.2448307504008156,
+        "B": 1.2448307504008156
+       },
+       "correct": false,
+       "median_true": 6.690343533676397,
+       "median_false": 5.720088143001957,
+       "perm_p": 0.6408397900524869
+      },
+      "tbone_t10_j189b_v2_rA_ty": {
+       "true": "A",
+       "pick": "A",
+       "score": {
+        "A": -6.708474272013082,
+        "B": 6.708474272013082
+       },
+       "correct": true,
+       "median_true": 8.984100382888546,
+       "median_false": 17.60337832609854,
+       "perm_p": 0.022494376405898527
+      }
+     },
+     "outcome": "no flip",
+     "pair_id": "tbone_t10_j189b_v2_rA"
+    },
+    {
+     "n": {
+      "A": 10,
+      "B": 10
+     },
+     "cases": {
+      "tbone_t10_j23c_v0_rA_tx": {
+       "true": "B",
+       "pick": "A",
+       "score": {
+        "A": -1.1082976592846783,
+        "B": 1.1082976592846783
+       },
+       "correct": false,
+       "median_true": 4.060094040535944,
+       "median_false": 1.7888277156852803,
+       "perm_p": 0.844288927768058
+      },
+      "tbone_t10_j23c_v0_rA_ty": {
+       "true": "A",
+       "pick": "A",
+       "score": {
+        "A": -4.7830687836450885,
+        "B": 4.7830687836450885
+       },
+       "correct": true,
+       "median_true": 11.63692130104645,
+       "median_false": 16.573591506227025,
+       "perm_p": 0.052486878280429895
+      }
+     },
+     "outcome": "no flip",
+     "pair_id": "tbone_t10_j23c_v0_rA"
+    }
+   ],
+   "split": "heldout",
+   "arm": "S1 valid seed-paired (E6)"
+  },
+  {
+   "arm": "Sim-only ABC (eps 3.0 m, no video)",
+   "feature": "-",
+   "clips": 0,
+   "valid_pct": null,
+   "contact_pct": null,
+   "median_err_true_m": null,
+   "median_err_false_m": null,
+   "flips_correct": 3,
+   "pairs": 3,
+   "wilson95": [
+    0.438,
+    1.0
+   ],
+   "cases_correct": null,
+   "cases_called": null,
+   "no_call": null,
+   "no_flip": null,
+   "wrong_flip": null,
+   "strategies": [],
+   "split": "dev"
+  },
+  {
+   "arm": "Sim-only ABC (eps 3.0 m, no video)",
+   "feature": "-",
+   "clips": 0,
+   "valid_pct": null,
+   "contact_pct": null,
+   "median_err_true_m": null,
+   "median_err_false_m": null,
+   "flips_correct": 10,
+   "pairs": 12,
+   "wilson95": [
+    0.552,
+    0.953
+   ],
+   "cases_correct": null,
+   "cases_called": null,
+   "no_call": null,
+   "no_flip": null,
+   "wrong_flip": null,
+   "strategies": [],
+   "split": "heldout"
+  }
+ ],
+ "vote": {
+  "dev S1 valid": {
+   "strategy": "S1",
+   "arm": "S1 vote (paired seeds, sign p<0.1) [valid]",
+   "feature": "full",
+   "mode": "valid",
+   "pairs": 3,
+   "flips_correct": 0,
+   "wilson95": [
+    0.0,
+    0.562
+   ],
+   "cant_tell": 3,
+   "no_flip": 0,
+   "wrong_flip": 0,
+   "majority_flips_correct": 0,
+   "cases_called": 1,
+   "cases_called_correct": 1,
+   "cases": 6,
+   "seed_abstain_rate": 0.2,
+   "agreement_vs_correct": {
+    "0.5-0.6": {
+     "n": 1,
+     "majority_correct": 0
+    },
+    "0.6-0.8": {
+     "n": 4,
+     "majority_correct": 2
+    },
+    "0.8-1.0": {
+     "n": 1,
+     "majority_correct": 1
+    }
+   },
+   "per_pair": [
+    {
+     "seeds": 10,
+     "cases": {
+      "leftturn_t10_j189a_v0_rA_tx": {
+       "true": "B",
+       "votes": {
+        "A": 3,
+        "B": 2
+       },
+       "abstain": 5,
+       "majority": "A",
+       "agreement": 0.6,
+       "sign_p": 0.5,
+       "called": false,
+       "majority_correct": false,
+       "correct": false
+      },
+      "leftturn_t10_j189a_v0_rA_ty": {
+       "true": "A",
+       "votes": {
+        "A": 3,
+        "B": 2
+       },
+       "abstain": 5,
+       "majority": "A",
+       "agreement": 0.6,
+       "sign_p": 0.5,
+       "called": false,
+       "majority_correct": true,
+       "correct": false
+      }
+     },
+     "outcome": "can't tell",
+     "majority_flip_correct": false,
+     "pair_id": "leftturn_t10_j189a_v0_rA"
+    },
+    {
+     "seeds": 10,
+     "cases": {
+      "tbone_t10_j23a_v0_rA_tx": {
+       "true": "B",
+       "votes": {
+        "A": 7,
+        "B": 3
+       },
+       "abstain": 0,
+       "majority": "A",
+       "agreement": 0.7,
+       "sign_p": 0.1719,
+       "called": false,
+       "majority_correct": false,
+       "correct": false
+      },
+      "tbone_t10_j23a_v0_rA_ty": {
+       "true": "A",
+       "votes": {
+        "A": 8,
+        "B": 2
+       },
+       "abstain": 0,
+       "majority": "A",
+       "agreement": 0.8,
+       "sign_p": 0.0547,
+       "called": true,
+       "majority_correct": true,
+       "correct": true
+      }
+     },
+     "outcome": "can't tell",
+     "majority_flip_correct": false,
+     "pair_id": "tbone_t10_j23a_v0_rA"
+    },
+    {
+     "seeds": 10,
+     "cases": {
+      "tbone_t10_j23b_v0_rB_tx": {
+       "true": "A",
+       "votes": {
+        "A": 4,
+        "B": 5
+       },
+       "abstain": 1,
+       "majority": "B",
+       "agreement": 0.556,
+       "sign_p": 0.5,
+       "called": false,
+       "majority_correct": false,
+       "correct": false
+      },
+      "tbone_t10_j23b_v0_rB_ty": {
+       "true": "B",
+       "votes": {
+        "A": 3,
+        "B": 6
+       },
+       "abstain": 1,
+       "majority": "B",
+       "agreement": 0.667,
+       "sign_p": 0.2539,
+       "called": false,
+       "majority_correct": true,
+       "correct": false
+      }
+     },
+     "outcome": "can't tell",
+     "majority_flip_correct": false,
+     "pair_id": "tbone_t10_j23b_v0_rB"
+    }
+   ],
+   "split": "dev"
+  },
+  "dev S1 strict": {
+   "strategy": "S1",
+   "arm": "S1 vote (paired seeds, sign p<0.1) [strict]",
+   "feature": "full",
+   "mode": "strict",
+   "pairs": 3,
+   "flips_correct": 0,
+   "wilson95": [
+    0.0,
+    0.562
+   ],
+   "cant_tell": 3,
+   "no_flip": 0,
+   "wrong_flip": 0,
+   "majority_flips_correct": 1,
+   "cases_called": 0,
+   "cases_called_correct": 0,
+   "cases": 6,
+   "seed_abstain_rate": 0.833,
+   "agreement_vs_correct": {
+    "0.5-0.6": {
+     "n": 0,
+     "majority_correct": 0
+    },
+    "0.6-0.8": {
+     "n": 0,
+     "majority_correct": 0
+    },
+    "0.8-1.0": {
+     "n": 4,
+     "majority_correct": 3
+    }
+   },
+   "per_pair": [
+    {
+     "seeds": 10,
+     "cases": {
+      "leftturn_t10_j189a_v0_rA_tx": {
+       "true": "B",
+       "votes": {
+        "A": 1,
+        "B": 1
+       },
+       "abstain": 8,
+       "majority": "A",
+       "agreement": 0.5,
+       "sign_p": 1.0,
+       "called": false,
+       "majority_correct": null,
+       "correct": false
+      },
+      "leftturn_t10_j189a_v0_rA_ty": {
+       "true": "A",
+       "votes": {
+        "A": 1,
+        "B": 1
+       },
+       "abstain": 8,
+       "majority": "A",
+       "agreement": 0.5,
+       "sign_p": 1.0,
+       "called": false,
+       "majority_correct": null,
+       "correct": false
+      }
+     },
+     "outcome": "can't tell",
+     "majority_flip_correct": false,
+     "pair_id": "leftturn_t10_j189a_v0_rA"
+    },
+    {
+     "seeds": 10,
+     "cases": {
+      "tbone_t10_j23a_v0_rA_tx": {
+       "true": "B",
+       "votes": {
+        "A": 2,
+        "B": 0
+       },
+       "abstain": 8,
+       "majority": "A",
+       "agreement": 1.0,
+       "sign_p": 0.25,
+       "called": false,
+       "majority_correct": false,
+       "correct": false
+      },
+      "tbone_t10_j23a_v0_rA_ty": {
+       "true": "A",
+       "votes": {
+        "A": 2,
+        "B": 0
+       },
+       "abstain": 8,
+       "majority": "A",
+       "agreement": 1.0,
+       "sign_p": 0.25,
+       "called": false,
+       "majority_correct": true,
+       "correct": false
+      }
+     },
+     "outcome": "can't tell",
+     "majority_flip_correct": false,
+     "pair_id": "tbone_t10_j23a_v0_rA"
+    },
+    {
+     "seeds": 10,
+     "cases": {
+      "tbone_t10_j23b_v0_rB_tx": {
+       "true": "A",
+       "votes": {
+        "A": 1,
+        "B": 0
+       },
+       "abstain": 9,
+       "majority": "A",
+       "agreement": 1.0,
+       "sign_p": 0.5,
+       "called": false,
+       "majority_correct": true,
+       "correct": false
+      },
+      "tbone_t10_j23b_v0_rB_ty": {
+       "true": "B",
+       "votes": {
+        "A": 0,
+        "B": 1
+       },
+       "abstain": 9,
+       "majority": "B",
+       "agreement": 1.0,
+       "sign_p": 0.5,
+       "called": false,
+       "majority_correct": true,
+       "correct": false
+      }
+     },
+     "outcome": "can't tell",
+     "majority_flip_correct": true,
+     "pair_id": "tbone_t10_j23b_v0_rB"
+    }
+   ],
+   "split": "dev"
+  },
+  "dev S2 valid": {
+   "strategy": "S2",
+   "arm": "S2 vote (paired seeds, sign p<0.1) [valid]",
+   "feature": "full",
+   "mode": "valid",
+   "pairs": 2,
+   "flips_correct": 0,
+   "wilson95": [
+    0.0,
+    0.658
+   ],
+   "cant_tell": 2,
+   "no_flip": 0,
+   "wrong_flip": 0,
+   "majority_flips_correct": 1,
+   "cases_called": 1,
+   "cases_called_correct": 1,
+   "cases": 4,
+   "seed_abstain_rate": 0.25,
+   "agreement_vs_correct": {
+    "0.5-0.6": {
+     "n": 0,
+     "majority_correct": 0
+    },
+    "0.6-0.8": {
+     "n": 2,
+     "majority_correct": 1
+    },
+    "0.8-1.0": {
+     "n": 2,
+     "majority_correct": 2
+    }
+   },
+   "per_pair": [
+    {
+     "seeds": 6,
+     "cases": {
+      "leftturn_t10_j189a_v0_rA_tx": {
+       "true": "B",
+       "votes": {
+        "A": 3,
+        "B": 2
+       },
+       "abstain": 1,
+       "majority": "A",
+       "agreement": 0.6,
+       "sign_p": 0.5,
+       "called": false,
+       "majority_correct": false,
+       "correct": false
+      },
+      "leftturn_t10_j189a_v0_rA_ty": {
+       "true": "A",
+       "votes": {
+        "A": 4,
+        "B": 1
+       },
+       "abstain": 1,
+       "majority": "A",
+       "agreement": 0.8,
+       "sign_p": 0.1875,
+       "called": false,
+       "majority_correct": true,
+       "correct": false
+      }
+     },
+     "outcome": "can't tell",
+     "majority_flip_correct": false,
+     "pair_id": "leftturn_t10_j189a_v0_rA"
+    },
+    {
+     "seeds": 6,
+     "cases": {
+      "tbone_t10_j23b_v0_rB_tx": {
+       "true": "A",
+       "votes": {
+        "A": 3,
+        "B": 1
+       },
+       "abstain": 2,
+       "majority": "A",
+       "agreement": 0.75,
+       "sign_p": 0.3125,
+       "called": false,
+       "majority_correct": true,
+       "correct": false
+      },
+      "tbone_t10_j23b_v0_rB_ty": {
+       "true": "B",
+       "votes": {
+        "A": 0,
+        "B": 4
+       },
+       "abstain": 2,
+       "majority": "B",
+       "agreement": 1.0,
+       "sign_p": 0.0625,
+       "called": true,
+       "majority_correct": true,
+       "correct": true
+      }
+     },
+     "outcome": "can't tell",
+     "majority_flip_correct": true,
+     "pair_id": "tbone_t10_j23b_v0_rB"
+    }
+   ],
+   "split": "dev"
+  },
+  "dev S1stop valid": {
+   "strategy": "S1stop",
+   "arm": "S1stop vote (paired seeds, sign p<0.1) [valid]",
+   "feature": "full",
+   "mode": "valid",
+   "pairs": 3,
+   "flips_correct": 0,
+   "wilson95": [
+    0.0,
+    0.562
+   ],
+   "cant_tell": 3,
+   "no_flip": 0,
+   "wrong_flip": 0,
+   "majority_flips_correct": 1,
+   "cases_called": 0,
+   "cases_called_correct": 0,
+   "cases": 6,
+   "seed_abstain_rate": 0.222,
+   "agreement_vs_correct": {
+    "0.5-0.6": {
+     "n": 0,
+     "majority_correct": 0
+    },
+    "0.6-0.8": {
+     "n": 1,
+     "majority_correct": 0
+    },
+    "0.8-1.0": {
+     "n": 4,
+     "majority_correct": 3
+    }
+   },
+   "per_pair": [
+    {
+     "seeds": 6,
+     "cases": {
+      "leftturn_t10_j189a_v0_rA_tx": {
+       "true": "B",
+       "votes": {
+        "A": 4,
+        "B": 1
+       },
+       "abstain": 1,
+       "majority": "A",
+       "agreement": 0.8,
+       "sign_p": 0.1875,
+       "called": false,
+       "majority_correct": false,
+       "correct": false
+      },
+      "leftturn_t10_j189a_v0_rA_ty": {
+       "true": "A",
+       "votes": {
+        "A": 4,
+        "B": 1
+       },
+       "abstain": 1,
+       "majority": "A",
+       "agreement": 0.8,
+       "sign_p": 0.1875,
+       "called": false,
+       "majority_correct": true,
+       "correct": false
+      }
+     },
+     "outcome": "can't tell",
+     "majority_flip_correct": false,
+     "pair_id": "leftturn_t10_j189a_v0_rA"
+    },
+    {
+     "seeds": 6,
+     "cases": {
+      "tbone_t10_j23a_v0_rA_tx": {
+       "true": "B",
+       "votes": {
+        "A": 1,
+        "B": 4
+       },
+       "abstain": 1,
+       "majority": "B",
+       "agreement": 0.8,
+       "sign_p": 0.1875,
+       "called": false,
+       "majority_correct": true,
+       "correct": false
+      },
+      "tbone_t10_j23a_v0_rA_ty": {
+       "true": "A",
+       "votes": {
+        "A": 4,
+        "B": 1
+       },
+       "abstain": 1,
+       "majority": "A",
+       "agreement": 0.8,
+       "sign_p": 0.1875,
+       "called": false,
+       "majority_correct": true,
+       "correct": false
+      }
+     },
+     "outcome": "can't tell",
+     "majority_flip_correct": true,
+     "pair_id": "tbone_t10_j23a_v0_rA"
+    },
+    {
+     "seeds": 6,
+     "cases": {
+      "tbone_t10_j23b_v0_rB_tx": {
+       "true": "A",
+       "votes": {
+        "A": 1,
+        "B": 3
+       },
+       "abstain": 2,
+       "majority": "B",
+       "agreement": 0.75,
+       "sign_p": 0.3125,
+       "called": false,
+       "majority_correct": false,
+       "correct": false
+      },
+      "tbone_t10_j23b_v0_rB_ty": {
+       "true": "B",
+       "votes": {
+        "A": 2,
+        "B": 2
+       },
+       "abstain": 2,
+       "majority": "A",
+       "agreement": 0.5,
+       "sign_p": 1.0,
+       "called": false,
+       "majority_correct": null,
+       "correct": false
+      }
+     },
+     "outcome": "can't tell",
+     "majority_flip_correct": false,
+     "pair_id": "tbone_t10_j23b_v0_rB"
+    }
+   ],
+   "split": "dev"
+  },
+  "dev S5chain valid": {
+   "strategy": "S5chain",
+   "arm": "S5chain vote (paired seeds, sign p<0.1) [valid]",
+   "feature": "full",
+   "mode": "valid",
+   "pairs": 3,
+   "flips_correct": 0,
+   "wilson95": [
+    0.0,
+    0.562
+   ],
+   "cant_tell": 3,
+   "no_flip": 0,
+   "wrong_flip": 0,
+   "majority_flips_correct": 0,
+   "cases_called": 3,
+   "cases_called_correct": 2,
+   "cases": 6,
+   "seed_abstain_rate": 0.455,
+   "agreement_vs_correct": {
+    "0.5-0.6": {
+     "n": 0,
+     "majority_correct": 0
+    },
+    "0.6-0.8": {
+     "n": 3,
+     "majority_correct": 1
+    },
+    "0.8-1.0": {
+     "n": 3,
+     "majority_correct": 2
+    }
+   },
+   "per_pair": [
+    {
+     "seeds": 10,
+     "cases": {
+      "leftturn_t10_j189a_v0_rA_tx": {
+       "true": "B",
+       "votes": {
+        "A": 1,
+        "B": 3
+       },
+       "abstain": 6,
+       "majority": "B",
+       "agreement": 0.75,
+       "sign_p": 0.3125,
+       "called": false,
+       "majority_correct": true,
+       "correct": false
+      },
+      "leftturn_t10_j189a_v0_rA_ty": {
+       "true": "A",
+       "votes": {
+        "A": 0,
+        "B": 4
+       },
+       "abstain": 6,
+       "majority": "B",
+       "agreement": 1.0,
+       "sign_p": 0.0625,
+       "called": true,
+       "majority_correct": false,
+       "correct": false
+      }
+     },
+     "outcome": "can't tell",
+     "majority_flip_correct": false,
+     "pair_id": "leftturn_t10_j189a_v0_rA"
+    },
+    {
+     "seeds": 6,
+     "cases": {
+      "tbone_t10_j23a_v0_rA_tx": {
+       "true": "B",
+       "votes": {
+        "A": 3,
+        "B": 1
+       },
+       "abstain": 2,
+       "majority": "A",
+       "agreement": 0.75,
+       "sign_p": 0.3125,
+       "called": false,
+       "majority_correct": false,
+       "correct": false
+      },
+      "tbone_t10_j23a_v0_rA_ty": {
+       "true": "A",
+       "votes": {
+        "A": 4,
+        "B": 0
+       },
+       "abstain": 2,
+       "majority": "A",
+       "agreement": 1.0,
+       "sign_p": 0.0625,
+       "called": true,
+       "majority_correct": true,
+       "correct": true
+      }
+     },
+     "outcome": "can't tell",
+     "majority_flip_correct": false,
+     "pair_id": "tbone_t10_j23a_v0_rA"
+    },
+    {
+     "seeds": 6,
+     "cases": {
+      "tbone_t10_j23b_v0_rB_tx": {
+       "true": "A",
+       "votes": {
+        "A": 4,
+        "B": 0
+       },
+       "abstain": 2,
+       "majority": "A",
+       "agreement": 1.0,
+       "sign_p": 0.0625,
+       "called": true,
+       "majority_correct": true,
+       "correct": true
+      },
+      "tbone_t10_j23b_v0_rB_ty": {
+       "true": "B",
+       "votes": {
+        "A": 3,
+        "B": 1
+       },
+       "abstain": 2,
+       "majority": "A",
+       "agreement": 0.75,
+       "sign_p": 0.3125,
+       "called": false,
+       "majority_correct": false,
+       "correct": false
+      }
+     },
+     "outcome": "can't tell",
+     "majority_flip_correct": false,
+     "pair_id": "tbone_t10_j23b_v0_rB"
+    }
+   ],
+   "split": "dev"
+  },
+  "heldout S1 valid": {
+   "strategy": "S1",
+   "arm": "S1 vote (paired seeds, sign p<0.1) [valid]",
+   "feature": "full",
+   "mode": "valid",
+   "pairs": 11,
+   "flips_correct": 1,
+   "wilson95": [
+    0.016,
+    0.377
+   ],
+   "cant_tell": 10,
+   "no_flip": 0,
+   "wrong_flip": 0,
+   "majority_flips_correct": 3,
+   "cases_called": 7,
+   "cases_called_correct": 7,
+   "cases": 22,
+   "seed_abstain_rate": 0.155,
+   "agreement_vs_correct": {
+    "0.5-0.6": {
+     "n": 1,
+     "majority_correct": 1
+    },
+    "0.6-0.8": {
+     "n": 14,
+     "majority_correct": 8
+    },
+    "0.8-1.0": {
+     "n": 5,
+     "majority_correct": 5
+    }
+   },
+   "per_pair": [
+    {
+     "seeds": 10,
+     "cases": {
+      "leftturn_t10_j189a_v1_rA_tx": {
+       "true": "B",
+       "votes": {
+        "A": 2,
+        "B": 7
+       },
+       "abstain": 1,
+       "majority": "B",
+       "agreement": 0.778,
+       "sign_p": 0.0898,
+       "called": true,
+       "majority_correct": true,
+       "correct": true
+      },
+      "leftturn_t10_j189a_v1_rA_ty": {
+       "true": "A",
+       "votes": {
+        "A": 7,
+        "B": 2
+       },
+       "abstain": 1,
+       "majority": "A",
+       "agreement": 0.778,
+       "sign_p": 0.0898,
+       "called": true,
+       "majority_correct": true,
+       "correct": true
+      }
+     },
+     "outcome": "correct flip",
+     "majority_flip_correct": true,
+     "pair_id": "leftturn_t10_j189a_v1_rA"
+    },
+    {
+     "seeds": 10,
+     "cases": {
+      "leftturn_t10_j189a_v1_rB_tx": {
+       "true": "A",
+       "votes": {
+        "A": 5,
+        "B": 5
+       },
+       "abstain": 0,
+       "majority": "A",
+       "agreement": 0.5,
+       "sign_p": 1.0,
+       "called": false,
+       "majority_correct": null,
+       "correct": false
+      },
+      "leftturn_t10_j189a_v1_rB_ty": {
+       "true": "B",
+       "votes": {
+        "A": 4,
+        "B": 6
+       },
+       "abstain": 0,
+       "majority": "B",
+       "agreement": 0.6,
+       "sign_p": 0.377,
+       "called": false,
+       "majority_correct": true,
+       "correct": false
+      }
+     },
+     "outcome": "can't tell",
+     "majority_flip_correct": false,
+     "pair_id": "leftturn_t10_j189a_v1_rB"
+    },
+    {
+     "seeds": 10,
+     "cases": {
+      "leftturn_t10_j189b_v0_rA_tx": {
+       "true": "B",
+       "votes": {
+        "A": 7,
+        "B": 3
+       },
+       "abstain": 0,
+       "majority": "A",
+       "agreement": 0.7,
+       "sign_p": 0.1719,
+       "called": false,
+       "majority_correct": false,
+       "correct": false
+      },
+      "leftturn_t10_j189b_v0_rA_ty": {
+       "true": "A",
+       "votes": {
+        "A": 6,
+        "B": 4
+       },
+       "abstain": 0,
+       "majority": "A",
+       "agreement": 0.6,
+       "sign_p": 0.377,
+       "called": false,
+       "majority_correct": true,
+       "correct": false
+      }
+     },
+     "outcome": "can't tell",
+     "majority_flip_correct": false,
+     "pair_id": "leftturn_t10_j189b_v0_rA"
+    },
+    {
+     "seeds": 10,
+     "cases": {
+      "leftturn_t10_j532a_v0_rA_tx": {
+       "true": "B",
+       "votes": {
+        "A": 1,
+        "B": 8
+       },
+       "abstain": 1,
+       "majority": "B",
+       "agreement": 0.889,
+       "sign_p": 0.0195,
+       "called": true,
+       "majority_correct": true,
+       "correct": true
+      },
+      "leftturn_t10_j532a_v0_rA_ty": {
+       "true": "A",
+       "votes": {
+        "A": 5,
+        "B": 4
+       },
+       "abstain": 1,
+       "majority": "A",
+       "agreement": 0.556,
+       "sign_p": 0.5,
+       "called": false,
+       "majority_correct": true,
+       "correct": false
+      }
+     },
+     "outcome": "can't tell",
+     "majority_flip_correct": true,
+     "pair_id": "leftturn_t10_j532a_v0_rA"
+    },
+    {
+     "seeds": 10,
+     "cases": {
+      "sideswipe_t10_j10_v1_rA_tx": {
+       "true": "B",
+       "votes": {
+        "A": 3,
+        "B": 1
+       },
+       "abstain": 6,
+       "majority": "A",
+       "agreement": 0.75,
+       "sign_p": 0.3125,
+       "called": false,
+       "majority_correct": false,
+       "correct": false
+      },
+      "sideswipe_t10_j10_v1_rA_ty": {
+       "true": "A",
+       "votes": {
+        "A": 3,
+        "B": 1
+       },
+       "abstain": 6,
+       "majority": "A",
+       "agreement": 0.75,
+       "sign_p": 0.3125,
+       "called": false,
+       "majority_correct": true,
+       "correct": false
+      }
+     },
+     "outcome": "can't tell",
+     "majority_flip_correct": false,
+     "pair_id": "sideswipe_t10_j10_v1_rA"
+    },
+    {
+     "seeds": 10,
+     "cases": {
+      "sideswipe_t10_j10_v1_rB_tx": {
+       "true": "A",
+       "votes": {
+        "A": 3,
+        "B": 6
+       },
+       "abstain": 1,
+       "majority": "B",
+       "agreement": 0.667,
+       "sign_p": 0.2539,
+       "called": false,
+       "majority_correct": false,
+       "correct": false
+      },
+      "sideswipe_t10_j10_v1_rB_ty": {
+       "true": "B",
+       "votes": {
+        "A": 3,
+        "B": 6
+       },
+       "abstain": 1,
+       "majority": "B",
+       "agreement": 0.667,
+       "sign_p": 0.2539,
+       "called": false,
+       "majority_correct": true,
+       "correct": false
+      }
+     },
+     "outcome": "can't tell",
+     "majority_flip_correct": false,
+     "pair_id": "sideswipe_t10_j10_v1_rB"
+    },
+    {
+     "seeds": 10,
+     "cases": {
+      "tbone_t10_j189a_v0_rA_tx": {
+       "true": "B",
+       "votes": {
+        "A": 7,
+        "B": 3
+       },
+       "abstain": 0,
+       "majority": "A",
+       "agreement": 0.7,
+       "sign_p": 0.1719,
+       "called": false,
+       "majority_correct": false,
+       "correct": false
+      },
+      "tbone_t10_j189a_v0_rA_ty": {
+       "true": "A",
+       "votes": {
+        "A": 8,
+        "B": 2
+       },
+       "abstain": 0,
+       "majority": "A",
+       "agreement": 0.8,
+       "sign_p": 0.0547,
+       "called": true,
+       "majority_correct": true,
+       "correct": true
+      }
+     },
+     "outcome": "can't tell",
+     "majority_flip_correct": false,
+     "pair_id": "tbone_t10_j189a_v0_rA"
+    },
+    {
+     "seeds": 10,
+     "cases": {
+      "tbone_t10_j189a_v0_rB_tx": {
+       "true": "A",
+       "votes": {
+        "A": 4,
+        "B": 4
+       },
+       "abstain": 2,
+       "majority": "A",
+       "agreement": 0.5,
+       "sign_p": 1.0,
+       "called": false,
+       "majority_correct": null,
+       "correct": false
+      },
+      "tbone_t10_j189a_v0_rB_ty": {
+       "true": "B",
+       "votes": {
+        "A": 1,
+        "B": 7
+       },
+       "abstain": 2,
+       "majority": "B",
+       "agreement": 0.875,
+       "sign_p": 0.0352,
+       "called": true,
+       "majority_correct": true,
+       "correct": true
+      }
+     },
+     "outcome": "can't tell",
+     "majority_flip_correct": false,
+     "pair_id": "tbone_t10_j189a_v0_rB"
+    },
+    {
+     "seeds": 10,
+     "cases": {
+      "tbone_t10_j189a_v2_rB_tx": {
+       "true": "A",
+       "votes": {
+        "A": 5,
+        "B": 2
+       },
+       "abstain": 3,
+       "majority": "A",
+       "agreement": 0.714,
+       "sign_p": 0.2266,
+       "called": false,
+       "majority_correct": true,
+       "correct": false
+      },
+      "tbone_t10_j189a_v2_rB_ty": {
+       "true": "B",
+       "votes": {
+        "A": 2,
+        "B": 5
+       },
+       "abstain": 3,
+       "majority": "B",
+       "agreement": 0.714,
+       "sign_p": 0.2266,
+       "called": false,
+       "majority_correct": true,
+       "correct": false
+      }
+     },
+     "outcome": "can't tell",
+     "majority_flip_correct": true,
+     "pair_id": "tbone_t10_j189a_v2_rB"
+    },
+    {
+     "seeds": 10,
+     "cases": {
+      "tbone_t10_j189b_v2_rA_tx": {
+       "true": "B",
+       "votes": {
+        "A": 5,
+        "B": 2
+       },
+       "abstain": 3,
+       "majority": "A",
+       "agreement": 0.714,
+       "sign_p": 0.2266,
+       "called": false,
+       "majority_correct": false,
+       "correct": false
+      },
+      "tbone_t10_j189b_v2_rA_ty": {
+       "true": "A",
+       "votes": {
+        "A": 7,
+        "B": 0
+       },
+       "abstain": 3,
+       "majority": "A",
+       "agreement": 1.0,
+       "sign_p": 0.0078,
+       "called": true,
+       "majority_correct": true,
+       "correct": true
+      }
+     },
+     "outcome": "can't tell",
+     "majority_flip_correct": false,
+     "pair_id": "tbone_t10_j189b_v2_rA"
+    },
+    {
+     "seeds": 10,
+     "cases": {
+      "tbone_t10_j23c_v0_rA_tx": {
+       "true": "B",
+       "votes": {
+        "A": 6,
+        "B": 4
+       },
+       "abstain": 0,
+       "majority": "A",
+       "agreement": 0.6,
+       "sign_p": 0.377,
+       "called": false,
+       "majority_correct": false,
+       "correct": false
+      },
+      "tbone_t10_j23c_v0_rA_ty": {
+       "true": "A",
+       "votes": {
+        "A": 8,
+        "B": 2
+       },
+       "abstain": 0,
+       "majority": "A",
+       "agreement": 0.8,
+       "sign_p": 0.0547,
+       "called": true,
+       "majority_correct": true,
+       "correct": true
+      }
+     },
+     "outcome": "can't tell",
+     "majority_flip_correct": false,
+     "pair_id": "tbone_t10_j23c_v0_rA"
+    }
+   ],
+   "split": "heldout"
+  },
+  "heldout S1 strict": {
+   "strategy": "S1",
+   "arm": "S1 vote (paired seeds, sign p<0.1) [strict]",
+   "feature": "full",
+   "mode": "strict",
+   "pairs": 11,
+   "flips_correct": 0,
+   "wilson95": [
+    0.0,
+    0.259
+   ],
+   "cant_tell": 11,
+   "no_flip": 0,
+   "wrong_flip": 0,
+   "majority_flips_correct": 4,
+   "cases_called": 2,
+   "cases_called_correct": 1,
+   "cases": 22,
+   "seed_abstain_rate": 0.609,
+   "agreement_vs_correct": {
+    "0.5-0.6": {
+     "n": 1,
+     "majority_correct": 1
+    },
+    "0.6-0.8": {
+     "n": 7,
+     "majority_correct": 5
+    },
+    "0.8-1.0": {
+     "n": 10,
+     "majority_correct": 8
+    }
+   },
+   "per_pair": [
+    {
+     "seeds": 10,
+     "cases": {
+      "leftturn_t10_j189a_v1_rA_tx": {
+       "true": "B",
+       "votes": {
+        "A": 1,
+        "B": 5
+       },
+       "abstain": 4,
+       "majority": "B",
+       "agreement": 0.833,
+       "sign_p": 0.1094,
+       "called": false,
+       "majority_correct": true,
+       "correct": false
+      },
+      "leftturn_t10_j189a_v1_rA_ty": {
+       "true": "A",
+       "votes": {
+        "A": 5,
+        "B": 1
+       },
+       "abstain": 4,
+       "majority": "A",
+       "agreement": 0.833,
+       "sign_p": 0.1094,
+       "called": false,
+       "majority_correct": true,
+       "correct": false
+      }
+     },
+     "outcome": "can't tell",
+     "majority_flip_correct": true,
+     "pair_id": "leftturn_t10_j189a_v1_rA"
+    },
+    {
+     "seeds": 10,
+     "cases": {
+      "leftturn_t10_j189a_v1_rB_tx": {
+       "true": "A",
+       "votes": {
+        "A": 4,
+        "B": 2
+       },
+       "abstain": 4,
+       "majority": "A",
+       "agreement": 0.667,
+       "sign_p": 0.3438,
+       "called": false,
+       "majority_correct": true,
+       "correct": false
+      },
+      "leftturn_t10_j189a_v1_rB_ty": {
+       "true": "B",
+       "votes": {
+        "A": 3,
+        "B": 3
+       },
+       "abstain": 4,
+       "majority": "A",
+       "agreement": 0.5,
+       "sign_p": 1.0,
+       "called": false,
+       "majority_correct": null,
+       "correct": false
+      }
+     },
+     "outcome": "can't tell",
+     "majority_flip_correct": false,
+     "pair_id": "leftturn_t10_j189a_v1_rB"
+    },
+    {
+     "seeds": 10,
+     "cases": {
+      "leftturn_t10_j189b_v0_rA_tx": {
+       "true": "B",
+       "votes": {
+        "A": 7,
+        "B": 2
+       },
+       "abstain": 1,
+       "majority": "A",
+       "agreement": 0.778,
+       "sign_p": 0.0898,
+       "called": true,
+       "majority_correct": false,
+       "correct": false
+      },
+      "leftturn_t10_j189b_v0_rA_ty": {
+       "true": "A",
+       "votes": {
+        "A": 5,
+        "B": 4
+       },
+       "abstain": 1,
+       "majority": "A",
+       "agreement": 0.556,
+       "sign_p": 0.5,
+       "called": false,
+       "majority_correct": true,
+       "correct": false
+      }
+     },
+     "outcome": "can't tell",
+     "majority_flip_correct": false,
+     "pair_id": "leftturn_t10_j189b_v0_rA"
+    },
+    {
+     "seeds": 10,
+     "cases": {
+      "leftturn_t10_j532a_v0_rA_tx": {
+       "true": "B",
+       "votes": {
+        "A": 0,
+        "B": 4
+       },
+       "abstain": 6,
+       "majority": "B",
+       "agreement": 1.0,
+       "sign_p": 0.0625,
+       "called": true,
+       "majority_correct": true,
+       "correct": true
+      },
+      "leftturn_t10_j532a_v0_rA_ty": {
+       "true": "A",
+       "votes": {
+        "A": 3,
+        "B": 1
+       },
+       "abstain": 6,
+       "majority": "A",
+       "agreement": 0.75,
+       "sign_p": 0.3125,
+       "called": false,
+       "majority_correct": true,
+       "correct": false
+      }
+     },
+     "outcome": "can't tell",
+     "majority_flip_correct": true,
+     "pair_id": "leftturn_t10_j532a_v0_rA"
+    },
+    {
+     "seeds": 10,
+     "cases": {
+      "sideswipe_t10_j10_v1_rA_tx": {
+       "true": "B",
+       "votes": {
+        "A": 1,
+        "B": 1
+       },
+       "abstain": 8,
+       "majority": "A",
+       "agreement": 0.5,
+       "sign_p": 1.0,
+       "called": false,
+       "majority_correct": null,
+       "correct": false
+      },
+      "sideswipe_t10_j10_v1_rA_ty": {
+       "true": "A",
+       "votes": {
+        "A": 1,
+        "B": 1
+       },
+       "abstain": 8,
+       "majority": "A",
+       "agreement": 0.5,
+       "sign_p": 1.0,
+       "called": false,
+       "majority_correct": null,
+       "correct": false
+      }
+     },
+     "outcome": "can't tell",
+     "majority_flip_correct": false,
+     "pair_id": "sideswipe_t10_j10_v1_rA"
+    },
+    {
+     "seeds": 10,
+     "cases": {
+      "sideswipe_t10_j10_v1_rB_tx": {
+       "true": "A",
+       "votes": {
+        "A": 0,
+        "B": 3
+       },
+       "abstain": 7,
+       "majority": "B",
+       "agreement": 1.0,
+       "sign_p": 0.125,
+       "called": false,
+       "majority_correct": false,
+       "correct": false
+      },
+      "sideswipe_t10_j10_v1_rB_ty": {
+       "true": "B",
+       "votes": {
+        "A": 0,
+        "B": 3
+       },
+       "abstain": 7,
+       "majority": "B",
+       "agreement": 1.0,
+       "sign_p": 0.125,
+       "called": false,
+       "majority_correct": true,
+       "correct": false
+      }
+     },
+     "outcome": "can't tell",
+     "majority_flip_correct": false,
+     "pair_id": "sideswipe_t10_j10_v1_rB"
+    },
+    {
+     "seeds": 10,
+     "cases": {
+      "tbone_t10_j189a_v0_rA_tx": {
+       "true": "B",
+       "votes": {
+        "A": 0,
+        "B": 3
+       },
+       "abstain": 7,
+       "majority": "B",
+       "agreement": 1.0,
+       "sign_p": 0.125,
+       "called": false,
+       "majority_correct": true,
+       "correct": false
+      },
+      "tbone_t10_j189a_v0_rA_ty": {
+       "true": "A",
+       "votes": {
+        "A": 1,
+        "B": 2
+       },
+       "abstain": 7,
+       "majority": "B",
+       "agreement": 0.667,
+       "sign_p": 0.5,
+       "called": false,
+       "majority_correct": false,
+       "correct": false
+      }
+     },
+     "outcome": "can't tell",
+     "majority_flip_correct": false,
+     "pair_id": "tbone_t10_j189a_v0_rA"
+    },
+    {
+     "seeds": 10,
+     "cases": {
+      "tbone_t10_j189a_v0_rB_tx": {
+       "true": "A",
+       "votes": {
+        "A": 2,
+        "B": 1
+       },
+       "abstain": 7,
+       "majority": "A",
+       "agreement": 0.667,
+       "sign_p": 0.5,
+       "called": false,
+       "majority_correct": true,
+       "correct": false
+      },
+      "tbone_t10_j189a_v0_rB_ty": {
+       "true": "B",
+       "votes": {
+        "A": 1,
+        "B": 2
+       },
+       "abstain": 7,
+       "majority": "B",
+       "agreement": 0.667,
+       "sign_p": 0.5,
+       "called": false,
+       "majority_correct": true,
+       "correct": false
+      }
+     },
+     "outcome": "can't tell",
+     "majority_flip_correct": true,
+     "pair_id": "tbone_t10_j189a_v0_rB"
+    },
+    {
+     "seeds": 10,
+     "cases": {
+      "tbone_t10_j189a_v2_rB_tx": {
+       "true": "A",
+       "votes": {
+        "A": 1,
+        "B": 0
+       },
+       "abstain": 9,
+       "majority": "A",
+       "agreement": 1.0,
+       "sign_p": 0.5,
+       "called": false,
+       "majority_correct": true,
+       "correct": false
+      },
+      "tbone_t10_j189a_v2_rB_ty": {
+       "true": "B",
+       "votes": {
+        "A": 0,
+        "B": 1
+       },
+       "abstain": 9,
+       "majority": "B",
+       "agreement": 1.0,
+       "sign_p": 0.5,
+       "called": false,
+       "majority_correct": true,
+       "correct": false
+      }
+     },
+     "outcome": "can't tell",
+     "majority_flip_correct": true,
+     "pair_id": "tbone_t10_j189a_v2_rB"
+    },
+    {
+     "seeds": 10,
+     "cases": {
+      "tbone_t10_j189b_v2_rA_tx": {
+       "true": "B",
+       "votes": {
+        "A": 2,
+        "B": 0
+       },
+       "abstain": 8,
+       "majority": "A",
+       "agreement": 1.0,
+       "sign_p": 0.25,
+       "called": false,
+       "majority_correct": false,
+       "correct": false
+      },
+      "tbone_t10_j189b_v2_rA_ty": {
+       "true": "A",
+       "votes": {
+        "A": 2,
+        "B": 0
+       },
+       "abstain": 8,
+       "majority": "A",
+       "agreement": 1.0,
+       "sign_p": 0.25,
+       "called": false,
+       "majority_correct": true,
+       "correct": false
+      }
+     },
+     "outcome": "can't tell",
+     "majority_flip_correct": false,
+     "pair_id": "tbone_t10_j189b_v2_rA"
+    },
+    {
+     "seeds": 10,
+     "cases": {
+      "tbone_t10_j23c_v0_rA_tx": {
+       "true": "B",
+       "votes": {
+        "A": 2,
+        "B": 2
+       },
+       "abstain": 6,
+       "majority": "A",
+       "agreement": 0.5,
+       "sign_p": 1.0,
+       "called": false,
+       "majority_correct": null,
+       "correct": false
+      },
+      "tbone_t10_j23c_v0_rA_ty": {
+       "true": "A",
+       "votes": {
+        "A": 3,
+        "B": 1
+       },
+       "abstain": 6,
+       "majority": "A",
+       "agreement": 0.75,
+       "sign_p": 0.3125,
+       "called": false,
+       "majority_correct": true,
+       "correct": false
+      }
+     },
+     "outcome": "can't tell",
+     "majority_flip_correct": false,
+     "pair_id": "tbone_t10_j23c_v0_rA"
+    }
+   ],
+   "split": "heldout"
+  }
+ },
+ "incomplete_pairs_left_out": [],
+ "best_clips_heldout": {
+  "S1": {
+   "leftturn_t10_j189a_v1_rA_tx": {
+    "dir": "/Users/mns/developer/pan2-setup/runs/physics_lab/leftturn_t10_j189a_v1_rA/S1/B_s8",
+    "D": 0.36
+   },
+   "leftturn_t10_j189a_v1_rA_ty": {
+    "dir": "/Users/mns/developer/pan2-setup/runs/physics_lab/leftturn_t10_j189a_v1_rA/S1/A_s2",
+    "D": 0.4
+   },
+   "leftturn_t10_j189a_v1_rB_tx": {
+    "dir": "/Users/mns/developer/pan2-setup/runs/physics_lab/leftturn_t10_j189a_v1_rB/S1/A_s2",
+    "D": 2.51
+   },
+   "leftturn_t10_j189a_v1_rB_ty": {
+    "dir": "/Users/mns/developer/pan2-setup/runs/physics_lab/leftturn_t10_j189a_v1_rB/S1/B_s9",
+    "D": 0.89
+   },
+   "leftturn_t10_j189b_v0_rA_tx": {
+    "dir": "/Users/mns/developer/pan2-setup/runs/physics_lab/leftturn_t10_j189b_v0_rA/S1/B_s9",
+    "D": 0.72
+   },
+   "leftturn_t10_j189b_v0_rA_ty": {
+    "dir": "/Users/mns/developer/pan2-setup/runs/physics_lab/leftturn_t10_j189b_v0_rA/S1/A_s3",
+    "D": 4.6
+   },
+   "leftturn_t10_j532a_v0_rA_tx": {
+    "dir": "/Users/mns/developer/pan2-setup/runs/physics_lab/leftturn_t10_j532a_v0_rA/S1/B_s8",
+    "D": 1.29
+   },
+   "leftturn_t10_j532a_v0_rA_ty": {
+    "dir": "/Users/mns/developer/pan2-setup/runs/physics_lab/leftturn_t10_j532a_v0_rA/S1/A_s2",
+    "D": 5.13
+   },
+   "sideswipe_t10_j10_v1_rA_tx": {
+    "dir": "/Users/mns/developer/pan2-setup/runs/physics_lab/sideswipe_t10_j10_v1_rA/S1/B_s9",
+    "D": 6.69
+   },
+   "sideswipe_t10_j10_v1_rA_ty": {
+    "dir": "/Users/mns/developer/pan2-setup/runs/physics_lab/sideswipe_t10_j10_v1_rA/S1/A_s2",
+    "D": 1.68
+   },
+   "sideswipe_t10_j10_v1_rB_tx": {
+    "dir": "/Users/mns/developer/pan2-setup/runs/physics_lab/sideswipe_t10_j10_v1_rB/S1/A_s7",
+    "D": 1.52
+   },
+   "sideswipe_t10_j10_v1_rB_ty": {
+    "dir": "/Users/mns/developer/pan2-setup/runs/physics_lab/sideswipe_t10_j10_v1_rB/S1/B_s2",
+    "D": 1.44
+   },
+   "tbone_t10_j189a_v0_rA_tx": {
+    "dir": "/Users/mns/developer/pan2-setup/runs/physics_lab/tbone_t10_j189a_v0_rA/S1/B_s7",
+    "D": 0.92
+   },
+   "tbone_t10_j189a_v0_rA_ty": {
+    "dir": "/Users/mns/developer/pan2-setup/runs/physics_lab/tbone_t10_j189a_v0_rA/S1/A_s6",
+    "D": 8.97
+   },
+   "tbone_t10_j189a_v0_rB_tx": {
+    "dir": "/Users/mns/developer/pan2-setup/runs/physics_lab/tbone_t10_j189a_v0_rB/S1/A_s8",
+    "D": 0.83
+   },
+   "tbone_t10_j189a_v0_rB_ty": {
+    "dir": "/Users/mns/developer/pan2-setup/runs/physics_lab/tbone_t10_j189a_v0_rB/S1/B_s4",
+    "D": 9.27
+   },
+   "tbone_t10_j189a_v2_rB_tx": {
+    "dir": "/Users/mns/developer/pan2-setup/runs/physics_lab/tbone_t10_j189a_v2_rB/S1/A_s10",
+    "D": 3.77
+   },
+   "tbone_t10_j189a_v2_rB_ty": {
+    "dir": "/Users/mns/developer/pan2-setup/runs/physics_lab/tbone_t10_j189a_v2_rB/S1/B_s8",
+    "D": 10.27
+   },
+   "tbone_t10_j189b_v2_rA_tx": {
+    "dir": "/Users/mns/developer/pan2-setup/runs/physics_lab/tbone_t10_j189b_v2_rA/S1/B_s2",
+    "D": 2.42
+   },
+   "tbone_t10_j189b_v2_rA_ty": {
+    "dir": "/Users/mns/developer/pan2-setup/runs/physics_lab/tbone_t10_j189b_v2_rA/S1/A_s5",
+    "D": 0.97
+   },
+   "tbone_t10_j23c_v0_rA_tx": {
+    "dir": "/Users/mns/developer/pan2-setup/runs/physics_lab/tbone_t10_j23c_v0_rA/S1/B_s9",
+    "D": 0.52
+   },
+   "tbone_t10_j23c_v0_rA_ty": {
+    "dir": "/Users/mns/developer/pan2-setup/runs/physics_lab/tbone_t10_j23c_v0_rA/S1/A_s7",
+    "D": 9.59
+   }
+  },
+  "S2": {},
+  "S1stop": {},
+  "S5chain": {}
+ },
+ "excluded_non_separable": []
+}

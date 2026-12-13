@@ -36,7 +36,7 @@ def sim_control(root, pids):
 
 def abc_flips(cases, eps="3.0"):
     """Zero-clip reference: the physics lab's sim-only ABC (runs/physics_lab/abc.json) on the same pairs."""
-    f = SC.ROOT / "runs" / "physics_lab" / "abc.json"
+    f = SC.ROOT / "runs" / "pan_judge" / "abc_all.json"   # pan_judge.abc_all, current dataset, 300 draws per story
     if not f.exists() or not cases:
         return None
     lr = {r["case"]: r["lr"][eps] for r in json.loads(f.read_text())["rows"]}
@@ -52,7 +52,7 @@ def abc_flips(cases, eps="3.0"):
         k += picks == [cs["tx"]["true_story"], cs["ty"]["true_story"]]
     if not n:
         return None
-    return {"arm": f"Sim-only ABC (eps {eps} m, no video; pairs it covers)", "feature": "-", "clips": 0, "valid_pct": None, "contact_pct": None,
+    return {"arm": f"Sim-only ABC (eps {eps} m, no video)", "feature": "-", "clips": 0, "valid_pct": None, "contact_pct": None,
             "median_err_true_m": None, "median_err_false_m": None, "flips_correct": k, "pairs": n, "wilson95": SC.wilson(k, n),
             "cases_correct": None, "cases_called": None, "no_call": None, "no_flip": None, "wrong_flip": None, "strategies": []}
 
@@ -85,6 +85,7 @@ def main():
             pass
     sep = {p: c for p, c in cases.items() if c["tx"]["separable"]}
     incomplete = sorted(p for p in sep if any(not (d.parent / "ending.json").exists()
+                                              and not json.loads((d.parent / "spec.json").read_text()).get("error")
                                               for d in Path(a.root, p, "S1").glob("*/output.mp4")))
     for p in incomplete:  # a pair enters the table only when every S1 clip it has is scored
         sep.pop(p)
