@@ -8,6 +8,7 @@ Never shows truth.json, false_aftermath.png, clip.mp4 or meta.json truth fields 
 import json
 import math
 import os
+import re
 import sys
 import time
 from concurrent.futures import ThreadPoolExecutor
@@ -21,6 +22,8 @@ CASES = env.CASES
 CACHE = env.RUNS / "vlm_pan"
 BASE_CACHE = env.RUNS / "vlm_baseline"
 CLIPS = env.RUNS / "physics_lab"
+OBL_CLIPS = env.RUNS / "pan_judge_oblique"  # arm O1 (S1 wording, pole-mounted view), stored under S1/
+OBL_CASES = CASES.parent / "cases_oblique"
 OUT_JSON = Path(__file__).resolve().parents[1] / "docs" / "vlm-pan.json"
 
 HELDOUT_PAIRS = ["tbone_t10_j189a_v0_rA", "leftturn_t10_j532a_v0_rA", "tbone_t10_j23c_v0_rA",
@@ -70,10 +73,10 @@ Use them as one input when comparing each statement with where the cars actually
 """
 
 
-def pan_frames(pair):
+def pan_frames(pair, root=None):
     """Frozen rule: the K lowest seeds whose A and B S1 clips are both tracker-valid."""
     seeds = {}
-    for f in (CLIPS / pair / "S1").glob("*/ending.json"):
+    for f in ((root or CLIPS) / pair / "S1").glob("*/ending.json"):
         if "round" in f.parent.name:
             continue
         j = json.loads(f.read_text())
@@ -95,22 +98,80 @@ def degraded(case, w):
     return out
 
 
+def strip_speeds(t):
+    """Remove speeds, keep the actions ("waiting to turn", "swerved", "barely rolling")."""
+    t = re.sub(r"(was|were) doing about \d+ mph and ", "", t)
+    t = re.sub(r", (at )?about \d+ mph,", ",", t)
+    t = re.sub(r" (at )?about \d+ mph", "", t)
+    t = re.sub(r",? ?\d+ mph", "", t)
+    assert "mph" not in t and not re.search(r"\d", t), t
+    return t
+
+
+def lowres(path, name, w=160):
+    out = CACHE / "degraded" / f"{name}_lo{w}.png"
+    if not out.exists():
+        im = Image.open(path).convert("RGB")
+        W, H = im.size
+        out.parent.mkdir(parents=True, exist_ok=True)
+        im.resize((w, round(H * w / W)), Image.BOX).save(out)
+    return out
+
+
+def cropped(case, pad=12):
+    """Aftermath cropped to the two cars (largest red and largest blue blob found in the image itself; no truth
+    file used), so lane lines, kerbs and the junction are mostly cut away. Upscaled so the long side is 768 px."""
+    out = CACHE / "degraded" / f"{case}_crop.png"
+    if not out.exists():
+        import numpy as np
+        import cv2
+        im = Image.open(CASES / case / "aftermath.png").convert("RGB")
+        a = np.asarray(im).astype(int)
+        r, g, b = a[..., 0], a[..., 1], a[..., 2]
+        boxes = []
+        for m in ((r > 130) & (r > g + 60) & (r > b + 50), (b > 120) & (b > r + 50) & (b > g + 30)):
+            n, lab, stats, _ = cv2.connectedComponentsWithStats(m.astype(np.uint8), connectivity=8)
+            if n > 1:
+                k = 1 + int(np.argmax(stats[1:, cv2.CC_STAT_AREA]))
+                x, y, bw, bh = stats[k, :4]
+                boxes.append((x, y, x + bw, y + bh))
+        x0 = max(0, min(bb[0] for bb in boxes) - pad); y0 = max(0, min(bb[1] for bb in boxes) - pad)
+        x1 = min(im.size[0], max(bb[2] for bb in boxes) + pad); y1 = min(im.size[1], max(bb[3] for bb in boxes) + pad)
+        c = im.crop((x0, y0, x1, y1))
+        f = 768 / max(c.size)
+        out.parent.mkdir(parents=True, exist_ok=True)
+        c.resize((round(c.size[0] * f), round(c.size[1] * f)), Image.BICUBIC).save(out)
+    return out
+
+
 def build(case, mode="both", pan=None, w=None):
-    """mode: both | after_only. pan: None | 'P' | 'shuf'. w: aftermath width or None (full)."""
-    d = CASES / case
+    """mode: both | after_only. pan: None | 'P' | 'shuf'. w (degradation): None (full) | 'w24' (aftermath 24 px)
+    | 'nospeed' (speeds removed from statements) | 'crop' (aftermath cropped to the cars) | 'lo160' (both stills
+    160 px) | 'obl' (oblique-camera stills and oblique PAN replays) | 'ns_crop' (nospeed + crop). Applied identically to V, P and shuf."""
+    d = (OBL_CASES if w == "obl" else CASES) / case
     meta = json.loads((d / "meta.json").read_text())
     cols = {k: meta["cars"][k]["colour"] for k in ("A", "B")}
     stories = {k: (d / f"story_{k}.txt").read_text().strip() for k in ("A", "B")}
+    if w in ("nospeed", "ns_crop"):
+        stories = {k: strip_speeds(v) for k, v in stories.items()}
     prompt = PROMPT.format(col_a=cols["A"], col_b=cols["B"], story_a=stories["A"], story_b=stories["B"])
-    after = degraded(case, w) if w else d / "aftermath.png"
-    imgs = [d / "pre_crash.png", after]
+    if w == "obl":
+        prompt = prompt.replace("fixed overhead camera", "fixed pole-mounted camera")
+    pre, after = d / "pre_crash.png", d / "aftermath.png"
+    if w and w.startswith("w"):
+        after = degraded(case, int(w[1:]))
+    elif w in ("crop", "ns_crop"):
+        after = cropped(case)
+    elif w == "lo160":
+        pre, after = lowres(d / "pre_crash.png", case + "_pre"), lowres(after, case + "_after")
+    imgs = [pre, after]
     if mode == "after_only":
         prompt = prompt.replace("- Image 1: the scene 3 s before the crash.\n- Image 2: the aftermath, showing where the "
                                 "cars stopped.", AFTER_EV).replace("in image 2", "in the image").replace(
             ", same view in both images", "")
         imgs = [after]
     if pan:
-        fr = pan_frames(case.rsplit("_", 1)[0])
+        fr = pan_frames(case.rsplit("_", 1)[0], OBL_CLIPS if w == "obl" else CLIPS)
         sa, sb = ("A", "B") if pan == "P" else ("B", "A")
         n = len(imgs)
         block = PAN_BLOCK.format(start="image 1" if mode == "both" else "the scene 3 s before the crash (not shown)",
@@ -126,7 +187,7 @@ def truth(case):
 
 
 def tag(name, case, mode, pan, w):
-    return f"{name}__{mode}__{pan or 'V'}__{'w%d' % w if w else 'full'}__{case}.json"
+    return f"{name}__{mode}__{pan or 'V'}__{w or 'full'}__{case}.json"
 
 
 def base_path(name, case, mode):
@@ -231,15 +292,25 @@ def load_all(name, cases, mode, pan, w):
     return out
 
 
+SCREEN = ["nospeed", "crop", "lo160", "obl", "ns_crop"]
+
+
+def cases_for(pairs, w):
+    """Oblique: only pairs with oblique stills (and, for held-out, clips); others unchanged."""
+    if w != "obl":
+        return cases_of(pairs)
+    return [c for c in cases_of(pairs) if (OBL_CASES / c).exists()]
+
+
 def chosen_level():
     f = CACHE / "chosen_level.json"
-    return json.loads(f.read_text())["w"] if f.exists() else None
+    return "w%d" % json.loads(f.read_text())["w"] if f.exists() else None
 
 
 def calib():
     cs = cases_of(CALIB_PAIRS)
-    run_jobs([("astra", c, "both", None, w) for w in LEVELS for c in cs])
-    res = {w: metrics(load_all("astra", cs, "both", None, w), cs) for w in LEVELS}
+    run_jobs([("astra", c, "both", None, "w%d" % w) for w in LEVELS for c in cs])
+    res = {w: metrics(load_all("astra", cs, "both", None, "w%d" % w), cs) for w in LEVELS}
     accs = {w: res[w]["acc_all"] for w in LEVELS}
     if all(a >= 0.9 for a in accs.values()):
         pick = 24
@@ -251,40 +322,57 @@ def calib():
     print("calibration acc_all", accs, "->", pick)
 
 
+def screen(models=("astra", "carbon")):
+    jobs = [(m, c, "both", None, w) for w in SCREEN for m in models for c in cases_for(CALIB_PAIRS, w)]
+    run_jobs(jobs)
+
+
+def selected():
+    f = CACHE / "selected.json"
+    return json.loads(f.read_text()) if f.exists() else []
+
+
 def conditions():
-    w = chosen_level()
     conds = [("full", "both", None)]
+    w = chosen_level()
     if w:
-        conds.append((f"lowres_w{w}", "both", w))
+        conds.append((f"lowres_{w}", "both", w))
     conds.append(("after_only", "after_only", None))
+    conds += [(w, "both", w) for w in selected()]
     return conds
 
 
 def heldout(models=("astra", "carbon"), only=None):
-    cs = cases_of(HELDOUT_PAIRS)
     jobs = []
-    for _, mode, w in conditions():
-        if only and mode != only and not (only == "lowres" and w):
+    for cname, mode, w in conditions():
+        if only and only not in (cname, mode, w, "lowres" if w and w.startswith("w") else None):
             continue
         for m in models:
             for pan in (None, "P", "shuf"):
-                jobs += [(m, c, mode, pan, w) for c in cs]
+                jobs += [(m, c, mode, pan, w) for c in cases_for(HELDOUT_PAIRS, w)]
     run_jobs(jobs)
 
 
 def score():
     cs = cases_of(HELDOUT_PAIRS)
     out = {"protocol": "docs/vlm-pan.md", "models": {m: v[1] for m, v in MODELS.items()},
-           "pan_seeds": {p: pan_frames(p)["seeds"] for p in HELDOUT_PAIRS}, "calibration": {}, "heldout": {},
+           "pan_seeds": {p: pan_frames(p)["seeds"] for p in HELDOUT_PAIRS},
+           "pan_seeds_oblique": {p: pan_frames(p, OBL_CLIPS)["seeds"] for p in HELDOUT_PAIRS
+                                 if (OBL_CASES / f"{p}_tx").exists() and (OBL_CLIPS / p).exists()}, "calibration": {}, "heldout": {},
            "cost_usd": 0.0}
     calc = cases_of(CALIB_PAIRS)
-    for w in LEVELS:
-        r = load_all("astra", calc, "both", None, w)
-        if all(r.values()):
-            mm = metrics(r, calc)
-            out["calibration"][f"astra_w{w}"] = {k: v for k, v in mm.items() if k != "verdicts"}
+    for m in ("astra", "carbon", "fable"):
+        for w in ["w%d" % x for x in LEVELS] + SCREEN:
+            cc = cases_for(CALIB_PAIRS, w)
+            r = load_all(m, cc, "both", None, w)
+            if all(r.values()):
+                mm = metrics(r, cc)
+                out["calibration"][f"{w}/{m}"] = {k: v for k, v in mm.items() if k != "verdicts"}
+                print(f"calib {w:8s} {m:7s} correct {mm['correct']}/{mm['cases']} wrong {mm['wrong']} "
+                      f"flips {mm['pair_flips']}/{mm['pairs']} conf {mm['mean_conf']}")
     out["chosen_level"] = chosen_level()
     for cname, mode, w in conditions():
+        cs = cases_for(HELDOUT_PAIRS, w)
         for m in MODELS:
             arms = {pan or "V": load_all(m, cs, mode, pan, w) for pan in (None, "P", "shuf")}
             if not all(all(r.values()) for r in arms.values()):
@@ -302,7 +390,7 @@ def score():
             for k in ("V", "P", "shuf"):
                 t = row[k]
                 print(f"  {k:5s} correct {t['correct']} wrong {t['wrong']} dec {t['decided_pct']}% acc_dec "
-                      f"{t['acc_on_decided']} {t['acc_on_decided_wilson']} flips {t['pair_flips']}/11 "
+                      f"{t['acc_on_decided']} {t['acc_on_decided_wilson']} flips {t['pair_flips']}/{t['pairs']} "
                       f"{t['pair_flips_wilson']} wflips {t['wrong_flips']} conf {t['mean_conf']}")
             print("  P vs V", {k: v for k, v in row["discord_P_vs_V"].items()})
             print("  shuf vs P", {k: v for k, v in row["discord_shuf_vs_P"].items()})
@@ -318,6 +406,8 @@ if __name__ == "__main__":
         calib()
     elif cmd == "heldout":
         heldout(only=sys.argv[2] if len(sys.argv) > 2 else None)
+    elif cmd == "screen":
+        screen()
     elif cmd == "fable":
         heldout(models=("fable",), only=sys.argv[2] if len(sys.argv) > 2 else None)
     score()

@@ -69,3 +69,36 @@ shuffled labels' replays vs V.
 Models: gpt-6.3-astra (effort high, the client default; images sent at the API default detail, same as the baseline),
 gemini-4-carbon (default thinking). Fable only if time. Cache: runs/vlm_pan/ (one json per call).
 Never shown to any model: truth.json, false_aftermath.png, clip.mp4, meta.json beyond car colours.
+
+## Addendum 14:05 (before any screening call and before any held-out V+P result was read)
+
+The w24 rule above picked W = 24 (Astra calibration 96 px 28/28, 48 px 28/28, 24 px 25/28), so the low-res arm has
+little headroom. More degradations, each applied identically to V, V+P and shuffled:
+
+- `nospeed`: speeds stripped from both statements (`strip_speeds`: "at about 22 mph", "about 4 mph," etc. removed;
+  actions such as "waiting to turn", "barely rolling", "swerved" kept). Both stills kept. Confound: PAN replays were
+  generated from the full statements, so they carry the speed information the V+P text no longer has.
+- `crop`: aftermath cropped to the two cars (largest red and largest blue blob found in the aftermath image itself,
+  12 px margin, no truth file used), upscaled to 768 px on the long side; pre-crash full.
+- `lo160`: both stills downscaled to 160 px wide.
+- `obl`: oblique-camera stills from data/cases_oblique/ (prompt says "fixed pole-mounted camera" instead of "fixed
+  overhead camera", in all three arms); PAN replays from the oblique arm O1 (runs/pan_judge_oblique/<pair>/S1/), same
+  frozen 4-lowest-paired-valid-seeds rule. Held-out on oblique = 9 pairs (18 cases), calibration = 13 pairs.
+- `ns_crop`: nospeed + crop together.
+
+**Screening** (calibration, V only, astra and carbon). **Selection rule:** a degradation goes to held-out if for at
+least one of the two models V's calibration accuracy over all cases is <= 85% or its pair flips are <= 80% of pairs.
+Every selected degradation is run on held-out once (V, V+P, shuffled; astra and carbon) and every one is reported.
+Held-out is not used to choose anything.
+
+**Product-level row (secondary).** Seer without PAN = VLM V verdict + physics; Seer with PAN = VLM V+P verdict +
+physics. Rule (same for both): verdict only when the VLM and the physics ABC verdict agree on A or B, otherwise refer to
+an adjuster. Physics verdict per case from runs/pan_judge/abc_all.json (overhead) or abc_oblique.json (oblique), eps =
+3.0 m: A if acc_A > acc_B, B if acc_B > acc_A, else none (refer). Reported: decided %, accuracy on decided, wrong
+verdicts, refer rate. Caveat: physics ABC compares against the rest poses in truth.json (an exact reading of the
+undegraded aftermath), so this leg is not degraded and is optimistic compared with a real deployment.
+
+**Hard / obstacle cases** (data/cases_hard/, data/cases_obstacle/, from another agent), if they land in time: V first,
+then PAN replays (prompt builder "rich", K = 4 per story, Reactor concurrency 2) and V+P plus shuffled on all pairs
+(not only V failures, so the comparison is not selected on V's errors; V-failure pairs reported as a subset).
+Reported separately from the degraded-evidence conditions.
