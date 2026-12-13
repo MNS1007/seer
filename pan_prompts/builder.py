@@ -450,6 +450,28 @@ def _scene(cap, mode):
     return cap
 
 
+# ---------------------------------------------------------------- start-frame zoom (fewer extra cars)
+def zoom_start_frame(png, sfm, out_png, factor=0.7):
+    """Crop the start frame around both cars (start-frame poses only), keep the aspect, upscale to the original size.
+    Cars come out about 1/factor larger and most side roads (where PAN spawns traffic) leave the frame.
+    Returns (out_png, sfm with pixel_to_ground remapped). Send out_png to Reactor and track with the new sfm."""
+    import cv2
+    img = cv2.imread(str(png))
+    h, w = img.shape[:2]
+    Hm = np.asarray(sfm["pixel_to_ground"], float)
+    pts = [_to_px(Hm, sfm["pre"][k]["x"], sfm["pre"][k]["y"]) for k in "AB"]
+    cx, cy = np.mean([p[0] for p in pts]), np.mean([p[1] for p in pts])
+    cw, ch = w * factor, h * factor
+    x0 = float(np.clip(cx - cw / 2, 0, w - cw))
+    y0 = float(np.clip(cy - ch / 2, 0, h - ch))
+    crop = img[int(round(y0)):int(round(y0 + ch)), int(round(x0)):int(round(x0 + cw))]
+    out = cv2.resize(crop, (w, h), interpolation=cv2.INTER_LANCZOS4)
+    sx, sy = w / crop.shape[1], h / crop.shape[0]
+    A = np.array([[sx, 0, -sx * round(x0)], [0, sy, -sy * round(y0)], [0, 0, 1]])
+    cv2.imwrite(str(out_png), out)
+    return out_png, {**sfm, "pixel_to_ground": (Hm @ np.linalg.inv(A)).tolist()}
+
+
 # ---------------------------------------------------------------- public API
 def build_caption(story_json, start_frame_meta, variant="rich", seconds=8):
     layout, evk, style = VARIANTS[variant]

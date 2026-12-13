@@ -93,25 +93,11 @@ def my_spent():
 
 # ---------------------------------------------------------------- zoom (crop + upscale) start frame
 def zoom_frame(case, factor=0.7):
-    """Crop the start frame around both cars (start-frame poses only), keep the aspect, upscale back to full size.
-    Returns (png path, pixel_to_ground for the new image)."""
-    img = cv2.imread(str(case["pre_crash"]))
-    h, w = img.shape[:2]
-    Hm = np.asarray(case["truth"]["pixel_to_ground"], float)
-    pts = [B._to_px(Hm, case["truth"]["pre"][k]["x"], case["truth"]["pre"][k]["y"]) for k in "AB"]
-    cx, cy = np.mean([p[0] for p in pts]), np.mean([p[1] for p in pts])
-    cw, ch = w * factor, h * factor
-    x0 = float(np.clip(cx - cw / 2, 0, w - cw))
-    y0 = float(np.clip(cy - ch / 2, 0, h - ch))
-    crop = img[int(round(y0)):int(round(y0 + ch)), int(round(x0)):int(round(x0 + cw))]
-    out = cv2.resize(crop, (w, h), interpolation=cv2.INTER_LANCZOS4)
-    s = w / crop.shape[1]
-    A = np.array([[s, 0, -s * round(x0)], [0, h / crop.shape[0], -(h / crop.shape[0]) * round(y0)], [0, 0, 1]])
-    Hz = Hm @ np.linalg.inv(A)
+    """builder.zoom_start_frame on a dataset case. Returns (png path, pixel_to_ground for the new image)."""
     p = LAB / "_frames" / f"{case['id']}_zoom{int(factor * 100)}.png"
     p.parent.mkdir(parents=True, exist_ok=True)
-    cv2.imwrite(str(p), out)
-    return p, Hz.tolist()
+    out, sfm = B.zoom_start_frame(case["pre_crash"], C.sfm_from_case(case), p, factor)
+    return out, sfm["pixel_to_ground"]
 
 
 # ---------------------------------------------------------------- caption per arm
