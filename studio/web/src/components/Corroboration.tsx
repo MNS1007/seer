@@ -48,7 +48,7 @@ export default function CorroborationRows({ c, done }: { c: Corroboration; done:
         <div className={s.what}>
           {phys?.P_A != null ? (
             <>
-              <p className={s.main}>{physPick && <i className={`sw ${physPick}`} />}{pct(1 - phys.P_A)} story B</p>
+              <p className={s.main}>{physPick && <i className={`sw ${physPick}`} />}{physPick === "A" ? `${pct(phys.P_A)} story A` : `${pct(1 - phys.P_A)} story B`}</p>
               <Lean pA={phys.P_A} />
             </>
           ) : <p className={s.wait}>{waiting}</p>}
