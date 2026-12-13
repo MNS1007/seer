@@ -13,7 +13,12 @@ if not world.get_map().name.endswith(MAP):  # reloading kills other clients' sen
 s = world.get_settings(); s.synchronous_mode = True; s.fixed_delta_seconds = DT
 s.substepping = True; s.max_substep_delta_time = 0.01; s.max_substeps = 10
 world.apply_settings(s)
+def _restore():
+    s.synchronous_mode = False; world.apply_settings(s)
+import atexit; atexit.register(_restore)  # never leave the server stuck in sync mode
 m = world.get_map(); bp = world.get_blueprint_library()
+for old in world.get_actors().filter("vehicle.*"): old.destroy()  # clear wrecks kept by earlier runs (KEEP=1)
+world.tick()
 
 def yaw(w): return w.transform.rotation.yaw % 360
 def angdiff(a, b): d = abs(a - b) % 360; return min(d, 360 - d)
@@ -45,6 +50,21 @@ def spawn(entry, back, model):
 A = spawn(ea, dA, "vehicle.tesla.model3")
 B = spawn(eb, dB, "vehicle.audi.tt")
 if KIND == "rearend": vA, vB = 13.0, 3.0                          # A hits slow B from behind
+else:
+    # time both cars to the point where their straight-line paths cross, not the junction entry
+    # actor transforms read as zero until the first tick in sync mode: use the spawn waypoints
+    ta, tb = ea.previous(dA)[0].transform, eb.previous(dB)[0].transform
+    pa, pb = ta.location, tb.location
+    fa, fb = ta.get_forward_vector(), tb.get_forward_vector()
+    den = fa.x * fb.y - fa.y * fb.x
+    sA = sB = float("nan")
+    if abs(den) > 1e-3:
+        sA = ((pb.x - pa.x) * fb.y - (pb.y - pa.y) * fb.x) / den
+        sB = ((pb.x - pa.x) * fa.y - (pb.y - pa.y) * fa.x) / den
+        if sA > 0 and sB > 0:
+            vB = min(16.0, max(5.0, vA * sB / sA))
+            vA = vB * sA / sB
+    print(f"crossing: sA={sA:.1f} sB={sB:.1f} vA={vA:.1f} vB={vB:.1f}", file=sys.stderr)
 
 # fixed CCTV-style camera: 10 m high, 25 m from junction centre, looking down 30 deg
 cam_bp = bp.find("sensor.camera.rgb")
@@ -81,9 +101,6 @@ def side(v, p):  # which side of vehicle v the world point p is on
     return ("front" if lx > 0 else "rear") if abs(lx) > abs(ly) else ("right" if ly > 0 else "left")
 
 log, hit_frame, still = [], None, 0
-def _restore():
-    s.synchronous_mode = False; world.apply_settings(s)
-import atexit; atexit.register(_restore)  # never leave the server stuck in sync mode
 for i in range(int(40 / DT)):
     if hit_frame is None:            # pre-impact: hold commanded speeds (drivers' "story")
         fwd(A, vA); fwd(B, vB)
@@ -91,7 +108,8 @@ for i in range(int(40 / DT)):
         for v in (A, B): v.apply_control(carla.VehicleControl(throttle=0, brake=1.0, hand_brake=True))
     fr = world.tick()
     log.append(dict(frame=fr, t=i * DT, A=pose(A), B=pose(B)))
-    if events and hit_frame is None:
+    if hit_frame is None and any(e["other"].startswith("vehicle") for e in events):
+        events[:] = [e for e in events if e["other"].startswith("vehicle")] + [e for e in events if not e["other"].startswith("vehicle")]
         hit_frame = fr
         ia = side(A, events[0]["loc"]); ib = side(B, events[0]["loc"])
     if hit_frame and log[-1]["A"]["speed"] < 0.1 and log[-1]["B"]["speed"] < 0.1: still += 1
