@@ -27,6 +27,7 @@ VAN_L, VAN_W = 2.95, 1.0          # half extents (m)
 FRACS = (0.4, 0.55, 0.3, 0.7)    # where along the post-contact path to put the van
 MIN_TRAVEL = float(os.environ.get("MIN_TRAVEL", 4.0))   # m a car must travel after contact
 MIN_CLEAR = float(os.environ.get("MIN_CLEAR", 3.2))     # m from van to every car position it must not touch
+MIN_SHIFT = float(os.environ.get("MIN_SHIFT", 2.0))     # m the obstacle must move car L's rest pose
 BRAKE_DELAY = int(os.environ.get("BRAKE_DELAY", 20))  # ticks the drivers coast after contact before braking
 
 
@@ -67,7 +68,7 @@ class ObsWorld:
     """World proxy that spawns the van right after run_episode clears old vehicles."""
     def __init__(self, world, obs):
         self._w, self._obs, self.obstacle, self.obs_events, self.ticks = world, obs, None, [], []
-        self.pending = []
+        self.pending, self._braked = [], False
 
     def __getattr__(self, k):
         return getattr(self._w, k)
@@ -77,6 +78,14 @@ class ObsWorld:
         for due, actor, ctrl in [p for p in self.pending if p[0] <= now]:
             actor.apply_control(ctrl)
         self.pending = [p for p in self.pending if p[0] > now]
+        mv = (self._obs or {}).get("moving")
+        if mv and self.obstacle is not None:   # MODE=chain: third car drives straight until its first contact
+            if not self.obs_events:
+                self.obstacle.set_target_velocity(carla.Vector3D(mv["vx"], mv["vy"], 0.0))
+                self.obstacle.set_target_angular_velocity(carla.Vector3D(0, 0, 0))
+            elif not self._braked:
+                self.obstacle.apply_control(carla.VehicleControl(throttle=0.0, brake=1.0, hand_brake=True))
+                self._braked = True
         fr = self._w.tick(*a)
         self.ticks.append(fr)
         return fr
@@ -84,9 +93,9 @@ class ObsWorld:
     def try_spawn_actor(self, b, tf):
         if self.obstacle is None and self._obs:
             o = self._obs
-            vb = self._w.get_blueprint_library().find(OBS_MODEL)
+            vb = self._w.get_blueprint_library().find(o.get("model", OBS_MODEL))
             if vb.has_attribute("color"):
-                vb.set_attribute("color", OBS_COLOUR)
+                vb.set_attribute("color", o.get("rgb", OBS_COLOUR))
             vb.set_attribute("role_name", "obstacle")
             for dz in (0.3, 0.8, 1.5):
                 self.obstacle = self._w.try_spawn_actor(
@@ -95,7 +104,8 @@ class ObsWorld:
                     break
             if self.obstacle is None:
                 raise RuntimeError("obstacle spawn failed")
-            self.obstacle.apply_control(carla.VehicleControl(throttle=0.0, brake=1.0, hand_brake=True))
+            if not o.get("moving"):
+                self.obstacle.apply_control(carla.VehicleControl(throttle=0.0, brake=1.0, hand_brake=True))
         a = self._w.try_spawn_actor(b, tf)
         return None if a is None else CarProxy(a, self)
 
@@ -176,6 +186,93 @@ def candidates(base):
     return out
 
 
+MODE = os.environ.get("MODE", "van")   # van | equal | chain
+CHAIN_CLEAR = float(os.environ.get("CHAIN_CLEAR", 3.0))
+CHAIN_MODEL, CHAIN_RGB, CHAIN_V = "vehicle.lincoln.mkz_2020", "15,15,15", float(os.environ.get("CHAIN_V", 6.0))
+
+
+def chain_candidates(base, m):
+    """MODE=chain: a black third car drives straight down a lane and reaches the rest spot of car L in variant V
+    ~0.8 s after the car-car contact (second impact), while staying >= CHAIN_CLEAR m from both cars at every tick of the
+    other variant (it drives past) and of V before arrival. Its path is mostly on the road."""
+    out = []
+    for V in ("X", "Y"):
+        other = "Y" if V == "X" else "X"
+        r = base[V]
+        for L in "AB":
+            P = r["rest"][L]
+            arr = r["hit"] + 16
+            wp0 = m.get_waypoint(carla.Location(P["x"], P["y"], 0.0))
+            lanes = [w for w in (wp0, wp0.get_left_lane(), wp0.get_right_lane())
+                     if w is not None and w.lane_type == carla.LaneType.Driving]
+            yaws = [w.transform.rotation.yaw for w in lanes] + [float(a) for a in range(0, 360, 45)]
+            for yaw in yaws:
+                dx, dy = math.cos(math.radians(yaw)), math.sin(math.radians(yaw))
+                back = CHAIN_V * arr * B.DT
+                sx, sy = P["x"] - dx * back, P["y"] - dy * back
+                pos = lambda k: (sx + dx * CHAIN_V * k * B.DT, sy + dy * CHAIN_V * k * B.DT)
+                on_road = sum(m.get_waypoint(carla.Location(sx + dx * d, sy + dy * d, 0.5), project_to_road=False)
+                              is not None for d in np.arange(0, back, 2.0)) >= 0.8 * len(np.arange(0, back, 2.0))
+                if not on_road:
+                    continue
+                clear_o = min(math.hypot(pos(k)[0] - q[K]["x"], pos(k)[1] - q[K]["y"])
+                              for k, q in enumerate(base[other]["log"]) for K in "AB")
+                clear_v = min(math.hypot(pos(k)[0] - q[K]["x"], pos(k)[1] - q[K]["y"])
+                              for k, q in enumerate(r["log"][:arr - 6]) for K in "AB")
+                if min(clear_o, clear_v) < CHAIN_CLEAR:
+                    continue
+                pre = pos(B.SETTLE)
+                out.append(dict(variant=V, car=L, x=sx, y=sy, yaw=yaw, model=CHAIN_MODEL, rgb=CHAIN_RGB,
+                                moving=dict(vx=dx * CHAIN_V, vy=dy * CHAIN_V, v=CHAIN_V), pre_xy=pre,
+                                clearance_m=round(min(clear_o, clear_v), 2), arrive_tick=arr))
+    out.sort(key=lambda c: -c["clearance_m"])
+    return out
+DELAYS = [int(x) for x in os.environ.get("DELAYS", "0,10,20,30,40").split(",")]
+
+
+def equal_try(world, bp, spec, pl, out, town):
+    """MODE=equal: no van. Search the post-contact brake delay for a pair where each car travels about the same
+    distance (pre_crash -> rest) in X and in Y (|dX - dY| < 2 m per car), while the rest poses still differ
+    (> 3 m or > 45 deg for some car). Defeats the 'who travelled further' shortcut."""
+    global BRAKE_DELAY
+    tried = []
+    for delay in DELAYS:
+        BRAKE_DELAY = delay
+        for cam_tf in pl["cams"]:
+            pl["cam_tf"] = cam_tf
+            runs, why, retry = {}, None, False
+            for V in ("X", "Y"):
+                r = run_obs(world, bp, spec, pl["spawns"], cam_tf, V, None)
+                if not r["ok"]:
+                    why = f"{V}: {r['why']}"; break
+                bad = B.check(pl, r)
+                if bad:
+                    why, retry = f"{V}: {bad[0]}", bad[1]; break
+                runs[V] = r
+            if not retry:
+                break
+        if why:
+            tried.append(dict(delay=delay, why=why)); continue
+        trav = {V: {K: round(math.hypot(runs[V]["rest"][K]["x"] - runs[V]["pre"][K]["x"],
+                                        runs[V]["rest"][K]["y"] - runs[V]["pre"][K]["y"]), 2) for K in "AB"} for V in "XY"}
+        dpos = {K: round(math.hypot(runs["X"]["rest"][K]["x"] - runs["Y"]["rest"][K]["x"],
+                                    runs["X"]["rest"][K]["y"] - runs["Y"]["rest"][K]["y"]), 2) for K in "AB"}
+        dyaw = {K: round(abs(S.wrap(runs["X"]["rest"][K]["yaw"] - runs["Y"]["rest"][K]["yaw"])), 1) for K in "AB"}
+        dtrav = {K: round(abs(trav["X"][K] - trav["Y"][K]), 2) for K in "AB"}
+        dpre = max(math.hypot(runs["X"]["pre"][K]["x"] - runs["Y"]["pre"][K]["x"],
+                              runs["X"]["pre"][K]["y"] - runs["Y"]["pre"][K]["y"]) for K in "AB")
+        t = dict(delay=delay, travel=trav, dtravel=dtrav, dpos=dpos, dyaw=dyaw)
+        tried.append(t)
+        if max(dtrav.values()) < 2.0 and (max(dpos.values()) > 3.0 or max(dyaw.values()) > 45.0) and dpre <= 0.3:
+            ids = B.write_cases(out, spec, pl, runs, town, "heldout")
+            for cid, meta, truth in ids:
+                meta.update(hard_kind="equal_travel", brake_delay_s=delay * B.DT, travel_m=trav,
+                            rest_diff=dict(pos_m=dpos, yaw_deg=dyaw))
+                json.dump(meta, open(os.path.join(out, cid, "meta.json"), "w"), indent=1)
+            return dict(cases=[i[0] for i in ids], **t)
+    return dict(why="no equal-travel delay", tried=tried)
+
+
 def ground_z(world, x, y, z0):
     try:
         p = world.ground_projection(carla.Location(x, y, z0 + 5.0), 20.0)
@@ -192,6 +289,8 @@ def main():
     os.makedirs(out, exist_ok=True)
     have = sorted({d[:-3] for d in os.listdir(os.path.expanduser("~/seer_data/cases")) if d[-3:] in ("_tx", "_ty")})
     want = [p for p in os.environ.get("PAIRS", "").split(",") if p] or have
+    if MODE == "equal" and not os.environ.get("PAIRS"):
+        want = None
     client = carla.Client("localhost", 2000); client.set_timeout(60)
     world = client.get_world()
     town = world.get_map().name.split("/")[-1]
@@ -204,7 +303,7 @@ def main():
         m, bp = world.get_map(), world.get_blueprint_library()
         specs = {x["pair_id"]: x for x in S.matrix(m, town="t10" if "Town10" in town else town.lower())}
         # tbone first: the side-street car is shoved furthest after contact
-        order = sorted([p for p in want if p in specs], key=lambda p: (not p.startswith("tbone"), p))
+        order = sorted([p for p in (want or specs) if p in specs], key=lambda p: (not p.startswith("tbone"), p))
         done = 0
         for pid in order:
             if done >= n_pairs:
@@ -216,6 +315,12 @@ def main():
             pl = B.plan(m, spec)
             if pl is None or not pl["cams"]:
                 continue
+            if MODE == "equal":
+                rec.update(equal_try(world, bp, spec, pl, out, town))
+                done += bool(rec.get("cases"))
+                rec["secs"] = round(time.time() - t0, 1)
+                print(json.dumps(rec), flush=True); log.write(json.dumps(rec) + "\n"); log.flush()
+                continue
             base = {}
             for V in ("X", "Y"):
                 r = run_obs(world, bp, spec, pl["spawns"], pl["cams"][0], V, None)
@@ -224,7 +329,7 @@ def main():
                 base[V] = r
             if len(base) < 2:
                 rec["why"] = "baseline run failed"; print(json.dumps(rec), flush=True); log.write(json.dumps(rec) + "\n"); continue
-            cands = candidates(base)
+            cands = chain_candidates(base, m) if MODE == "chain" else candidates(base)
             rec["n_cands"] = len(cands)
             why = "no clear van placement"
             for cand in cands[:3]:
@@ -236,7 +341,8 @@ def main():
                         p = base[V]["pre"][L]; must += B.car_box(p["x"], p["y"], p["yaw"])
                         p = base[V]["rest"][L]; must += [(p["x"], p["y"])]
                 c = pl["center"]
-                must += [(c[0] + dx, c[1] + dy) for dx in (-7, 7) for dy in (-7, 7)] + van_box(cand)
+                must += [(c[0] + dx, c[1] + dy) for dx in (-7, 7) for dy in (-7, 7)] + (van_box(cand) if MODE != "chain" else
+                                                                                   B.car_box(cand["pre_xy"][0], cand["pre_xy"][1], cand["yaw"]))
                 cams = B.choose_cameras(c, pl["z0"], must)
                 if not cams:
                     why = "van not framable"; continue
@@ -271,7 +377,7 @@ def main():
                     why = "van touched before car-car contact"; continue
                 if runs[oth].get("obs_first_tick") is not None:
                     why = "van touched in both variants"; continue
-                if shift[V][L] < 2.0:
+                if shift[V][L] < MIN_SHIFT:
                     why = f"van did not change outcome ({shift[V][L]} m)"; continue
                 if dpre > 0.3:
                     why = f"pre states differ {dpre:.2f} m"; continue
@@ -279,10 +385,15 @@ def main():
                 Hg = B.ground_to_pixel_H(pl["cam_tf"], pl["z0"])
                 for cid, meta, truth in ids:
                     d = os.path.join(out, cid)
-                    uv = B.project(Hg, cand["x"], cand["y"])
+                    ox, oy = cand.get("pre_xy") or (cand["x"], cand["y"])
+                    uv = B.project(Hg, ox, oy)
                     meta["brake_delay_s"] = BRAKE_DELAY * B.DT
-                    meta["obstacle"] = dict(kind="parked van", model=OBS_MODEL, colour="white",
-                                            pose=dict(x=round(cand["x"], 3), y=round(cand["y"], 3), yaw=round(cand["yaw"], 2)),
+                    chain = MODE == "chain"
+                    meta["hard_kind"] = "chain_third_car" if chain else "obstacle_van"
+                    meta["obstacle"] = dict(kind="moving third car" if chain else "parked van",
+                                            model=cand.get("model", OBS_MODEL), colour="black" if chain else "white",
+                                            pose=dict(x=round(ox, 3), y=round(oy, 3), yaw=round(cand["yaw"], 2)),
+                                            speed_mps=cand["moving"]["v"] if chain else 0.0,
                                             pixel=[round(uv[0], 1), round(uv[1], 1)],
                                             blocks_variant=V, blocks_car=L,
                                             rest_shift_vs_no_obstacle_m=shift,
