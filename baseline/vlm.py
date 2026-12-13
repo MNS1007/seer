@@ -61,7 +61,8 @@ def case_inputs(case, swap=False):
 
 
 def truth(case):
-    return json.loads((CASES / case / "truth.json").read_text())["true_story"]
+    """Scoring only: the true story lives in meta.json (truth.json holds rest poses), never sent to a model."""
+    return json.loads((CASES / case / "meta.json").read_text())["true_story"]
 
 
 def one_call(name, case, swap=False):
