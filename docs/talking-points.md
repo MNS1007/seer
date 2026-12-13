@@ -42,3 +42,17 @@ Source: `docs/prompt-lab.md`, `pan_prompts/extras.py`.
 - Product point that does hold: PAN runs from a photo-like frame with no loss of end-position accuracy.
 
 Source: `docs/photoreal.md`.
+
+## Closed-loop steering (short steps, a frontier model steering between them) did not help
+
+- Tested the IFM "spaghetti agent" pattern on crashes: FastPAN2 renders a short step, Gemini 4 Carbon watches it,
+  GPT-6.3 Astra rewrites the next caption from the cut frame; steering stops 4 m before contact.
+- Dev, K = 10 paired seeds: single 8 s clip 33 / 5 correct / wrong seed votes and 3 of 4 cases decided; steered
+  24 / 16 and 1 of 4. A no-LLM control with the same cuts scored like the steered arm (21 / 15), so the loss comes from
+  restarting PAN mid-motion, not from the steering model.
+- Why: a still frame carries no velocity, so each restart weakens the post-contact slide (where the two stories
+  differ); a scene-only final clip makes PAN drive the cars through each other; scene detail fades with every restart.
+- No measured gain in story adherence before contact (3.44 m single shot vs 3.43 m steered).
+- What helped instead: re-rolling seeds whose clip is unreadable (16 extra clips per 100), which fixes validity only.
+
+Source: `docs/steering.md`, `docs/steering.json`, `docs/steering.png`.
