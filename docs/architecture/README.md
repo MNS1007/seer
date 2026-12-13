@@ -2,7 +2,7 @@
 
 ![Seer architecture](architecture-1920x1080.png)
 
-**Figure 1.** (a) Each driver's statement is compiled into a 7-key caption, and FastPAN2 rolls it forward from a shared start frame s₀ for K seeds per story, plus neutral and wishful control arms. The endings are scored against the aftermath photo I* (rejection kernel on D, Jeffreys Beta per arm), cross-checked by a physics judge and two blind VLM judges, and reported as P(A | e) or "can't tell"; in the grey zone the probe proposes the most discriminating extra rollout. (b) Caption strategies under test in the physics lab and (c) CARLA ground truth, which is used only to score.
+**Figure 1.** (a) Each driver's statement is compiled into a 7-key caption, and FastPAN2 rolls it forward from a shared start frame s₀ for K seeds per story, plus neutral and wishful control arms. The endings are scored against the aftermath photo I* (rejection kernel on D, Jeffreys Beta per arm, and a paired sign-test vote over K = 10 shared seeds), cross-checked by a physics judge and two blind VLM judges (GPT-6.3 Astra, Gemini 4 Neon), and reported as P(A | e) or "can't tell"; in the grey zone the probe proposes the most discriminating extra rollout. (b) Caption and start-frame strategies under test in the physics lab and (c) CARLA ground truth, which is used only to score.
 
 ## Files
 
