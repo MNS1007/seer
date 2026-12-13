@@ -103,6 +103,10 @@ def tune(rows, arm):
             if eps != "3.0":
                 continue
             ws, wp = 0.0, 1.0
+        elif arm == "fused_nb":  # naive-Bayes sum of the two log LRs: w = 1, frozen rule, eps 3; only t is tuned
+            if (eps, fe, mo, w) != ("3.0", "full", "valid", 1.0):
+                continue
+            ws, wp = 1.0, 1.0
         else:
             if w == 0.0:
                 continue
@@ -128,7 +132,7 @@ def main():
     tune_rows = build_rows(clips, abc, a.strategy, DEV + CAL)
     held_rows = build_rows(clips, abc, a.strategy, HELD)
     out = {"strategy": a.strategy, "max_err": MAX_ERR, "tune_cases": len(tune_rows), "held_cases": len(held_rows), "arms": {}}
-    for arm in ("physics", "pan", "fused"):
+    for arm in ("physics", "pan", "fused", "fused_nb"):
         b = tune(tune_rows, arm)
         if b is None:
             out["arms"][arm] = {"settings": None, "note": "no setting meets the error cap on tune cases"}
@@ -148,6 +152,14 @@ def main():
         truth = {r["case"]: r["true"] for r in held_rows}
         out["pan_changed_calls"] = [{"case": c, "true": truth[c], "physics": ph[c], "fused": fu[c]}
                                     for c in ph if ph[c] != fu[c]]
+    if out["arms"].get("fused_nb", {}).get("settings"):
+        ph = evaluate(held_rows, "3.0", "full/valid", 1.0, 0.0, out["arms"]["fused_nb"]["settings"]["t"])["decisions"]
+        nb = out["arms"]["fused_nb"]["heldout"]["decisions"]
+        truth = {r["case"]: r["true"] for r in held_rows}
+        out["pan_changed_calls_nb"] = [{"case": c, "true": truth[c], "physics": ph[c], "fused_nb": nb[c],
+                                        "llr_sim": round(next(r["llr_sim"]["3.0"] for r in held_rows if r["case"] == c), 2),
+                                        "votes": next(r["votes"]["full/valid"] for r in held_rows if r["case"] == c)}
+                                       for c in ph if ph[c] != nb[c]]
     out["held_rows"] = held_rows
     out["tune_rows"] = tune_rows
     Path(a.out).write_text(json.dumps(out, indent=1))
@@ -161,7 +173,8 @@ def main():
         t, h, s = v["tune"], v["heldout"], v["settings"]
         print(f"| {arm} | eps {s['eps']}, {s['key']}, w_sim {s['ws']}, w_pan {s['wp']}, t {s['t']} | {t['decided']}/{t['n']}, {t['wrong']} | "
               f"{h['decided']}/{h['n']} ({h['coverage']}) | {h['acc_decided']} | {h['wrong']} | {h['pair_flips']}/{h['pairs']} |")
-    print("PAN changed calls:", out.get("pan_changed_calls"))
+    print("PAN changed calls (grid-fused vs physics at same eps):", out.get("pan_changed_calls"))
+    print("PAN changed calls (naive-Bayes vs physics):", out.get("pan_changed_calls_nb"))
 
 
 if __name__ == "__main__":
