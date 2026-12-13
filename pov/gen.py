@@ -1,11 +1,12 @@
 """Through the driver's eyes: FastPAN2 replays of each statement from inside each car.
 
-python3 pov/gen.py [--views blue,red] [--stories A,B] [--seeds 1,2,3] [--seconds 8] [--rev 1] [--print]
+python3 pov/gen.py [--pair leftturn_t10_j189a_v1_rA] [--views blue,red] [--stories A,B] [--seeds 1,2,3] [--seconds 8] [--rev 1] [--print]
 
 Start frames are the CARLA driver-seat views at the pre-crash moment (data/pov/<pair>/{blue,red}_pre.png).
 Captions are raw 7-key FastPAN2 captions in the "rich" pattern of pan_prompts/builder.py: both paths reach
 one spot at the same moment and the cars meet, no outcome words. Same template for both stories; only the
-motions differ. Clips land in runs/pov/clips/<view>_<story>_r<rev>_s<seed>/ (main repo runs/, gitignored).
+motions differ. Clips land in runs/pov/clips/[<prefix>_]<view>_<story>_r<rev>_s<seed>/ (main repo runs/, gitignored);
+the left-turn pair has no prefix, other pairs use PREFIX (e.g. tbone_red_A_r1_s1).
 """
 import argparse
 import json
@@ -21,7 +22,7 @@ from pan_prompts.builder import KEYS, lint, rough_tokens, serialize  # noqa: E40
 from seer import env, reactor  # noqa: E402
 
 PAIR = "leftturn_t10_j189a_v1_rA"
-POV = env.DATA / "pov" / PAIR
+PREFIX = {PAIR: "", "tbone_t10_j189a_v0_rA": "tbone_"}
 OUT = env.RUNS / "pov"
 S1, S2 = "<|Subject1|>", "<|Subject2|>"   # S1 = the other car (seen), S2 = the camera car (ego)
 
@@ -95,6 +96,45 @@ MOTION = {
         where="straight ahead of the camera, in front of the red bonnet"),
 }
 
+# T-bone pair (tbone_t10_j189a_v0_rA): the red coupe drives along the main road; the blue sedan waits in a side
+# street on the red car's right. Only the red seat is set up. Story A (blue driver): blue stopped, then creeps at
+# ~6 km/h; red at ~32 km/h steers right toward it. Story B (red driver): red straight at ~32 km/h; blue pulls out
+# of the side street at ~26 km/h without stopping, right to left across red's lane.
+SCENE_TBONE = {
+    "red": ("Through the windscreen of the red coupe: the dark bonnet fills the bottom of the frame. Ahead is a wide "
+            "city junction with yellow criss-cross box markings on grey asphalt, tall pale buildings on the left, a "
+            "tall white tower block straight ahead, and a stone corner building with arches, a tree and traffic "
+            "lights on the right. The blue sedan is about 20 m ahead at the far right edge of the frame, small and "
+            "side-on, at the mouth of a side street on the right behind a row of bollards, facing left toward the "
+            "main road. No other vehicles or people are on the road."),
+}
+MOTION_TBONE = {
+    ("red", "A"): dict(
+        tm=3.0, cam1=["dolly_forward", "pan_right"], cam2=["dolly_forward", "pan_right"],
+        lead="The red coupe drives along the main road at about 32 km/h and steers right out of its lane toward the "
+             "side street, where the blue sedan has stopped at the line and eases forward at walking pace, about "
+             "6 km/h.",
+        ego1="drives at 32 km/h, then steers right out of its own lane; the view swings right toward the side street.",
+        oth1="has stopped at the line of the side street and eases forward very slowly, about 6 km/h; it stays at "
+             "the right of the frame, nose toward the main road, and grows larger as the view swings toward it.",
+        ego2="keeps going at 32 km/h, angled right across its lane, aimed at the blue sedan.",
+        oth2="stays almost still at the mouth of the side street, about 6 km/h, its nose toward the camera car; it "
+             "fills the right side of the windscreen.",
+        where="at the right side of the windscreen, at the mouth of the side street"),
+    ("red", "B"): dict(
+        tm=2.5, cam1=["dolly_forward"], cam2=["dolly_forward"],
+        lead="The red coupe drives straight along the main road at about 32 km/h in its own lane, while the blue "
+             "sedan pulls out of the side street on the right at about 26 km/h without stopping, across its lane.",
+        ego1="drives straight ahead at a steady 32 km/h in its own lane; the view moves straight forward.",
+        oth1="pulls out of the side street at about 26 km/h without stopping, driving from the right edge of the "
+             "frame toward the centre, side-on, showing its left side; it grows larger.",
+        ego2="keeps driving straight at 32 km/h, wheels straight.",
+        oth2="keeps crossing the camera car's lane from right to left at about 26 km/h; its left side fills the "
+             "centre of the windscreen, broadside to the camera.",
+        where="straight ahead of the camera, in front of the red bonnet"),
+}
+TABLES = {PAIR: (SCENE, MOTION), "tbone_t10_j189a_v0_rA": (SCENE_TBONE, MOTION_TBONE)}
+
 
 def _r(a, b):
     f = lambda x: str(int(x)) if float(x) == int(x) else str(x)  # noqa: E731
@@ -108,8 +148,9 @@ def _ev(i, a, b, desc, cam, acts):
             "contained_actions": [{"time_range_sec": r, "action": f"{s} {x}"} for s, x in acts]}
 
 
-def caption(view, story, seconds=8, rev=1):
-    m = MOTION[(view, story)]
+def caption(view, story, seconds=8, rev=1, pair=PAIR):
+    scene, motion = TABLES[pair]
+    m = motion[(view, story)]
     ego, oth = CARS[view], CARS[OTHER[view]]
     tm = m["tm"]
     t1 = tm / 2
@@ -144,7 +185,7 @@ def caption(view, story, seconds=8, rev=1):
             {"subject_id": S2, "display_name": f"Camera car ({ego['name']})",
              "subject_attribute": f"{ego['model']}, about {ego['mass']} kg; the camera is inside it at the driver's seat"},
         ],
-        "init_frame_visual_description": SCENE[view],
+        "init_frame_visual_description": scene[view],
         "events": events,
         "quality": {"video_quality": "Sharp, stable footage with consistent vehicle shapes and colours.",
                     "text_logos_overlays": None, "artifacts": None},
@@ -158,17 +199,18 @@ def caption(view, story, seconds=8, rev=1):
 
 
 def run_one(job):
-    view, story, seed, seconds, rev = job
-    cap = caption(view, story, seconds, rev)
-    spec = reactor.make_spec(cap, seed, seconds, POV / f"{view}_pre.png", mode="raw")
-    out = OUT / "clips" / f"{view}_{story}_r{rev}_s{seed}"
+    pair, view, story, seed, seconds, rev = job
+    cap = caption(view, story, seconds, rev, pair)
+    spec = reactor.make_spec(cap, seed, seconds, env.DATA / "pov" / pair / f"{view}_pre.png", mode="raw")
+    out = OUT / "clips" / f"{PREFIX[pair]}{view}_{story}_r{rev}_s{seed}"
     res = reactor.generate(spec, out)
-    print(f"{view} {story} s{seed} r{rev}: {res['status']} {res.get('error') or ''} {res.get('latency_s')}s", flush=True)
+    print(f"{pair} {view} {story} s{seed} r{rev}: {res['status']} {res.get('error') or ''} {res.get('latency_s')}s", flush=True)
     return job, res
 
 
 def main():
     ap = argparse.ArgumentParser()
+    ap.add_argument("--pair", default=PAIR, choices=sorted(TABLES))
     ap.add_argument("--views", default="blue,red")
     ap.add_argument("--stories", default="A,B")
     ap.add_argument("--seeds", default="1,2,3")
@@ -176,12 +218,12 @@ def main():
     ap.add_argument("--rev", type=int, default=1)
     ap.add_argument("--print", action="store_true", help="print captions and exit, no requests")
     a = ap.parse_args()
-    jobs = [(v, s, int(sd), a.seconds, a.rev) for v in a.views.split(",") for s in a.stories.split(",")
+    jobs = [(a.pair, v, s, int(sd), a.seconds, a.rev) for v in a.views.split(",") for s in a.stories.split(",")
             for sd in a.seeds.split(",")]
     if a.print:
         for v in a.views.split(","):
             for s in a.stories.split(","):
-                t = serialize(caption(v, s, a.seconds, a.rev))
+                t = serialize(caption(v, s, a.seconds, a.rev, a.pair))
                 print(f"--- {v} {s} (~{rough_tokens(t)} tokens)\n{json.dumps(json.loads(t), indent=1)}")
         return
     with ThreadPoolExecutor(2) as ex:  # Reactor session limit is shared with other agents
