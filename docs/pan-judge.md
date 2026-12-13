@@ -2,6 +2,27 @@
 
 Status log (newest first). Final table and go/no-go at the end once runs finish.
 
+## 13:58 bias-correction search on dev + calibration: one rule frozen before held-out
+
+`python3 -m pan_judge.search` ranks 252 rules (7 features x 2 filters x 6 statistics x 3 debias options) on the
+22 complete dev+cal (pair, arm) groups: oblique S1 13, overhead R3 6, overhead S1 3. Selection: correct flips minus
+twice the wrong flips, then cases right minus wrong. Full ranking in docs/pan-judge-search.json.
+
+| Rule (dev + cal, 22 pairs) | Correct flips | Wrong flips | No flip | Cases right |
+|---|---|---|---|---|
+| baseline full / valid / median / none (the frozen 11:50 rule) | 6 | 1 | 15 | 27/44 |
+| **PRIMARY, PAN alone: dir / strict / mean / none** | **11** | **0** | 11 | 33/44 |
+| SECONDARY, PAN + sim counterfactual: full / strict / median / cf | 20 | 2 | 0 | 40/44 |
+
+- `dir` is the direction each car moved from the shared pre-crash pose (1 - cos angle against the aftermath's move).
+  `strict` means both cars are at rest and in frame at the end.
+- `cf` scores each story by how much nearer its clips end to this aftermath than to the pair's other aftermath.
+  The other aftermath is what the sim says the other story produces. So `cf` is PAN + sim, and it always produces a
+  flip by construction: both truths are scored against the same two endings, with opposite sign.
+- Choosing the best of 252 rules on 22 pairs is optimistic. Held-out is the test.
+- Frozen in `pan_judge/search.py` (FROZEN, FROZEN_CF) and committed before `--apply`. It is applied once, after R3
+  K=8 finishes on the 6 held-out pairs that lacked it (96 clips, 2 Reactor sessions).
+
 ## FINAL (13:50): summary, recommendation, reproduce
 
 **Recommendation: no-go for PAN as the judge or auditor. Physics (sim ABC) decides; a VLM reading the aftermath is
