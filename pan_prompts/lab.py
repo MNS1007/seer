@@ -285,6 +285,8 @@ def rows():
         used = j.get("used_caption") or j["caption"]
         r["lint_used"] = B.lint(used if isinstance(used, str) else json.dumps(used))  # full words, current list
         r["dir"] = str(d)
+        ex = d / "extras.json"
+        r["extras"] = json.loads(ex.read_text()) if ex.exists() else None
         out.append(r)
     return out
 
@@ -338,6 +340,10 @@ def summarize(R, arms=None):
                     "contact_valid_pct": round(100 * sum(r["contact"] and r["valid"] for r in g) / n),
                     "end_err_true_m": _md(et), "end_err_false_m": _md(ef), "n_valid": sum(r["valid"] for r in g),
                     "pair_flips": flips,
+                    "extra_car_pct": (round(100 * np.mean([r["extras"]["extra_car"] for r in g if r.get("extras")
+                                                         and "extra_car" in r["extras"]]))
+                                      if any(r.get("extras") and "extra_car" in r["extras"] for r in g) else None),
+                    "n_extras_checked": sum(1 for r in g if r.get("extras") and "extra_car" in r["extras"]),
                     "flip_correct": f"{sum(v == 'flip correct' for v in flips.values())}/{len(flips)}",
                     "median_used_len": _md([r["used_len"] for r in g])}
     return out
@@ -347,14 +353,14 @@ def cmd_report(a):
     R = rows()
     S = summarize(R)
     print("| arm | clips (clean) | tainted: outcome words in used caption | valid | contact | contact&valid | "
-          "end err true (m) | end err false (m) | pair flips correct |")
-    print("|---|---|---|---|---|---|---|---|---|")
+          "extra car (n checked) | end err true (m) | end err false (m) | pair flips correct |")
+    print("|---|---|---|---|---|---|---|---|---|---|")
     for arm, s in S.items():
         if "valid_pct" not in s:
-            print(f"| {arm} | {s['clips']} (0) | {s['tainted']} | - | - | - | - | - | - |")
+            print(f"| {arm} | {s['clips']} (0) | {s['tainted']} | - | - | - | - | - | - | - |")
             continue
         print(f"| {arm} | {s['clips']} ({s['clean_clips']}) | {s['tainted']} {s['tainted_words'] or ''} | {s['valid_pct']}% | "
-              f"{s['contact_pct']}% | {s['contact_valid_pct']}% | {s['end_err_true_m']} | {s['end_err_false_m']} | "
+              f"{s['contact_pct']}% | {s['contact_valid_pct']}% | {s['extra_car_pct']}% ({s['n_extras_checked']}) | {s['end_err_true_m']} | {s['end_err_false_m']} | "
               f"{s['flip_correct']} |")
     if a.out:
         jdump({"generated": time.strftime("%Y-%m-%d %H:%M"), "lab_clips_spent": my_spent(), "arms": S, "rows": R},
