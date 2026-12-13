@@ -16,12 +16,18 @@ HSV = {  # OpenCV hue 0-180
     "B": [((0, 110, 60), (8, 255, 255)), ((170, 110, 60), (180, 255, 255))],  # red
 }
 CLOSE_PX = 21  # bridges windows/roof gaps that split a car into pieces
-SIZE = {"len": (2.5, 9.0), "wid": (1.0, 4.5), "area": (2.5, 30.0)}  # loose: ground homography stretches car tops
+SIZE = {"len": (1.8, 9.0), "wid": (1.0, 4.5), "area": (2.0, 30.0)}  # loose: ground homography stretches car tops
+
+
+def _raw(hsv, k):
+    return sum(cv2.inRange(hsv, np.array(lo), np.array(hi)) for lo, hi in HSV[k]).clip(0, 255).astype(np.uint8)
 
 
 def colour_mask(bgr, k):
     hsv = cv2.cvtColor(bgr, cv2.COLOR_BGR2HSV)
-    m = sum(cv2.inRange(hsv, np.array(lo), np.array(hi)) for lo, hi in HSV[k]).clip(0, 255).astype(np.uint8)
+    m = _raw(hsv, k)
+    if k == "A":  # the red car's dark windows read as blue: drop blue pixels next to red ones
+        m[cv2.dilate(_raw(hsv, "B"), np.ones((11, 11), np.uint8)) > 0] = 0
     m = cv2.morphologyEx(m, cv2.MORPH_OPEN, np.ones((3, 3), np.uint8))
     return cv2.morphologyEx(m, cv2.MORPH_CLOSE, cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (CLOSE_PX, CLOSE_PX)))
 
