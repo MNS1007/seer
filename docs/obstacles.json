@@ -1,0 +1,709 @@
+{
+ "pairs": {
+  "tbone_t10_j189a_v0_rB": {
+   "pair_id": "tbone_t10_j189a_v0_rB",
+   "kind": "obstacle_van",
+   "obstacle": {
+    "kind": "parked van",
+    "colour": "white",
+    "pixel": [
+     284.3,
+     338.7
+    ],
+    "blocks_variant": "Y",
+    "blocks_car": "A",
+    "rest_shift_vs_no_obstacle_m": {
+     "X": {
+      "A": 0.02,
+      "B": 0.04
+     },
+     "Y": {
+      "A": 11.4,
+      "B": 0.27
+     }
+    }
+   },
+   "brake_delay_s": 1.5,
+   "cases": {
+    "tbone_t10_j189a_v0_rB_tx": {
+     "true_story": "A",
+     "truth_variant": "X",
+     "sim": {
+      "1.5": {
+       "pick": "A",
+       "acc": [
+        4,
+        0
+       ]
+      },
+      "3.0": {
+       "pick": "A",
+       "acc": [
+        81,
+        0
+       ]
+      },
+      "5.0": {
+       "pick": "A",
+       "acc": [
+        218,
+        2
+       ]
+      }
+     },
+     "sim_no_van_control": {
+      "1.5": {
+       "pick": "A",
+       "acc": [
+        5,
+        0
+       ]
+      },
+      "3.0": {
+       "pick": "A",
+       "acc": [
+        81,
+        0
+       ]
+      },
+      "5.0": {
+       "pick": "A",
+       "acc": [
+        218,
+        2
+       ]
+      }
+     },
+     "vlm": {
+      "astra": {
+       "verdict": "A",
+       "conf": 0.95,
+       "reasoning": "A predicts a collision well inside the junction, with both cars deflected toward the bottom of the image by their combined momentum. Image 2 shows exactly that: red on the left, blue on the right, both pointing roughly downward and touching near the lower-left edge of the yellow box. Under B, the slowly advancing red car would barely clear the stop line, and blue\u2019s momentum would dominate, carrying both farther southwest rather than downward."
+      },
+      "astra_swap": {
+       "verdict": "A",
+       "conf": 0.96,
+       "reasoning": "Under A, the slowly emerging red car would remain near the side-street entrance, with the blue car\u2019s momentum carrying both predominantly along the main road. Under B, substantial momentum from both cars would carry them diagonally into the junction and rotate them toward similar headings. Image 2 shows both cars well inside the yellow box, nearly parallel, with red immediately left of blue, consistent with B."
+      },
+      "fable": {
+       "verdict": "A",
+       "conf": 0.85,
+       "reasoning": "Three seconds before impact the red car is still about 1.5 car lengths short of the side-street stop line. It ends up well inside the junction box, roughly 4 car lengths (about 18 m) further on. That needs an average of about 14 mph, which is impossible if it stopped and crept at 4 mph (about 5 m in 3 s). The blue car's travel from the crosswalk to the impact point fits about 20 mph straight along its road."
+      },
+      "fable_swap": {
+       "verdict": "A",
+       "conf": 0.85,
+       "reasoning": "Three seconds before impact the red car was still several metres short of its stop line, yet it ended well inside the junction box. That is roughly 15 m covered in 3 s, consistent with about 16 mph and not with a stop followed by a 4 mph creep. The blue car's rest position lies on the straight-line continuation of its lane from the upper-right road, so there is no sign it steered toward the red car."
+      }
+     }
+    },
+    "tbone_t10_j189a_v0_rB_ty": {
+     "true_story": "B",
+     "truth_variant": "Y",
+     "sim": {
+      "1.5": {
+       "pick": null,
+       "acc": [
+        0,
+        0
+       ]
+      },
+      "3.0": {
+       "pick": "B",
+       "acc": [
+        0,
+        2
+       ]
+      },
+      "5.0": {
+       "pick": "B",
+       "acc": [
+        0,
+        14
+       ]
+      }
+     },
+     "sim_no_van_control": {
+      "1.5": {
+       "pick": null,
+       "acc": [
+        0,
+        0
+       ]
+      },
+      "3.0": {
+       "pick": null,
+       "acc": [
+        0,
+        0
+       ]
+      },
+      "5.0": {
+       "pick": null,
+       "acc": [
+        0,
+        0
+       ]
+      }
+     },
+     "vlm": {
+      "astra": {
+       "verdict": "B",
+       "conf": 0.98,
+       "reasoning": "Under A, the red car would travel about 21 metres in three seconds, reaching well into the junction, with both cars likely stopping farther across it. Instead, red remains just beyond the stop line, facing into the junction. Blue has deviated substantially toward the side street, stopping against the corner curb, left and slightly below red, facing almost horizontally left. These positions and headings strongly support B\u2019s slow advance and blue\u2019s steering toward red."
+      },
+      "astra_swap": {
+       "verdict": "B",
+       "conf": 0.98,
+       "reasoning": "The red car moved only about two car lengths, stopping just beyond the side-street line with its original heading largely unchanged. The blue car veered sharply toward the side street, stopping near the curb to the red car\u2019s left. This matches A\u2019s slow advance and blue\u2019s steering. Under B, the red car travelling at 16 mph would have penetrated much farther into the junction, with the blue car following a straighter main-road trajectory."
+      },
+      "fable": {
+       "verdict": "B",
+       "conf": 0.75,
+       "reasoning": "Red rests with its rear still about at the side-street stop line, barely into the junction, which fits a slow creep rather than pulling out at 16 mph across the main road. Blue's straight path from image 1 would run through the yellow box well south of red. Instead blue ended at the side-street mouth by the corner, angled off its lane, so it veered toward red. Red's 3-second travel slightly exceeds a pure 4 mph creep, hence moderate confidence."
+      },
+      "fable_swap": {
+       "verdict": "B",
+       "conf": 0.77,
+       "reasoning": "Red stopped just past its stop line, still outside the yellow box and well short of the blue car's straight-through lane. Blue started on the upper-right approach, and a straight path would have taken it diagonally through the box toward the lower-left road. Instead it ended far to the left, at the mouth of red's side street, facing roughly west. That fits blue veering toward red, not red darting across blue's lane at 16 mph."
+      }
+     }
+    }
+   },
+   "sim_flip": {
+    "1.5": "no call",
+    "3.0": "correct flip",
+    "5.0": "correct flip"
+   },
+   "sim_no_van_flip": {
+    "1.5": "no call",
+    "3.0": "no call",
+    "5.0": "no call"
+   },
+   "vlm_astra_flip": "correct flip",
+   "vlm_astra_swap_flip": "correct flip",
+   "vlm_fable_flip": "correct flip",
+   "vlm_fable_swap_flip": "correct flip",
+   "pan": {
+    "n_clips": {
+     "A": 7,
+     "B": 6
+    },
+    "n_valid": {
+     "A": 7,
+     "B": 6
+    },
+    "contact": {
+     "A": 7,
+     "B": 6
+    },
+    "median_flip": "correct flip",
+    "median_cases": {
+     "tbone_t10_j189a_v0_rB_tx": {
+      "true": "A",
+      "pick": "A",
+      "median_true": 5.263638132428264,
+      "median_false": 5.703617999655178
+     },
+     "tbone_t10_j189a_v0_rB_ty": {
+      "true": "B",
+      "pick": "B",
+      "median_true": 19.54324305449046,
+      "median_false": 21.644044303217257
+     }
+    },
+    "vote_flip": "can't tell",
+    "vote_cases": {
+     "tbone_t10_j189a_v0_rB_tx": {
+      "true": "A",
+      "votes": {
+       "A": 3,
+       "B": 2
+      },
+      "sign_p": 0.5,
+      "called": false
+     },
+     "tbone_t10_j189a_v0_rB_ty": {
+      "true": "B",
+      "votes": {
+       "A": 2,
+       "B": 3
+      },
+      "sign_p": 0.5,
+      "called": false
+     }
+    }
+   }
+  },
+  "tbone_t10_j189a_v2_rB": {
+   "pair_id": "tbone_t10_j189a_v2_rB",
+   "kind": "obstacle_van",
+   "obstacle": {
+    "kind": "parked van",
+    "colour": "white",
+    "pixel": [
+     377.4,
+     297.0
+    ],
+    "blocks_variant": "Y",
+    "blocks_car": "A",
+    "rest_shift_vs_no_obstacle_m": {
+     "X": {
+      "A": 0.07,
+      "B": 0.14
+     },
+     "Y": {
+      "A": 3.72,
+      "B": 0.4
+     }
+    }
+   },
+   "brake_delay_s": 1.5,
+   "cases": {
+    "tbone_t10_j189a_v2_rB_tx": {
+     "true_story": "A",
+     "truth_variant": "X",
+     "sim": {
+      "1.5": {
+       "pick": "A",
+       "acc": [
+        11,
+        0
+       ]
+      },
+      "3.0": {
+       "pick": "A",
+       "acc": [
+        90,
+        0
+       ]
+      },
+      "5.0": {
+       "pick": "A",
+       "acc": [
+        231,
+        0
+       ]
+      }
+     },
+     "sim_no_van_control": {
+      "1.5": {
+       "pick": "A",
+       "acc": [
+        10,
+        0
+       ]
+      },
+      "3.0": {
+       "pick": "A",
+       "acc": [
+        91,
+        0
+       ]
+      },
+      "5.0": {
+       "pick": "A",
+       "acc": [
+        233,
+        0
+       ]
+      }
+     },
+     "vlm": {
+      "astra": {
+       "verdict": "A",
+       "conf": 0.96,
+       "reasoning": "A predicts a collision inside the yellow box, with both cars deflected from their original headings. Image 2 matches: red is left of and slightly below blue, both pointing mostly downward with their noses converging near the box\u2019s lower-left edge. Under B, red could travel at most 5.4 metres at walking pace in three seconds, less if it stopped first. Contact and the resulting resting positions would be expected considerably nearer the side-street entrance."
+      },
+      "astra_swap": {
+       "verdict": "A",
+       "conf": 0.97,
+       "reasoning": "At 13 mph, red would travel about 17 metres in three seconds, reaching the collision area inside the yellow box. Blue\u2019s straight trajectory intersects that area. Image 2 shows red left of blue, both rotated toward the bottom of the image, consistent with their combined momentum. Under A, red\u2019s stop and subsequent 4 mph crawl would leave it much closer to the side-street entrance, requiring blue to deviate substantially from its lane."
+      },
+      "fable": {
+       "verdict": "A",
+       "conf": 0.8,
+       "reasoning": "Three seconds before impact the red car was still short of the side-street stop line. It ended up roughly 15 m further on, deep inside the yellow box and across the blue car's path. Covering that distance in 3 s means about 11-13 mph, not a stop followed by a 4 mph creep, which would leave it barely past the line. The blue car's rest position lies on a straight line along its road, showing no swerve."
+      },
+      "fable_swap": {
+       "verdict": "A",
+       "conf": 0.85,
+       "reasoning": "In image 1 the red car is still short of its stop line; 3 s later it rests deep inside the yellow box, roughly 16 m further on. That implies about 12 mph, not a stop followed by a 4 mph creep, which would have left it near the stop line. The blue car's displacement runs straight along its lane direction, with no sign of steering toward red, and matches roughly 20 mph."
+      }
+     }
+    },
+    "tbone_t10_j189a_v2_rB_ty": {
+     "true_story": "B",
+     "truth_variant": "Y",
+     "sim": {
+      "1.5": {
+       "pick": null,
+       "acc": [
+        0,
+        0
+       ]
+      },
+      "3.0": {
+       "pick": null,
+       "acc": [
+        0,
+        0
+       ]
+      },
+      "5.0": {
+       "pick": "B",
+       "acc": [
+        0,
+        22
+       ]
+      }
+     },
+     "sim_no_van_control": {
+      "1.5": {
+       "pick": null,
+       "acc": [
+        0,
+        0
+       ]
+      },
+      "3.0": {
+       "pick": null,
+       "acc": [
+        0,
+        0
+       ]
+      },
+      "5.0": {
+       "pick": "B",
+       "acc": [
+        0,
+        1
+       ]
+      }
+     },
+     "vlm": {
+      "astra": {
+       "verdict": "B",
+       "conf": 0.98,
+       "reasoning": "A would put the red car well into the junction and the blue car farther along its original diagonal path. Instead, the red car remains behind the side-street line, facing into the junction, slightly displaced backward. The blue car has deviated sharply toward the side street, stopping below the red car, facing left beside the white van. These positions and headings strongly favor B's account of a slow red car and steering by the blue driver."
+      },
+      "astra_swap": {
+       "verdict": "B",
+       "conf": 0.98,
+       "reasoning": "At 13 mph, red would travel about 17 metres in three seconds, placing B\u2019s collision well inside the junction, with both cars likely stopping farther along the main road. Instead, red remains behind the side-street line, facing outward, while blue has stopped below it beside the white vehicle, pointing toward the curb rather than along its original lane. These positions and headings strongly support A\u2019s low-speed emergence and blue\u2019s deviation toward the side street."
+      },
+      "fable": {
+       "verdict": "B",
+       "conf": 0.8,
+       "reasoning": "The red car barely moved between the two images and is still in its side-street lane behind the stop line. At 13 mph it would have travelled about 17 m, well into the junction. The blue car, by contrast, crossed the whole intersection and stopped at the mouth of the red car's street beside the white van, off any straight path along its own road. That fits a slow creeping red car and a blue car steering toward it."
+      },
+      "fable_swap": {
+       "verdict": "B",
+       "conf": 0.8,
+       "reasoning": "In the aftermath the red car is still behind the side-street stop line, essentially where it was 3 s earlier. At 13 mph it would have travelled about 17 m, well into the junction. The blue car, which entered from the upper-right arm, has stopped at the mouth of the red car's side street beside the white van, far off a straight-through path. That matches blue steering toward red, not red pulling across blue's lane."
+      }
+     }
+    }
+   },
+   "sim_flip": {
+    "1.5": "no call",
+    "3.0": "no call",
+    "5.0": "correct flip"
+   },
+   "sim_no_van_flip": {
+    "1.5": "no call",
+    "3.0": "no call",
+    "5.0": "correct flip"
+   },
+   "vlm_astra_flip": "correct flip",
+   "vlm_astra_swap_flip": "correct flip",
+   "vlm_fable_flip": "correct flip",
+   "vlm_fable_swap_flip": "correct flip",
+   "pan": {
+    "n_clips": {
+     "A": 8,
+     "B": 8
+    },
+    "n_valid": {
+     "A": 7,
+     "B": 7
+    },
+    "contact": {
+     "A": 8,
+     "B": 7
+    },
+    "median_flip": "correct flip",
+    "median_cases": {
+     "tbone_t10_j189a_v2_rB_tx": {
+      "true": "A",
+      "pick": "A",
+      "median_true": 2.9878732656122455,
+      "median_false": 4.551468592510483
+     },
+     "tbone_t10_j189a_v2_rB_ty": {
+      "true": "B",
+      "pick": "B",
+      "median_true": 32.51466310429772,
+      "median_false": 35.25784693559724
+     }
+    },
+    "vote_flip": "can't tell",
+    "vote_cases": {
+     "tbone_t10_j189a_v2_rB_tx": {
+      "true": "A",
+      "votes": {
+       "A": 6,
+       "B": 0
+      },
+      "sign_p": 0.0156,
+      "called": true
+     },
+     "tbone_t10_j189a_v2_rB_ty": {
+      "true": "B",
+      "votes": {
+       "A": 2,
+       "B": 4
+      },
+      "sign_p": 0.3438,
+      "called": false
+     }
+    }
+   }
+  },
+  "tbone_t10_j189b_v2_rA": {
+   "pair_id": "tbone_t10_j189b_v2_rA",
+   "kind": "obstacle_van",
+   "obstacle": {
+    "kind": "parked van",
+    "colour": "white",
+    "pixel": [
+     574.6,
+     344.9
+    ],
+    "blocks_variant": "X",
+    "blocks_car": "A",
+    "rest_shift_vs_no_obstacle_m": {
+     "X": {
+      "A": 3.28,
+      "B": 0.35
+     },
+     "Y": {
+      "A": 0.12,
+      "B": 0.31
+     }
+    }
+   },
+   "brake_delay_s": 1.5,
+   "cases": {
+    "tbone_t10_j189b_v2_rA_tx": {
+     "true_story": "B",
+     "truth_variant": "X",
+     "sim": {
+      "1.5": {
+       "pick": "B",
+       "acc": [
+        0,
+        23
+       ]
+      },
+      "3.0": {
+       "pick": "B",
+       "acc": [
+        0,
+        127
+       ]
+      },
+      "5.0": {
+       "pick": "B",
+       "acc": [
+        0,
+        232
+       ]
+      }
+     },
+     "sim_no_van_control": {
+      "1.5": {
+       "pick": "B",
+       "acc": [
+        0,
+        15
+       ]
+      },
+      "3.0": {
+       "pick": "B",
+       "acc": [
+        0,
+        103
+       ]
+      },
+      "5.0": {
+       "pick": "B",
+       "acc": [
+        0,
+        215
+       ]
+      }
+     },
+     "vlm": {
+      "astra": {
+       "verdict": "B",
+       "conf": 0.97,
+       "reasoning": "The blue car traveled roughly three car lengths into the junction, far more than the 5.4 meters possible at 4 mph over three seconds. Statement A would predict a collision nearer the blue car\u2019s entry point, with red deviating from its lane. Statement B matches the observed stopping positions: both cars deep in the junction beside the white van, red facing down-left and blue deflected leftward beneath it."
+      },
+      "astra_swap": {
+       "verdict": "B",
+       "conf": 0.95,
+       "reasoning": "The blue car travels roughly three car lengths into the junction, consistent with approaching at 13 mph. At 4 mph it would travel only about 5.4 metres in three seconds, leaving it much nearer the side street. The red car finishes approximately along its original trajectory, facing lower left, while the blue car finishes below it, rotated toward the left. These positions and headings favor A\u2019s crossing collision over B\u2019s slow approach and alleged steering maneuver."
+      },
+      "fable": {
+       "verdict": "B",
+       "conf": 0.85,
+       "reasoning": "Three seconds before impact the blue car was at the lower-right edge of the junction box; it ended roughly three car lengths further in, across the red car's lane. At a 4 mph creep it would have covered only about one car length. The red car's rest position lies on the straight continuation of its original lane, with no sign of swerving toward the blue car. This matches B's account of the blue car pulling out at speed."
+      },
+      "fable_swap": {
+       "verdict": "B",
+       "conf": 0.77,
+       "reasoning": "Three seconds before impact the blue car is already well inside the yellow box, not at a stop line. It then travels roughly 2.5\u20133 car lengths to the rest point, about 10\u201312 m, which implies around 8\u201313 mph rather than a 4 mph creep (about 5 m). The red car's rest position lies roughly along its original lane line, if anything drifting away from the blue car, not toward it. This matches A."
+      }
+     }
+    },
+    "tbone_t10_j189b_v2_rA_ty": {
+     "true_story": "A",
+     "truth_variant": "Y",
+     "sim": {
+      "1.5": {
+       "pick": "A",
+       "acc": [
+        18,
+        0
+       ]
+      },
+      "3.0": {
+       "pick": "A",
+       "acc": [
+        62,
+        0
+       ]
+      },
+      "5.0": {
+       "pick": "A",
+       "acc": [
+        215,
+        9
+       ]
+      }
+     },
+     "sim_no_van_control": {
+      "1.5": {
+       "pick": "A",
+       "acc": [
+        17,
+        0
+       ]
+      },
+      "3.0": {
+       "pick": "A",
+       "acc": [
+        69,
+        0
+       ]
+      },
+      "5.0": {
+       "pick": "A",
+       "acc": [
+        235,
+        7
+       ]
+      }
+     },
+     "vlm": {
+      "astra": {
+       "verdict": "A",
+       "conf": 0.98,
+       "reasoning": "Blue advanced only about 1.5 car lengths in three seconds, consistent with walking pace. It stopped just inside the junction, still pointing northwest. Red stopped immediately northwest of blue, turned sharply toward it rather than continuing southwest along its lane. Under B, blue would have travelled substantially farther across the junction, producing a collision closer to the white van. The actual positions and headings strongly support A."
+      },
+      "astra_swap": {
+       "verdict": "A",
+       "conf": 0.96,
+       "reasoning": "Blue moved only about 1.3 car lengths, consistent with 4 mph over three seconds. At 13 mph, it would have travelled much farther across the junction. Red finished above and left of blue, rotated toward it rather than continuing straight along its original lane. Blue retained nearly its original heading, and both stopped close together near the junction entrance. These positions and headings strongly favor B."
+      },
+      "fable": {
+       "verdict": "A",
+       "conf": 0.75,
+       "reasoning": "Blue moved only about one car length (roughly 5 m) in the 3 s before impact, consistent with about 4 mph; at 13 mph it would have travelled about 17 m, far across the junction. Red started in the outer lane but ended one lane over, near the centre line, angled toward the blue car rather than along its lane. Both points match A's account and contradict B's."
+      },
+      "fable_swap": {
+       "verdict": "A",
+       "conf": 0.8,
+       "reasoning": "Blue moved only about 1.3 car lengths (roughly 6 m) between the two images, which fits about 4 mph creeping; at 13 mph it would be some 17 m further, well across the box. Blue rests near the box's east edge, barely into the junction. Red rests rotated and well left of the straight-line continuation of its original lane, displaced toward blue, which suggests it steered toward blue rather than holding its lane."
+      }
+     }
+    }
+   },
+   "sim_flip": {
+    "1.5": "correct flip",
+    "3.0": "correct flip",
+    "5.0": "correct flip"
+   },
+   "sim_no_van_flip": {
+    "1.5": "correct flip",
+    "3.0": "correct flip",
+    "5.0": "correct flip"
+   },
+   "vlm_astra_flip": "correct flip",
+   "vlm_astra_swap_flip": "correct flip",
+   "vlm_fable_flip": "correct flip",
+   "vlm_fable_swap_flip": "correct flip",
+   "pan": {
+    "n_clips": {
+     "A": 8,
+     "B": 8
+    },
+    "n_valid": {
+     "A": 8,
+     "B": 7
+    },
+    "contact": {
+     "A": 8,
+     "B": 7
+    },
+    "median_flip": "no flip",
+    "median_cases": {
+     "tbone_t10_j189b_v2_rA_tx": {
+      "true": "B",
+      "pick": "B",
+      "median_true": 4.216319245909416,
+      "median_false": 12.23874758072669
+     },
+     "tbone_t10_j189b_v2_rA_ty": {
+      "true": "A",
+      "pick": "B",
+      "median_true": 9.385312055447617,
+      "median_false": 8.287708349368582
+     }
+    },
+    "vote_flip": "can't tell",
+    "vote_cases": {
+     "tbone_t10_j189b_v2_rA_tx": {
+      "true": "B",
+      "votes": {
+       "A": 0,
+       "B": 7
+      },
+      "sign_p": 0.0078,
+      "called": true
+     },
+     "tbone_t10_j189b_v2_rA_ty": {
+      "true": "A",
+      "votes": {
+       "A": 4,
+       "B": 3
+      },
+      "sign_p": 0.5,
+      "called": false
+     }
+    }
+   }
+  }
+ }
+}
