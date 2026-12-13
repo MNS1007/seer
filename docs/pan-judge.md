@@ -2,6 +2,27 @@
 
 Status log (newest first). Final table and go/no-go at the end once runs finish.
 
+## 12:50 plan change: decisions, not "can't tell" (split written before any calibration clip exists)
+
+Goal now: reliable calls with PAN integral, by fusing PAN evidence with the physics sim, tuned on a calibration set.
+
+**Split (fixed now, before generating or scoring any calibration clip):**
+- Dev (3, already used for tuning): leftturn_t10_j189a_v0_rA, tbone_t10_j23b_v0_rB, tbone_t10_j23a_v0_rA.
+- Calibration (14, new; tuning of features / thresholds / fusion weights): leftturn_t10_j189b_v0_rB,
+  leftturn_t10_j189b_v1_rB, leftturn_t10_j23a_v0_rA, leftturn_t10_j23a_v1_rA, leftturn_t10_j23a_v1_rB,
+  leftturn_t10_j532a_v1_rB, leftturn_t10_j532b_v0_rA, leftturn_t10_j532b_v1_rB, leftturn_t10_j719a_v0_rA,
+  leftturn_t10_j719a_v1_rB, leftturn_t10_j719b_v0_rA, leftturn_t10_j719b_v1_rB, tbone_t10_j23a_v2_rA,
+  tbone_t10_j23c_v2_rA. (Calibration is 12 left turns + 2 T-bones; no sideswipes left.)
+- Held-out (11, frozen at 11:50, report only): unchanged.
+- Excluded: sideswipe_t10_j10_v0_rA (separable: false).
+
+**Arm R3** = prompt lab's `rich` raw caption (`pan_prompts/builder.py`), K = 8 paired seeds per story on all 28
+pairs, then sequential top-ups of 4 paired seeds for undecided pairs up to K = 24.
+**Fusion** = log LR_sim (sim ABC acceptance ratio, story text only) + w * log LR_PAN (from paired-seed votes / D),
+w and the decision threshold chosen on dev + calibration for <= 10% error; reported on held-out only, as rows
+physics only / PAN only / PAN + physics with coverage, accuracy on decided and wrong count, plus the cases where PAN
+changed the call. Scoring runs on the Lambda VM (`pan_judge/vm_score.sh`).
+
 ## 12:40 interim: go bar written down before the last held-out pairs are scored
 
 - **Go bar (fixed now):** PAN can be Seer's judge if, on held-out pairs with all S1 clips scored, either the S1 vote
