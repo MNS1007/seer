@@ -81,6 +81,19 @@ B orange). `data/build_log.jsonl` records every attempted pair and why any were 
   about 0.7 m above the road. Use the footprint or the bottom-centre of the box when mapping
   detections to ground.
 
+## Current set (28 cases, 14 pairs, Town10HD_Opt)
+
+- **dev (4 cases):** `leftturn_t10_j189a_v0_rA`, `tbone_t10_j23b_v0_rB`.
+  - The dev T-bone was built before the crossing-angle filter. In variant X the cars meet at about
+    48°, more pull-out than a clean T-bone. Its variant Y meets at 108°.
+- **heldout (24 cases):** 12 leftturn, 8 tbone, 4 sideswipe.
+- **Balanced held-out core (12 cases, 4 per type, 6 true A and 6 true B):** pairs
+  `tbone_t10_j189a_v2_rB`, `tbone_t10_j23c_v0_rA`, `leftturn_t10_j189b_v0_rB`,
+  `leftturn_t10_j532a_v0_rA`, `sideswipe_t10_j10_v0_rA`, `sideswipe_t10_j10_v1_rA`.
+- **Removed:** the ids `tbone_t10_j23a_v0_rA`, `tbone_t10_j23a_v1_rA` and `tbone_t10_j134b_v0_rB`
+  were published briefly and then deleted. Their runner merged into the other car's lane (about 20°
+  at contact), so they were not T-bones. Drop any cached runs for those ids.
+
 ## Cars
 
 - A = `vehicle.tesla.model3`, blue (0,40,255); story text calls it the "blue sedan".
@@ -90,9 +103,10 @@ B orange). `data/build_log.jsonl` records every attempted pair and why any were 
 ## Rebuild
 
 ```bash
-scp carla/scenarios.py carla/build_dataset.py ubuntu@170.9.19.112:~/
-ssh ubuntu@170.9.19.112 'python3 build_dataset.py 14 ~/seer_data/cases'     # skips pairs already built
-rsync -az ubuntu@170.9.19.112:~/seer_data/ data/.staging/                    # then mv new cases into data/cases/
+SSH="ssh -i ~/.ssh/lambda_ed25519 -o IdentitiesOnly=yes"
+scp -i ~/.ssh/lambda_ed25519 -o IdentitiesOnly=yes carla/scenarios.py carla/build_dataset.py ubuntu@170.9.19.112:~/
+$SSH ubuntu@170.9.19.112 'python3 build_dataset.py 14 ~/seer_data/cases'    # skips pairs already built
+rsync -az -e "$SSH" ubuntu@170.9.19.112:~/seer_data/cases/ data/.staging/    # then mv only NEW case dirs into data/cases/
 python3 carla/contact_sheet.py                                               # manifest + sheets
 ```
 
@@ -107,5 +121,14 @@ Filters: `ONLY=tbone,leftturn`, `SKIP=<pair_id>,...`, `START=k`, `N_DEV_PAIRS=2`
   contact tick, normalised by bounding box, so corner contacts can read as side contacts.
 - Sideswipe rest positions differ by only about 3 m, so these cases sit near the separable
   threshold. They are good "can't tell" tests.
+- **Sites repeat across splits.** Held-out `leftturn_t10_j189a_v1_rA` uses the same junction, paths
+  and runner as dev `leftturn_t10_j189a_v0_rA`, at different speeds. There are only about five
+  distinct sites, so held-out accuracy is not site-independent.
+- **The story Y wording is ahead of the sim.** The T-bone and left-turn Y stories say the runner
+  "stopped at the line, then eased forward" or was "waiting". In the sim, the runner is still
+  moving at its approach speed at the pre-crash frame and brakes (4 m/s²) to walking pace after it.
+- All 4 sideswipes come from one road with runner A.
+- The builder unloads the ParkedVehicles map layer on the shared server, and it stays unloaded for
+  the live view.
 - Pre-impact motion is kinematic, so the cars do not drive realistically before contact.
   Post-impact motion is CARLA physics.
