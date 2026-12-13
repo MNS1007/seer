@@ -5733,10 +5733,10 @@
    "contact_pct": null,
    "median_err_true_m": null,
    "median_err_false_m": null,
-   "flips_correct": 1,
-   "pairs": 1,
+   "flips_correct": 3,
+   "pairs": 3,
    "wilson95": [
-    0.207,
+    0.438,
     1.0
    ],
    "cases_correct": null,

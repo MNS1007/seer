@@ -2,6 +2,35 @@
 
 Status log (newest first). Final table and go/no-go at the end once runs finish.
 
+## 13:00 interim: PAN-alone results are final (S1 arm); fusion with R3 clips in progress
+
+**Held-out, PAN alone (S1, K = 10 paired seeds, 11 pairs, 219 clips; frozen rule):**
+
+| Arm (held-out) | Clips | Valid % | Strict-valid % | Contact % | Med end err true / false (m) | Pair flips | Wilson 95% | no flip / wrong flip |
+|---|---|---|---|---|---|---|---|---|
+| S1 median-D, valid (primary, frozen 11:50) | 219 | 91.3 | 53.4 | 80.8 | 7.63 / 7.80 | 3/11 | 0.10-0.57 | 8 / 0 |
+| S1 median-D, strict (post-hoc) | 219 | 91.3 | 53.4 | 80.8 | 5.90 / 5.29 | 5/11 | 0.21-0.72 | 6 / 0 |
+| S1 vote, sign p < 0.1, valid | 219 | | | | | 1/11 (10 can't tell) | 0.02-0.38 | 0 / 0 |
+| S1 vote, strict | 219 | | | | | 0/11 (11 can't tell) | 0.00-0.26 | 0 / 0 |
+| Sim-only ABC, eps 3 m (no clips) | 0 | | | | | 9/11 | 0.52-0.95 | 2 cases wrong (both sideswipe `_ty`) |
+
+Go bar (12:40): Wilson lower bound > 0.25 with zero wrong flips. **PAN alone misses it on every arm** (best: 0.21).
+PAN never flips wrong; its failure mode is "no flip": the same story's endings sit nearer the wreck area for both truths
+(e.g. tbone_t10_j189a_v0_rA: A wins 7-3 when B is true and 8-2 when A is true). Agreement does not mean correctness:
+held-out cases with 80-100% vote agreement had the right majority 5/5, but a pair's two cases share one bias, so the
+same strong agreement is right on one truth and wrong on the other.
+
+Seed vs story (all S1 seed pairs, n = 118): same seed, other story: median 1.9 m between endings (39 of 118 within
+1 m); same story, other seed: 5.0 m. The story text moves PAN's ending about a third as much as the seed does.
+
+Other arms on dev (3 pairs): E4 brake-to-stop (S1stop, 36 clips): strict-valid 78% (vs 50%), but flips 1/3 with 2 wrong
+cases; E5 chaining (S5chain, 41 clips; 3 orphaned specs lost to a killed process): valid 83%, flips 0/3, end error 12.5 m;
+S4 loop and S0 worse than S1 (lab numbers). E3 oblique (1 pair at 12 m / 30 deg, 18 clips): PAN renders it well (large
+cars, contact; frames in runs/pan_judge_oblique/leftturn_t10_j532a_v0_rA/S1/*/last_frame.png) but the overhead-tuned
+colour tracker is 0% valid on it (red car missing in >80% of frames: the far red car merges with red awnings at start),
+so oblique needs a tracker fix or a VLM ending reader before it can be scored. Re-render of 10 more pairs at the mast
+height is ready (12:05 note).
+
 ## 12:50 plan change: decisions, not "can't tell" (split written before any calibration clip exists)
 
 Goal now: reliable calls with PAN integral, by fusing PAN evidence with the physics sim, tuned on a calibration set.
