@@ -48,12 +48,12 @@ def cmd_gen(a):
     def one(j):
         pair, letter, seed, arm = j
         try:
-            if arm == "V0":
-                return j, L.run_v0(pair, letter, seed)
+            if arm in ("V0", "V0r"):
+                return j, L.run_v0(pair, letter, seed, retry=arm == "V0r")
             if arm.startswith("V1c"):
                 fl = arm[3:].lstrip("0123456789.p")
-                return j, L.run_chain(pair, letter, seed, "V1", float(arm[3:].rstrip("kr").replace("p", ".")),
-                                      retry="r" in fl, keep_last="k" in fl)
+                return j, L.run_chain(pair, letter, seed, "V1", float(arm[3:].rstrip("krt").replace("p", ".")),
+                                      retry="r" in fl, keep_last="k" in fl, use_llm="t" not in fl)
             return j, L.run_chain(pair, letter, seed, "V2")
         except Exception as e:  # noqa: BLE001
             return j, f"ERROR {type(e).__name__}: {e}"
@@ -196,7 +196,7 @@ def cmd_score(a):
     with ProcessPoolExecutor(max_workers=a.jobs) as ex:
         rows = list(ex.map(score_one, dirs))
     (L.OUT / "scores.jsonl").write_text("".join(json.dumps(r) + "\n" for r in rows))
-    arms = [x for x in ("V0", "V1c2p5", "V1c1p0", "V1c1p0r", "V1c1p0k", "V1c1p0kr", "V2") if any(r["arm"] == x for r in rows)]
+    arms = [x for x in ("V0", "V0r", "V1c2p5", "V1c1p0", "V1c1p0k", "V1c1p0kr", "V1c1p0krt", "V2") if any(r["arm"] == x for r in rows)]
     pairs = sorted({r["pair"] for r in rows})
     trows = [r for r in rows if not a.seeds or r["seed"] in a.seeds]  # matched seeds across arms for the table
     table, per_pair = summarize(trows, arms, pairs)
@@ -205,7 +205,12 @@ def cmd_score(a):
     out = {"pairs": pairs, "seeds": a.seeds, "table": table, "per_pair_case_correct": per_pair,
            "clips_charged": L.ledger_count("ledger.jsonl"), "llm_calls": L.ledger_count("llm_ledger.jsonl"),
            "rows": rows}
-    L.jdump(out, DOCS / "steering.json")
+    f = DOCS / "steering.json"
+    allj = json.loads(f.read_text()) if f.exists() else {}
+    if "table" in allj:  # older single-set layout
+        allj = {}
+    allj[a.set] = out
+    L.jdump(allj, f)
 
 
 def cmd_sheet(a):
@@ -243,6 +248,7 @@ def main():
     s.add_argument("--pairs", nargs="*")
     s.add_argument("--jobs", type=int, default=4)
     s.add_argument("--seeds", nargs="*", type=int)
+    s.add_argument("--set", default="dev", help="key in docs/steering.json (dev / heldout)")
     h = sub.add_parser("sheet")
     h.add_argument("--pair", required=True)
     h.add_argument("--seed", type=int, default=1)

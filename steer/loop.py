@@ -341,21 +341,38 @@ def rewrite(story_text, story_json, obs, now, target, sfm_now):
 
 
 # ---------------------------------------------------------------- one chain
-def run_v0(pair, letter, seed):
+def run_v0(pair, letter, seed, retry=False):
+    """V0 single shot. retry=True (V0r): re-roll with seed+1000r if the tracker finds a lost or duplicate car
+    (the same validity-only rule the kr arm uses; no position criterion)."""
     case = C.load(pair + "_tx")
-    d = OUT / pair / "V0" / f"{letter}_s{seed}"
+    tag = "V0r" if retry else "V0"
+    d = OUT / pair / tag / f"{letter}_s{seed}"
     if (d / "stitched.mp4").exists():
         return d
     log = Log(d)
     cap = v0_caption(case, letter)
     log.event("caption", "V0 single-shot builder caption", output=cap)
-    res = gen_clip(cap, seed, V0_S, case["pre_crash"], d / "clip")
-    log.event("simulate_done", f"V0 clip {res['status']}", output=res)
-    if res["status"] not in ("ok", "cached"):
-        return None
-    os.link(d / "clip" / "output.mp4", d / "stitched.mp4") if not (d / "stitched.mp4").exists() else None
-    jdump({"variant": "V0", "pair": pair, "story": letter, "seed": seed, "segments": [{"dir": str(d / "clip"),
-           "kept_frames": None, "kind": "single"}], "steered_steps": 0}, d / "chain.json")
+    retries = 0
+    for r in range(3 if retry else 1):
+        cd = d / ("clip" if r == 0 else f"clip_r{r}")
+        res = gen_clip(cap, seed + 1000 * r, V0_S, case["pre_crash"], cd)
+        log.event("simulate_done", f"V0 clip {res['status']} (roll {r})", output=res)
+        if res["status"] not in ("ok", "cached"):
+            return None
+        if not retry:
+            break
+        fr, fps = read_frames(cd / "output.mp4")
+        trf = T.track_clip(None, case["truth"]["pixel_to_ground"], start=case["truth"]["pre"], frames=fr[::2], fps=fps / 2)
+        end = T.ending(trf)
+        bad = end.get("reasons", []) + [n for n in end.get("notes", []) if "more than one" in n]
+        if not bad or r == 2:
+            break
+        log.event("observe", f"rendering broke ({'; '.join(bad)}); re-rolling (validity only)", model="tracker")
+        retries += 1
+    if not (d / "stitched.mp4").exists():
+        os.link(cd / "output.mp4", d / "stitched.mp4")
+    jdump({"variant": tag, "pair": pair, "story": letter, "seed": seed, "segments": [{"dir": str(cd),
+           "kept_frames": None, "kind": "single"}], "steered_steps": 0, "retries": retries}, d / "chain.json")
     return d
 
 
@@ -372,12 +389,12 @@ def rendering_problems(tr, upto=None, max_missing=0.3):
     return out
 
 
-def run_chain(pair, letter, seed, variant, cut_s=2.5, retry=False, keep_last=False):
+def run_chain(pair, letter, seed, variant, cut_s=2.5, retry=False, keep_last=False, use_llm=True):
     """keep_last (V1 only): once the gate is reached, keep the rest of that step's clip (PAN's own rollout under the
     story-arm caption, as in V0) instead of cutting and starting a neutral final clip."""
     case = C.load(pair + "_tx")
     tag = variant if variant != "V1" else f"V1c{str(cut_s).replace('.', 'p')}"
-    tag += ("k" if keep_last else "") + ("r" if retry else "")
+    tag += ("k" if keep_last else "") + ("r" if retry else "") + ("" if use_llm else "t")
     d = OUT / pair / tag / f"{letter}_s{seed}"
     if (d / "stitched.mp4").exists():
         return d
@@ -466,7 +483,10 @@ def run_chain(pair, letter, seed, variant, cut_s=2.5, retry=False, keep_last=Fal
             cap, steered = m["caption"], steered + m["steered"]
             log.event("director", f"(memo) {m['summary']}", output=m, model=RW_MODEL)
             continue
-        if llm_ok():
+        if use_llm and not llm_ok():  # never fall back silently inside a steered arm
+            log.event("error", "LLM budget spent; chain stopped (not mixed into the steered arm)")
+            return None
+        if use_llm:
             try:
                 obs, lat = observe(sd / "kept.mp4")
                 log.event("observe", f"observer: extra={obs['extra_vehicles']} morph={obs['colour_or_shape_change']} "
@@ -474,7 +494,7 @@ def run_chain(pair, letter, seed, variant, cut_s=2.5, retry=False, keep_last=Fal
                           input={"clip": str(sd / "kept.mp4")}, output=obs, model=OBS_MODEL, latency_s=lat)
             except Exception as e:  # noqa: BLE001
                 log.event("error", f"observer failed: {type(e).__name__}: {str(e)[:200]}")
-        if llm_ok():
+        if use_llm:
             try:
                 story_now = shift_story(C.story_from_case(case, letter, STEP_S + t_story), t_story, STEP_S)
                 notes, payload, lat = rewrite(story_text, story_now, obs, now, target, sfm_with(case, poses))
@@ -489,7 +509,7 @@ def run_chain(pair, letter, seed, variant, cut_s=2.5, retry=False, keep_last=Fal
                 cap = base
         else:
             cap = base
-            log.event("director", "LLM budget spent: deterministic re-timed template only")
+            log.event("director", "template-only arm: deterministic re-timed caption from tracked poses, no LLM")
         jdump({"caption": cap, "steered": int(cap is not base), "obs": obs, "notes": notes,
                "summary": (notes or {}).get("reason", "template")}, memo)
     if keep_last and gated:
