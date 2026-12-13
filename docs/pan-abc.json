@@ -3076,13 +3076,7 @@
    "right": 2,
    "wrong": 0
   },
-  "eps3 extra-car screened": {
-   "pairs": 2,
-   "flips": 0,
-   "decided": 0,
-   "right": 0,
-   "wrong": 0
-  },
+  "eps3 extra-car screened": "not measured",
   "sim": {
    "pairs": 2,
    "flips": 2,
@@ -3145,13 +3139,7 @@
    "right": 10,
    "wrong": 1
   },
-  "eps3 extra-car screened": {
-   "pairs": 11,
-   "flips": 0,
-   "decided": 0,
-   "right": 0,
-   "wrong": 0
-  },
+  "eps3 extra-car screened": "not measured",
   "sim": {
    "pairs": 11,
    "flips": 9,
@@ -3193,5 +3181,318 @@
   "tbone_t10_j189a_v2_rB",
   "tbone_t10_j189b_v2_rA",
   "sideswipe_t10_j10_v1_rB"
- ]
+ ],
+ "heldout_speed_sanity": {
+  "tbone_t10_j189a_v0_rA": {
+   "within_story_pairs": {
+    "agree": 110,
+    "n": 184,
+    "one_sided_sign_p": 0.004841777547665523
+   },
+   "storyA_carA": {
+    "n": 24,
+    "cap_median": 4.800000000000001,
+    "trk_median": 14.277405187859845
+   },
+   "storyB_carA": {
+    "n": 24,
+    "cap_median": 16.35,
+    "trk_median": 15.280292664219434
+   },
+   "storyA_carB": {
+    "n": 24,
+    "cap_median": 19.4,
+    "trk_median": 18.908515648971154
+   },
+   "storyB_carB": {
+    "n": 24,
+    "cap_median": 19.4,
+    "trk_median": 20.186464552272515
+   }
+  },
+  "leftturn_t10_j532a_v0_rA": {
+   "within_story_pairs": {
+    "agree": 142,
+    "n": 200,
+    "one_sided_sign_p": 1.2896006822155056e-09
+   },
+   "storyA_carA": {
+    "n": 24,
+    "cap_median": 4.699999999999999,
+    "trk_median": 12.708643218562484
+   },
+   "storyB_carA": {
+    "n": 24,
+    "cap_median": 13.2,
+    "trk_median": 15.747070966160056
+   },
+   "storyA_carB": {
+    "n": 24,
+    "cap_median": 22.75,
+    "trk_median": 22.605993705967542
+   },
+   "storyB_carB": {
+    "n": 24,
+    "cap_median": 22.75,
+    "trk_median": 24.410089484641425
+   }
+  },
+  "tbone_t10_j23c_v0_rA": {
+   "within_story_pairs": {
+    "agree": 133,
+    "n": 212,
+    "one_sided_sign_p": 0.00012710062605899422
+   },
+   "storyA_carA": {
+    "n": 24,
+    "cap_median": 4.45,
+    "trk_median": 9.104029995276905
+   },
+   "storyB_carA": {
+    "n": 24,
+    "cap_median": 15.950000000000001,
+    "trk_median": 13.176501011958027
+   },
+   "storyA_carB": {
+    "n": 24,
+    "cap_median": 19.75,
+    "trk_median": 22.198127270592757
+   },
+   "storyB_carB": {
+    "n": 24,
+    "cap_median": 19.75,
+    "trk_median": 18.35739798464484
+   }
+  },
+  "sideswipe_t10_j10_v1_rA": {
+   "within_story_pairs": {
+    "agree": 128,
+    "n": 219,
+    "one_sided_sign_p": 0.007399752522741665
+   },
+   "storyA_carA": {
+    "n": 24,
+    "cap_median": 26.200000000000003,
+    "trk_median": 21.270525410107254
+   },
+   "storyB_carA": {
+    "n": 23,
+    "cap_median": 26.6,
+    "trk_median": 24.339276419315215
+   },
+   "storyA_carB": {
+    "n": 24,
+    "cap_median": 27.5,
+    "trk_median": 20.9294388970065
+   },
+   "storyB_carB": {
+    "n": 24,
+    "cap_median": 27.5,
+    "trk_median": 22.30453466594519
+   }
+  },
+  "leftturn_t10_j189a_v1_rA": {
+   "within_story_pairs": {
+    "agree": 118,
+    "n": 168,
+    "one_sided_sign_p": 8.061935558971279e-08
+   },
+   "storyA_carA": {
+    "n": 24,
+    "cap_median": 4.5,
+    "trk_median": 8.641113022809517
+   },
+   "storyB_carA": {
+    "n": 24,
+    "cap_median": 9.95,
+    "trk_median": 9.08517008181439
+   },
+   "storyA_carB": {
+    "n": 24,
+    "cap_median": 17.6,
+    "trk_median": 16.89310041991362
+   },
+   "storyB_carB": {
+    "n": 24,
+    "cap_median": 17.6,
+    "trk_median": 18.03956145298045
+   }
+  },
+  "leftturn_t10_j189a_v1_rB": {
+   "within_story_pairs": {
+    "agree": 137,
+    "n": 192,
+    "one_sided_sign_p": 1.4621280196144146e-09
+   },
+   "storyA_carA": {
+    "n": 24,
+    "cap_median": 19.9,
+    "trk_median": 17.143585587080384
+   },
+   "storyB_carA": {
+    "n": 24,
+    "cap_median": 19.9,
+    "trk_median": 17.622263280307415
+   },
+   "storyA_carB": {
+    "n": 24,
+    "cap_median": 10.45,
+    "trk_median": 9.498205560793437
+   },
+   "storyB_carB": {
+    "n": 24,
+    "cap_median": 4.2,
+    "trk_median": 8.933858678672621
+   }
+  },
+  "leftturn_t10_j189b_v0_rA": {
+   "within_story_pairs": {
+    "agree": 125,
+    "n": 204,
+    "one_sided_sign_p": 0.000782579740553533
+   },
+   "storyA_carA": {
+    "n": 24,
+    "cap_median": 3.6500000000000004,
+    "trk_median": 13.375461295465179
+   },
+   "storyB_carA": {
+    "n": 24,
+    "cap_median": 12.15,
+    "trk_median": 13.803782576521607
+   },
+   "storyA_carB": {
+    "n": 24,
+    "cap_median": 24.0,
+    "trk_median": 20.084500479537123
+   },
+   "storyB_carB": {
+    "n": 24,
+    "cap_median": 24.0,
+    "trk_median": 23.04726238840142
+   }
+  },
+  "tbone_t10_j189a_v0_rB": {
+   "within_story_pairs": {
+    "agree": 133,
+    "n": 192,
+    "one_sided_sign_p": 4.83142458566988e-08
+   },
+   "storyA_carA": {
+    "n": 24,
+    "cap_median": 19.299999999999997,
+    "trk_median": 18.946303054063478
+   },
+   "storyB_carA": {
+    "n": 24,
+    "cap_median": 19.299999999999997,
+    "trk_median": 18.95381700598072
+   },
+   "storyA_carB": {
+    "n": 24,
+    "cap_median": 16.1,
+    "trk_median": 16.819372685900717
+   },
+   "storyB_carB": {
+    "n": 24,
+    "cap_median": 3.7,
+    "trk_median": 15.713569123180807
+   }
+  },
+  "tbone_t10_j189a_v2_rB": {
+   "within_story_pairs": {
+    "agree": 125,
+    "n": 208,
+    "one_sided_sign_p": 0.0021789859332804295
+   },
+   "storyA_carA": {
+    "n": 24,
+    "cap_median": 20.75,
+    "trk_median": 20.18605383529573
+   },
+   "storyB_carA": {
+    "n": 24,
+    "cap_median": 20.75,
+    "trk_median": 20.081905992174534
+   },
+   "storyA_carB": {
+    "n": 24,
+    "cap_median": 14.7,
+    "trk_median": 14.66340987326421
+   },
+   "storyB_carB": {
+    "n": 24,
+    "cap_median": 3.8,
+    "trk_median": 13.510353940271099
+   }
+  },
+  "tbone_t10_j189b_v2_rA": {
+   "within_story_pairs": {
+    "agree": 113,
+    "n": 168,
+    "one_sided_sign_p": 4.510117835434906e-06
+   },
+   "storyA_carA": {
+    "n": 24,
+    "cap_median": 3.4000000000000004,
+    "trk_median": 8.704418902431614
+   },
+   "storyB_carA": {
+    "n": 24,
+    "cap_median": 15.0,
+    "trk_median": 11.466305453117943
+   },
+   "storyA_carB": {
+    "n": 24,
+    "cap_median": 23.95,
+    "trk_median": 23.116181525805942
+   },
+   "storyB_carB": {
+    "n": 24,
+    "cap_median": 23.95,
+    "trk_median": 21.719406380763278
+   }
+  },
+  "sideswipe_t10_j10_v1_rB": {
+   "within_story_pairs": {
+    "agree": 97,
+    "n": 216,
+    "one_sided_sign_p": 0.9413054485363691
+   },
+   "storyA_carA": {
+    "n": 24,
+    "cap_median": 29.8,
+    "trk_median": 20.75507348402846
+   },
+   "storyB_carA": {
+    "n": 24,
+    "cap_median": 29.8,
+    "trk_median": 21.063791092615403
+   },
+   "storyA_carB": {
+    "n": 24,
+    "cap_median": 26.35,
+    "trk_median": 19.189123818174686
+   },
+   "storyB_carB": {
+    "n": 24,
+    "cap_median": 26.35,
+    "trk_median": 18.055772072578865
+   }
+  }
+ },
+ "extra_car": {
+  "gemini_screen": "not measured (402 credits depleted)",
+  "tracker_dupes_proxy_last24": {
+   "A": [
+    47,
+    264
+   ],
+   "B": [
+    31,
+    264
+   ]
+  }
+ },
+ "rewrite_status_raw": "592/592"
 }

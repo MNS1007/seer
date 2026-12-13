@@ -129,19 +129,31 @@ Doubling N from 12 to 24 changed no call. Per pair (eps 3, acceptances A/B of 24
 | tbone_t10_j189b_v2_rA | 100 | 100 | 4/12 B/B | 0/0 none/A | no | yes |
 | sideswipe_t10_j10_v1_rB | 40 | 75 | 0/0 none/A | 0/0 none/B | no | no |
 
-Tracker-valid 83% of held-out clips (93% excluding the two sideswipe pairs), contact 92%. Extra-car rate: not measured
-(the Gemini screen returned 402, credits depleted); no clip was screened, so the screened row is empty.
+Tracker-valid 83% of held-out clips (93% excluding the two sideswipe pairs), contact 92%. All 592 clips (dev +
+held-out) are rewrite_status raw per result.json. Extra cars: the Gemini screen returned 402 (credits depleted), so the
+video-model screen and its screened arm are not measured. Tracker proxy (a second same-colour car-sized blob in any of
+the last 24 frames, `dupes` > 1 in track.json): 47/264 story-A clips (18%) and 31/264 story-B clips (12%).
 
-**Diagnosis.** Over the 9 non-sideswipe pairs: X-truth cases 7 right, 2 wrong, 0 no call; Y-truth cases 2 right, 1
-wrong, 6 no call (no clip of either story ends within 3 m of a Y aftermath; median end distance 5-13 m). Tracked runner
-speed in the Y story is 8.5-15.8 mph against a captioned 2.5-5 mph creep on all 9 pairs (`--sanity --split heldout`),
-while within a story the faster caption does give the faster car (sign test p < 0.05 on 5 of 11 pairs). PAN follows
-speed numbers a little but does not render "the runner creeps and the other car swerves", so both stories' clips look
-like the X story and the Y aftermath is unreachable. Sampling parameters did not fix this: PAN-ABC 2/11 vs fixed
+Fixed-caption controls are a snapshot at 15:05 of runs/physics_lab (another agent writes there): R3 n = 8 per story and
+S1 n = 10 per story (one held-out pair n = 9/10) on all 11 pairs.
+
+**Diagnosis.** Over the 9 non-sideswipe pairs, both stories' clips reach the X aftermath and neither reaches the Y
+aftermath. X-truth cases: 7 called right, 2 wrong, but both stories get acceptances in 7 of the 9 and several are
+near-ties (12 vs 14, 6 vs 10, 3 vs 6); 10 of the 12 decided calls overall are "B". Y-truth cases: 2 right, 1 wrong,
+6 no call (no clip of either story ends within 3 m; median end distance 5-13 m). Tracked runner speed in the Y story
+(first 2 s) is 8.6-15.7 mph against a captioned 3.4-4.8 mph creep on all 9 pairs (`--sanity --split heldout`, N = 24).
+Within a story the faster caption gives the faster car in 59-72% of same-seed draw pairs on those 9 pairs (pairs
+overlap, so no p-value is claimed). PAN follows speed numbers a little but does not render "the runner creeps and the
+other car swerves", so both stories' clips look like the X story. Sampling parameters did not fix this: PAN-ABC 2/11 vs fixed
 caption under the same rule 0-1/11, both far from the sim's 9/11. Fusion with the sim never changed a call.
 
-**Answer:** no. PAN cannot replace the hand-built simulator inside ABC on these pairs; its prior misses one of the two
-stories, which parameter sampling does not reach.
+Scope: the captions sampled only what a caption can say (speeds and onset); yaw rate, steer target and friction were
+left to PAN's seed. At N = 24 PAN-ABC's |log10 LR| is capped near 1.4 (one-sided 24/0), against the sim's n = 300,
+so untuned fusion could not have overturned the sim on these cases.
+
+**Answer:** no. PAN cannot replace the hand-built simulator inside ABC on these pairs: sampling the story's unknowns,
+as far as a caption can express them, moves PAN from 0-1/11 to 2/11 pair flips (sim 9/11), because PAN's prior
+misses the Y story entirely.
 
 Commands:
 ```
