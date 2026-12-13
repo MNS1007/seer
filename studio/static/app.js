@@ -254,7 +254,7 @@ function renderMap() {
   const svg = $("#map");
   const truth = S.run?.case?.truth || {};
   const pts = [];
-  for (const ci of S.clips.values()) for (const car of ["A", "B"]) { const r = ci.ending?.rest?.[car]; if (r) pts.push({ x: +r.x, y: +r.y, car, arm: ci.arm, name: ci.name }); }
+  for (const ci of S.clips.values()) for (const car of ["A", "B"]) { const r = ci.ending?.rest?.[car]; if (r) pts.push({ x: +r.x, y: +r.y, car, arm: ci.arm, name: ci.name, ok: ci.ending?.valid !== false }); }
   const tr = []; for (const car of ["A", "B"]) { const r = truth.rest?.[car]; if (r) tr.push({ x: +r.x, y: +r.y, car }); }
   const fr = []; for (const car of ["A", "B"]) { const r = truth.false_rest?.[car]; if (r) fr.push({ x: +r.x, y: +r.y, car }); }
   const all = [...pts, ...tr, ...fr];
@@ -272,14 +272,15 @@ function renderMap() {
   for (let gy = Math.ceil((cy - span * .375) / 5) * 5; gy < cy + span * .375; gy += 5) svg.append(s("line", { y1: Y(gy), y2: Y(gy), x1: 0, x2: 400, stroke: "currentColor", "stroke-opacity": .07 }));
   const scale = s("text", { x: 8, y: 292 }); scale.textContent = "grid 5 m · ground plane (CARLA metres)"; svg.append(scale);
   const cloud = s("g", { filter: "url(#blur)", opacity: .45 });
-  pts.forEach((p) => cloud.append(s("circle", { cx: X(p.x), cy: Y(p.y), r: 16, fill: ARMCOL[p.arm] || "gray" })));
+  pts.filter((p) => p.ok).forEach((p) => cloud.append(s("circle", { cx: X(p.x), cy: Y(p.y), r: 16, fill: ARMCOL[p.arm] || "gray" })));
   svg.append(cloud);
   fr.forEach((p) => { const t = s("text", { x: X(p.x), y: Y(p.y) + 5, "text-anchor": "middle", style: "font-size:18px;fill:var(--muted)" }); t.textContent = "☆"; svg.append(t); });
   pts.forEach((p) => {
     const col = ARMCOL[p.arm] || "gray";
-    const el = p.car === "A" ? s("circle", { cx: X(p.x), cy: Y(p.y), r: 6, fill: col, stroke: "white", "stroke-width": 1.5 })
-      : s("rect", { x: X(p.x) - 5.5, y: Y(p.y) - 5.5, width: 11, height: 11, fill: col, stroke: "white", "stroke-width": 1.5 });
-    const ti = s("title", {}); ti.textContent = `${p.name}: car ${p.car} (${p.x.toFixed(1)}, ${p.y.toFixed(1)})`; el.append(ti);
+    const look = p.ok ? { fill: col, stroke: "white", "stroke-width": 1.5 } : { fill: "none", stroke: col, "stroke-width": 1.5, "stroke-opacity": .6, "stroke-dasharray": "2 2" };
+    const el = p.car === "A" ? s("circle", { cx: X(p.x), cy: Y(p.y), r: 6, ...look })
+      : s("rect", { x: X(p.x) - 5.5, y: Y(p.y) - 5.5, width: 11, height: 11, ...look });
+    const ti = s("title", {}); ti.textContent = `${p.name}: car ${p.car} (${p.x.toFixed(1)}, ${p.y.toFixed(1)})${p.ok ? "" : " · invalid seed"}`; el.append(ti);
     el.style.cursor = "pointer"; el.addEventListener("click", () => openInspector(p.name));
     svg.append(el);
   });
