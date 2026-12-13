@@ -350,9 +350,10 @@ def summarize(R, arms=None):
     return out
 
 
-def cmd_report(a):
-    R = rows()
-    S = summarize(R)
+DEV = ["leftturn_t10_j189a_v0_rA", "tbone_t10_j23b_v0_rB"]
+
+
+def _table(S):
     print("| arm | clips (clean) | tainted: outcome words in used caption | valid | contact | contact&valid | "
           "extra car (n checked) | end err true (m) | end err false (m) | pair flips correct |")
     print("|---|---|---|---|---|---|---|---|---|---|")
@@ -361,35 +362,21 @@ def cmd_report(a):
             print(f"| {arm} | {s['clips']} (0) | {s['tainted']} | - | - | - | - | - | - | - |")
             continue
         print(f"| {arm} | {s['clips']} ({s['clean_clips']}) | {s['tainted']} {s['tainted_words'] or ''} | {s['valid_pct']}% | "
-              f"{s['contact_pct']}% | {s['contact_valid_pct']}% | {s['extra_car_pct']}% ({s['n_extras_checked']}) | {s['end_err_true_m']} | {s['end_err_false_m']} | "
-              f"{s['flip_correct']} |")
+              f"{s['contact_pct']}% | {s['contact_valid_pct']}% | {s['extra_car_pct']}% ({s['n_extras_checked']}) | "
+              f"{s['end_err_true_m']} | {s['end_err_false_m']} | {s['flip_correct']} |")
+
+
+def cmd_report(a):
+    R = rows()
+    dev = summarize([r for r in R if r["pair"] in DEV])
+    held = summarize([r for r in R if r["pair"] not in DEV])
+    print("## dev pairs")
+    _table(dev)
+    print("\n## held-out pairs")
+    _table(held)
     if a.out:
-        jdump({"generated": time.strftime("%Y-%m-%d %H:%M"), "lab_clips_spent": my_spent(), "arms": S, "rows": R},
-              DOCS / "prompt-lab.json")
-
-
-def cmd_stale(a):
-    """Move clips whose caption no longer matches the current builder output to runs/prompt_lab/_superseded/."""
-    import shutil
-    n = 0
-    for d in sorted(p.parent for p in LAB.glob("*/*/*/job.json")):
-        if d.parts[-3].startswith("_"):
-            continue
-        j = json.loads((d / "job.json").read_text())
-        if "result" not in j and not a.all:
-            continue
-        if arm_parse(j["arm"])[0] == "R2":
-            continue
-        new = make_job(j["pair"], j["arm"], j["story"], j["seed"], j["seconds"])
-        if new and new["caption"] != j["caption"]:
-            dst = LAB / "_superseded" / d.relative_to(LAB)
-            dst.parent.mkdir(parents=True, exist_ok=True)
-            if dst.exists():
-                shutil.rmtree(dst)
-            shutil.move(str(d), str(dst))
-            n += 1
-            log(f"superseded {d.relative_to(LAB)}")
-    log(f"{n} stale clips moved")
+        jdump({"generated": time.strftime("%Y-%m-%d %H:%M"), "lab_clips_spent": my_spent(), "dev_pairs": DEV,
+               "arms_dev": dev, "arms_heldout": held, "rows": R}, DOCS / "prompt-lab.json")
 
 
 # ---------------------------------------------------------------- rewrite mining
