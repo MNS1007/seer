@@ -81,9 +81,18 @@ def main():
             if r["clips"]:
                 r.update(split=sp, arm=f"{strat} valid seed-paired (E6)")
                 rows.append(r)
+    votes = {}
+    for sp in ("dev", "heldout"):
+        cl = {p: v for p, v in clips.items() if split.get(p) == sp}
+        cs = {p: v for p, v in sep.items() if split.get(p) == sp}
+        for strat in ("S1", "S2", "S1stop"):
+            r = SC.summarize_vote(cl, cs, strat)
+            if r["pairs"]:
+                r["split"] = sp
+                votes[f"{sp} {strat}"] = r
     best = {s: best_clips({p: v for p, v in clips.items() if split.get(p) == "heldout"}, sep, s, "valid")
             for s in ("S1", "S2", "S1stop", "S5chain")}
-    out = {"rows": rows, "best_clips_heldout": best, "excluded_non_separable": sorted(set(cases) - set(sep))}
+    out = {"rows": rows, "vote": votes, "best_clips_heldout": best, "excluded_non_separable": sorted(set(cases) - set(sep))}
     Path(a.out).write_text(json.dumps(out, indent=1, default=float))
     print("| Split | Arm | Feature | Clips | Valid % | Contact % | Med end err true / false (m) | Pair flips | Wilson 95% | Cases right | no call / no flip / wrong flip |")
     print("|---|---|---|---|---|---|---|---|---|---|---|")
@@ -92,10 +101,32 @@ def main():
               f"{r['median_err_true_m']} / {r['median_err_false_m']} | {r['flips_correct']}/{r['pairs']} | "
               f"{r['wilson95'][0]}-{r['wilson95'][1]} | {r['cases_correct']}/{r['cases_called']} | "
               f"{r['no_call']} / {r['no_flip']} / {r['wrong_flip']} |")
+    print_votes(votes)
 
 
 def summarize_min(src, cs, strat, feat, mode, min_n):
     return SC.summarize(src, cs, [strat], feat, "median", mode, min_n)
+
+
+
+def print_votes(votes):
+    print()
+    print("| Split | Arm | Pairs | Correct flips | Wilson 95% | can't tell / no flip / wrong | Majority-only flips | Cases called (right) | Seed abstain | Agreement vs majority right |")
+    print("|---|---|---|---|---|---|---|---|---|---|")
+    for key, r in votes.items():
+        ag = ", ".join(f"{b}: {v['majority_correct']}/{v['n']}" for b, v in r["agreement_vs_correct"].items())
+        print(f"| {r['split']} | {r['arm']} | {r['pairs']} | {r['flips_correct']} | {r['wilson95'][0]}-{r['wilson95'][1]} | "
+              f"{r['cant_tell']} / {r['no_flip']} / {r['wrong_flip']} | {r['majority_flips_correct']}/{r['pairs']} | "
+              f"{r['cases_called']} ({r['cases_called_correct']}) of {r['cases']} | {r['seed_abstain_rate']} | {ag} |")
+    print()
+    print("| Split | Arm | Pair | _tx true: votes A-B (abstain) p | _ty true: votes A-B (abstain) p | Outcome |")
+    print("|---|---|---|---|---|---|")
+    for key, r in votes.items():
+        for pp in r["per_pair"]:
+            cells = []
+            for cid, c in sorted(pp["cases"].items()):
+                cells.append(f"{c['true']}: {c['votes']['A']}-{c['votes']['B']} ({c['abstain']}) p={c['sign_p']}")
+            print(f"| {r['split']} | {r['strategy']} | {pp['pair_id']} | {cells[0]} | {cells[1]} | {pp['outcome']} |")
 
 
 if __name__ == "__main__":
