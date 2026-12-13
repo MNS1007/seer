@@ -1,7 +1,7 @@
 """Seer CLI.
 
   python3 -m seer.cli run <case_dir> --k 4 --seconds 6 [--arms A B neutral wishful] [--control-k 1] [--no-probe] [--blind]
-  python3 -m seer.cli judge <run_dir>          # recompute verdict.json from ending.json files, no network
+  python3 -m seer.cli judge <run_dir> [--reobserve]   # recompute verdict.json from clips on disk, no network
   python3 -m seer.cli observe <clip_dir> --case <case_dir>
   python3 -m seer.cli budget                   # Reactor clips spent / budget
 """
@@ -28,6 +28,7 @@ def main(argv=None):
     j = sub.add_parser("judge")
     j.add_argument("run_dir")
     j.add_argument("--delta", type=float)
+    j.add_argument("--reobserve", action="store_true", help="re-run observe on cached clips first")
     o = sub.add_parser("observe")
     o.add_argument("clip_dir")
     o.add_argument("--case", required=True)
@@ -40,7 +41,8 @@ def main(argv=None):
         print(json.dumps({"run_dir": str(run_dir), "P_A": v["P_A"], "cant_tell": v["cant_tell"], "pick": v["pick"],
                           "reasons": v["reasons"], "arms": v["arms"]}, indent=1))
     elif a.cmd == "judge":
-        v = engine.rejudge(a.run_dir, {"delta": a.delta} if a.delta else None)
+        p = {"delta": a.delta} if a.delta else None
+        v = engine.reobserve(a.run_dir, p) if a.reobserve else engine.rejudge(a.run_dir, p)
         print(json.dumps({k: v[k] for k in ("P_A", "interval", "cant_tell", "reasons", "arms", "divergence_p")}, indent=1))
     elif a.cmd == "observe":
         case = engine.load_case(a.case)

@@ -301,6 +301,27 @@ def report_text(v, case):
            + "; ".join(parts) + "."
 
 
+def reobserve(run_dir, params=None):
+    """Re-run observe on every cached clip of a run (after an observe.py change) and rewrite ending.json."""
+    run_dir = Path(run_dir)
+    rj = json.loads((run_dir / "run.json").read_text())
+    case = load_case(rj["inputs"]["case_dir"])
+    start = observe.load_image(case["start"])
+    ex = observe.distractor_mask(start, case["H"], pre=case["truth"].get("pre"),
+                                 aftermath_img=observe.load_image(case["aftermath"]))
+    ref = observe.observe_image(observe.load_image(case["aftermath"]), case["H"], ex)
+    rj["reference_ending"] = ref
+    (run_dir / "run.json").write_text(json.dumps(rj, indent=1, default=_np))
+    for d in sorted((run_dir / "clips").iterdir()):
+        if not (d / "output.mp4").exists():
+            continue
+        end = observe.observe_clip(d, case["H"], start_img=start, exclude=ex)
+        w, D, _ = judge.weight(end, ref, params) if end.get("valid") else (0.0, None, 0.0)
+        end["D"], end["w"] = (None if D is None else round(D, 3)), w
+        (d / "ending.json").write_text(json.dumps(end, indent=1, default=_np))
+    return rejudge(run_dir, params)
+
+
 def rejudge(run_dir, params=None):
     """Recompute verdict.json from the clips' ending.json files (no network)."""
     run_dir = Path(run_dir)
