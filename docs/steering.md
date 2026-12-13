@@ -207,8 +207,25 @@ PAN's alone.
 
 ## Commands
 
+Arm names:
+
+- `V0`: single 8 s clip.
+- `V0r`: V0 with the validity re-roll.
+- `V1c<cut>`: short steps with a scene-only final clip.
+- `k` suffix: keep the gated step whole.
+- `r` suffix: re-roll a step whose rendering broke.
+- `t` suffix: template only, no LLM.
+- `V2`: full steps from `last_frame`.
+
 ```
-python3 -m steer.run gen --pairs leftturn_t10_j189a_v0_rA tbone_t10_j23b_v0_rB --seeds 1 2 3 --workers 4
-python3 -m steer.run score --jobs 4
-python3 -m steer.run sheet --pair tbone_t10_j23b_v0_rB --seed 1
+# generate (laptop: Reactor + LLM)
+python3 -m steer.run gen --pairs leftturn_t10_j189a_v0_rA tbone_t10_j23b_v0_rB --seeds 1 2 3 4 5 6 7 8 9 10 \
+    --arms V0 V0r V1c1.0kr V1c1.0krt --workers 4
+python3 -m steer.run gen --pairs tbone_t10_j189a_v0_rA leftturn_t10_j532a_v0_rA tbone_t10_j23c_v0_rA \
+    --seeds 1 2 3 4 5 6 7 8 9 10 --arms V0 V0r --workers 3
+# score (anywhere with the cases; STEER_CASES / STEER_OUT point at other copies, e.g. the scoring VM)
+python3 -m steer.run score --pairs leftturn_t10_j189a_v0_rA tbone_t10_j23b_v0_rB --seeds 1 2 3 4 5 6 7 8 9 10 --set dev
+python3 -m steer.run score --pairs tbone_t10_j189a_v0_rA leftturn_t10_j532a_v0_rA tbone_t10_j23c_v0_rA --set heldout
+# contact sheet
+python3 -m steer.run sheet --pair tbone_t10_j23b_v0_rB --seed 2 --arms V0 V1c1p0kr V1c1p0krt
 ```
