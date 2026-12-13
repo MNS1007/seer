@@ -70,6 +70,8 @@ def main():
     ap.add_argument("--budget", type=int, default=680)
     a = ap.parse_args()
     paths.apply()
+    from pan_judge.gen import requeue
+    RL.log(f"requeued {requeue(RL.LAB)} quota-refused clips")
     RL.BUDGET = a.budget
     pan2 = RL.pan()
     P = RL.pairs()
@@ -111,7 +113,7 @@ def main():
             fid = pan2.upload(d / "chain_start.png")
             fid_f.write_text(json.dumps({"file_id": fid}))
         return d, RL.run_clip(pan2, d, s, SECONDS, seed, fid, tags)
-    with ThreadPoolExecutor(max_workers=3) as ex:
+    with ThreadPoolExecutor(max_workers=2) as ex:
         for d, r in ex.map(one, jobs):
             RL.log(f"{d.relative_to(RL.LAB)}: {r}")
 

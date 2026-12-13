@@ -5,6 +5,8 @@
 Clips land in runs/physics_lab/<pair>/<strategy>/<story>_s<seed>/ so seeds already generated are reused.
 """
 import argparse
+import json
+from pathlib import Path
 
 from pan_judge import captions as PC
 from pan_judge import paths
@@ -23,6 +25,17 @@ def build_caption(case, strat, letter):
 RL.build_caption = build_caption
 
 
+def requeue(lab):
+    """Drop spec.json of clips refused at create time with quota_exceeded (429, never started, not charged),
+    so the next run submits them again. Any other error stays (it may already count)."""
+    n = 0
+    for f in Path(lab).glob("*/*/*/spec.json"):
+        j = json.loads(f.read_text())
+        if "quota_exceeded" in (j.get("error") or "") and not j.get("gen_id"):
+            f.unlink(); n += 1
+    return n
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--pairs", nargs="+", required=True)
@@ -32,6 +45,7 @@ def main():
     ap.add_argument("--dry", action="store_true")
     a = ap.parse_args()
     paths.apply()
+    RL.log(f"requeued {requeue(RL.LAB)} quota-refused clips")
     RL.BUDGET = a.budget
     RL.cmd_gen(a)
 
