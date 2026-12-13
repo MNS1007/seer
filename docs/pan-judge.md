@@ -23,7 +23,7 @@ twice the wrong flips, then cases right minus wrong. Full ranking in docs/pan-ju
 - Frozen in `pan_judge/search.py` (FROZEN, FROZEN_CF) and committed before `--apply`. It is applied once, after R3
   K=8 finishes on the 6 held-out pairs that lacked it (96 clips, 2 Reactor sessions).
 
-## FINAL (14:10): PAN-alone clears the go bar on one arm, but only matches a K = 8 sim and never adds to physics
+## FINAL (14:04): PAN-alone clears the go bar on one arm, but only matches a K = 8 sim and never adds to physics
 
 Held-out = the frozen 11 overhead pairs (22 cases); oblique = the 9 of them the re-render produced (8 complete).
 Chance per pair = 25%. Go bar (12:40, written before held-out scoring): Wilson lower bound > 0.25 with 0 wrong flips.
