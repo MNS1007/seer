@@ -212,9 +212,10 @@ def test_reactor_cache_hit_needs_no_network():
 
 def test_corroboration_rule():
     from seer import corroborate as C
-    assert C.decide("A", "A") == "A" and C.decide("B", "B") == "B"
-    assert C.decide("A", "B") == C.REFER
-    assert C.decide(None, "A") == C.REFER and C.decide("A", None) == C.REFER
+    assert C.decide("A", "A", "A") == "A" and C.decide("B", "B", "B") == "B"
+    assert C.decide("A", "B", "A") == C.REFER and C.decide("A", "A", "B") == C.REFER
+    assert C.decide(None, "A", "A") == C.REFER and C.decide("A", None, "A") == C.REFER
+    assert C.decide("A", "A", None) == C.REFER
     ref = _end(0, 0, 0, 10, 0, 90)
     ends = {"A": [_end(5, 0, 0, 10, 0, 90, D=4.0), _end(6, 0, 0, 10, 0, 90, D=5.0)],
             "B": [_end(0, 1, 0, 10, 0, 90, D=1.0), {"A": None, "B": None, "valid": False, "bucket": "invalid", "D": None}]}
@@ -229,7 +230,9 @@ def test_corroboration_rule():
     assert v["corroboration"]["witness"]["pan_only"]["P_A"] == 0.3
     v = C.apply({"P_A": 0.3}, phys, {**vlm, "pick": None, "verdict": "cant_tell"}, wit)
     assert v["final"] == C.REFER and v["pick"] is None and v["cant_tell"]
-    assert v["corroboration"]["witness"]["agrees_with_final"] is None
+    assert v["corroboration"]["witness"]["agrees_with_final"] is False
+    v = C.apply({"P_A": 0.3}, phys, vlm, {**wit, "pick_or_none": None})
+    assert v["final"] == C.REFER and v["corroboration"]["witness"]["agrees_with_final"] is None
 
 
 if __name__ == "__main__":

@@ -1,11 +1,11 @@
-"""Corroboration: the verdict is decided by two independent checks, never by the world model alone.
+"""Corroboration: the verdict needs three independent checks to agree: the world-model witness, physics and a VLM.
 
   physics  ABC rejection likelihood ratio from the planar sim (physics.abc.abc_case, eps 3 m): P_A, log10 LR.
   vlm      gpt-6.3-astra reads the pre-crash still, the aftermath and both statements (baseline.vlm prompt).
-  witness  FastPAN2's own replays (paired seed votes on D, median end error per story). Reported, never decides.
+  witness  FastPAN2's own replays (frozen pan-judge rule on median end error per story). Must agree.
 
-Rule: physics and VLM both pick the same story -> that story; anything else (they disagree, a weak LR, a VLM
-cant_tell or failed call) -> "refer to adjuster".
+Rule: witness, physics and VLM all pick the same story -> that story; anything else (any disagreement, a witness
+with no call, a weak LR, a VLM cant_tell or failed call) -> "refer to adjuster".
 """
 import math
 import statistics
@@ -16,8 +16,8 @@ N_PER_STORY = 300          # matches docs/abc runs (runs/pan_judge/abc_all.json)
 MIN_ABS_LOG10_LR = 0.5     # below this the physics LR is "barely worth mentioning" -> no physics pick
 VLM_NAME = "astra"
 REFER = "refer to adjuster"
-RULE = (f"final = the story physics (ABC, eps {EPS} m, |log10 LR| >= {MIN_ABS_LOG10_LR}) and the VLM both pick; "
-        f"if they disagree or either has no pick: '{REFER}'. The FastPAN2 witness is reported but does not decide.")
+RULE = (f"final = the story the FastPAN2 witness (frozen rule), physics (ABC, eps {EPS} m, |log10 LR| >= "
+        f"{MIN_ABS_LOG10_LR}) and the VLM all pick; if any disagrees or has no pick: '{REFER}'.")
 
 
 def physics_check(case_id, n=N_PER_STORY, eps=EPS):
@@ -93,8 +93,8 @@ def _f(d, k):
     return "-" if not d or d.get(k) is None else f"{d[k]:.1f}"
 
 
-def decide(phys_pick, vlm_pick):
-    if phys_pick in ("A", "B") and phys_pick == vlm_pick:
+def decide(phys_pick, vlm_pick, wit_pick):
+    if phys_pick in ("A", "B") and phys_pick == vlm_pick == wit_pick:
         return phys_pick
     return REFER
 
@@ -102,23 +102,23 @@ def decide(phys_pick, vlm_pick):
 def apply(v, phys, vlm_s, wit):
     """Rewrite the PAN-only verdict dict `v` so its contract keys (pick, P_A, cant_tell, reasons) carry the
     corroborated verdict. The PAN-only values stay under corroboration.witness.pan_only."""
-    final = decide(phys["pick"], vlm_s["pick"])
-    agrees = None if wit["pick_or_none"] is None or final == REFER else wit["pick_or_none"] == final
+    final = decide(phys["pick"], vlm_s["pick"], wit["pick_or_none"])
+    agrees = None if wit["pick_or_none"] is None else wit["pick_or_none"] == final
     wit = {**wit, "agrees_with_final": agrees}
     reasons = [
         f"physics (ABC, eps {phys['eps_m']:g} m): P(A) = {phys['P_A']:.3f}, log10 LR = {phys['log10_LR']:+.2f} -> "
         + (f"story {phys['pick']}" if phys["pick"] else "no pick (weak LR)"),
         f"VLM ({vlm_s['model']}): " + (f"story {vlm_s['pick']}" if vlm_s["pick"] else "can't tell")
         + (f", confidence {vlm_s['confidence']}" if vlm_s.get("confidence") is not None else ""),
-        (f"witness (FastPAN2 R3, frozen rule, does not decide): median D A {_f(wit['median_D'], 'A')} / "
+        (f"witness (FastPAN2 R3, frozen rule): median D A {_f(wit['median_D'], 'A')} / "
          f"B {_f(wit['median_D'], 'B')} over {wit['n_valid']['A']}/{wit['n_valid']['B']} valid clips"
          if "median_D" in wit else
-         f"witness (FastPAN2, does not decide): paired votes A {wit['votes_A']} / B {wit['votes_B']}")
+         f"witness (FastPAN2): paired votes A {wit['votes_A']} / B {wit['votes_B']}")
         + (f" -> story {wit['pick_or_none']}" if wit["pick_or_none"] else " -> no call")
         + ("" if agrees is None else (", agrees" if agrees else ", disagrees")),
     ]
     if final == REFER:
-        reasons.insert(0, "physics and VLM do not agree on one story; refer to an adjuster")
+        reasons.insert(0, "witness, physics and VLM do not all agree on one story; refer to an adjuster")
     p_a = phys["P_A"]
     out = dict(v)
     out.update(pick=None if final == REFER else final, P_A=p_a, interval=[p_a, p_a], cant_tell=final == REFER,

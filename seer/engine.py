@@ -5,7 +5,7 @@ Writes runs/<case_id>/<run_id>/ per the shared data contract and appends one eve
 Stage names: load, observe_aftermath, intake, prefilter, scene, director, simulate_submit, simulate_done,
 observe, hygiene, reroll, judge, probe, blind_judge, corroborate_physics, corroborate_vlm, verdict, report, error.
 
-The decision is corroborated (seer/corroborate.py): physics (ABC) and a VLM must agree, else "refer to adjuster".
+The decision is corroborated (seer/corroborate.py): the FastPAN2 witness, physics (ABC) and a VLM must all agree, else "refer to adjuster".
 PAN's own replays stay in verdict.json as the witness (corroboration.witness) and never decide.
 
 Hygiene (validity re-roll, same rule for every arm): a clip that is tracker-invalid or where gpt-6.3-astra (three stills) sees an
@@ -489,7 +489,7 @@ def run_corroboration(run, case, v, endings, ref, r3_wit=None):
     run.write("verdict.json", v)
     c = v["corroboration"]
     run.event("verdict", f"{'story ' + v['final'] if v['final'] in ('A', 'B') else v['final']}: physics "
-              f"{phys['pick'] or '-'}, VLM {vs['pick'] or '-'}; witness (does not decide) "
+              f"{phys['pick'] or '-'}, VLM {vs['pick'] or '-'}; witness "
               f"{c['witness']['votes_A']}:{c['witness']['votes_B']} -> {c['witness']['pick_or_none'] or 'no lean'}",
               input={"physics": phys["pick"], "vlm": vs["pick"], "witness": c["witness"]["pick_or_none"]},
               output={k: c[k] for k in ("final", "rule")} | {"witness_agrees": c["witness"]["agrees_with_final"]},
@@ -532,7 +532,7 @@ def report_text(v, case):
         wit = (f"The world-model witness replayed each statement ({w['votes_A']}:{w['votes_B']} paired votes for A:B"
                + (f", leaning {w['pick_or_none']}" if w["pick_or_none"] else ", no lean")
                + ("" if w["agrees_with_final"] is None else (", agreeing" if w["agrees_with_final"] else ", disagreeing"))
-               + "); it does not decide.")
+               + ").")
         if v["final"] in ("A", "B"):
             return (f"The wreck supports driver {v['final']}'s account: physics (P(A) = {c['physics']['P_A']:.2f}) and "
                     f"{c['vlm']['model']} agree. " + wit)
