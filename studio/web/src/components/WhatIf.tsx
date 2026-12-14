@@ -43,7 +43,7 @@ export default function WhatIf() {
   const { run, clips } = useRun();
   const cs = run?.case;
   const caseId = run?.summary.case_id, runId = run?.summary.run_id;
-  const [story, setStory] = useState<Side>("B");
+  const [story, setStory] = useState<Side>("A");
   const [change, setChange] = useState("");
   const [st, setSt] = useState<WhatIfStatus | null>(null);
   const [err, setErr] = useState("");
