@@ -4,7 +4,7 @@
 set -euo pipefail
 LAB=${1:-physics_lab}; W=${2:-24}
 CASES=cases; [ "$LAB" = "pan_judge_oblique" ] && CASES=cases_oblique
-VM="ubuntu@170.9.19.112"; SSH="ssh -i $HOME/.ssh/lambda_ed25519 -o IdentitiesOnly=yes"
+VM="${SEER_VM:-ubuntu@<vm-ip>}"; SSH="ssh -i $HOME/.ssh/lambda_ed25519 -o IdentitiesOnly=yes"
 HERE=$(cd "$(dirname "$0")/.." && pwd); LOCAL=/Users/mns/developer/pan2-setup
 $SSH $VM "mkdir -p seer_score/runs/$LAB"
 rsync -az -e "$SSH" --delete --exclude __pycache__ "$HERE/pan_judge/" "$VM:seer_score/repo/pan_judge/"

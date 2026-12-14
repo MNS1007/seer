@@ -110,9 +110,9 @@ docs/benchmark.md, not the `split` field in meta.json, which predates them. The 
 
 ```bash
 SSH="ssh -i ~/.ssh/lambda_ed25519 -o IdentitiesOnly=yes"
-scp -i ~/.ssh/lambda_ed25519 -o IdentitiesOnly=yes carla/scenarios.py carla/build_dataset.py ubuntu@170.9.19.112:~/
-$SSH ubuntu@170.9.19.112 'python3 build_dataset.py 14 ~/seer_data/cases'    # skips pairs already built
-rsync -az -e "$SSH" ubuntu@170.9.19.112:~/seer_data/cases/ data/.staging/    # then mv only NEW case dirs into data/cases/
+scp -i ~/.ssh/lambda_ed25519 -o IdentitiesOnly=yes carla/scenarios.py carla/build_dataset.py ${SEER_VM:-ubuntu@<vm-ip>}:~/
+$SSH ${SEER_VM:-ubuntu@<vm-ip>} 'python3 build_dataset.py 14 ~/seer_data/cases'    # skips pairs already built
+rsync -az -e "$SSH" ${SEER_VM:-ubuntu@<vm-ip>}:~/seer_data/cases/ data/.staging/    # then mv only NEW case dirs into data/cases/
 python3 carla/contact_sheet.py                                               # manifest + sheets
 ```
 
