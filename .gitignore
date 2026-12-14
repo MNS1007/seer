@@ -9,3 +9,4 @@ PLAYBOOK.md
 *.mp4
 data/
 .claude/
+.DS_Store
