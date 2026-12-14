@@ -75,156 +75,131 @@ text{font-family:'Barlow',sans-serif;fill:#263238}
 <path d="M1694,66 h30" class="ln ln-soft"/>
 <text x="1732" y="72" class="legend" text-anchor="start"><tspan>controls</tspan></text>
 <text x="64" y="134" class="panel" text-anchor="start"><tspan>(a) Inference on one case</tspan></text>
-<text x="415.0" y="180" class="stage" text-anchor="middle"><tspan>Compile</tspan></text>
-<text x="725.0" y="180" class="stage" text-anchor="middle"><tspan>Imagine</tspan></text>
-<text x="1041.0" y="180" class="stage" text-anchor="middle"><tspan>Observe</tspan></text>
-<text x="1441.0" y="180" class="stage" text-anchor="middle"><tspan>Judge</tspan></text>
-<text x="1766.0" y="180" class="stage" text-anchor="middle"><tspan>Report</tspan></text>
+<text x="435.0" y="180" class="stage" text-anchor="middle"><tspan>Compile</tspan></text>
+<text x="805.0" y="180" class="stage" text-anchor="middle"><tspan>Imagine</tspan></text>
+<text x="1290.0" y="180" class="stage" text-anchor="middle"><tspan>Three votes</tspan></text>
+<text x="1723.0" y="180" class="stage" text-anchor="middle"><tspan>Verdict</tspan></text>
 <text x="64" y="212" class="strong" text-anchor="start"><tspan>Aftermath photo </tspan><tspan font-style="italic">I</tspan><tspan dy="-8" font-size="72%">*</tspan></text>
 <text x="64" y="244" class="strong" text-anchor="start"><tspan>Start frame </tspan><tspan font-style="italic">s</tspan><tspan dy="5" font-size="72%">0</tspan></text>
 <text x="64" y="330" class="strong c-a" text-anchor="start"><tspan>Statement A</tspan></text>
 <text x="64" y="356" class="small" text-anchor="start"><tspan>driver A&#x27;s account</tspan></text>
-<text x="64" y="420" class="strong c-b" text-anchor="start"><tspan>Statement B</tspan></text>
-<text x="64" y="446" class="small" text-anchor="start"><tspan>driver B&#x27;s account</tspan></text>
-<g class="box" data-id="Intake, director">
-<rect x="290" y="270" width="250" height="191" rx="6" class="bx-model"/>
-<text x="308" y="304" class="btitle " text-anchor="start"><tspan>Intake, director</tspan></text>
-<text x="308" y="330" class="btag " text-anchor="start"><tspan>GPT-6.3 Astra</tspan></text>
-<text x="308" y="362" class="bbody " text-anchor="start"><tspan>story JSON: cars, speeds,</tspan></text>
-<text x="308" y="389" class="bbody " text-anchor="start"><tspan>timed actions</tspan></text>
-<text x="308" y="416" class="bbody " text-anchor="start"><tspan>7-key caption per story</tspan></text>
-<text x="308" y="443" class="bbody " text-anchor="start"><tspan>neutral, wishful controls</tspan></text>
+<text x="64" y="390" class="strong c-b" text-anchor="start"><tspan>Statement B</tspan></text>
+<text x="64" y="416" class="small" text-anchor="start"><tspan>driver B&#x27;s account</tspan></text>
+<text x="64" y="470" class="small" text-anchor="start"><tspan font-style="italic">I</tspan><tspan dy="-8" font-size="72%">*</tspan><tspan dy="8">: where the</tspan></text>
+<text x="64" y="496" class="small" text-anchor="start"><tspan>cars stopped</tspan></text>
+<text x="64" y="530" class="small" text-anchor="start"><tspan font-style="italic">s</tspan><tspan dy="5" font-size="72%">0</tspan><tspan dy="-5">: pre-crash</tspan></text>
+<text x="64" y="556" class="small" text-anchor="start"><tspan>scene</tspan></text>
+<g class="box" data-id="Intake">
+<rect x="290" y="270" width="290" height="150" rx="6" class="bx-model"/>
+<text x="308" y="304" class="btitle " text-anchor="start"><tspan>Intake</tspan></text>
+<text x="564" y="304" class="btag " text-anchor="end"><tspan>GPT-6.3 Astra</tspan></text>
+<text x="308" y="336" class="bbody " text-anchor="start"><tspan>statement to story JSON</tspan></text>
+<text x="308" y="363" class="bbody " text-anchor="start"><tspan>eval set: from case claims</tspan></text>
+<text x="308" y="390" class="bbody " text-anchor="start"><tspan>(code)</tspan></text>
 </g>
-<g class="box" data-id="Pre-filter">
-<rect x="340" y="490" width="200" height="140" rx="6" class="bx-code"/>
-<text x="358" y="524" class="btitle " text-anchor="start"><tspan>Pre-filter</tspan></text>
-<text x="358" y="556" class="bbody " text-anchor="start"><tspan>decel ≤ μg, timing</tspan></text>
-<text x="358" y="583" class="bbody " text-anchor="start"><tspan>closes, else</tspan></text>
-<text x="358" y="610" class="bbody " text-anchor="start"><tspan>impossible as told</tspan></text>
+<g class="box" data-id="Caption builder">
+<rect x="290" y="450" width="290" height="222" rx="6" class="bx-code"/>
+<text x="308" y="484" class="btitle " text-anchor="start"><tspan>Caption builder</tspan></text>
+<text x="308" y="516" class="bbody " text-anchor="start"><tspan>story JSON to raw caption, 8 s</tspan></text>
+<text x="308" y="543" class="bbody " text-anchor="start"><tspan>“both cars reach the same</tspan></text>
+<text x="308" y="570" class="bbody " text-anchor="start"><tspan>spot at the same moment”</tspan></text>
+<text x="308" y="597" class="bbody " text-anchor="start"><tspan>lint bans outcome words</tspan></text>
+<text x="308" y="624" class="bbody " text-anchor="start"><tspan>raw mode: PAN&#x27;s rewriter</tspan></text>
+<text x="308" y="651" class="bbody " text-anchor="start"><tspan>adds crash words itself</tspan></text>
 </g>
 <path d="M236,324 H288" class="ln ln-a" marker-end="url(#ah-a)"/>
-<path d="M236,414 H288" class="ln ln-b" marker-end="url(#ah-b)"/>
-<path d="M440,463 V488" class="ln ln-ink" marker-end="url(#ah-ink)"/>
-<path d="M440,632 V656 H1234" class="ln ln-ink" marker-end="url(#ah-ink)"/>
-<text x="760" y="648" class="alabel c-ink" text-anchor="middle"><tspan>story JSON A, B</tspan></text>
+<path d="M236,384 H288" class="ln ln-b" marker-end="url(#ah-b)"/>
+<path d="M435.0,422 V448" class="ln ln-ink" marker-end="url(#ah-ink)"/>
 <g class="box" data-id="FastPAN2">
-<rect x="610" y="270" width="230" height="200" rx="6" class="bx-world"/>
-<text x="628" y="304" class="btitle on-fill" text-anchor="start"><tspan>FastPAN2</tspan></text>
-<text x="824" y="304" class="btag on-fill" text-anchor="end"><tspan>Reactor</tspan></text>
-<text x="628" y="336" class="bbody on-fill" text-anchor="start"><tspan font-style="italic">x</tspan><tspan> ~ </tspan><tspan font-style="italic">p</tspan><tspan>(</tspan><tspan font-style="italic">x</tspan><tspan> | </tspan><tspan font-style="italic">s</tspan><tspan dy="5" font-size="72%">0</tspan><tspan dy="-5">, </tspan><tspan font-style="italic">c</tspan><tspan>, seed)</tspan></text>
-<text x="628" y="363" class="bbody on-fill" text-anchor="start"><tspan>K seeds per arm</tspan></text>
-<text x="628" y="390" class="bbody on-fill" text-anchor="start"><tspan>5–20 s clip from </tspan><tspan font-style="italic">s</tspan><tspan dy="5" font-size="72%">0</tspan></text>
+<rect x="650" y="400" width="310" height="240" rx="6" class="bx-world"/>
+<text x="668" y="434" class="btitle on-fill" text-anchor="start"><tspan>FastPAN2</tspan></text>
+<text x="944" y="434" class="btag on-fill" text-anchor="end"><tspan>Reactor</tspan></text>
+<text x="668" y="466" class="bbody on-fill" text-anchor="start"><tspan>K = 8 replays per story</tspan></text>
+<text x="668" y="493" class="bbody on-fill" text-anchor="start"><tspan>from the same </tspan><tspan font-style="italic">s</tspan><tspan dy="5" font-size="72%">0</tspan></text>
+<text x="668" y="520" class="bbody on-fill" text-anchor="start"><tspan>+ neutral, wishful arms</tspan></text>
+<path d="M668,533 H942" class="rule"/>
+<text x="668" y="561" class="bsub on-fill" text-anchor="start"><tspan>Hygiene</tspan></text>
+<text x="668" y="588" class="bbody on-fill" text-anchor="start"><tspan>extra cars: GPT-6.3 Astra</tspan></text>
+<text x="668" y="615" class="bbody on-fill" text-anchor="start"><tspan>tracker-invalid: re-roll once</tspan></text>
 </g>
-<path d="M542,312 H608" class="ln ln-a" marker-end="url(#ah-a)"/>
-<text x="575.0" y="302" class="alabel c-a" text-anchor="middle"><tspan font-style="italic">c</tspan><tspan dy="5" font-size="72%">A</tspan></text>
-<path d="M542,372 H608" class="ln ln-b" marker-end="url(#ah-b)"/>
-<text x="575.0" y="362" class="alabel c-b" text-anchor="middle"><tspan font-style="italic">c</tspan><tspan dy="5" font-size="72%">B</tspan></text>
-<path d="M542,432 H608" class="ln ln-soft" marker-end="url(#ah-soft)"/>
-<text x="571.0" y="420" class="alabel c-soft" text-anchor="middle"><tspan font-style="italic">c</tspan><tspan dy="5" font-size="72%">0</tspan><tspan dy="-5">, </tspan><tspan font-style="italic">c</tspan><tspan dy="5" font-size="72%">W</tspan></text>
-<path d="M236,238 H725.0 V268" class="ln ln-ink" marker-end="url(#ah-ink)"/>
-<g class="box" data-id="Video observer">
-<rect x="916" y="270" width="250" height="137" rx="6" class="bx-model"/>
-<text x="934" y="304" class="btitle " text-anchor="start"><tspan>Video observer</tspan></text>
-<text x="934" y="330" class="btag " text-anchor="start"><tspan>Gemini 4 Carbon</tspan></text>
-<text x="934" y="362" class="bbody " text-anchor="start"><tspan>anomalies, end positions</tspan></text>
-<text x="934" y="389" class="bbody " text-anchor="start"><tspan>contact: GPT-6.3 Astra</tspan></text>
+<path d="M582,490 H648" class="ln ln-a" marker-end="url(#ah-a)"/>
+<text x="615.0" y="480" class="alabel c-a" text-anchor="middle"><tspan font-style="italic">c</tspan><tspan dy="5" font-size="72%">A</tspan></text>
+<path d="M582,550 H648" class="ln ln-b" marker-end="url(#ah-b)"/>
+<text x="615.0" y="540" class="alabel c-b" text-anchor="middle"><tspan font-style="italic">c</tspan><tspan dy="5" font-size="72%">B</tspan></text>
+<path d="M582,610 H648" class="ln ln-soft" marker-end="url(#ah-soft)"/>
+<text x="615.0" y="600" class="alabel c-soft" text-anchor="middle"><tspan font-style="italic">c</tspan><tspan dy="5" font-size="72%">0</tspan><tspan dy="-5">, </tspan><tspan font-style="italic">c</tspan><tspan dy="5" font-size="72%">W</tspan></text>
+<path d="M236,238 H805.0 V398" class="ln ln-ink" marker-end="url(#ah-ink)"/>
+<g class="box" data-id="Witness">
+<rect x="1040" y="270" width="500" height="172" rx="6" class="bx-world"/>
+<text x="1058" y="304" class="btitle on-fill" text-anchor="start"><tspan>Witness</tspan></text>
+<text x="1524" y="304" class="btag on-fill" text-anchor="end"><tspan>FastPAN2</tspan></text>
+<text x="1058" y="336" class="bbody on-fill" text-anchor="start"><tspan>overhead pose tracker: rest positions in metres</tspan></text>
+<text x="1058" y="363" class="bbody on-fill" text-anchor="start"><tspan>median end distance to the real wreck, per story</tspan></text>
+<text x="1058" y="390" class="bbody on-fill" text-anchor="start"><tspan>the story whose replays end closer wins</tspan></text>
+<text x="1058" y="417" class="bbody on-fill" text-anchor="start"><tspan>frozen rule, at least 2 valid replays per story</tspan></text>
 </g>
-<g class="box" data-id="Pose tracker">
-<rect x="916" y="426" width="250" height="140" rx="6" class="bx-code"/>
-<text x="934" y="460" class="btitle " text-anchor="start"><tspan>Pose tracker</tspan></text>
-<text x="934" y="492" class="bbody " text-anchor="start"><tspan>colour masks, homography</tspan></text>
-<text x="934" y="519" class="bbody " text-anchor="start"><tspan>(</tspan><tspan font-style="italic">x</tspan><tspan>, </tspan><tspan font-style="italic">y</tspan><tspan>, </tspan><tspan font-style="italic">θ</tspan><tspan>) per car at rest</tspan></text>
-<text x="934" y="546" class="bbody " text-anchor="start"><tspan>validity flags</tspan></text>
+<g class="box" data-id="Physics">
+<rect x="1040" y="462" width="500" height="142" rx="6" class="bx-code"/>
+<text x="1058" y="496" class="btitle " text-anchor="start"><tspan>Physics</tspan></text>
+<text x="1058" y="528" class="bbody " text-anchor="start"><tspan>2D impulse sim, ABC: 300 sampled runs per story</tspan></text>
+<text x="1058" y="555" class="bbody " text-anchor="start"><tspan>accept runs ending within 3 m of the real</tspan></text>
+<text x="1058" y="582" class="bbody " text-anchor="start"><tspan>rest poses: likelihood ratio</tspan></text>
 </g>
-<path d="M842,312 H880" class="ln ln-a"/>
-<path d="M842,372 H880" class="ln ln-b"/>
-<path d="M842,432 H880" class="ln ln-soft"/>
-<path d="M880,304 V500" class="rail"/>
-<path d="M880,338 H914" class="ln ln-ink" marker-end="url(#ah-ink)"/>
-<path d="M880,496 H914" class="ln ln-ink" marker-end="url(#ah-ink)"/>
-<g class="box" data-id="Story scoring">
-<rect x="1236" y="270" width="410" height="236" rx="6" class="bx-code"/>
-<text x="1254" y="304" class="btitle " text-anchor="start"><tspan>Story scoring</tspan></text>
-<text x="1254" y="336" class="bbody " text-anchor="start"><tspan font-style="italic">D</tspan><tspan> = Σ[(Δpos/</tspan><tspan font-style="italic">σ</tspan><tspan>)</tspan><tspan dy="-8" font-size="72%">2</tspan><tspan dy="8"> + (Δ</tspan><tspan font-style="italic">θ</tspan><tspan>/</tspan><tspan font-style="italic">σ</tspan><tspan dy="5" font-size="72%" font-style="italic">θ</tspan><tspan dy="-5">)</tspan><tspan dy="-8" font-size="72%">2</tspan><tspan dy="8">] + </tspan><tspan font-style="italic">λ</tspan><tspan>·side</tspan></text>
-<text x="1254" y="363" class="bbody " text-anchor="start"><tspan font-style="italic">w</tspan><tspan> = 1[</tspan><tspan font-style="italic">D</tspan><tspan> ≤ </tspan><tspan font-style="italic">δ</tspan><tspan>],  </tspan><tspan font-style="italic">p</tspan><tspan dy="5" font-size="72%" font-style="italic">s</tspan><tspan dy="-5"> ~ Beta(</tspan><tspan font-style="italic">a</tspan><tspan dy="5" font-size="72%" font-style="italic">s</tspan><tspan dy="-5">+½, </tspan><tspan font-style="italic">n</tspan><tspan dy="5" font-size="72%" font-style="italic">s</tspan><tspan dy="-5">−</tspan><tspan font-style="italic">a</tspan><tspan dy="5" font-size="72%" font-style="italic">s</tspan><tspan dy="-5">+½)</tspan></text>
-<text x="1254" y="390" class="bbody " text-anchor="start"><tspan>P(</tspan><tspan font-style="italic">p</tspan><tspan dy="5" font-size="72%">A</tspan><tspan dy="-5"> &gt; </tspan><tspan font-style="italic">p</tspan><tspan dy="5" font-size="72%">B</tspan><tspan dy="-5">), permutation test</tspan></text>
-<path d="M1254,403 H1628" class="rule"/>
-<text x="1254" y="431" class="bsub " text-anchor="start"><tspan>Paired vote, K = 10 shared seeds</tspan></text>
-<text x="1254" y="458" class="bbody " text-anchor="start"><tspan>seed </tspan><tspan font-style="italic">k</tspan><tspan> votes A if </tspan><tspan font-style="italic">D</tspan><tspan>(</tspan><tspan font-style="italic">x</tspan><tspan dy="-8" font-size="72%" font-style="italic">k</tspan><tspan dy="13" font-size="72%">A</tspan><tspan dy="-5">, </tspan><tspan font-style="italic">I</tspan><tspan dy="-8" font-size="72%">*</tspan><tspan dy="8">) &lt; </tspan><tspan font-style="italic">D</tspan><tspan>(</tspan><tspan font-style="italic">x</tspan><tspan dy="-8" font-size="72%" font-style="italic">k</tspan><tspan dy="13" font-size="72%">B</tspan><tspan dy="-5">, </tspan><tspan font-style="italic">I</tspan><tspan dy="-8" font-size="72%">*</tspan><tspan dy="8">)</tspan></text>
-<text x="1254" y="485" class="bbody " text-anchor="start"><tspan>majority, one-sided sign test</tspan></text>
+<g class="box" data-id="VLM">
+<rect x="1040" y="624" width="500" height="115" rx="6" class="bx-model"/>
+<text x="1058" y="658" class="btitle " text-anchor="start"><tspan>VLM</tspan></text>
+<text x="1524" y="658" class="btag " text-anchor="end"><tspan>GPT-6.3 Astra</tspan></text>
+<text x="1058" y="690" class="bbody " text-anchor="start"><tspan>reads the pre-crash still, the aftermath, both statements</tspan></text>
 </g>
-<g class="box" data-id="Blind judges">
-<rect x="1236" y="518" width="410" height="84" rx="6" class="bx-model"/>
-<text x="1254" y="552" class="btitle " text-anchor="start"><tspan>Blind judges</tspan></text>
-<text x="1630" y="552" class="btag " text-anchor="end"><tspan>GPT-6.3 Astra, Gemini 4 Neon</tspan></text>
-<text x="1254" y="584" class="bbody " text-anchor="start"><tspan>ending vs </tspan><tspan font-style="italic">I</tspan><tspan dy="-8" font-size="72%">*</tspan><tspan dy="8">, stories hidden</tspan></text>
+<path d="M962,490 H986" class="ln ln-a"/>
+<path d="M962,550 H986" class="ln ln-b"/>
+<path d="M962,610 H986" class="ln ln-soft"/>
+<path d="M986,344 V612" class="rail"/>
+<path d="M986,346 H1038" class="ln ln-a" marker-end="url(#ah-a)"/>
+<path d="M986,390 H1038" class="ln ln-b" marker-end="url(#ah-b)"/>
+<path d="M236,206 H1480 V268" class="ln ln-ink" marker-end="url(#ah-ink)"/>
+<path d="M435.0,674 V712 H1038" class="ln ln-ink" marker-end="url(#ah-ink)"/>
+<text x="760" y="702" class="alabel c-ink" text-anchor="middle"><tspan>story JSON A, B and both statements</tspan></text>
+<path d="M1016,712 V533 H1038" class="ln ln-ink" marker-end="url(#ah-ink)"/>
+<circle cx="1016" cy="712" r="4" class="dot-soft"/>
+<g class="box" data-id="Verdict rule">
+<rect x="1590" y="270" width="266" height="469" rx="6" class="bx-code"/>
+<text x="1608" y="304" class="btitle " text-anchor="start"><tspan>Verdict rule</tspan></text>
+<text x="1608" y="336" class="bbody " text-anchor="start"><tspan>all three pick</tspan></text>
+<text x="1608" y="363" class="bbody " text-anchor="start"><tspan>the same story:</tspan></text>
+<text x="1608" y="390" class="bbody " text-anchor="start"><tspan>verdict</tspan></text>
+<text x="1608" y="417" class="bbody " text-anchor="start"></text>
+<text x="1608" y="444" class="bbody " text-anchor="start"><tspan>otherwise:</tspan></text>
+<text x="1608" y="471" class="bbody " text-anchor="start"><tspan>“refer to an</tspan></text>
+<text x="1608" y="498" class="bbody " text-anchor="start"><tspan>adjuster”</tspan></text>
 </g>
-<g class="box" data-id="Physics judge">
-<rect x="1236" y="614" width="410" height="84" rx="6" class="bx-code"/>
-<text x="1254" y="648" class="btitle " text-anchor="start"><tspan>Physics judge</tspan></text>
-<text x="1254" y="680" class="bbody " text-anchor="start"><tspan>2D impulse sim + ABC: 22/24 held-out</tspan></text>
-</g>
-<path d="M1168,338 H1200" class="ln ln-ink"/>
-<path d="M1168,490 H1200" class="ln ln-ink"/>
-<path d="M1200,330 V560" class="rail"/>
-<path d="M1200,332 H1234" class="ln ln-a" marker-end="url(#ah-a)"/>
-<path d="M1200,368 H1234" class="ln ln-b" marker-end="url(#ah-b)"/>
-<path d="M1200,404 H1234" class="ln ln-soft" marker-end="url(#ah-soft)"/>
-<path d="M1200,558 H1234" class="ln ln-ink" marker-end="url(#ah-ink)"/>
-<path d="M236,206 H1606 V268" class="ln ln-ink" marker-end="url(#ah-ink)"/>
-<g class="box" data-id="Verdict">
-<rect x="1676" y="270" width="180" height="428" rx="6" class="bx-model"/>
-<text x="1694" y="304" class="btitle " text-anchor="start"><tspan>Verdict</tspan></text>
-<text x="1694" y="330" class="btag " text-anchor="start"><tspan>Claude Fable 5.2</tspan></text>
-<text x="1694" y="362" class="bbody " text-anchor="start"><tspan>P(A | </tspan><tspan font-style="italic">e</tspan><tspan>)</tspan></text>
-<text x="1694" y="389" class="bbody " text-anchor="start"><tspan>or can&#x27;t tell</tspan></text>
-<text x="1694" y="416" class="bbody " text-anchor="start"></text>
-<text x="1694" y="443" class="bbody " text-anchor="start"><tspan>can&#x27;t-tell rules</tspan></text>
-<text x="1694" y="470" class="bbody " text-anchor="start"><tspan>fixed in code</tspan></text>
-<text x="1694" y="497" class="bbody " text-anchor="start"></text>
-<text x="1694" y="524" class="bbody " text-anchor="start"><tspan>evidence trail</tspan></text>
-<text x="1694" y="551" class="bbody " text-anchor="start"><tspan>for the adjuster</tspan></text>
-</g>
-<path d="M1648,388 H1674" class="ln ln-ink" marker-end="url(#ah-ink)"/>
-<path d="M1648,560 H1674" class="ln ln-ink" marker-end="url(#ah-ink)"/>
-<path d="M1648,656 H1674" class="ln ln-ink" marker-end="url(#ah-ink)"/>
-<path d="M1766.0,700 V720 H315 V463" class="ln ln-ink" marker-end="url(#ah-ink)"/>
-<g class="box" data-id="probe">
-<rect x="560" y="690" width="640" height="60" rx="6" class="bx-model"/>
-<text x="578" y="724" class="btitle " text-anchor="start"><tspan>Probe</tspan></text>
-<text x="1184" y="724" class="btag " text-anchor="end"><tspan>Claude Fable 5.2</tspan></text>
-</g>
-<text x="650" y="724" class="bbody" text-anchor="start"><tspan>grey zone: next most discriminating rollout</tspan></text>
+<path d="M1542,356 H1588" class="ln ln-ink" marker-end="url(#ah-ink)"/>
+<path d="M1542,533 H1588" class="ln ln-ink" marker-end="url(#ah-ink)"/>
+<path d="M1542,681 H1588" class="ln ln-ink" marker-end="url(#ah-ink)"/>
 <path d="M64,776 H1856" class="rule"/>
-<text x="64" y="810" class="panel" text-anchor="start"><tspan>(b) Physics lab: caption and start-frame strategies</tspan></text>
-<text x="64" y="848" class="strong" text-anchor="start"><tspan>S0</tspan></text>
-<text x="116" y="848" class="body" text-anchor="start"><tspan>plain story caption</tspan></text>
-<text x="64" y="880" class="strong" text-anchor="start"><tspan>S1</tspan></text>
-<text x="116" y="880" class="body" text-anchor="start"><tspan>physics-explicit: contact, side, slide</tspan></text>
-<text x="64" y="912" class="strong" text-anchor="start"><tspan>S2</tspan></text>
-<text x="116" y="912" class="body" text-anchor="start"><tspan>sim-written: sim decides, caption describes</tspan></text>
-<text x="544" y="848" class="strong" text-anchor="start"><tspan>S3</tspan></text>
-<text x="596" y="848" class="body" text-anchor="start"><tspan>S2 + best-of-K by physics checks only</tspan></text>
-<text x="544" y="880" class="strong" text-anchor="start"><tspan>S4</tspan></text>
-<text x="596" y="880" class="body" text-anchor="start"><tspan>S1 + critique: Gemini flags, Claude rewrites</tspan></text>
-<text x="544" y="912" class="strong" text-anchor="start"><tspan>Ref.</tspan></text>
-<text x="596" y="912" class="body" text-anchor="start"><tspan>sim-only ABC, no video</tspan></text>
-<text x="64" y="944" class="strong" text-anchor="start"><tspan font-style="italic">s</tspan><tspan dy="5" font-size="72%">0</tspan></text>
-<text x="116" y="944" class="body" text-anchor="start"><tspan>start-frame variants: oblique CCTV view, photoreal restyle (Nano Banana 3)</tspan></text>
+<text x="64" y="810" class="panel" text-anchor="start"><tspan>(b) Outputs</tspan></text>
+<text x="64" y="848" class="strong" text-anchor="start"><tspan>Seer Studio</tspan></text>
+<text x="210" y="848" class="body" text-anchor="start"><tspan>dashboard: replays side by side, real wreck, three votes, verdict</tspan></text>
+<text x="64" y="880" class="strong" text-anchor="start"><tspan>“What if...”</tspan></text>
+<text x="210" y="880" class="body" text-anchor="start"><tspan>change one detail of a story: GPT-6.3 Astra rewrites, FastPAN2 renders,</tspan></text>
+<text x="210" y="912" class="body" text-anchor="start"><tspan>distance to the wreck, about 20 s</tspan></text>
+<text x="64" y="944" class="strong" text-anchor="start"><tspan>Exhibit reel</tspan></text>
+<text x="210" y="944" class="body" text-anchor="start"><tspan>video, plus driver&#x27;s-seat (POV) replays</tspan></text>
 <text x="1060" y="810" class="panel" text-anchor="start"><tspan>(c) Evaluation only: CARLA ground truth</tspan></text>
 <g class="box" data-id="carla">
-<rect x="1060" y="832" width="170" height="96" rx="6" class="bx-code"/>
+<rect x="1060" y="832" width="240" height="100" rx="6" class="bx-code"/>
 <text x="1078" y="866" class="btitle " text-anchor="start"><tspan>CARLA</tspan></text>
-<text x="1078" y="898" class="bbody " text-anchor="start"><tspan>both stories</tspan></text>
+<text x="1078" y="898" class="bbody " text-anchor="start"><tspan>58 cases in 29</tspan></text>
+<text x="1078" y="925" class="bbody " text-anchor="start"><tspan>counterfactual pairs</tspan></text>
 </g>
-<path d="M1232,858 H1286" class="ln ln-gt" marker-end="url(#ah-gt)"/>
-<path d="M1232,904 H1286" class="ln ln-gt" marker-end="url(#ah-gt)"/>
-<text x="1296" y="864" class="body c-gt" text-anchor="start"><tspan>true run: start frame </tspan><tspan font-style="italic">s</tspan><tspan dy="5" font-size="72%">0</tspan><tspan dy="-5"> and aftermath </tspan><tspan font-style="italic">I</tspan><tspan dy="-8" font-size="72%">*</tspan><tspan dy="8"> for (a)</tspan></text>
-<text x="1296" y="910" class="body c-gt" text-anchor="start"><tspan>held out: true label, false-story aftermath</tspan></text>
-<text x="1296" y="950" class="small" text-anchor="start"><tspan>used only to score verdicts and S0–S4</tspan></text>
-<text x="64" y="1000" class="caption"><tspan class="capbold">Figure 1. </tspan><tspan>(a) Each driver&#x27;s statement is compiled into a 7-key caption; FastPAN2 rolls it forward from a shared start frame </tspan><tspan font-style="italic">s</tspan><tspan dy="5" font-size="72%">0</tspan><tspan dy="-5"> for K seeds per story, plus neutral and wishful</tspan></text>
-<text x="64" y="1027" class="caption"><tspan>control arms. Endings are scored against the aftermath photo </tspan><tspan font-style="italic">I</tspan><tspan dy="-8" font-size="72%">*</tspan><tspan dy="8"> (rejection kernel on D, Jeffreys Beta per arm, paired sign test over shared seeds), cross-checked by a physics</tspan></text>
-<text x="64" y="1054" class="caption"><tspan>judge and two blind VLM judges; in the grey zone the probe proposes the most discriminating extra rollout. (b) Strategies under test. (c) Ground truth, used only to score.</tspan></text>
+<path d="M1302,858 H1346" class="ln ln-gt" marker-end="url(#ah-gt)"/>
+<path d="M1302,904 H1346" class="ln ln-gt" marker-end="url(#ah-gt)"/>
+<text x="1356" y="864" class="body c-gt" text-anchor="start"><tspan>start frame </tspan><tspan font-style="italic">s</tspan><tspan dy="5" font-size="72%">0</tspan><tspan dy="-5"> and aftermath </tspan><tspan font-style="italic">I</tspan><tspan dy="-8" font-size="72%">*</tspan><tspan dy="8"> for (a)</tspan></text>
+<text x="1356" y="910" class="body c-gt" text-anchor="start"><tspan>11 pairs frozen held-out, used only to score</tspan></text>
+<text x="1060" y="962" class="strong c-gt" text-anchor="start"><tspan>Held-out: Seer settles 16 of 22 cases, 16 of 16 right</tspan></text>
+<text x="64" y="1000" class="caption"><tspan class="capbold">Figure 1. </tspan><tspan>(a) Each driver&#x27;s statement becomes a story JSON and a raw 8 s caption; FastPAN2 renders K = 8 replays per story from the same start frame </tspan><tspan font-style="italic">s</tspan><tspan dy="5" font-size="72%">0</tspan><tspan dy="-5">, plus neutral</tspan></text>
+<text x="64" y="1027" class="caption"><tspan>and wishful control arms. Three independent votes test each story against the aftermath photo </tspan><tspan font-style="italic">I</tspan><tspan dy="-8" font-size="72%">*</tspan><tspan dy="8">: where the replays come to rest (witness), a 2D impulse sim with ABC</tspan></text>
+<text x="64" y="1054" class="caption"><tspan>(physics) and a VLM. If all three agree the case gets a verdict, otherwise it goes to an adjuster. (b) Outputs. (c) CARLA ground truth, used only to score.</tspan></text>
 </svg>
 </body>
 </html>

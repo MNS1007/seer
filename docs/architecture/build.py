@@ -187,8 +187,8 @@ def build(p, fonts):
 
     # ---------------- panel (a)
     f.text(64, 134, "(a) Inference on one case", "panel")
-    cols = dict(inp=(64, 170), comp=(290, 250), img=(610, 230), obs=(916, 250), jud=(1236, 410), rep=(1676, 180))
-    names = dict(comp="Compile", img="Imagine", obs="Observe", jud="Judge", rep="Report")
+    cols = dict(comp=(290, 290), img=(650, 310), vote=(1040, 500), ver=(1590, 266))
+    names = dict(comp="Compile", img="Imagine", vote="Three votes", ver="Verdict")
     for k, nm in names.items():
         x, w = cols[k]
         f.text(x + w / 2, 180, nm, "stage", anchor="middle")
@@ -199,113 +199,97 @@ def build(p, fonts):
     f.text(64, 244, "Start frame *s*_{0}", "strong")
     f.text(64, 330, "Statement A", "strong c-a")
     f.text(64, 356, "driver A's account", "small")
-    f.text(64, 420, "Statement B", "strong c-b")
-    f.text(64, 446, "driver B's account", "small")
+    f.text(64, 390, "Statement B", "strong c-b")
+    f.text(64, 416, "driver B's account", "small")
+    f.text(64, 470, "*I*^{*}: where the", "small")
+    f.text(64, 496, "cars stopped", "small")
+    f.text(64, 530, "*s*_{0}: pre-crash", "small")
+    f.text(64, 556, "scene", "small")
 
     # compile
     cx, cw = cols["comp"]
-    f.box(cx, TOP, cw, 191, "model", "Intake, director", "GPT-6.3 Astra",
-          ["story JSON: cars, speeds,", "timed actions", "7-key caption per story", "neutral, wishful controls"],
-          tag_below=True)
-    f.box(cx + 50, 490, 200, 140, "code", "Pre-filter", None,
-          ["decel ≤ μg, timing", "closes, else", "impossible as told"])
+    f.box(cx, TOP, cw, 150, "model", "Intake", "GPT-6.3 Astra",
+          ["statement to story JSON", "eval set: from case claims", "(code)"])
+    f.box(cx, 450, cw, 222, "code", "Caption builder", None,
+          ["story JSON to raw caption, 8 s", "“both cars reach the same", "spot at the same moment”",
+           "lint bans outcome words", "raw mode: PAN's rewriter", "adds crash words itself"])
     f.path(f"M236,324 H{cx-2}", "a")
-    f.path(f"M236,414 H{cx-2}", "b")
-    f.path(f"M{cx+150},463 V488", "ink")
-    f.path(f"M{cx+150},632 V656 H{cols['jud'][0]-2}", "ink", "story JSON A, B", 760, 648)
+    f.path(f"M236,384 H{cx-2}", "b")
+    f.path(f"M{cx+cw/2},422 V448", "ink")
 
     # imagine
     ix, iw = cols["img"]
-    f.box(ix, TOP, iw, 200, "world", "FastPAN2", "Reactor",
-          ["*x* ~ *p*(*x* | *s*_{0}, *c*, seed)", "K seeds per arm", "5–20 s clip from *s*_{0}"])
-    f.path(f"M{cx+cw+2},312 H{ix-2}", "a", "*c*_{A}", (cx + cw + ix) / 2, 302)
-    f.path(f"M{cx+cw+2},372 H{ix-2}", "b", "*c*_{B}", (cx + cw + ix) / 2, 362)
-    f.path(f"M{cx+cw+2},432 H{ix-2}", "soft", "*c*_{0}, *c*_{W}", (cx + cw + ix) / 2 - 4, 420)
-    # conditioning lines from the top
-    f.path(f"M236,238 H{ix+iw/2} V{TOP-2}", "ink")
+    f.box(ix, 400, iw, 240, "world", "FastPAN2", "Reactor", divider_after=2, lines=[
+          "K = 8 replays per story", "from the same *s*_{0}", "+ neutral, wishful arms",
+          "!Hygiene", "extra cars: GPT-6.3 Astra", "tracker-invalid: re-roll once"])
+    gap = (cx + cw + ix) / 2
+    f.path(f"M{cx+cw+2},490 H{ix-2}", "a", "*c*_{A}", gap, 480)
+    f.path(f"M{cx+cw+2},550 H{ix-2}", "b", "*c*_{B}", gap, 540)
+    f.path(f"M{cx+cw+2},610 H{ix-2}", "soft", "*c*_{0}, *c*_{W}", gap, 600)
+    f.path(f"M236,238 H{ix+iw/2} V398", "ink")
 
-    # observe
-    ox, ow = cols["obs"]
-    f.box(ox, TOP, ow, 137, "model", "Video observer", "Gemini 4 Carbon",
-          ["anomalies, end positions", "contact: GPT-6.3 Astra"], tag_below=True)
-    f.box(ox, 426, ow, 140, "code", "Pose tracker", None,
-          ["colour masks, homography", "(*x*, *y*, *θ*) per car at rest", "validity flags"])
-    rx = ix + iw + 40  # rail between imagine and observe
-    f.path(f"M{ix+iw+2},312 H{rx}", "a", head=False)
-    f.path(f"M{ix+iw+2},372 H{rx}", "b", head=False)
-    f.path(f"M{ix+iw+2},432 H{rx}", "soft", head=False)
-    f.add(f'<path d="M{rx},304 V500" class="rail"/>')
-    f.path(f"M{rx},338 H{ox-2}", "ink")
-    f.path(f"M{rx},496 H{ox-2}", "ink")
+    # votes
+    vx, vw = cols["vote"]
+    f.box(vx, TOP, vw, 172, "world", "Witness", "FastPAN2",
+          ["overhead pose tracker: rest positions in metres",
+           "median end distance to the real wreck, per story",
+           "the story whose replays end closer wins",
+           "frozen rule, at least 2 valid replays per story"])
+    f.box(vx, 462, vw, 142, "code", "Physics", None,
+          ["2D impulse sim, ABC: 300 sampled runs per story",
+           "accept runs ending within 3 m of the real",
+           "rest poses: likelihood ratio"])
+    f.box(vx, 624, vw, 115, "model", "VLM", "GPT-6.3 Astra",
+          ["reads the pre-crash still, the aftermath, both statements"])
+    rx = ix + iw + 26
+    f.path(f"M{ix+iw+2},490 H{rx}", "a", head=False)
+    f.path(f"M{ix+iw+2},550 H{rx}", "b", head=False)
+    f.path(f"M{ix+iw+2},610 H{rx}", "soft", head=False)
+    f.add(f'<path d="M{rx},344 V612" class="rail"/>')
+    f.path(f"M{rx},346 H{vx-2}", "a")
+    f.path(f"M{rx},390 H{vx-2}", "b")
+    # aftermath photo into all three votes (witness from the top)
+    f.path(f"M236,206 H{vx+vw-60} V{TOP-2}", "ink")
+    # story JSON + statements to physics and VLM
+    sx = vx - 24
+    f.path(f"M{cx+cw/2},674 V712 H{vx-2}", "ink", "story JSON A, B and both statements", 760, 702)
+    f.path(f"M{sx},712 V533 H{vx-2}", "ink")
+    f.dot(sx, 712, "soft")
 
-    # judge
-    jx, jw = cols["jud"]
-    f.box(jx, TOP, jw, 236, "code", "Story scoring", None, divider_after=2, lines=[
-          "*D* = Σ[(Δpos/*σ*)^{2} + (Δ*θ*/*σ*_{*θ*})^{2}] + *λ*·side",
-           "*w* = 1[*D* ≤ *δ*],  *p*_{*s*} ~ Beta(*a*_{*s*}+½, *n*_{*s*}−*a*_{*s*}+½)",
-           "P(*p*_{A} > *p*_{B}), permutation test",
-           "!Paired vote, K = 10 shared seeds",
-           "seed *k* votes A if *D*(*x*^{*k*}_{A}, *I*^{*}) < *D*(*x*^{*k*}_{B}, *I*^{*})",
-           "majority, one-sided sign test"])
-    f.box(jx, 518, jw, 84, "model", "Blind judges", "GPT-6.3 Astra, Gemini 4 Neon",
-          ["ending vs *I*^{*}, stories hidden"])
-    f.box(jx, 614, jw, 84, "code", "Physics judge", None,
-          ["2D impulse sim + ABC: 22/24 held-out"])
-    r2 = ox + ow + 34
-    f.path(f"M{ox+ow+2},338 H{r2}", "ink", head=False)
-    f.path(f"M{ox+ow+2},490 H{r2}", "ink", head=False)
-    f.add(f'<path d="M{r2},330 V560" class="rail"/>')
-    f.path(f"M{r2},332 H{jx-2}", "a")
-    f.path(f"M{r2},368 H{jx-2}", "b")
-    f.path(f"M{r2},404 H{jx-2}", "soft")
-    f.path(f"M{r2},558 H{jx-2}", "ink")
-    # aftermath photo to judges, from the top
-    f.path(f"M236,206 H{jx+jw-40} V{TOP-2}", "ink")
-
-    # report
-    px, pw = cols["rep"]
-    f.box(px, TOP, pw, 428, "model", "Verdict", "Claude Fable 5.2",
-          ["P(A | *e*)", "or can't tell", "", "can't-tell rules", "fixed in code", "", "evidence trail", "for the adjuster"],
-          tag_below=True)
-    for y in (388, 560, 656):
-        f.path(f"M{jx+jw+2},{y} H{px-2}", "ink")
-
-    # probe loop
-    f.path(f"M{px+pw/2},{TOP+430} V720 H{cx+25} V{463}", "ink")
-    f.box(560, 690, 640, 60, "model", "Probe", "Claude Fable 5.2", [], gid="probe")
-    f.text(650, 724, "grey zone: next most discriminating rollout", "bbody")
+    # verdict rule
+    px, pw = cols["ver"]
+    f.box(px, TOP, pw, 469, "code", "Verdict rule", None,
+          ["all three pick", "the same story:", "verdict", "", "otherwise:", "“refer to an", "adjuster”"])
+    for y in (356, 533, 681):
+        f.path(f"M{vx+vw+2},{y} H{px-2}", "ink")
 
     # ---------------- panels (b) and (c)
     f.add(f'<path d="M64,776 H1856" class="rule"/>')
-    f.text(64, 810, "(b) Physics lab: caption and start-frame strategies", "panel")
-    rows = [("S0", "plain story caption"), ("S1", "physics-explicit: contact, side, slide"),
-            ("S2", "sim-written: sim decides, caption describes"),
-            ("S3", "S2 + best-of-K by physics checks only"),
-            ("S4", "S1 + critique: Gemini flags, Claude rewrites"),
-            ("Ref.", "sim-only ABC, no video")]
+    f.text(64, 810, "(b) Outputs", "panel")
+    rows = [("Seer Studio", "dashboard: replays side by side, real wreck, three votes, verdict"),
+            ("“What if...”", "change one detail of a story: GPT-6.3 Astra rewrites, FastPAN2 renders,"),
+            ("", "distance to the wreck, about 20 s"),
+            ("Exhibit reel", "video, plus driver's-seat (POV) replays")]
     for i, (k, v) in enumerate(rows):
-        c, r = divmod(i, 3)
-        x = 64 + c * 480
-        y = 848 + r * 32
-        f.text(x, y, k, "strong")
-        f.text(x + 52, y, v, "body")
-    f.text(64, 944, "*s*_{0}", "strong")
-    f.text(116, 944, "start-frame variants: oblique CCTV view, photoreal restyle (Nano Banana 3)", "body")
+        y = 848 + i * 32
+        if k:
+            f.text(64, y, k, "strong")
+        f.text(210, y, v, "body")
 
     gx = 1060
     f.text(gx, 810, "(c) Evaluation only: CARLA ground truth", "panel")
-    f.box(gx, 832, 170, 96, "code", "CARLA", "", ["both stories"], gid="carla")
-    f.path(f"M{gx+172},858 H{gx+226}", "gt")
-    f.path(f"M{gx+172},904 H{gx+226}", "gt")
-    f.text(gx + 236, 864, "true run: start frame *s*_{0} and aftermath *I*^{*} for (a)", "body c-gt")
-    f.text(gx + 236, 910, "held out: true label, false-story aftermath", "body c-gt")
-    f.text(gx + 236, 950, "used only to score verdicts and S0–S4", "small")
+    f.box(gx, 832, 240, 100, "code", "CARLA", None, ["58 cases in 29", "counterfactual pairs"], gid="carla")
+    f.path(f"M{gx+242},858 H{gx+286}", "gt")
+    f.path(f"M{gx+242},904 H{gx+286}", "gt")
+    f.text(gx + 296, 864, "start frame *s*_{0} and aftermath *I*^{*} for (a)", "body c-gt")
+    f.text(gx + 296, 910, "11 pairs frozen held-out, used only to score", "body c-gt")
+    f.text(gx, 962, "Held-out: Seer settles 16 of 22 cases, 16 of 16 right", "strong c-gt")
 
     # ---------------- caption
     cap = [
-        ("Figure 1. ", "(a) Each driver's statement is compiled into a 7-key caption; FastPAN2 rolls it forward from a shared start frame *s*_{0} for K seeds per story, plus neutral and wishful"),
-        ("", "control arms. Endings are scored against the aftermath photo *I*^{*} (rejection kernel on D, Jeffreys Beta per arm, paired sign test over shared seeds), cross-checked by a physics"),
-        ("", "judge and two blind VLM judges; in the grey zone the probe proposes the most discriminating extra rollout. (b) Strategies under test. (c) Ground truth, used only to score."),
+        ("Figure 1. ", "(a) Each driver's statement becomes a story JSON and a raw 8 s caption; FastPAN2 renders K = 8 replays per story from the same start frame *s*_{0}, plus neutral"),
+        ("", "and wishful control arms. Three independent votes test each story against the aftermath photo *I*^{*}: where the replays come to rest (witness), a 2D impulse sim with ABC"),
+        ("", "(physics) and a VLM. If all three agree the case gets a verdict, otherwise it goes to an adjuster. (b) Outputs. (c) CARLA ground truth, used only to score."),
     ]
     for i, (b, t) in enumerate(cap):
         y = 1000 + i * 27
